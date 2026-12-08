@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796760616">
+<link rel="stylesheet" href="{p}style.css?v=1796760809">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -353,7 +353,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796760616"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796760809"></script>
 </body></html>
 """
 
@@ -367,7 +367,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796760616">
+<link rel="stylesheet" href="/style.css?v=1796760809">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -415,9 +415,10 @@ def g_cartes(gs, lg="fr"):
     out = []
     for g in sorted(gs, key=lambda x: x["date"], reverse=True):
         mn, cat, ico = g_infos(g, lg)
-        lire = f"Read · {mn} min" if lg == "en" else f"Lire · {mn} min"
-        out.append(f'<li><a class="gcarte" href="{pre}{g["slug"]}/"><img src="/logos/{ico}" alt="" width="44" height="44"><span class="gc-txt"><span class="g-cat">{cat}</span><b>{g["nav"]}</b><span class="gc-desc">{g["desc"]}</span><span class="gc-lire">{lire}</span></span></a></li>')
-    return '<ul class="gcartes">' + "".join(out) + '</ul>'
+        dt = date_en(g["date"]) if lg == "en" else date_fr(g["date"])
+        lec = f"{mn} min read" if lg == "en" else f"{mn} min de lecture"
+        out.append(f'<li><a class="gligne" href="{pre}{g["slug"]}/"><span class="gl-cat">{cat}</span><b>{g["nav"]}</b><span class="gl-desc">{g["desc"]}</span><span class="gl-meta">{lec} · {dt}</span></a></li>')
+    return '<ul class="glignes">' + "".join(out) + '</ul>'
 
 def guide_page(g):
     canon = f"{DOMAIN}/guides/{g['slug']}/"
@@ -447,7 +448,7 @@ def guides_index():
 <h1>Guides QR code</h1><p class="lead">Conseils pratiques, comparatifs honnêtes et solutions aux problèmes courants.</p>
 {g_cartes(GUIDES)}
 <h2 class="g-outils-t">Nos outils gratuits</h2>
-<ul class="g-outils"><li><a href="/qr-code-arnaque/"><img src="/logos/ic-lieu.svg" alt="" width="36" height="36"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li><a href="/qr-code-dynamique/"><img src="/logos/ic-web.svg" alt="" width="36" height="36"><span><b>QR code dynamique</b><span>Changer le lien après impression, voir les scans</span></span></a></li><li><a href="/"><img src="/logos/ic-photo.svg" alt="" width="36" height="36"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
+<ul class="g-outils"><li><a href="/qr-code-arnaque/"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li><a href="/qr-code-dynamique/"><span><b>QR code dynamique</b><span>Changer le lien après impression, voir les scans</span></span></a></li><li><a href="/"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
 {CTA}
 </main>
 """ + pied()
@@ -483,7 +484,7 @@ def guides_index_en():
 <h1>QR code guides</h1><p class="lead">Practical tips, honest comparisons and fixes for common problems.</p>
 {g_cartes(GUIDES_EN, "en")}
 <h2 class="g-outils-t">Our free tools</h2>
-<ul class="g-outils"><li><a href="/en/qr-code-scam/"><img src="/logos/ic-lieu.svg" alt="" width="36" height="36"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li><a href="/en/dynamic-qr-code/"><img src="/logos/ic-web.svg" alt="" width="36" height="36"><span><b>Dynamic QR code</b><span>Change the link after printing, see scans</span></span></a></li><li><a href="/en/"><img src="/logos/ic-photo.svg" alt="" width="36" height="36"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
+<ul class="g-outils"><li><a href="/en/qr-code-scam/"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li><a href="/en/dynamic-qr-code/"><span><b>Dynamic QR code</b><span>Change the link after printing, see scans</span></span></a></li><li><a href="/en/"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
 {CTA_EN}
 </main>
 """ + pied("en")
@@ -559,7 +560,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760616"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760809"></script>
 """ + pied()
 
 def dyn_stats():
@@ -585,7 +586,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796760616"></script>
+<script src="/dyn.js?v=1796760809"></script>
 """ + pied()
 
 
@@ -655,7 +656,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760616"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760809"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -681,7 +682,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796760616"></script>
+<script src="/dyn.js?v=1796760809"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -704,7 +705,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796760616"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796760809"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -733,7 +734,7 @@ def outil_verif(h, lg):
       f'<p class="erreur" id="v-err" hidden role="alert"></p><div id="v-res" hidden aria-live="polite"></div>'
       f'<p class="petit v-note">{v["note"]}</p><p class="petit v-note">{v["gen"]}</p></div></section>')
     h = h[:a] + bloc + h[e:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796760616"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796760809"></script>', h)
     return h
 
 def w(rel, s):
