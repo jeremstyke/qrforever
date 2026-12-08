@@ -13,7 +13,7 @@ L = {
   lead="Make a QR code with your own colors, shapes and logo in seconds. Download it in high quality. It is free today, free tomorrow, and it never stops working.",
   promise=["100% free", "No sign-up", "Never expires", "Logo and colors free", "Nothing leaves your device"],
   tabs=[("url","Link"),("text","Text"),("wifi","Wi-Fi"),("vcard","Contact"),("email","Email"),("sms","SMS"),("tel","Phone")],
-  f=dict(url="Website or link", url_ph="example.com", text="Your text", text_ph="Type any text", ssid="Network name (SSID)", sec="Security", nopass="None", pass_="Password", hidden="Hidden network",
+  f=dict(url="Website or link", url_ph="example.com", utm="Track visits in your analytics (UTM)", utm_help="Adds tags to your link so visits from this QR code show up in Google Analytics, Shopify, Wix and others.", campaign="Campaign name", campaign_ph="e.g. christmas-flyer", source="Source", medium="Medium", text="Your text", text_ph="Type any text", ssid="Network name (SSID)", sec="Security", nopass="None", pass_="Password", hidden="Hidden network",
     first="First name", last="Last name", org="Company", tel="Phone", mail="Email", site="Website", to="Send to", subj="Subject", body="Message", smsnum="Phone number", smsmsg="Message", telnum="Phone number"),
   design="Design", colors="Colors", dots="Dots", eye="Corner color", bg="Background", grad="Gradient", fg2="Second color", transp="Transparent background",
   shape_dots="Dot shape", shape_eye="Corner shape", shape_eyedot="Corner center",
@@ -61,7 +61,7 @@ L = {
   lead="Créez un QR code à vos couleurs, avec vos formes et votre logo, en quelques secondes. Téléchargez-le en haute qualité. Gratuit aujourd'hui, gratuit demain, et il marche pour toujours.",
   promise=["100 % gratuit", "Sans inscription", "N'expire jamais", "Logo et couleurs offerts", "Rien ne quitte votre appareil"],
   tabs=[("url","Lien"),("text","Texte"),("wifi","Wi-Fi"),("vcard","Contact"),("email","E-mail"),("sms","SMS"),("tel","Téléphone")],
-  f=dict(url="Site ou lien", url_ph="exemple.fr", text="Votre texte", text_ph="Écrivez un texte", ssid="Nom du réseau (SSID)", sec="Sécurité", nopass="Aucune", pass_="Mot de passe", hidden="Réseau masqué",
+  f=dict(url="Site ou lien", url_ph="exemple.fr", utm="Suivre les visites dans vos statistiques (UTM)", utm_help="Ajoute des étiquettes à votre lien pour voir les visites venues de ce QR code dans Google Analytics, Shopify, Wix et les autres.", campaign="Nom de la campagne", campaign_ph="ex. flyer-noel", source="Source", medium="Support", text="Votre texte", text_ph="Écrivez un texte", ssid="Nom du réseau (SSID)", sec="Sécurité", nopass="Aucune", pass_="Mot de passe", hidden="Réseau masqué",
     first="Prénom", last="Nom", org="Entreprise", tel="Téléphone", mail="E-mail", site="Site web", to="Destinataire", subj="Objet", body="Message", smsnum="Numéro", smsmsg="Message", telnum="Numéro"),
   design="Personnalisation", colors="Couleurs", dots="Points", eye="Coins", bg="Fond", grad="Dégradé", fg2="Deuxième couleur", transp="Fond transparent",
   shape_dots="Forme des points", shape_eye="Forme des coins", shape_eyedot="Centre des coins",
@@ -135,7 +135,9 @@ def page(lg):
 <div>
 <div class="carte">
 <div class="onglets" role="tablist">{tabs}</div>
-<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"></div>
+<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off">
+<label class="chk"><input id="u-on" type="checkbox"> {f['utm']}</label>
+<div id="u-box" hidden><p class="petit" style="margin:6px 0 0">{f['utm_help']}</p>{champ('u-camp', f['campaign'], ph=f['campaign_ph'])}<div class="deux">{champ('u-src', f['source'], ph='qrcode', extra='value="qrcode"')}{champ('u-med', f['medium'], ph='qr', extra='value="qr"')}</div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
 <div data-panel="text" hidden><label for="f-text">{f['text']}</label><textarea id="f-text" placeholder="{f['text_ph']}"></textarea></div>
 <div data-panel="wifi" hidden>{champ('f-ssid', f['ssid'])}
 <div class="deux"><div><label for="f-sec">{f['sec']}</label><select id="f-sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">{f['nopass']}</option></select></div>{champ('f-pass', f['pass_'])}</div>

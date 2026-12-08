@@ -16,7 +16,14 @@
 
   function contenu() {
     switch (type) {
-      case "url": var u = v("f-url"); if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
+      case "url": var u = v("f-url"); if (!u) return ""; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+        if ($("u-on").checked) {
+          var tags = [["utm_source", v("u-src") || "qrcode"], ["utm_medium", v("u-med") || "qr"], ["utm_campaign", v("u-camp")]]
+            .filter(function (t) { return t[1]; }).map(function (t) { return t[0] + "=" + encodeURIComponent(t[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-")); }).join("&");
+          var h = u.indexOf("#"), hash = h > -1 ? u.slice(h) : ""; if (h > -1) u = u.slice(0, h);
+          u = u + (u.indexOf("?") > -1 ? "&" : "?") + tags + hash;
+        }
+        return u;
       case "text": return v("f-text");
       case "wifi": if (!v("f-ssid")) return "";
         var sec = v("f-sec");
@@ -77,6 +84,7 @@
     $("legende").hidden = !$("t-on").checked;
     $("legende").style.color = $("c-eye").value;
     $("btns").classList.toggle("off", !c);
+    $("u-prev").textContent = (type === "url" && $("u-on").checked && c) ? c : "";
   }
 
   // Onglets de type
@@ -91,6 +99,7 @@
   });
   document.addEventListener("input", maj);
   document.addEventListener("change", maj);
+  $("u-on").addEventListener("change", function () { $("u-box").hidden = !this.checked; });
   $("c-grad").addEventListener("change", function () { $("c-fg2").parentNode.parentNode.hidden = !this.checked; });
   $("f-sec").addEventListener("change", function () { $("f-pass").parentNode.hidden = this.value === "nopass"; });
 
