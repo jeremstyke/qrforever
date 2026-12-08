@@ -89,7 +89,7 @@ async function maxCodes(em: string) {
   return data?.max_codes || MAX_CODES;
 }
 async function mesCodes(em: string) {
-  const { data: cs } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at").eq("email", em).order("created_at", { ascending: false }).limit(50);
+  const { data: cs } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at,style").eq("email", em).order("created_at", { ascending: false }).limit(50);
   const { data: m } = await sb.from("qrd_mois").select("n").eq("email", em).eq("mois", moisCourant()).maybeSingle();
   return { codes: cs || [], mois: m?.n || 0, max_codes: await maxCodes(em) };
 }
@@ -192,6 +192,25 @@ Deno.serve(async (req) => {
       if (!String(error.code).startsWith("23505")) return J({ ok: false, raison: "serveur" }, 500);
     }
     return J({ ok: false, raison: "serveur" }, 500);
+  }
+
+  if (b.action === "style") {
+    if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
+    const st = b.style && typeof b.style === "object" ? b.style : null;
+    const COUL = /^#[0-9a-fA-F]{6}$/, FORMES = ["square", "dots", "rounded", "classy", "classy-rounded", "extra-rounded", "dot"];
+    let propreStyle: Record<string, unknown> | null = null;
+    if (st) {
+      propreStyle = {};
+      for (const k of ["fg", "fg2", "bg", "eye"]) if (COUL.test(String(st[k] || ""))) propreStyle[k] = st[k];
+      for (const k of ["dots", "eyes", "eyedot"]) if (FORMES.includes(String(st[k]))) propreStyle[k] = st[k];
+      propreStyle.grad = !!st.grad; propreStyle.transp = !!st.transp;
+      const lg = String(st.logo || "");
+      if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(lg) && lg.length <= 150000) propreStyle.logo = lg;
+      else if (/^[a-z0-9._-]{1,60}\.(svg|png|jpg|jpeg|webp)$/i.test(lg)) propreStyle.logo = lg;
+    }
+    const { data, error } = await sb.from("qrd_codes").update({ style: propreStyle }).eq("id", b.id).eq("email", em).select("id");
+    if (error || !data?.length) return J({ ok: false, raison: "inconnu" }, 404);
+    return J({ ok: true, ...(await mesCodes(em)) });
   }
 
   if (b.action === "supprimer") {

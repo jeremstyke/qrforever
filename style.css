@@ -230,7 +230,7 @@ footer a{color:var(--mute)}
 .esp-rappel{font-size:13px;color:var(--mute);margin:16px 0 0;text-align:center}
 .qcarte .dedit{border-top:1px solid #eef0f5;padding-top:10px;margin:0}
 .dpied{text-align:center}
-.qc-actions{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}
+.qc-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
 .qc-actions .qa{text-align:center;padding:8px 6px;font-size:13px}
 .qa-plus{margin-left:0}.qa-plus summary{padding:8px 12px}
 /* choix classique / dynamique */
@@ -270,3 +270,10 @@ a.choix-item:hover{border-color:var(--blue)}
 .emb .btn{width:100%}
 #btns #emb{grid-column:1/-1}
 .emb{text-align:left}
+.dynmode{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:#eef1ff;border:1px solid #d5dcfb;text-align:left;font-size:14px;line-height:1.45}
+.dynmode p{margin:0 0 10px}
+.dynmode .btn{width:auto;padding:10px 16px}
+.dynmode a{font-weight:700;display:inline-block;margin-left:6px}
+#dyn-ok{display:block;margin-top:8px}
+
+.qc-actions [data-a="png"]{grid-column:span 2}

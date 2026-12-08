@@ -22,7 +22,17 @@
   }
   function err(el, j) { el.textContent = MSG[j && j.raison] || t("Une erreur est survenue.", "Something went wrong."); el.hidden = false; }
   function lien(id) { return SITE + "/r/" + id; }
-  function qrOpts(data, size) { return { width: size, height: size, type: "canvas", data: data, margin: 8, qrOptions: { errorCorrectionLevel: "M" }, dotsOptions: { type: "rounded", color: "#12151c" }, cornersSquareOptions: { type: "extra-rounded", color: "#12151c" }, cornersDotOptions: { type: "square", color: "#12151c" }, backgroundOptions: { color: "#ffffff" } }; }
+  function qrOpts(data, size, S) {
+    S = S || {};
+    var fg = S.fg || "#12151c", eye = S.eye || fg;
+    var dots = { type: S.dots || "rounded", color: fg };
+    if (S.grad && S.fg2) dots.gradient = { type: "linear", rotation: Math.PI / 4, colorStops: [{ offset: 0, color: fg }, { offset: 1, color: S.fg2 }] };
+    var lg = S.logo ? (/^data:/.test(S.logo) ? S.logo : "/logos/" + S.logo) : undefined;
+    return { width: size, height: size, type: "canvas", data: data, margin: Math.round(size * 0.04), image: lg,
+      qrOptions: { errorCorrectionLevel: lg ? "H" : "M" }, imageOptions: { crossOrigin: "anonymous", margin: Math.round(size * 0.01), imageSize: 0.36, hideBackgroundDots: true },
+      dotsOptions: dots, cornersSquareOptions: { type: S.eyes || "extra-rounded", color: eye }, cornersDotOptions: { type: S.eyedot || "square", color: eye },
+      backgroundOptions: { color: S.transp ? "transparent" : (S.bg || "#ffffff") } };
+  }
 
   // ---------- Page compte ----------
   var app = $("dyn-app");
@@ -70,15 +80,16 @@
         d.innerHTML = '<div class="qc-haut"><div class="qc-qr"></div><div class="qc-info"><p class="qc-nom">' + esc(c.nom || t("Sans nom", "Untitled")) + '</p>' +
           '<a class="qc-dest" href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow" title="' + esc(c.dest) + '">' + esc(court(c.dest)) + '</a>' +
           '<p class="qc-scans"><b>' + n.toLocaleString(LOC) + '</b> scan' + (n > 1 ? "s" : "") + '</p></div></div>' +
-          '<div class="qc-actions"><button type="button" class="qa qa-pri" data-a="png">' + t('Télécharger', 'Download') + '</button><a class="qa" href="stats/#' + c.id + '">' + t('Statistiques', 'Statistics') + '</a><button type="button" class="qa" data-a="edit">' + t('Modifier', 'Edit') + '</button>' +
-          '<details class="qa-plus"><summary class="qa" aria-label="' + t('Plus d\'actions', 'More actions') + '">•••</summary><div class="qa-menu"><button type="button" data-a="svg">' + t('Télécharger en SVG (impression)', 'Download SVG (print)') + '</button><a href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '">' + t('Personnaliser le design', 'Customize the design') + '</a><button type="button" data-a="copie">' + t('Copier l\'adresse du code', 'Copy the code address') + '</button><button type="button" class="esp-danger" data-a="del">' + t('Supprimer', 'Delete') + '</button></div></details></div>' +
+          '<div class="qc-actions"><a class="qa qa-pri" data-a="perso" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '">' + t('Personnaliser', 'Customize') + '</a><button type="button" class="qa" data-a="png">' + t('Télécharger', 'Download') + '</button><a class="qa" href="stats/#' + c.id + '">' + t('Statistiques', 'Statistics') + '</a><button type="button" class="qa" data-a="edit">' + t('Modifier', 'Edit') + '</button>' +
+          '<details class="qa-plus"><summary class="qa" aria-label="' + t('Plus d\'actions', 'More actions') + '">•••</summary><div class="qa-menu"><button type="button" data-a="svg">' + t('Télécharger en SVG (impression)', 'Download SVG (print)') + '</button><button type="button" data-a="copie">' + t('Copier l\'adresse du code', 'Copy the code address') + '</button><button type="button" class="esp-danger" data-a="del">' + t('Supprimer', 'Delete') + '</button></div></details></div>' +
           '<div class="dedit" hidden><label>' + t('Nom', 'Name') + '<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>' + t('Nouveau lien', 'New link') + '<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><p class="petit">' + t('Le QR code déjà imprimé mènera aussitôt vers le nouveau lien.', 'The printed QR code will lead to the new link right away.') + '</p><button type="button" class="btn" data-a="save">' + t('Enregistrer', 'Save') + '</button> <button type="button" class="lienbtn" data-a="edit">' + t('Annuler', 'Cancel') + '</button> <span class="erreur" hidden></span></div>';
         L.appendChild(d);
-        var q = new QRCodeStyling(qrOpts(lien(c.id), 160)); q.append(d.querySelector(".qc-qr"));
+        var q = new QRCodeStyling(qrOpts(lien(c.id), 160, c.style)); q.append(d.querySelector(".qc-qr"));
         d.addEventListener("click", function (e) {
           var a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a) return;
           var plus = d.querySelector(".qa-plus"); if (plus && a !== "edit") plus.open = false;
-          if (a === "png" || a === "svg") { new QRCodeStyling(Object.assign(qrOpts(lien(c.id), 1024), { type: a === "svg" ? "svg" : "canvas" })).download({ name: "qr-code-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40), extension: a }); hit("qr", "dyn:" + a); }
+          if (a === "png" || a === "svg") { new QRCodeStyling(Object.assign(qrOpts(lien(c.id), 1024, c.style), { type: a === "svg" ? "svg" : "canvas" })).download({ name: "qr-code-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40), extension: a }); hit("qr", "dyn:" + a); }
+          if (a === "perso") { try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: c.id, nom: c.nom || "", style: c.style || null })); } catch (x) {} }
           if (a === "copie") { try { navigator.clipboard.writeText(lien(c.id)); e.target.textContent = t("Adresse copiée", "Address copied"); } catch (x) {} }
           if (a === "edit") { var ed = d.querySelector(".dedit"); ed.hidden = !ed.hidden; if (plus) plus.open = false; }
           if (a === "save") {

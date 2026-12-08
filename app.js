@@ -265,6 +265,50 @@
   try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
+  // Design d'un QR code dynamique : arrivée depuis « Personnaliser » dans le compte
+  (function () {
+    var ed = null; try { ed = JSON.parse(sessionStorage.getItem("qrd_edit") || "null"); } catch (e) {}
+    var pu2 = ""; try { pu2 = new URLSearchParams(location.search).get("u") || ""; } catch (e) {}
+    var m = /\/r\/([a-z0-9]{6})$/.exec(pu2); if (!m) return;
+    var tok = null; try { tok = localStorage.getItem("qrd_t"); } catch (e) {}
+    if (!tok) return;
+    if (!ed || ed.id !== m[1]) ed = { id: m[1], nom: "", style: null };
+    var F = L === "fr";
+    var compte = F ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/";
+    $("f-url").value = pu2; $("f-url").readOnly = true;
+    var S = ed.style || {};
+    if (S.fg) $("c-fg").value = S.fg; if (S.eye) $("c-eye").value = S.eye; if (S.bg) $("c-bg").value = S.bg;
+    $("c-transp").checked = !!S.transp; $("c-grad").checked = !!S.grad; if (S.fg2) $("c-fg2").value = S.fg2; $("c-fg2").parentNode.parentNode.hidden = !S.grad;
+    if (S.dots) $("s-dots").value = S.dots; if (S.eyes) $("s-eye").value = S.eyes; if (S.eyedot) $("s-eyedot").value = S.eyedot;
+    if (S.logo) { if (/^data:/.test(S.logo)) { logo = S.logo; $("logo-x").hidden = false; } else choisirLogo(S.logo); }
+    try { $("plus").open = true; } catch (e) {}
+    var b = document.createElement("div"); b.className = "dynmode";
+    b.innerHTML = '<p><b>' + (F ? "Design de votre QR code dynamique" : "Design of your dynamic QR code") + (ed.nom ? " « " + ed.nom.replace(/[<>&]/g, "") + " »" : "") + '</b><br>' +
+      (F ? "Choisissez couleurs, formes et logo, puis enregistrez : le design sera gardé dans votre compte. Le lien se change depuis le compte." : "Pick colors, shapes and logo, then save: the design is kept in your account. The link is changed from your account.") + '</p>' +
+      '<button type="button" class="btn" id="dyn-save">' + (F ? "Enregistrer le design" : "Save the design") + '</button> <a href="' + compte + '">' + (F ? "Retour à mes QR codes" : "Back to my QR codes") + '</a> <span id="dyn-ok" class="petit" role="status"></span>';
+    $("btns").parentNode.insertBefore(b, $("btns"));
+    function petitLogo(cb) {
+      var sel = document.querySelector('#galerie button[aria-pressed="true"]');
+      if (sel) return cb(sel.dataset.f);
+      if (!logo) return cb("");
+      if (!/^data:/.test(logo)) return cb("");
+      var im = new Image(); im.onload = function () { var k = Math.min(1, 256 / Math.max(im.width, im.height)); var cv = document.createElement("canvas"); cv.width = Math.round(im.width * k) || 256; cv.height = Math.round(im.height * k) || 256; cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); cb(cv.toDataURL("image/png")); };
+      im.onerror = function () { cb(""); }; im.src = logo;
+    }
+    $("dyn-save").addEventListener("click", function () {
+      var bt = this, ok = $("dyn-ok"); bt.disabled = true; ok.textContent = "";
+      petitLogo(function (lg) {
+        var st = { fg: $("c-fg").value, eye: $("c-eye").value, bg: $("c-bg").value, transp: $("c-transp").checked, grad: $("c-grad").checked, fg2: $("c-fg2").value, dots: $("s-dots").value, eyes: $("s-eye").value, eyedot: $("s-eyedot").value, logo: lg };
+        fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "style", t: tok, id: ed.id, style: st }) })
+          .then(function (r) { return r.json(); }).catch(function () { return { ok: false }; })
+          .then(function (j) {
+            bt.disabled = false;
+            if (j.ok) { ok.innerHTML = (F ? "Design enregistré. " : "Design saved. ") + '<a href="' + compte + '">' + (F ? "Voir mes QR codes" : "See my QR codes") + "</a>"; try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: ed.id, nom: ed.nom, style: st })); window.qrHit && window.qrHit("etape", "dyn:design"); } catch (e) {} }
+            else ok.textContent = j.raison === "jeton" ? (F ? "Session expirée, reconnectez-vous dans votre compte." : "Session expired, log in again.") : (F ? "Ça n'a pas marché, réessayez." : "That didn't work, try again.");
+          });
+      });
+    });
+  })();
   maj();
 })();
 try{if(matchMedia('(min-width:861px)').matches)document.getElementById('plus').open=true}catch(e){}
