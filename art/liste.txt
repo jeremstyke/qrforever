@@ -7,3 +7,4 @@ plage1.png https://replicate.delivery/xezq/WbdDGSZ5gZ7TJtrgUYisNfrz6ihrQCkeVyn7V
 pizzeria1.png https://replicate.delivery/xezq/vwsSXMtln5JMDtPO4tNbrXBrB6QsYUwSHwAaM4eyqWXMejpXA/output-0.png
 lavande1.png https://replicate.delivery/xezq/Z7eiVXQX4wWgDaYuiV9b4biPHDq0MBXCCzCzcso7VhWNCy0LA/output-0.png
 neige1.png https://replicate.delivery/xezq/adt8Dhk24vJXMp3btoqbBz5rvFf3RXbOuJU8henUNWjPFkpXA/output-0.png
+labyrinthe1.png https://replicate.delivery/xezq/ZxT0ESiA0S4IONEEMEFTrHIpwifeWqwy0nWrgnNAjjVOHkpXA/output-0.png
