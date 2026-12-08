@@ -385,3 +385,9 @@ a.choix-item:hover{border-color:var(--blue)}
 .texte>h2,.faq-t{font-size:24px;letter-spacing:-.4px;margin:28px 0 12px}
 @media(max-width:700px){.bloc>summary h2{font-size:16px;padding:14px 0}.bloc{padding:0 14px}}
 .bloc ul,.bloc ol{padding-left:20px}
+/* bloc QR code IA en tete du design */
+.ia{margin:12px 0 14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#f3efff,#eaf1ff 55%,#fff3ea);border:1px solid #e3dcfb}
+.ia-ouvrir{width:100%;background:linear-gradient(135deg,#6d4bff,#2f45e0)!important;color:#fff!important;border:0!important;font-weight:800;padding:13px 16px}
+.ia-ouvrir[aria-expanded="true"]{margin-bottom:10px}
+.ia-etoile{display:inline-block;margin-right:4px}
+#ia-form label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}

@@ -271,11 +271,11 @@
     var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
     $("ia-ouvrir").addEventListener("click", function () { var o = $("ia-form").hidden; $("ia-form").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); if (o) $("ia-desc").focus(); });
     // Page dédiée au logo IA : options et formulaire déjà ouverts
-    if (/\/(logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname)) { if ($("plus")) $("plus").open = true; $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
+    if (/\/(logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(); $("ia-err").hidden = true;
-      if (d.length < 2) { err(F ? "Décrivez votre logo en quelques mots." : "Describe your logo in a few words."); return; }
+      if (d.length < 2) { err(F ? "Décrivez votre activité ou le style voulu en quelques mots." : "Describe your business or style in a few words."); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating...";
       fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logo_ia", desc: d, couleur: $("c-fg").value, bonus: !!bonus, lang: L }) })
         .then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; })
@@ -285,16 +285,22 @@
             $("ia-pub").hidden = true;
             logo = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(j.svg)));
             $("logo").value = ""; $("logo-x").hidden = false;
-            if (j.couleurs && /^#[0-9a-f]{6}$/i.test(j.couleurs.points) && /^#[0-9a-f]{6}$/i.test(j.couleurs.coins)) { $("c-fg").value = j.couleurs.points; $("c-eye").value = j.couleurs.coins; $("c-bg").value = "#ffffff"; if ($("c-grad")) $("c-grad").checked = false; }
+            var D = j.design, H = /^#[0-9a-f]{6}$/i;
+            if (D && H.test(D.points) && H.test(D.coins)) {
+              $("c-fg").value = D.points; $("c-eye").value = D.coins; $("c-bg").value = H.test(D.fond) ? D.fond : "#ffffff"; $("c-transp").checked = false;
+              $("c-grad").checked = !!(D.degrade && H.test(D.degrade)); if ($("c-grad").checked) $("c-fg2").value = D.degrade; $("c-fg2").parentNode.parentNode.hidden = !$("c-grad").checked;
+              if (D.formePoints) $("s-dots").value = D.formePoints; if (D.formeCoins) $("s-eye").value = D.formeCoins; if (D.formeCentre) $("s-eyedot").value = D.formeCentre;
+              if (D.legende) { $("t-on").checked = true; $("t-cap").value = D.legende; }
+            } else if (j.couleurs && H.test(j.couleurs.points) && H.test(j.couleurs.coins)) { $("c-fg").value = j.couleurs.points; $("c-eye").value = j.couleurs.coins; $("c-bg").value = "#ffffff"; $("c-grad").checked = false; }
             [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", "false"); });
             maj(); try { window.qrHit && window.qrHit("etape", "logo_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
-            $("ia-info").textContent = F ? "Logo placé au centre, couleurs du QR code assorties. Pas convaincu ? Changez la description et recommencez." : "Logo placed in the center, QR colors matched. Not convinced? Change the description and try again.";
+            $("ia-info").textContent = F ? "Design créé : logo, couleurs, formes et légende. Tout reste modifiable dans « Plus d'options ». Pas convaincu ? Changez la description et recommencez." : "Design created: logo, colors, shapes and caption. Everything stays editable in \"More options\". Not convinced? Change the description and try again.";
             return;
           }
           if (j.raison === "quota") return pub();
-          if (j.raison === "max") return err(F ? "Vous avez créé 4 logos aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 logos today, that's the maximum. Come back tomorrow!");
+          if (j.raison === "max") return err(F ? "Vous avez créé 4 designs IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 AI designs today, that's the maximum. Come back tomorrow!");
           if (j.raison === "plein") return err(F ? "L'IA est très demandée aujourd'hui. Réessayez demain." : "The AI is very busy today. Try again tomorrow.");
-          err(F ? "L'IA n'a pas réussi ce logo. Reformulez et réessayez." : "The AI couldn't make this logo. Rephrase and try again.");
+          err(F ? "L'IA n'a pas réussi ce design. Reformulez et réessayez." : "The AI couldn't make this design. Rephrase and try again.");
         });
     }
     function pub() {

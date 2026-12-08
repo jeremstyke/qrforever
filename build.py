@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796766295">
+<link rel="stylesheet" href="{p}style.css?v=1796766447">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -317,6 +317,13 @@ def page(lg, cfg=None):
 </div>
 <div class="carte" style="margin-top:14px">
 <h2 class="sous" style="margin-top:0">{d['design']}</h2>
+<div class="ia" id="ia"><button type="button" class="btn s ia-ouvrir" id="ia-ouvrir" aria-expanded="false" aria-controls="ia-form"><span class="ia-etoile" aria-hidden="true">✦</span> {'Create my QR code with AI' if en else 'Créer mon QR code avec l&#39;IA'}</button>
+<div id="ia-form" hidden><label for="ia-desc">{'Describe your business, event or style' if en else 'Décrivez votre activité, votre événement ou un style'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. Neapolitan pizzeria, chic hair salon black and gold' if en else 'ex : pizzeria napolitaine, coiffeur chic noir et or'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
+<p class="petit" id="ia-info">{'The AI picks the logo, colors, shapes and caption. 1 free design per day, then a short 10-second ad for another one (up to 3 more).' if en else 'L&#39;IA choisit le logo, les couleurs, les formes et la légende. 1 design gratuit par jour, puis une courte pub de 10 secondes pour en refaire un (jusqu&#39;à 3 de plus).'}</p>
+<p class="erreur" id="ia-err" hidden role="alert"></p>
+<div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0">{'Your free AI design for today is used. This short ad keeps the service free: no payment, ever.' if en else 'Votre design IA gratuit du jour est utilisé. Cette courte pub garde le service gratuit : jamais de paiement.'}</p></div>
+{promo('sio_en' if en else 'sio', 'logo-ia')}
+<button type="button" class="btn" id="ia-bonus" disabled>{'Create my design' if en else 'Créer mon design'}</button></div></div></div>
 <p class="petit" style="margin:2px 0 0">{d['presets']}</p><div class="presets">{pre_html}</div>
 <details class="plus" id="plus"><summary>{'More options: colors, shapes, logo, caption' if en else "Plus d'options : couleurs, formes, logo, légende"}</summary>
 <div class="reglages">
@@ -334,13 +341,6 @@ def page(lg, cfg=None):
 </div>
 <label for="logo">{d['logo']}</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
 <div class="galerie" id="galerie" role="group" aria-label="{'Ready-made icons' if en else 'Icônes prêtes'}"></div>
-<div class="ia" id="ia"><button type="button" class="btn s ia-ouvrir" id="ia-ouvrir" aria-expanded="false" aria-controls="ia-form">{'Create a logo with AI' if en else 'Créer un logo avec l&#39;IA'}</button>
-<div id="ia-form" hidden><label for="ia-desc">{'Describe your logo' if en else 'Décrivez votre logo'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. a pizza, hair scissors, initials JD' if en else 'ex : une pizza, des ciseaux de coiffeur, initiales JD'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
-<p class="petit" id="ia-info">{'1 free AI logo per day. After that, a short 10-second ad lets you create another one (up to 3 more).' if en else '1 logo IA gratuit par jour. Ensuite, une courte pub de 10 secondes permet d&#39;en créer un autre (jusqu&#39;à 3 de plus).'}</p>
-<p class="erreur" id="ia-err" hidden role="alert"></p>
-<div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0">{'Your free logo for today is used. This short ad keeps the service free: no payment, ever.' if en else 'Votre logo gratuit du jour est utilisé. Cette courte pub garde le service gratuit : jamais de paiement.'}</p></div>
-{promo('sio_en' if en else 'sio', 'logo-ia')}
-<button type="button" class="btn" id="ia-bonus" disabled>{'Create my logo' if en else 'Créer mon logo'}</button></div></div></div>
 <button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">{d['logo_x']}</button>
 <label class="chk"><input id="t-on" type="checkbox"> {d['frame']}</label>
 <input id="t-cap" type="text" maxlength="28" placeholder="{d['cap_ph']}" style="margin-top:8px">
@@ -360,7 +360,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796766295"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796766447"></script>
 </body></html>
 """
 
@@ -374,7 +374,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796766295">
+<link rel="stylesheet" href="/style.css?v=1796766447">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -568,7 +568,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766295"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766447"></script>
 """ + pied()
 
 def dyn_stats():
@@ -594,7 +594,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796766295"></script>
+<script src="/dyn.js?v=1796766447"></script>
 """ + pied()
 
 
@@ -664,7 +664,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766295"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766447"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -690,7 +690,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796766295"></script>
+<script src="/dyn.js?v=1796766447"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -713,7 +713,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796766295"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796766447"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -752,7 +752,7 @@ def outil_verif(h, lg):
         h = h[:m.start()] + h[m.end():]
         k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
         h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796766295"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796766447"></script>', h)
     return h
 
 def w(rel, s):
