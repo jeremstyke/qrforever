@@ -303,28 +303,38 @@ a.choix-item:hover{border-color:var(--blue)}
 .v-act{display:flex;flex-wrap:wrap;gap:8px}.v-act .btn{width:auto;flex:1 1 auto;text-align:center;text-decoration:none}
 .v-note{text-align:center;margin:12px 0 0}
 /* guides */
-.g-meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:14px;color:var(--mute);margin:16px 0 4px}
-.g-cat{color:#2f45e0;font-weight:700}
-.article h1{margin-top:4px}
-.sommaire{border-left:3px solid #2f45e0;padding:2px 0 2px 16px;margin:22px 0}
-.som-t{margin:0 0 6px;font-weight:800;font-size:15px}
-.sommaire ol{margin:0;padding-left:18px}.sommaire li{margin:6px 0;font-size:15px;color:var(--mute)}.sommaire a{color:var(--ink);text-decoration:none}.sommaire a:hover{color:#2f45e0;text-decoration:underline}
+.g-bande{background:linear-gradient(135deg,#eef1ff 0%,#e9f7f1 100%);border-radius:22px;padding:18px 20px 20px;margin:14px 0 8px}
+.g-bande .ariane{margin-top:0}
+.g-bande h1{margin:6px 0 8px}.g-bande .lead{margin:0;color:#3d424d}
+.g-meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:14px;color:#5b6170;margin:10px 0 2px}
+.g-cat{color:#2f45e0;font-weight:800}
+.sommaire{background:#f5f7ff;border-left:4px solid #2f45e0;border-radius:0 14px 14px 0;padding:12px 18px;margin:22px 0}
+.som-t{margin:0 0 6px;font-weight:800;font-size:15px;color:#2f45e0}
+.sommaire ol{margin:0;padding-left:18px}.sommaire li{margin:6px 0;font-size:15px;color:#2f45e0}.sommaire a{color:var(--ink);text-decoration:none}.sommaire a:hover{color:#2f45e0;text-decoration:underline}
 .texte.guide{max-width:700px}
 .texte.guide h2{scroll-margin-top:16px;margin-top:34px;padding-top:4px}
+.texte.guide h2:before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:#2f45e0;margin-bottom:10px}
 .texte.guide p,.texte.guide li{font-size:17px;line-height:1.7}
 .texte.guide ul{padding-left:20px}.texte.guide li{margin:8px 0}
 .texte.guide li::marker{color:#2f45e0}
-.glignes{list-style:none;padding:0;margin:22px 0 8px;border-top:1px solid #e6e9f1;max-width:760px}
-.glignes li{border-bottom:1px solid #e6e9f1}
-.gligne{display:flex;flex-direction:column;gap:6px;padding:22px 0;text-decoration:none;color:var(--ink)}
-.gl-cat{font-size:13px;font-weight:700;color:#2f45e0}
-.gligne b{font-size:22px;line-height:1.25;letter-spacing:-.2px}
+.texte.guide strong,.texte.guide b{color:#1d2a8a}
+.glignes{list-style:none;padding:0;margin:20px 0 8px;display:grid;gap:12px;max-width:760px}
+.glignes li{border-radius:18px;transition:transform .15s}
+.glignes li:hover{transform:translateY(-2px)}
+.glignes .t-dep{background:#eef1ff}.glignes .t-cmp{background:#fff3e3}
+.gligne{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.gl-cat{font-size:13px;font-weight:800}
+.t-dep .gl-cat{color:#2f45e0}.t-cmp .gl-cat{color:#b45309}
+.gligne b{font-size:21px;line-height:1.25;letter-spacing:-.2px}
 .gligne:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .gl-desc{font-size:16px;line-height:1.55;color:#3d424d;max-width:62ch}
-.gl-meta{font-size:13px;color:var(--mute)}
-.g-outils-t{font-size:20px;margin:34px 0 12px}
-.g-outils{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px}
+.gl-meta{font-size:13px;color:#5b6170;font-weight:600}
+.g-outils-t{font-size:20px;margin:30px 0 12px}
+.g-outils{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
 @media(min-width:720px){.g-outils{grid-template-columns:repeat(3,1fr)}}
-.g-outils a{display:block;padding:2px 0 2px 14px;border-left:3px solid #d5dcfb;text-decoration:none;color:var(--ink)}
-.g-outils a:hover{border-left-color:#2f45e0}
-.g-outils b{display:block;font-size:16px;margin-bottom:2px}.g-outils span span{display:block;font-size:14px;color:var(--mute);line-height:1.45}
+.g-outils a{display:block;height:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.g-outils .o1 a{background:#e7f6f8}.g-outils .o2 a{background:#f1ecff}.g-outils .o3 a{background:#e9f7f1}
+.g-outils .o1 b{color:#0e7490}.g-outils .o2 b{color:#5b3fd0}.g-outils .o3 b{color:#0b7a4b}
+.g-outils a:hover b{text-decoration:underline}
+.g-outils b{display:block;font-size:16px;margin-bottom:3px}.g-outils span span{display:block;font-size:14px;color:#3d424d;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.glignes li{transition:none}.glignes li:hover{transform:none}}
