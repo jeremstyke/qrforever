@@ -118,15 +118,11 @@ Deno.serve(async (req) => {
     const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 600) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
-    const sys = "You design small original logo icons as SVG, for the center of a QR code. Rules: output ONLY one <svg> element, nothing else. viewBox=\"0 0 100 100\", width and height 100. Flat, bold, simple shapes readable at 60 px, 2 or 3 colors, main color " + coul + ", a solid rounded-square or circle background is welcome. No text, except initials of at most 3 letters if the user asks for initials or a name. No filters, no images, no <script>, no <style>, no foreignObject, no external links or fonts. Never reproduce or imitate an existing brand logo, trademark, mascot or copyrighted character, even if asked: in that case draw an original generic icon for the same activity instead.";
     let svg = "";
     try {
-      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(45000),
-        headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 2500, system: sys, messages: [{ role: "user", content: "Logo: " + desc }] }) });
-      const j = await r.json();
-      const t = (j?.content || []).map((c: any) => c.text || "").join("");
-      const m = t.match(/<svg[\s\S]*<\/svg>/i); svg = m ? m[0] : "";
+      const r = await fetch("https://cvlibre-ai-production.up.railway.app/logo-ia", { method: "POST", signal: AbortSignal.timeout(60000),
+        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, couleur: coul }) });
+      const j = await r.json(); svg = String(j?.svg || "");
     } catch { svg = ""; }
     const sale = /<script|<style|foreignObject|<image|\bon[a-z]+\s*=|javascript:|href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i;
     const ok = !!svg && svg.length <= 30000 && !sale.test(svg);
