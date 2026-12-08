@@ -283,9 +283,10 @@
             $("ia-pub").hidden = true;
             logo = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(j.svg)));
             $("logo").value = ""; $("logo-x").hidden = false;
+            if (j.couleurs && /^#[0-9a-f]{6}$/i.test(j.couleurs.points) && /^#[0-9a-f]{6}$/i.test(j.couleurs.coins)) { $("c-fg").value = j.couleurs.points; $("c-eye").value = j.couleurs.coins; $("c-bg").value = "#ffffff"; if ($("c-grad")) $("c-grad").checked = false; }
             [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", "false"); });
             maj(); try { window.qrHit && window.qrHit("etape", "logo_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
-            $("ia-info").textContent = F ? "Logo placé au centre. Pas convaincu ? Changez la description et recommencez." : "Logo placed in the center. Not convinced? Change the description and try again.";
+            $("ia-info").textContent = F ? "Logo placé au centre, couleurs du QR code assorties. Pas convaincu ? Changez la description et recommencez." : "Logo placed in the center, QR colors matched. Not convinced? Change the description and try again.";
             return;
           }
           if (j.raison === "quota") return pub();

@@ -118,11 +118,11 @@ Deno.serve(async (req) => {
     const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 600) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
-    let svg = "";
+    let svg = ""; let couleurs: any = null;
     try {
       const r = await fetch("https://qr-logo-ia-production.up.railway.app/logo-ia", { method: "POST", signal: AbortSignal.timeout(60000),
         headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, couleur: coul }) });
-      const j = await r.json(); svg = String(j?.svg || "");
+      const j = await r.json(); svg = String(j?.svg || ""); couleurs = j?.couleurs || null;
     } catch { svg = ""; }
     const sale = /<script|<style|foreignObject|<image|\bon[a-z]+\s*=|javascript:|href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i;
     const ok = !!svg && svg.length <= 30000 && !sale.test(svg);
@@ -130,7 +130,9 @@ Deno.serve(async (req) => {
     if (!ok) return J({ ok: false, raison: "ia" });
     await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
     if (!/xmlns=/.test(svg)) svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
-    return J({ ok: true, svg, n: n + 1 });
+    const hx = /^#[0-9a-f]{6}$/i;
+    const cl = couleurs && hx.test(String(couleurs.points)) && hx.test(String(couleurs.coins)) ? { points: String(couleurs.points), coins: String(couleurs.coins) } : null;
+    return J({ ok: true, svg, couleurs: cl, n: n + 1 });
   }
 
   if (b.action === "connexion") {
