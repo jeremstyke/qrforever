@@ -14,3 +14,6 @@ ville1.png https://replicate.delivery/xezq/QSe0hzbz1cwkLaYUvOr254KPDE1soKjqjA8Fn
 sushi1.png https://replicate.delivery/xezq/qUmFfqTfZSlpGkFrCKGZbMoRdT4ltbne3GVnbp0OwTsyuITvA/output-0.png
 foret1.png https://replicate.delivery/xezq/Fljzs1FVYmbrEBJTNZ436zZGYMPgJ8fycfE3DxzhV6u4YkpXA/output-0.png
 sushi2.png https://replicate.delivery/xezq/jxrlJF2jUjr9IpI1JWJL6f76a7ntIt5w9BJEcYNtopoQNy0LA/output-0.png
+zy1.png https://replicate.delivery/xezq/30nJJXbxuEJ2O9gfM9b6sKA2LTIMrmmCQN8ec5ypgcPWhkpXA/seed-38528.png
+zy2.png https://replicate.delivery/xezq/lqtDtECs5YbKGdhlaTanKudHuenf1C6HfTYfBE2rL558FSmeC/seed-38529.png
+zy3.png https://replicate.delivery/xezq/9mxZUKxmvYpLPZnGvC1xXpsWRLHcB0eNOueSFhTTRYYnhkpXA/seed-38530.png
