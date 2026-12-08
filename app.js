@@ -207,3 +207,4 @@
   if (st) { var tb = document.querySelector('[data-type="' + st + '"]'); if (tb && st !== "url") tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
   maj();
 })();
+try{if(matchMedia('(min-width:861px)').matches)document.getElementById('plus').open=true}catch(e){}

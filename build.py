@@ -83,22 +83,10 @@ L = {
 <tr><td>Expiration</td><td>Jamais</td><td>Le code s'arrête après l'essai</td></tr>
 <tr><td>Logo, couleurs, formes</td><td>Gratuits</td><td>Souvent payants</td></tr>
 <tr><td>Vos données</td><td>Restent sur votre appareil</td><td>Passent par leurs serveurs</td></tr></tbody></table>
-<h2>Comment créer votre QR code</h2>
-<ol><li><b>Choisissez le type</b> : lien, texte, Wi-Fi, carte de contact, e-mail, SMS ou téléphone.</li>
-<li><b>Remplissez les champs.</b> L'aperçu se met à jour pendant que vous écrivez.</li>
-<li><b>Personnalisez-le</b> : couleurs, dégradé, forme des points, coins, votre logo et une légende comme « Scannez-moi ».</li>
-<li><b>Téléchargez</b> un PNG haute définition pour l'écran et les documents, ou un SVG pour imprimer à n'importe quelle taille.</li></ol>
-<h2>Conseils pour un QR code qui se scanne à tous les coups</h2>
-<ul><li>Gardez des <b>points foncés sur un fond clair</b>. Des points clairs sur fond foncé ne passent pas sur beaucoup de téléphones.</li>
-<li>Taille imprimée : au moins <b>2 cm</b> de large, et plus si on le scanne de loin.</li>
-<li>Un logo, c'est possible : nous augmentons automatiquement la correction d'erreurs du code pour qu'il reste lisible. Testez-le quand même.</li>
-<li>Un lien court donne un code plus simple, qui se lit plus vite.</li></ul>
 <h2>Questions fréquentes</h2><div class="faq">
 <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
 <details><summary>Puis-je changer le lien après l'impression ?</summary><p>Non, c'est la contrepartie d'un code qui n'expire jamais. Pour changer de destination, créez un nouveau code. Astuce : faites-le pointer vers une page que vous gérez, dont vous pourrez changer le contenu.</p></details>
-<details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
-<details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
   foot='Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a>',
  ),
@@ -172,6 +160,7 @@ def page(lg, cfg=None):
 <div class="carte" style="margin-top:14px">
 <h2 class="sous" style="margin-top:0">{d['design']}</h2>
 <p class="petit" style="margin:2px 0 0">{d['presets']}</p><div class="presets">{pre_html}</div>
+<details class="plus" id="plus"><summary>Plus d'options : couleurs, formes, logo, légende</summary>
 <div class="reglages">
 <div><label for="c-fg">{d['dots']}</label><div class="couleur"><input id="c-fg" type="color" value="#12151c"></div></div>
 <div><label for="c-eye">{d['eye']}</label><div class="couleur"><input id="c-eye" type="color" value="#12151c"></div></div>
@@ -189,6 +178,7 @@ def page(lg, cfg=None):
 <button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">{d['logo_x']}</button>
 <label class="chk"><input id="t-on" type="checkbox"> {d['frame']}</label>
 <input id="t-cap" type="text" maxlength="28" placeholder="{d['cap_ph']}" style="margin-top:8px">
+</details>
 </div>
 </div>
 <aside class="apercu"><div class="sticker">

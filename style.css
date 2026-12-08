@@ -70,3 +70,8 @@ footer a{color:var(--mute)}
 .encart-btn:hover{background:#2f6fe8}.encart small{color:#667;display:inline-block;margin-top:6px}
 .logo .nom{display:flex;flex-direction:column;line-height:1.1}
 .logo .nom small{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:0}
+.plus{margin-top:12px;border-top:1px solid #e3e6ee;padding-top:10px}
+.plus summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0;list-style:none}
+.plus summary::-webkit-details-marker{display:none}
+.plus summary::before{content:"+ ";font-weight:800}
+.plus[open] summary::before{content:"- "}
