@@ -68,9 +68,9 @@
       '<ul class="v-pts">' + r.points.map(function (x) { return '<li class="n' + x.n + '">' + x.m + "</li>"; }).join("") + '</ul>' +
       '<div class="v-act">' + (r.type === "lien" ? '<a class="btn ' + (r.niveau ? "s" : "") + '" href="' + esc(lien) + '" target="_blank" rel="noopener noreferrer nofollow">' + (r.niveau === 2 ? t("Ouvrir quand même", "Open anyway") : t("Ouvrir le lien", "Open the link")) + '</a>' : "") +
       '<button type="button" class="btn s" id="v-copie">' + t("Copier", "Copy") + '</button><button type="button" class="btn s" id="v-autre">' + t("Vérifier un autre code", "Check another code") + '</button></div>';
-    $("v-res").hidden = false; $("v-depart").hidden = true;
+    $("v-res").hidden = false; $("v-depart").hidden = true; if ($("v-pub")) $("v-pub").hidden = false;
     $("v-copie").onclick = function () { try { navigator.clipboard.writeText(lien); this.textContent = t("Copié", "Copied"); } catch (e) {} };
-    $("v-autre").onclick = function () { $("v-res").hidden = true; $("v-depart").hidden = false; $("v-err").hidden = true; };
+    $("v-autre").onclick = function () { $("v-res").hidden = true; if ($("v-pub")) $("v-pub").hidden = true; $("v-depart").hidden = false; $("v-err").hidden = true; };
     $("v-res").scrollIntoView({ block: "nearest", behavior: "smooth" });
     hit("verif:" + V[1] + ":" + r.type);
   }
