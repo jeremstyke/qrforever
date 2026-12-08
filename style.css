@@ -369,3 +369,4 @@ a.choix-item:hover{border-color:var(--blue)}
 .esp-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.esp-grille{grid-template-columns:minmax(0,1fr)}}
 .espace,.qcarte,.qc-info{min-width:0}.qc-info{flex:1}
+.v-promo{margin:14px 0 20px}

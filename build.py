@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796765956">
+<link rel="stylesheet" href="{p}style.css?v=1796766073">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -360,7 +360,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796765956"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796766073"></script>
 </body></html>
 """
 
@@ -374,7 +374,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796765956">
+<link rel="stylesheet" href="/style.css?v=1796766073">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -568,7 +568,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796765956"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766073"></script>
 """ + pied()
 
 def dyn_stats():
@@ -594,7 +594,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796765956"></script>
+<script src="/dyn.js?v=1796766073"></script>
 """ + pied()
 
 
@@ -664,7 +664,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796765956"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796766073"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -690,7 +690,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796765956"></script>
+<script src="/dyn.js?v=1796766073"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -713,7 +713,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796765956"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796766073"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -744,12 +744,15 @@ def outil_verif(h, lg):
       f'<div id="v-cam" hidden><video id="v-video" muted playsinline></video><button type="button" class="btn s" id="v-stop">{v["stop"]}</button></div>'
       f'<p class="v-ou">{v["ou"]}</p><div class="v-ligne"><input type="url" id="v-txt" placeholder="{v["ph"]}" autocomplete="off"><button type="button" class="btn s" id="v-ok">{v["ok"]}</button></div></div>'
       f'<p class="erreur" id="v-err" hidden role="alert"></p><div id="v-res" hidden aria-live="polite"></div>'
-      f'<aside class="promo promo-amz v-pub" id="v-pub" data-partenaire="vpnmenace" hidden><div class="promo-txt"><p class="promo-titre">{v["pubt"]}</p>'
-      f'<ul class="amz-liste"><li><a href="{NV}verif-{lg}" rel="sponsored nofollow noopener" target="_blank"><b>{v["pubb"]}</b><span class="amz-v">NordVPN ›</span></a></li></ul>'
-      f'<p class="promo-note">{v["pubn"]}</p></div></aside>'
       f'<p class="petit v-note">{v["note"]}</p><p class="petit v-note">{v["gen"]}</p></div></section>')
     h = h[:a] + bloc + h[e:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796765956"></script>', h)
+    # Encart NordVPN remonté juste sous le vérificateur (avant les explications)
+    m = re.search(r'<aside class="promo promo-vpn" data-partenaire="vpnmenace">.*?</aside>', h, re.S)
+    if m:
+        h = h[:m.start()] + h[m.end():]
+        k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
+        h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796766073"></script>', h)
     return h
 
 def w(rel, s):
