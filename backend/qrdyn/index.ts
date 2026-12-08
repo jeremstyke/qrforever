@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
     if (n >= 4) return J({ ok: false, raison: "max", n });
     if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
     const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
-    if ((tot || 0) >= 600) return J({ ok: false, raison: "plein" });
+    if ((tot || 0) >= 250) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
     let svg = ""; let couleurs: any = null; let design: any = null;
     try {
