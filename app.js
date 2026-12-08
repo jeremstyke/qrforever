@@ -312,6 +312,8 @@
       var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; } }, 1000);
       $("ia-pub").scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+    // Aperçu de la pub de 10 s sans consommer de design (?voirpub=1)
+    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ block: "center" }); pub(); }, 600);
     $("ia-go").addEventListener("click", function () { lancer(false); });
     $("ia-bonus").addEventListener("click", function () { lancer(true); });
     $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
