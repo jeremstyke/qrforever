@@ -49,31 +49,35 @@
     $("l-retour").addEventListener("click", vueConnexion);
     [["l-email", "l-envoyer"], ["l-code", "l-valider"]].forEach(function (p) { $(p[0]).addEventListener("keydown", function (e) { if (e.key === "Enter") $(p[1]).click(); }); });
 
+    function court(u) { try { var x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname + x.search).replace(/\/$/, ""); } catch (e) { return u; } }
     function afficher(j) {
       $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
-      $("c-email").textContent = j.email || $("c-email").textContent;
+      if (j.email) { $("c-email").textContent = j.email; $("c-init").textContent = j.email.charAt(0).toUpperCase(); }
+      var tot = j.codes.reduce(function (a, c) { return a + (c.scans || 0); }, 0);
       $("c-nb").textContent = j.codes.length + " / " + j.max_codes;
-      $("c-mois").textContent = j.mois.toLocaleString("fr-FR");
+      $("c-jauge").style.width = Math.min(100, Math.round(j.codes.length / j.max_codes * 100)) + "%";
+      $("c-mois").textContent = (j.mois || 0).toLocaleString("fr-FR");
+      $("c-total").textContent = tot.toLocaleString("fr-FR");
       $("n-form").hidden = j.codes.length >= j.max_codes; $("n-max").hidden = j.codes.length < j.max_codes;
       var L = $("c-liste"); L.innerHTML = "";
       $("c-vide").hidden = j.codes.length > 0;
       j.codes.forEach(function (c) {
-        var d = document.createElement("div"); d.className = "dcode";
-        d.innerHTML = '<div class="dqr"></div><div class="dinfo"><p class="dnom">' + esc(c.nom || "Sans nom") + '</p>' +
-          '<p class="dlien"><span>Mène vers</span> <a href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow">' + esc(c.dest) + '</a></p>' +
-          '<p class="dlien"><span>Adresse du code</span> ' + esc(lien(c.id)) + '</p>' +
-          '<p class="dscans"><b>' + (c.scans || 0).toLocaleString("fr-FR") + '</b> scan' + ((c.scans || 0) > 1 ? "s" : "") + ' au total</p>' +
-          '<div class="dbtns"><button type="button" class="btn s" data-a="png">PNG</button><button type="button" class="btn s" data-a="svg">SVG</button>' +
-          '<a class="btn s" href="/?u=' + encodeURIComponent(lien(c.id)) + '">Personnaliser</a>' +
-          '<a class="btn s" href="stats/#' + c.id + '">Statistiques</a>' +
-          '<button type="button" class="btn s" data-a="edit">Changer le lien</button><button type="button" class="btn s danger" data-a="del">Supprimer</button></div>' +
-          '<div class="dedit" hidden><label>Nom<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>Nouveau lien<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><button type="button" class="btn" data-a="save">Enregistrer</button> <span class="erreur" hidden></span></div></div>';
+        var d = document.createElement("div"); d.className = "qcarte";
+        var n = c.scans || 0;
+        d.innerHTML = '<div class="qc-haut"><div class="qc-qr"></div><div class="qc-info"><p class="qc-nom">' + esc(c.nom || "Sans nom") + '</p>' +
+          '<a class="qc-dest" href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow" title="' + esc(c.dest) + '">' + esc(court(c.dest)) + '</a>' +
+          '<p class="qc-scans"><b>' + n.toLocaleString("fr-FR") + '</b> scan' + (n > 1 ? "s" : "") + '</p></div></div>' +
+          '<div class="qc-actions"><button type="button" class="qa qa-pri" data-a="png">Télécharger</button><a class="qa" href="stats/#' + c.id + '">Statistiques</a><button type="button" class="qa" data-a="edit">Modifier</button>' +
+          '<details class="qa-plus"><summary class="qa" aria-label="Plus d\'actions">•••</summary><div class="qa-menu"><button type="button" data-a="svg">Télécharger en SVG (impression)</button><a href="/?u=' + encodeURIComponent(lien(c.id)) + '">Personnaliser le design</a><button type="button" data-a="copie">Copier l\'adresse du code</button><button type="button" class="esp-danger" data-a="del">Supprimer</button></div></details></div>' +
+          '<div class="dedit" hidden><label>Nom<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>Nouveau lien<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><p class="petit">Le QR code déjà imprimé mènera aussitôt vers le nouveau lien.</p><button type="button" class="btn" data-a="save">Enregistrer</button> <button type="button" class="lienbtn" data-a="edit">Annuler</button> <span class="erreur" hidden></span></div>';
         L.appendChild(d);
-        var q = new QRCodeStyling(qrOpts(lien(c.id), 120)); q.append(d.querySelector(".dqr"));
+        var q = new QRCodeStyling(qrOpts(lien(c.id), 160)); q.append(d.querySelector(".qc-qr"));
         d.addEventListener("click", function (e) {
           var a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a) return;
+          var plus = d.querySelector(".qa-plus"); if (plus && a !== "edit") plus.open = false;
           if (a === "png" || a === "svg") { new QRCodeStyling(Object.assign(qrOpts(lien(c.id), 1024), { type: a === "svg" ? "svg" : "canvas" })).download({ name: "qr-code-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40), extension: a }); hit("qr", "dyn:" + a); }
-          if (a === "edit") { var ed = d.querySelector(".dedit"); ed.hidden = !ed.hidden; }
+          if (a === "copie") { try { navigator.clipboard.writeText(lien(c.id)); e.target.textContent = "Adresse copiée"; } catch (x) {} }
+          if (a === "edit") { var ed = d.querySelector(".dedit"); ed.hidden = !ed.hidden; if (plus) plus.open = false; }
           if (a === "save") {
             var ins = d.querySelectorAll(".dedit input"), er = d.querySelector(".dedit .erreur"); er.hidden = true;
             api({ action: "modifier", id: c.id, nom: ins[0].value, dest: ins[1].value }).then(function (r) { if (!r.ok) return err(er, r); hit("etape", "dyn:modifie"); afficher(Object.assign({ email: j.email }, r)); });

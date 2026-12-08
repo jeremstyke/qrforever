@@ -185,3 +185,51 @@ footer a{color:var(--mute)}
 .gate-pubs .promo{margin:18px 0}
 .gate-btn{width:100%}.gate-btn:disabled{opacity:.45;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){.anneau-plein{transition:none}.promo-btn{transition:none}}
+/* espace QR dynamiques */
+.dyn{max-width:820px;margin:8px 0 30px}
+.esp-login{max-width:460px;margin:10px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px rgba(18,21,28,.06)}
+.esp-login-ico{width:52px;height:52px;border-radius:14px;background:#eef1fd;display:grid;place-items:center;margin-bottom:12px}
+.esp-login-ico svg{width:30px;height:30px;fill:var(--blue)}
+.esp-h{font-size:20px;font-weight:800;margin:0 0 6px}
+.esp-large{width:100%;margin-top:12px}
+.esp-code{font-size:24px;letter-spacing:6px;text-align:center}
+.esp-centre{text-align:center;margin:10px 0 0}
+.espace{background:#f6f7fb;border-radius:24px;padding:20px;border:1px solid #e6e9f2}
+.esp-tete{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.esp-avatar{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:0 0 44px}
+.esp-qui{flex:1;min-width:0}.esp-petit{margin:0;font-size:12px;color:var(--mute);font-weight:600}
+.esp-mail{margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.esp-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.esp-chiffres>div{background:#fff;border-radius:16px;padding:12px 14px;border:1px solid #e6e9f2}
+.esp-chiffres span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.esp-chiffres b{display:block;font-size:22px;line-height:1.2;margin-top:2px}
+.jauge{display:block;height:5px;background:#e8ebf3;border-radius:9px;margin-top:8px;overflow:hidden}.jauge i{display:block;height:100%;background:var(--blue);border-radius:9px;width:0;transition:width .4s}
+.esp-new{background:#fff;border-radius:18px;padding:16px;border:1px solid #e6e9f2;margin-bottom:18px}
+.esp-titre-liste{margin:6px 0 10px}
+.esp-vide{background:#fff;border-radius:18px;border:1px dashed #cdd3e1;padding:22px;text-align:center;color:var(--mute)}
+.esp-vide svg{width:46px;height:46px;color:#b6bed1}.esp-vide p{margin:6px 0 0;font-size:14px}
+.esp-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.esp-grille{grid-template-columns:1fr}.esp-chiffres{gap:8px}.esp-chiffres>div{padding:10px}.esp-chiffres b{font-size:18px}.espace{padding:14px;border-radius:20px}}
+.qcarte{background:#fff;border-radius:18px;border:1px solid #e6e9f2;padding:14px;display:flex;flex-direction:column;gap:12px}
+.qc-haut{display:flex;gap:14px;align-items:center}
+.qc-qr{flex:0 0 92px;background:#fff;border:1px solid #eef0f5;border-radius:12px;padding:4px}
+.qc-qr canvas{width:84px!important;height:84px!important;display:block}
+.qc-info{min-width:0}.qc-nom{margin:0;font-weight:800;font-size:17px}
+.qc-dest{display:block;font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}
+.qc-dest:before{content:"→ "}
+.qc-scans{margin:0;display:inline-block;background:#eefaf5;color:#0d6e4f;border-radius:999px;padding:3px 10px;font-size:13px}
+.qc-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qa{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;list-style:none}
+.qa::-webkit-details-marker{display:none}
+.qa-pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.qa-plus{position:relative;margin-left:auto}
+.qa-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(18,21,28,.12);padding:6px;z-index:5;min-width:230px}
+.qa-menu button,.qa-menu a{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:none;border:0;padding:9px 10px;border-radius:9px;color:var(--ink);text-decoration:none;cursor:pointer}
+.qa-menu button:hover,.qa-menu a:hover{background:#f3f5f9}
+.esp-danger{color:#b42318!important}
+.esp-rappel{font-size:13px;color:var(--mute);margin:16px 0 0;text-align:center}
+.qcarte .dedit{border-top:1px solid #eef0f5;padding-top:10px;margin:0}
+.dpied{text-align:center}
+.qc-actions{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}
+.qc-actions .qa{text-align:center;padding:8px 6px;font-size:13px}
+.qa-plus{margin-left:0}.qa-plus summary{padding:8px 12px}
