@@ -1,0 +1,153 @@
+/* QR Forever : tout se passe dans le navigateur. Rien n'est envoyé à un serveur. */
+(function () {
+  "use strict";
+  var L = document.documentElement.lang === "fr" ? "fr" : "en";
+  var T = {
+    fr: { scan: "Scannez-moi", low: "Contraste faible : certains téléphones risquent de ne pas lire ce code. Gardez des points foncés sur fond clair.",
+      empty: "Écrivez quelque chose pour créer votre QR code.", copied: "Image copiée", logoBig: "Image trop lourde (5 Mo maximum).", file: "qr-code" },
+    en: { scan: "Scan me", low: "Low contrast: some phones may not read this code. Keep dark dots on a light background.",
+      empty: "Type something to create your QR code.", copied: "Image copied", logoBig: "Image too large (5 MB max).", file: "qr-code" }
+  }[L];
+  function $(id) { return document.getElementById(id); }
+  function v(id) { var e = $(id); return e ? e.value.trim() : ""; }
+  function esc(s) { return String(s).replace(/([\\;,:"])/g, "\\$1"); }
+
+  var type = "url", logo = null;
+
+  function contenu() {
+    switch (type) {
+      case "url": var u = v("f-url"); if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
+      case "text": return v("f-text");
+      case "wifi": if (!v("f-ssid")) return "";
+        var sec = v("f-sec");
+        return "WIFI:T:" + sec + ";S:" + esc(v("f-ssid")) + ";" + (sec === "nopass" ? "" : "P:" + esc(v("f-pass")) + ";") + ($("f-hidden").checked ? "H:true;" : "") + ";";
+      case "vcard": if (!v("f-first") && !v("f-last") && !v("f-tel") && !v("f-mail")) return "";
+        var c = ["BEGIN:VCARD", "VERSION:3.0", "N:" + v("f-last") + ";" + v("f-first") + ";;;", "FN:" + (v("f-first") + " " + v("f-last")).trim()];
+        if (v("f-org")) c.push("ORG:" + v("f-org"));
+        if (v("f-tel")) c.push("TEL:" + v("f-tel"));
+        if (v("f-mail")) c.push("EMAIL:" + v("f-mail"));
+        if (v("f-site")) c.push("URL:" + v("f-site"));
+        c.push("END:VCARD"); return c.join("\n");
+      case "email": if (!v("f-to")) return "";
+        var q = []; if (v("f-subj")) q.push("subject=" + encodeURIComponent(v("f-subj"))); if (v("f-body")) q.push("body=" + encodeURIComponent(v("f-body")));
+        return "mailto:" + v("f-to") + (q.length ? "?" + q.join("&") : "");
+      case "sms": if (!v("f-smsnum")) return ""; return "SMSTO:" + v("f-smsnum") + ":" + v("f-smsmsg");
+      case "tel": return v("f-telnum") ? "tel:" + v("f-telnum").replace(/\s/g, "") : "";
+    }
+    return "";
+  }
+
+  function lum(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return 1;
+    var n = parseInt(m[1], 16), rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+
+  function options(size) {
+    var fg = $("c-fg").value, bg = $("c-bg").value, grad = $("c-grad").checked, fg2 = $("c-fg2").value;
+    var dots = { type: $("s-dots").value, color: fg };
+    if (grad) dots.gradient = { type: "linear", rotation: Math.PI / 4, colorStops: [{ offset: 0, color: fg }, { offset: 1, color: fg2 }] };
+    return {
+      width: size, height: size, type: "canvas", margin: Math.round(size * 0.04),
+      data: contenu() || (location.origin + location.pathname),
+      image: logo || undefined,
+      qrOptions: { errorCorrectionLevel: logo ? "H" : "M" },
+      imageOptions: { crossOrigin: "anonymous", margin: Math.round(size * 0.01), imageSize: 0.36, hideBackgroundDots: true },
+      dotsOptions: dots,
+      backgroundOptions: { color: $("c-transp").checked ? "transparent" : bg },
+      cornersSquareOptions: { type: $("s-eye").value, color: $("c-eye").value },
+      cornersDotOptions: { type: $("s-eyedot").value, color: $("c-eye").value }
+    };
+  }
+
+  $("alerte").textContent = T.low;
+  var qr = new QRCodeStyling(options(300));
+  qr.append($("qr"));
+
+  function maj() {
+    var c = contenu();
+    $("vide").hidden = !!c;
+    $("qr").classList.toggle("flou", !c);
+    qr.update(options(300));
+    var ratio = (Math.max(lum($("c-bg").value), lum($("c-fg").value)) + 0.05) / (Math.min(lum($("c-bg").value), lum($("c-fg").value)) + 0.05);
+    var inverse = lum($("c-fg").value) > lum($("c-bg").value);
+    $("alerte").hidden = !(ratio < 3 || inverse) || $("c-transp").checked;
+    var cap = v("t-cap");
+    $("legende").textContent = $("t-on").checked ? (cap || T.scan) : "";
+    $("legende").hidden = !$("t-on").checked;
+    $("legende").style.color = $("c-eye").value;
+    $("btns").classList.toggle("off", !c);
+  }
+
+  // Onglets de type
+  [].forEach.call(document.querySelectorAll("[data-type]"), function (b) {
+    b.addEventListener("click", function () {
+      type = b.dataset.type;
+      [].forEach.call(document.querySelectorAll("[data-type]"), function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      [].forEach.call(document.querySelectorAll("[data-panel]"), function (p) { p.hidden = p.dataset.panel !== type; });
+      maj();
+      var f = document.querySelector('[data-panel="' + type + '"] input, [data-panel="' + type + '"] textarea'); if (f) f.focus();
+    });
+  });
+  document.addEventListener("input", maj);
+  document.addEventListener("change", maj);
+  $("c-grad").addEventListener("change", function () { $("c-fg2").parentNode.parentNode.hidden = !this.checked; });
+  $("f-sec").addEventListener("change", function () { $("f-pass").parentNode.hidden = this.value === "nopass"; });
+
+  // Préréglages de couleurs
+  [].forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.preset.split(","); $("c-fg").value = p[0]; $("c-eye").value = p[1]; $("c-bg").value = p[2]; $("c-grad").checked = false; $("c-fg2").parentNode.parentNode.hidden = true; maj();
+    });
+  });
+
+  // Logo : lu en local, jamais envoyé
+  $("logo").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    if (f.size > 5e6) { alert(T.logoBig); this.value = ""; return; }
+    var r = new FileReader(); r.onload = function () { logo = r.result; $("logo-x").hidden = false; maj(); }; r.readAsDataURL(f);
+  });
+  $("logo-x").addEventListener("click", function () { logo = null; $("logo").value = ""; this.hidden = true; maj(); });
+
+  // Téléchargements, avec la légende sous le code si elle est activée
+  function nom() { return T.file + "-" + type; }
+  function legende() { return $("t-on").checked ? (v("t-cap") || T.scan) : ""; }
+  function png(cb) {
+    var size = 1024, cap = legende(), h = cap ? Math.round(size * 0.16) : 0;
+    var q = new QRCodeStyling(options(size));
+    q.getRawData("png").then(function (blob) {
+      var img = new Image(); img.onload = function () {
+        var cv = document.createElement("canvas"); cv.width = size; cv.height = size + h; var g = cv.getContext("2d");
+        g.fillStyle = $("c-transp").checked ? "rgba(0,0,0,0)" : $("c-bg").value; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(img, 0, 0, size, size);
+        if (cap) { g.fillStyle = $("c-eye").value; g.font = "700 " + Math.round(size * 0.075) + "px system-ui, -apple-system, Segoe UI, Roboto, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(cap, size / 2, size + h / 2 - size * 0.01, size * 0.92); }
+        cv.toBlob(cb, "image/png");
+      }; img.src = URL.createObjectURL(blob);
+    });
+  }
+  function save(blob, ext) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom() + "." + ext; document.body.appendChild(a); a.click(); a.remove(); }
+  $("dl-png").addEventListener("click", function () { if (contenu()) png(function (b) { save(b, "png"); }); });
+  $("dl-svg").addEventListener("click", function () {
+    if (!contenu()) return;
+    var o = options(1024); o.type = "svg";
+    new QRCodeStyling(o).getRawData("svg").then(function (blob) { return blob.text(); }).then(function (svg) {
+      var cap = legende();
+      if (cap) {
+        var inner = svg.replace(/^[\s\S]*?<svg/, "<svg x=\"0\" y=\"0\"");
+        var t = cap.replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; });
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1188" viewBox="0 0 1024 1188">' +
+          ($("c-transp").checked ? "" : '<rect width="1024" height="1188" fill="' + $("c-bg").value + '"/>') + inner +
+          '<text x="512" y="1112" text-anchor="middle" dominant-baseline="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-weight="700" font-size="77" fill="' + $("c-eye").value + '">' + t + "</text></svg>";
+      }
+      save(new Blob([svg], { type: "image/svg+xml" }), "svg");
+    });
+  });
+  if (navigator.clipboard && window.ClipboardItem) {
+    $("cp-png").hidden = false;
+    $("cp-png").addEventListener("click", function () {
+      var b = this; if (!contenu()) return;
+      png(function (blob) { navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () { var t = b.textContent; b.textContent = T.copied; setTimeout(function () { b.textContent = t; }, 1600); }).catch(function () {}); });
+    });
+  }
+  maj();
+})();
