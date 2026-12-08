@@ -1,5 +1,5 @@
 # Images de partage 1200x630 (une par page). Le QR code de l'image ouvre vraiment la page.
-import asyncio, os, sys, json, html
+import sys, asyncio, os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pages_fr import PAGES
 from playwright.async_api import async_playwright
@@ -41,7 +41,7 @@ SOUS = {
  "qr-code-arnaque": "Repérez un faux QR code avant de scanner.",
  "qr-code-sms": "Un message prêt à envoyer en un scan.",
 }
-def tpl(titre, sous, url, c):
+def tpl(titre, sous, url, c, en=False):
     fg, eye, bg, acc = c
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:{bg};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#12151c;display:flex;align-items:center;padding:0 70px;gap:60px}}
@@ -51,8 +51,8 @@ h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1
 .pills{{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}}.pills span{{background:#fff;border-radius:999px;padding:8px 15px;font-size:19px;font-weight:700;color:{acc}}}
 .dom{{margin-top:26px;font-size:26px;font-weight:800;color:{acc};letter-spacing:-.3px}}
 .carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
-<div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</div>
-<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills"><span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span></div><div class="dom">qrcodegratuit.org</div></div>
+<div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>{"Free QR Code" if en else "QR Code Gratuit"}</div>
+<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills">{"<span>Free</span><span>No sign-up</span><span>Never expires</span>" if en else "<span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span>"}</div><div class="dom">qrcodegratuit.org</div></div>
 <div class="carte"><div id="qr"></div></div>
 <script>{LIB}</script><script>
 new QRCodeStyling({{width:400,height:400,type:"canvas",margin:0,data:{json.dumps(url)},qrOptions:{{errorCorrectionLevel:"M"}},
@@ -63,6 +63,12 @@ async def main():
     items = [("", "Générateur de QR code gratuit", "Personnalisable, avec logo et couleurs. Sans inscription.")]
     for p in PAGES:
         items.append((p["slug"], p["nav"], SOUS.get(p["slug"], "À vos couleurs, avec votre logo.")))
+    sys.path.insert(0, ROOT)
+    from pages_en import PAGES_EN
+    SOUS_EN = {"wifi-qr-code": "Guests join your Wi-Fi in one scan, no password typing.", "restaurant-menu-qr-code": "Your menu on every phone, from the table.", "google-review-qr-code": "More Google reviews in one scan.", "business-card-qr-code": "Save your contact in one scan.", "free-qr-code-no-sign-up": "No account, no trial, no expiry.", "qr-code-with-logo": "Your logo in the center, still readable.", "instagram-qr-code": "Get followers in one scan.", "facebook-qr-code": "Your page or group in one scan.", "whatsapp-qr-code": "A WhatsApp chat in one scan.", "youtube-qr-code": "Your video or channel in one scan.", "pdf-qr-code": "Open a document in one scan.", "wedding-qr-code": "Photos, registry and schedule.", "google-maps-qr-code": "Directions to your door.", "qr-code-scam": "Spot a fake QR code before you scan.", "sms-qr-code": "A text ready to send in one scan."}
+    items_en = [("", "Free QR code generator", "Custom colors and logo. No sign-up, never expires.", "")]
+    for p in PAGES_EN:
+        items_en.append((p["slug"], p["nav"], SOUS_EN.get(p["slug"], "Your colors, your logo."), p["fr"]))
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
         for slug, titre, sous in items:
@@ -70,6 +76,11 @@ async def main():
             await pg.set_content(tpl(titre, sous, url, COUL.get(slug, COUL[""])))
             await pg.wait_for_timeout(250)
             await pg.screenshot(path=os.path.join(ROOT, "og", (slug or "accueil") + ".jpg"), type="jpeg", quality=88)
+        for slug, titre, sous, fr in items_en:
+            url = DOMAIN + "/en/" + (slug + "/" if slug else "")
+            await pg.set_content(tpl(titre, sous, url, COUL.get(fr, COUL[""]), en=True))
+            await pg.wait_for_timeout(250)
+            await pg.screenshot(path=os.path.join(ROOT, "og", "en-" + (slug or "accueil") + ".jpg"), type="jpeg", quality=88)
         await b.close()
-    print(len(items), "images")
+    print(len(items) + len(items_en), "images")
 asyncio.run(main())

@@ -5,12 +5,39 @@ DOMAIN = "https://qrcodegratuit.org"
 LANGS = ["fr"]  # 8 déc 2026 : site en français seulement ; la version anglaise est gardée ici pour plus tard
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+EN_HOME_BODY = """
+<section class="texte">
+<h2>A QR code that never stops working</h2>
+<p>Many QR code sites create a "dynamic" code that sends people through their own server. After a free trial, often 14 days, the code stops working until you pay. Flyers, menus and business cards already printed then lead to an error page.</p>
+<p>Free QR Code creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work. Need to change the link after printing? Our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too.</p>
+<table class="compare"><thead><tr><th></th><th>Free QR Code</th><th>Many other sites</th></tr></thead><tbody>
+<tr><td>Price</td><td>Free, forever</td><td>Free trial, then subscription</td></tr>
+<tr><td>Sign-up</td><td>None</td><td>Account required</td></tr>
+<tr><td>Expiry</td><td>Never</td><td>Code stops after the trial</td></tr>
+<tr><td>Logo, colors, shapes</td><td>Free</td><td>Often paid</td></tr>
+<tr><td>Your data</td><td>Stays on your device</td><td>Goes through their servers</td></tr></tbody></table>
+<h2>How to make your QR code</h2>
+<ol><li><b>Choose the type</b>: link, PDF, Wi-Fi, contact card, menu, Google review, social media, text, email, SMS or phone.</li>
+<li><b>Fill in the fields.</b> The preview updates as you type.</li>
+<li><b>Customize it</b>: colors, gradient, dot shape, corners, your logo and a caption like "Scan me".</li>
+<li><b>Download</b> a high-resolution PNG for screens and documents, or an SVG for print at any size.</li></ol>
+<h2>Tips for a QR code that scans every time</h2>
+<ul><li>Keep <b>dark dots on a light background</b>. Light dots on a dark background fail on many phones.</li>
+<li>Printed size: at least <b>2 cm (0.8 in)</b> wide, and larger if people scan from far away.</li>
+<li>A logo is fine: we automatically raise the code's error correction so it stays readable. Test it anyway.</li>
+<li>Short links make simpler codes that scan faster.</li></ul>
+<h2>Frequently asked questions</h2><div class="faq">
+<details><summary>Is it really free?</summary><p>Yes. Every feature is free, including the logo, colors and high-resolution downloads. The site is funded by ads, and we will never ask you to pay.</p></details>
+<details><summary>Will my QR code expire?</summary><p>No. It is a static QR code: the content is stored in the code itself, so it works as long as the link or text inside it is valid.</p></details>
+<details><summary>Can I change the link after printing?</summary><p>Not with a static code: the link is written inside it. If you need that, create a <a href="/en/dynamic-qr-code/">free dynamic QR code</a> (20 codes, unlimited scans, no subscription).</p></details>
+</div></section>"""
+
 L = {
  "en": dict(
-  pre="", other="fr/", other_label="Français", file="index.html",
-  title="Free QR Code Generator, customizable, never expires | QR Code Gratuit",
-  desc="Create a free QR code with your colors and logo. No sign-up, no subscription, and your QR code works forever. Link, Wi-Fi, contact card, SMS, email.",
-  h1="Free QR code generator. Custom design, no sign-up, never expires.",
+  pre="/", other="/", other_label="Français", file="en/index.html",
+  title="Free QR Code Generator: no sign-up, never expires",
+  desc="Create a free QR code with your colors and logo, no sign-up and no subscription. It never expires. Link, PDF, Wi-Fi, contact, menu and more.",
+  h1="Free QR code generator: custom design, no sign-up, never expires.",
   lead="Make a QR code with your own colors, shapes and logo in seconds. Download it in high quality. It is free today, free tomorrow, and it never stops working.",
   promise=["100% free", "No sign-up", "Never expires", "Logo and colors free", "Nothing leaves your device"],
   tabs=[("url","Link"),("text","Text"),("wifi","Wi-Fi"),("vcard","Contact"),("email","Email"),("sms","SMS"),("tel","Phone")],
@@ -24,35 +51,8 @@ L = {
   dl_png="Download PNG (HD)", dl_svg="Download SVG (print)", cp="Copy image",
   test="Always test your code with your phone camera before printing.",
   alert="", empty="Type something to create your QR code.",
-  body="""
-<section class="texte">
-<h2>A QR code that never stops working</h2>
-<p>Many QR code sites create a "dynamic" code that sends people through their own server. After a free trial, often 14 days, the code stops working until you pay a subscription. Flyers, menus and business cards that are already printed become useless.</p>
-<p>QR Forever creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work.</p>
-<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>Many other sites</th></tr></thead><tbody>
-<tr><td>Price</td><td>Free, forever</td><td>Free trial, then subscription</td></tr>
-<tr><td>Sign-up</td><td>None</td><td>Account required</td></tr>
-<tr><td>Expiry</td><td>Never</td><td>Code stops after the trial</td></tr>
-<tr><td>Logo, colors, shapes</td><td>Free</td><td>Often paid</td></tr>
-<tr><td>Your data</td><td>Stays on your device</td><td>Goes through their servers</td></tr></tbody></table>
-<h2>How to make your QR code</h2>
-<ol><li><b>Choose the type</b>: link, text, Wi-Fi, contact card, email, SMS or phone.</li>
-<li><b>Fill in the fields.</b> The preview updates as you type.</li>
-<li><b>Customize it</b>: colors, gradient, dot shape, corners, your logo and a caption like "Scan me".</li>
-<li><b>Download</b> a high-resolution PNG for screens and documents, or an SVG for print at any size.</li></ol>
-<h2>Tips for a QR code that scans every time</h2>
-<ul><li>Keep <b>dark dots on a light background</b>. Light dots on a dark background fail on many phones.</li>
-<li>Printed size: at least <b>2 cm (0.8 in)</b> wide, and larger if people scan from far away.</li>
-<li>A logo is fine: we automatically raise the code's error correction so it stays readable. Test it anyway.</li>
-<li>Short links make simpler codes that scan faster.</li></ul>
-<h2>Questions</h2><div class="faq">
-<details><summary>Is it really free?</summary><p>Yes. Every feature is free, including the logo, colors and high-resolution downloads. There is no paid plan and no hidden limit. The site is funded by ads.</p></details>
-<details><summary>Will my QR code expire?</summary><p>No. It is a static QR code: the content is stored in the code itself, so it works as long as the link or text inside it is valid.</p></details>
-<details><summary>Can I change the link after printing?</summary><p>No, that is the trade-off of a code that never expires. To change the destination, create a new code. Tip: point to a page you control, so you can change what is on it.</p></details>
-<details><summary>Do you store my data or my logo?</summary><p>No. The QR code is created in your browser. Your text, Wi-Fi password and logo never leave your device.</p></details>
-<details><summary>Can I use it for business?</summary><p>Yes, for menus, flyers, packaging, business cards and events, with no attribution required.</p></details>
-</div></section>""",
-  foot='Free QR code generator. Made in France. <a href="legal/">Legal notice</a> · <a href="fr/">Version française</a>',
+  body=EN_HOME_BODY,
+  foot='Free QR code generator. Made in France. <a href="/en/guides/">Guides</a> · <a href="/en/legal/">Legal notice</a>',
  ),
  "fr": dict(
   pre="", other="", other_label="", file="index.html",
@@ -110,6 +110,24 @@ def champ(id_, lab, typ="text", ph="", extra=""):
 import html as _h
 from pages_fr import PAGES
 from guides_fr import GUIDES
+from pages_en import PAGES_EN
+from guides_en import GUIDES_EN
+
+# Correspondance des adresses FR <-> EN (balises hreflang et sélecteur de langue)
+FR2EN = {"/": "/en/", "/guides/": "/en/guides/", "/qr-code-dynamique/": "/en/dynamic-qr-code/", "/qr-code-dynamique/stats/": "/en/dynamic-qr-code/stats/", "/mentions-legales/": "/en/legal/"}
+for _p in PAGES_EN: FR2EN[f"/{_p['fr']}/"] = f"/en/{_p['slug']}/"
+for _g in GUIDES_EN: FR2EN[f"/guides/{_g['fr']}/"] = f"/en/guides/{_g['slug']}/"
+EN2FR = {v: k for k, v in FR2EN.items()}
+def alternates(chemin_fr):
+    en = FR2EN.get(chemin_fr)
+    if not en: return ""
+    return (f'<link rel="alternate" hreflang="fr" href="{DOMAIN}{chemin_fr}"><link rel="alternate" hreflang="en" href="{DOMAIN}{en}">'
+            f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{chemin_fr}">')
+def lien_langue(lg, chemin):
+    if lg == "fr":
+        en = FR2EN.get(chemin); return f'<a class="lang" href="{en}" hreflang="en" lang="en">English</a>' if en else ""
+    fr = EN2FR.get(chemin); return f'<a class="lang" href="{fr}" hreflang="fr" lang="fr">Français</a>' if fr else ""
+MARQUE = {"fr": "QR Code Gratuit", "en": "Free QR Code"}
 
 # Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
 USAGES = [
@@ -124,6 +142,17 @@ USAGES = [
  ("mariage", "Mariage", "qr-code-mariage", "Lien de votre album, site ou liste", "monmariage.fr"),
 ]
 USAGE_SLUG = {u[2]: u[0] for u in USAGES}
+USAGES_EN = [
+ ("pdf", "PDF", "pdf-qr-code", "Link to your PDF", "drive.google.com/..."),
+ ("menu", "Menu", "restaurant-menu-qr-code", "Link to your online menu", "myrestaurant.com/menu"),
+ ("avis", "Google review", "google-review-qr-code", "Your Google review link", "g.page/r/.../review"),
+ ("instagram", "Instagram", "instagram-qr-code", "Your Instagram profile link", "instagram.com/youraccount"),
+ ("facebook", "Facebook", "facebook-qr-code", "Your Facebook page link", "facebook.com/yourpage"),
+ ("whatsapp", "WhatsApp", "whatsapp-qr-code", "WhatsApp link (wa.me + your number)", "wa.me/15551234567"),
+ ("youtube", "YouTube", "youtube-qr-code", "Your channel or video link", "youtube.com/@yourchannel"),
+ ("maps", "Google Maps", "google-maps-qr-code", "Google Maps link to your address", "maps.app.goo.gl/..."),
+ ("mariage", "Wedding", "wedding-qr-code", "Link to your album, website or registry", "ourwedding.com"),
+]
 
 # Bannières partenaires (dessinées ici, sans logo de marque)
 NV = "https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-"
@@ -134,17 +163,28 @@ PROMOS = {
  "vpnmenace": dict(cls="promo-vpn", ico=ICO_VPN, sur="Une protection en plus", titre="Bloquer les sites piégés déjà connus", pts=["La Protection Anti-menaces de NordVPN filtre les sites malveillants connus", "Un filet de sécurité, surtout sur les Wi-Fi publics", "Ne remplace pas la vigilance : un faux site tout neuf peut passer"], btn="Découvrir NordVPN", url=lambda o: NV + o, note="Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous."),
  "sio": dict(cls="promo-sio", ico=ICO_SIO, sur="Vous avez une activité ?", titre="Votre site, vos ventes et vos e-mails au même endroit", pts=["Offre gratuite pour démarrer, sans carte bancaire", "Site, pages de vente, boutique et e-mails", "Pas besoin de savoir coder"], btn="Découvrir Systeme.io", url=lambda o: f"{SIO}&amp;tk=qrcodegratuit-{o}&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign={o}", note="Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous."),
 }
+PROMOS["vpn_en"] = dict(PROMOS["vpn"], sur="For customers on public Wi-Fi", titre="An encrypted connection, even at the café", pts=["Encrypts the connection between the phone and the internet", "Useful in cafés, stations, hotels and rentals", "One app for phone and computer"], btn="Try NordVPN", note="Affiliate link: if you subscribe, we earn a commission at no extra cost to you.")
+PROMOS["vpnmenace_en"] = dict(PROMOS["vpnmenace"], sur="Extra protection", titre="Block known malicious sites", pts=["NordVPN's Threat Protection filters known malicious sites", "A safety net, especially on public Wi-Fi", "It does not replace vigilance: a brand-new fake site can slip through"], btn="Discover NordVPN", note="Affiliate link: if you subscribe, we earn a commission at no extra cost to you.")
+PROMOS["sio_en"] = dict(PROMOS["sio"], sur="Run a business?", titre="Your website, sales and emails in one place", pts=["Free plan to get started, no credit card", "Website, sales pages, online store and emails", "No coding needed"], btn="Discover Systeme.io", note="Partner link: if you upgrade to a paid plan, we earn a commission at no extra cost to you.")
+
 def promo(kind, ou):
     x = PROMOS[kind]
     pts = "".join(f"<li>{t}</li>" for t in x["pts"])
-    return (f'<aside class="promo {x["cls"]}" data-partenaire="{kind}"><div class="promo-ico">{x["ico"]}</div><div class="promo-txt">'
+    return (f'<aside class="promo {x["cls"]}" data-partenaire="{kind.replace('_en', '')}"><div class="promo-ico">{x["ico"]}</div><div class="promo-txt">'
             f'<p class="promo-sur">{x["sur"]}</p><p class="promo-titre">{x["titre"]}</p><ul class="promo-pts">{pts}</ul>'
             f'<a class="promo-btn" href="{x["url"](ou)}" rel="sponsored noopener" target="_blank">{x["btn"]}</a><p class="promo-note">{x["note"]}</p></div></aside>')
 def promos_dans(h):
     return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
 
-def autres(courant, pre):
+def autres(courant, pre, lg="fr"):
     """Plan compact en bas de page : liens courts sur 2 colonnes (maillage interne sans prendre de place)."""
+    if lg == "en":
+        court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace(" QR code", "").replace("QR code ", "").strip())
+        li = "".join(f'<li><a href="/en/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES_EN if x["slug"] != courant)
+        acc = ('' if courant is None else '<li><a href="/en/">Generator</a></li>') + ('' if courant == 'dynamic-qr-code' else '<li><a href="/en/dynamic-qr-code/">Dynamic QR code</a></li>')
+        gl = "".join(f'<li><a href="/en/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES_EN if g["slug"] != courant)
+        return (f'<nav class="plan" aria-label="Site map"><div><p class="plan-t">Free QR codes</p><ul>{acc}{li}</ul></div>'
+                f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/en/guides/">All guides</a></li></ul></div></nav>')
     court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace("QR code ", "").strip())
     li = "".join(f'<li><a href="/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES if x["slug"] != courant)
     acc = ('' if courant is None else '<li><a href="/">Générateur</a></li>') + ('' if courant == 'qr-code-dynamique' else '<li><a href="/qr-code-dynamique/">QR code dynamique</a></li>')
@@ -152,8 +192,8 @@ def autres(courant, pre):
     return (f'<nav class="plan" aria-label="Plan du site"><div><p class="plan-t">QR codes gratuits</p><ul>{acc}{li}</ul></div>'
             f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/guides/">Tous les guides</a></li></ul></div></nav>')
 
-def faq_html(faq):
-    return '<h2>Questions fréquentes</h2><div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
+def faq_html(faq, lg="fr"):
+    return ('<h2>Frequently asked questions</h2><div class="faq">' if lg == "en" else '<h2>Questions fréquentes</h2><div class="faq">') + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
 
 def plier(h):
     """Sections h2 en accordeons : texte present dans le HTML (SEO), page courte a l'ecran."""
@@ -177,34 +217,49 @@ def plier(h):
         n += 1
     return "".join(out) + encart
 
+RESEAU = {"fr": '<span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p>',
+ "en": '<span><b id="reseau-nom"></b> link detected.</span> <button type="button" class="btn s" id="reseau-ok">Apply the style</button><p class="petit" style="margin:6px 0 0">Platform colors and a matching caption. To add its logo, upload it in "Logo in the center" (use the official logo provided by the platform).</p>'}
+CHOIX = {"fr": '''<div class="choix" role="group" aria-label="Choisir le type de QR code">
+<div class="choix-item actif" aria-current="true"><span class="radio"></span><div class="choix-txt"><b>QR code classique</b><span>Le lien est inscrit dans le code. Sans compte, il marche pour toujours.</span></div></div>
+<a class="choix-item" href="/qr-code-dynamique/"><span class="radio"></span><div class="choix-txt"><b>QR code dynamique</b><span>Changez le lien après impression et voyez les scans. Compte gratuit.</span></div><span class="choix-fleche" aria-hidden="true">›</span></a>
+</div>''', "en": '''<div class="choix" role="group" aria-label="Choose the QR code type">
+<div class="choix-item actif" aria-current="true"><span class="radio"></span><div class="choix-txt"><b>Static QR code</b><span>The link is written inside the code. No account, it works forever.</span></div></div>
+<a class="choix-item" href="/en/dynamic-qr-code/"><span class="radio"></span><div class="choix-txt"><b>Dynamic QR code</b><span>Change the link after printing and see scans. Free account.</span></div><span class="choix-fleche" aria-hidden="true">›</span></a>
+</div>'''}
 def page(lg, cfg=None):
     d = dict(L[lg]); f = d["f"]; p = d["pre"]
-    canon = DOMAIN + "/"
+    en = lg == "en"
+    chemin = ("/en/" if en else "/")
     start = ""
     if cfg:
-        p = "../"; d["pre"] = p; canon = DOMAIN + "/" + cfg["slug"] + "/"
+        p = "/" if en else "../"; d["pre"] = p
+        chemin = (f"/en/{cfg['slug']}/" if en else f"/{cfg['slug']}/")
         d["title"] = cfg["title"]
         d["desc"], d["h1"], d["lead"] = cfg["desc"], cfg["h1"], cfg["lead"]
-        d["body"] = '<section class="texte">' + plier(cfg["body"]) + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
-        start = f' data-start="{cfg["type"]}" data-usage="{USAGE_SLUG.get(cfg["slug"], "")}" data-cap="{_h.escape(cfg["cap"])}"'
+        d["body"] = '<section class="texte">' + plier(cfg["body"]) + faq_html(cfg["faq"], lg) + '</section>' + autres(cfg["slug"], p, lg)
+        start = f' data-start="{cfg["type"]}" data-usage="{USAGE_SLUG.get(cfg.get("fr", cfg["slug"]), "")}" data-cap="{_h.escape(cfg["cap"])}"'
     else:
-        d["body"] = plier(d["body"]) + autres(None, p)
-    alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">'
-    ld = {"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Gratuit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
+        if en: p = "/"; d["pre"] = p
+        d["body"] = plier(d["body"]) + autres(None, p, lg)
+    canon = DOMAIN + chemin
+    chemin_fr = EN2FR.get(chemin, chemin) if en else chemin
+    alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"en_US" if en else "fr_FR"}">' + alternates(chemin_fr)
+    d["other_html"] = lien_langue(lg, chemin)
+    og = ("en-" if en else "") + (cfg["slug"] if cfg else "accueil")
+    ld = {"@context":"https://schema.org","@type":"WebApplication","name":MARQUE[lg],"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}
     ld["url"] = canon
     if cfg:
         ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in cfg["faq"]]}]
     base = dict(d["tabs"])
     ordre = [("url", base["url"], None)]
-    if lg == "fr":
-        ordre += [("url", u[1], u) for u in USAGES[:1]]
+    US = USAGES_EN if en else USAGES
+    ordre += [("url", u[1], u) for u in US[:1]]
     ordre += [("wifi", base["wifi"], None), ("vcard", base["vcard"], None)]
-    if lg == "fr":
-        ordre += [("url", u[1], u) for u in USAGES[1:]]
+    ordre += [("url", u[1], u) for u in US[1:]]
     ordre += [(k, base[k], None) for k in ("text", "email", "sms", "tel")]
     def bouton(i, k, n, u):
-        extra = f' data-u="{u[0]}" data-lab="{_h.escape(u[3])}" data-ph="{_h.escape(u[4])}" data-aide="{p}{u[2]}/"' if u else ''
+        extra = f' data-u="{u[0]}" data-lab="{_h.escape(u[3])}" data-ph="{_h.escape(u[4])}" data-aide="{('/en/' if en else p)}{u[2]}/"' if u else ''
         return f'<button type="button" role="tab" data-type="{k}"{extra} aria-selected="{"true" if i==0 else "false"}">{n}</button>'
     tabs = "".join(bouton(i, k, n, u) for i, (k, n, u) in enumerate(ordre))
     opt = lambda l, sel=None: "".join(f'<option value="{k}"{" selected" if k==sel else ""}>{n}</option>' for k,n in l)
@@ -215,24 +270,21 @@ def page(lg, cfg=None):
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
-{alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
+{alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796752770">
+<link rel="stylesheet" href="{p}style.css?v=1796754359">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
-<header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
 <main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
-<ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul><div class="choix" role="group" aria-label="Choisir le type de QR code">
-<div class="choix-item actif" aria-current="true"><span class="radio"></span><div class="choix-txt"><b>QR code classique</b><span>Le lien est inscrit dans le code. Sans compte, il marche pour toujours.</span></div></div>
-<a class="choix-item" href="/qr-code-dynamique/"><span class="radio"></span><div class="choix-txt"><b>QR code dynamique</b><span>Changez le lien après impression et voyez les scans. Compte gratuit.</span></div><span class="choix-fleche" aria-hidden="true">›</span></a>
-</div></div>
+<ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul>{CHOIX[lg]}</div>
 <div class="outil">
 <div>
 <div class="carte">
 <div class="onglets" role="tablist">{tabs}</div>
-<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">Comment trouver ce lien ?</a></p>
-<div id="reseau" class="reseau" hidden><span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p></div>
+<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">{'How to find this link?' if en else 'Comment trouver ce lien ?'}</a></p>
+<div id="reseau" class="reseau" hidden>{RESEAU[lg]}</div>
 <label class="chk"><input id="u-on" type="checkbox"> {f['utm']}</label>
 <div id="u-box" hidden><p class="petit" style="margin:6px 0 0">{f['utm_help']}</p>{champ('u-camp', f['campaign'], ph=f['campaign_ph'])}<div class="deux">{champ('u-src', f['source'], ph='qrcode', extra='value="qrcode"')}{champ('u-med', f['medium'], ph='qr', extra='value="qr"')}</div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
 <div data-panel="text" hidden><label for="f-text">{f['text']}</label><textarea id="f-text" placeholder="{f['text_ph']}"></textarea></div>
@@ -247,7 +299,7 @@ def page(lg, cfg=None):
 <div class="carte" style="margin-top:14px">
 <h2 class="sous" style="margin-top:0">{d['design']}</h2>
 <p class="petit" style="margin:2px 0 0">{d['presets']}</p><div class="presets">{pre_html}</div>
-<details class="plus" id="plus"><summary>Plus d'options : couleurs, formes, logo, légende</summary>
+<details class="plus" id="plus"><summary>{'More options: colors, shapes, logo, caption' if en else "Plus d'options : couleurs, formes, logo, légende"}</summary>
 <div class="reglages">
 <div><label for="c-fg">{d['dots']}</label><div class="couleur"><input id="c-fg" type="color" value="#12151c"></div></div>
 <div><label for="c-eye">{d['eye']}</label><div class="couleur"><input id="c-eye" type="color" value="#12151c"></div></div>
@@ -277,30 +329,33 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796752770"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796754359"></script>
 </body></html>
 """
 
-def entete(title, desc, canon, og, ld, pre="/"):
+def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
+    chemin = canon.replace(DOMAIN, "")
+    chemin_fr = EN2FR.get(chemin, chemin) if lg == "en" else chemin
     return f"""<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796752770">
+<link rel="stylesheet" href="/style.css?v=1796754359">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
 """
 
-def pied():
-    return f"""<footer><div class="wrap">{L['fr']['foot']}</div></footer>
+def pied(lg="fr"):
+    return f"""<footer><div class="wrap">{L[lg]['foot']}</div></footer>
 <script src="/track.js" defer></script>
 </body></html>
 """
 
+CTA_EN = '<div class="cta-guide"><p><b>Create your free QR code</b>: link, PDF, Wi-Fi, contact, with your colors and logo. No account, it never expires.</p><a class="btn" href="/en/">Create my QR code</a></div>'
 CTA = '<div class="cta-guide"><p><b>Créez votre QR code gratuit</b> : lien, PDF, Wi-Fi, contact, avec vos couleurs et votre logo. Sans compte, il n\'expire jamais.</p><a class="btn" href="/">Créer mon QR code</a></div>'
 
 def date_fr(d):
@@ -335,6 +390,38 @@ def guides_index():
 {CTA}
 </main>
 """ + pied()
+
+def date_en(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+
+def guide_page_en(g):
+    canon = f"{DOMAIN}/en/guides/{g['slug']}/"
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"en","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/en-accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"Free QR Code","url":DOMAIN+"/en/"}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free QR Code","item":DOMAIN+"/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/en/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
+    return entete(g["title"], g["desc"], canon, "en-accueil", ld, lg="en") + f"""<main class="wrap article">
+<nav class="ariane"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></nav>
+<h1>{g['h1']}</h1><p class="date">Updated {date_en(g['date'])}</p>
+<p class="lead">{g['lead']}</p>
+{CTA_EN}
+<section class="texte">{g['body']}{faq_html(g['faq'], 'en')}</section>
+{CTA_EN}
+{autres(g['slug'], '/', 'en')}
+</main>
+""" + pied("en")
+
+def guides_index_en():
+    canon = f"{DOMAIN}/en/guides/"
+    ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"QR code guides","url":canon,"inLanguage":"en"}
+    li = "".join(f'<li><a href="/en/guides/{g["slug"]}/"><b>{g["nav"]}</b></a><br><span class="petit">{g["desc"]}</span></li>' for g in sorted(GUIDES_EN, key=lambda x: x["date"], reverse=True))
+    return entete("QR code guides: tips, comparisons and troubleshooting", "All our guides to create, print and fix QR codes, and compare free QR code generators.", canon, "en-accueil", ld, lg="en") + f"""<main class="wrap article">
+<nav class="ariane"><a href="/en/">Home</a> › Guides</nav>
+<h1>QR code guides</h1><p class="lead">Practical tips, honest comparisons and fixes for common problems.</p>
+<ul class="liste-guides">{li}</ul>
+{CTA_EN}
+</main>
+""" + pied("en")
 
 SIO = "https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107"
 def pub_sio(ou):
@@ -407,7 +494,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796752770"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796754359"></script>
 """ + pied()
 
 def dyn_stats():
@@ -429,8 +516,109 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796752770"></script>
+<script src="/dyn.js?v=1796754359"></script>
 """ + pied()
+
+
+DYN_EN = dict(slug="dynamic-qr-code",
+ title="Free dynamic QR code: change the link after printing",
+ desc="Create a free dynamic QR code: change the link anytime without reprinting and track scans. 20 codes, unlimited scans, no subscription.",
+ h1="Free dynamic QR code",
+ lead="Change where your QR code leads whenever you want, without reprinting it, and see how many people scan it. Free, no subscription, and your codes are never switched off.",
+ body="""<h2>How it works</h2>
+<p>A dynamic QR code does not contain your link directly: it contains a short Free QR Code address (qrcodegratuit.org/r/...), which redirects to the destination of your choice. You can change that destination at any time from your account, and the printed QR code follows automatically.</p>
+<p>Every scan is counted: scans per day, phone type, approximate country and time of day. No personal data about the people who scan is stored.</p>
+<h2>What is free</h2>
+<ul><li><b>20 dynamic QR codes</b> per account. Need more? Email us.</li>
+<li><b>Unlimited scans</b>, all detailed in the statistics.</li>
+<li>No trial that ends, no subscription, no credit card. We will never ask you to pay, and we never switch a QR code off.</li></ul>
+<h2>How it is funded</h2>
+<p>The service is funded by ads. Before your detailed statistics appear, a short ad shows for a few seconds, once a day. Your QR codes keep working whether you watch the ad or not.</p>
+<p>If you prefer not to see ads, an optional yearly plan will be offered. It will only remove the ads: every feature stays free for everyone, and it will never be required.</p>
+<h2>Static or dynamic: which one?</h2>
+<p>If your link will never change (your website, your Google review link, your Wi-Fi), a <a href="/en/">static QR code</a> is enough: it depends on no service, not even ours. Choose dynamic when the destination will change (seasonal menu, monthly offer, updated document) or when you want to count scans.</p>
+<p>A dynamic QR code goes through our service to redirect visitors. For a code printed thousands of times whose link will never change, static remains the safest choice.</p>
+<h2>Customize your dynamic QR code</h2>
+<p>From your account, the "Customize the design" option opens the generator with your code's address already filled in: colors, logo, dot shape and caption, just like a static QR code.</p>""",
+ faq=[("Is the dynamic QR code really free?","Yes. 20 codes per account and unlimited scans, with no subscription and no credit card. If you need more codes, email us."),
+ ("Can I change the link after printing?","Yes, from your account, as often as you like. The printed QR code leads to the new address right away."),
+ ("What happens if I delete my account?","Your dynamic QR codes are deleted and printed codes stop working. Replace them first."),
+ ("Will I have to pay at some point?","No, never. The service is funded by a short ad before the statistics. An optional yearly plan will only remove the ads, for those who prefer: every feature stays free."),
+ ("Which statistics are available?","Total scans, scans per day over 30 days, phone type, approximate country and scan times.")])
+
+def dyn_page_en():
+    d = DYN_EN; canon = f"{DOMAIN}/en/dynamic-qr-code/"
+    ld = [{"@context":"https://schema.org","@type":"WebApplication","name":"Free dynamic QR code","url":canon,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in d["faq"]]}]
+    return entete(d["title"], d["desc"], canon, "en-accueil", ld, lg="en").replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">') + f"""<main class="wrap">
+<div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
+<ul class="promesse"><li>20 free codes</li><li>Unlimited scans</li><li>Editable link</li><li>Scan statistics</li><li>Never switched off</li></ul></div>
+<div id="dyn-app" class="dyn">
+<div id="dyn-login" class="esp-login">
+ <div class="esp-login-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3"/><rect x="28" y="6" width="14" height="14" rx="3"/><rect x="6" y="28" width="14" height="14" rx="3"/><path d="M30 30h4v4h-4zM38 30h4v4h-4zM30 38h4v4h-4zM38 38h4v4h-4z"/></svg></div>
+ <div id="l-etape1"><p class="esp-h">My dynamic QR codes</p><p class="petit">Log in or sign up in a moment: no password, we email you a code.</p>
+ <label for="l-email">Your email</label><input id="l-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+ <button type="button" class="btn esp-large" id="l-envoyer">Get my code</button><p class="erreur" id="l-err" hidden></p>
+ <p class="info-pub">Free forever, funded by ads: before you see your detailed statistics, a short ad shows for 10 seconds, once a day. Your QR codes always work, and we will never ask you to pay.</p></div>
+ <div id="l-etape2" hidden><p class="esp-h">Enter the code you received</p><p class="petit">Sent to <b id="l-qui"></b>. Check your spam folder too.</p>
+ <label for="l-code">6-digit code</label><input id="l-code" class="esp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20" placeholder="123456">
+ <button type="button" class="btn esp-large" id="l-valider">Log in</button><p class="esp-centre"><button type="button" class="lienbtn" id="l-retour">Use another email</button></p><p class="erreur" id="l-err2" hidden></p></div>
+</div>
+<div id="dyn-compte" class="espace" hidden>
+ <div class="esp-tete"><div class="esp-avatar" id="c-init"></div><div class="esp-qui"><p class="esp-petit">My account</p><p class="esp-mail" id="c-email"></p></div><button type="button" class="lienbtn" id="c-sortir">Log out</button></div>
+ <div class="esp-chiffres">
+  <div><span>QR codes</span><b id="c-nb"></b><i class="jauge"><i id="c-jauge"></i></i></div>
+  <div><span>Scans this month</span><b id="c-mois"></b></div>
+  <div><span>Total scans</span><b id="c-total"></b></div>
+ </div>
+ <div id="n-form" class="esp-new"><p class="esp-h">Create a dynamic QR code</p>
+  <div class="deux"><div><label for="n-nom">Name (just for you)</label><input id="n-nom" type="text" maxlength="60" placeholder="Winter menu"></div><div><label for="n-dest">Destination link</label><input id="n-dest" type="url" inputmode="url" placeholder="myrestaurant.com/menu"></div></div>
+  <button type="button" class="btn esp-large" id="n-creer">Create the QR code</button><p class="erreur" id="n-err" hidden></p></div>
+ <p class="info-pub" id="n-max" hidden>You have reached your maximum number of QR codes. Delete one, or <a href="mailto:contact@pdfdemarches.fr?subject=More%20dynamic%20QR%20codes">email us</a> to get more.</p>
+ <p class="esp-h esp-titre-liste">My QR codes</p>
+ <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Your first QR code will appear here.</p></div>
+ <div id="c-liste" class="esp-grille"></div>
+ <p class="esp-rappel">Detailed statistics show after a short 10-second ad, once a day. That is what funds the service.</p>
+ {promo('sio_en', 'en-compte')}
+ <p class="dpied"><button type="button" class="lienbtn esp-danger" id="c-suppr">Delete my account</button></p>
+</div>
+</div>
+<section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
+{autres('dynamic-qr-code', '/', 'en')}
+</main>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796754359"></script>
+""" + pied("en")
+
+def dyn_stats_en():
+    canon = f"{DOMAIN}/en/dynamic-qr-code/stats/"
+    return entete("My dynamic QR code statistics | Free QR Code", "Scan statistics for your dynamic QR code.", canon, "en-accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistics"}, lg="en").replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
+<nav class="ariane"><a href="/en/dynamic-qr-code/">My QR codes</a> › Statistics</nav>
+<div id="s-pub" hidden class="gate">
+<div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="s-anneau"/></svg><b id="s-compte"></b></div>
+<div><p class="gate-titre">Your statistics are on the way</p><p class="gate-sous">The service is free thanks to this short ad, once a day. We will never ask you to pay.</p></div></div>
+<div class="gate-pubs">{promo('sio_en', 'en-stats')}{promo('vpn_en', 'en-offerwall')}</div>
+<button type="button" class="btn gate-btn" id="s-voir" disabled>See my statistics</button>
+</div>
+<p id="s-msg" hidden></p>
+<div id="s-corps" hidden>
+<h1 id="s-nom"></h1><p class="petit">Leads to <span id="s-dest"></span></p>
+<div class="chiffres"><div><b id="s-total"></b><span>total scans</span></div><div><b id="s-30"></b><span>last 30 days</span></div><div><b id="s-mois"></b><span>account scans this month</span></div><div><b id="s-dernier"></b><span>last scan</span></div></div>
+<h2 class="sous">Scans per day (30 days)</h2><div class="barres" id="s-barres"></div>
+<div class="deux"><div><h2 class="sous">Phones</h2><ul class="repart" id="s-os"></ul></div><div><h2 class="sous">Country (approximate)</h2><ul class="repart" id="s-pays"></ul></div></div>
+<h2 class="sous">Scan times</h2><div class="barres h24" id="s-heures"></div><p class="petit">From 0:00 to 23:00, local time of the people scanning. Statistics over 90 days.</p>
+</div>
+</main>
+<script src="/dyn.js?v=1796754359"></script>
+""" + pied("en")
+
+LEGAL_EN_BODY = """<h1>Legal notice</h1>
+<h2>Publisher</h2><p>Jérémy Dacier-Jury, private individual (non-professional website), 9 passage des Tisserands, 38790 Charantonnay, France. Contact: contact@pdfdemarches.fr. Publication director: Jérémy Dacier-Jury.</p>
+<h2>Hosting</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+<h2>Your data</h2><p>Static QR codes are created entirely in your browser. The text, links, Wi-Fi passwords and logos you enter are not sent to us and are not stored anywhere.</p>
+<h2>Dynamic QR codes</h2><p>If you create an account for dynamic QR codes, we store your email address, the name and destination of your codes, and scan counts (per day, phone type, time zone and hour). No personal data about the people who scan is stored (no IP address, no identifier). This data is used only to run the service. You can delete your account and all its data at any time from your account page, or by emailing contact@pdfdemarches.fr. Login emails are sent with Resend; data is hosted by Supabase (European Union).</p>
+<h2>Audience measurement</h2><p>We anonymously count page views, time spent and the number of QR codes downloaded (with their type and the options used). The content of your QR codes is never transmitted. No cookie is used: a random identifier is kept on your device so the same visit is not counted twice.</p>
+<h2>Advertising and partners</h2><p>The site shows ads (Google AdSense) and partner offers (NordVPN, Systeme.io). Partner links are marked: if you buy through them, we may earn a commission at no extra cost to you.</p>
+<h2>Liability</h2><p>QR codes are provided as is. Test each code before printing or sharing it. The library that draws the codes is qr-code-styling (MIT license).</p>"""
 
 LEGAL = {
  "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
@@ -442,8 +630,8 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796752770"><script src="{pre}track.js" defer></script></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796754359"><script src="{pre}track.js" defer></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
 
@@ -458,6 +646,14 @@ w("guides/index.html", guides_index())
 w("qr-code-dynamique/index.html", dyn_page())
 w("qr-code-dynamique/stats/index.html", dyn_stats())
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
+# --- Version anglaise (/en/) ---
+w("en/index.html", page("en"))
+for c in PAGES_EN: w(f"en/{c['slug']}/index.html", page("en", c))
+for g in GUIDES_EN: w(f"en/guides/{g['slug']}/index.html", guide_page_en(g))
+w("en/guides/index.html", guides_index_en())
+w("en/dynamic-qr-code/index.html", dyn_page_en())
+w("en/dynamic-qr-code/stats/index.html", dyn_stats_en())
+w("en/legal/index.html", legal("en/legal/index.html", "en", "Legal notice | Free QR Code", "/", LEGAL_EN_BODY, ""))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
 REDIR = """<script>(function(){var m=/^\\/r\\/([a-z0-9]{6})\\/?$/.exec(location.pathname);if(!m)return;document.documentElement.className="redir";
 var ua=navigator.userAgent,o=/iPhone|iPad|iPod/.test(ua)?"iphone":/Android/.test(ua)?"android":/Windows/.test(ua)?"windows":/Mac OS/.test(ua)?"mac":/Linux/.test(ua)?"linux":"autre",tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
@@ -469,5 +665,8 @@ w(".nojekyll", "")
 w("ads.txt", "google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0\n")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/qr-code-dynamique/</loc></url><url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES) + '</urlset>\n')
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/qr-code-dynamique/</loc></url><url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES)
+      + f'<url><loc>{DOMAIN}/en/</loc></url><url><loc>{DOMAIN}/en/dynamic-qr-code/</loc></url><url><loc>{DOMAIN}/en/guides/</loc></url>'
+      + "".join(f'<url><loc>{DOMAIN}/en/{c["slug"]}/</loc></url>' for c in PAGES_EN)
+      + "".join(f'<url><loc>{DOMAIN}/en/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES_EN) + '</urlset>\n')
 print("ok")
