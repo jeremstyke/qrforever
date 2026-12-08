@@ -1,0 +1,72 @@
+# Images de partage 1200x630 (une par page). Le QR code de l'image ouvre vraiment la page.
+import asyncio, os, sys, json, html
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pages_fr import PAGES
+from playwright.async_api import async_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOMAIN = "https://qrcodegratuit.org"
+LIB = open(os.path.join(ROOT, "qr-code-styling.js")).read()
+COUL = {  # points, coins, fond de la carte, accent
+ "": ("#12151c", "#2f45e0", "#eef1fd", "#2f45e0"),
+ "qr-code-wifi": ("#12151c", "#2f45e0", "#e8f0ff", "#2f45e0"),
+ "qr-code-menu-restaurant": ("#3b2416", "#b45309", "#fff5e6", "#b45309"),
+ "qr-code-avis-google": ("#1a73e8", "#12151c", "#eaf2fe", "#1a73e8"),
+ "qr-code-carte-de-visite": ("#12151c", "#0d6e4f", "#eaf7f1", "#0d6e4f"),
+ "qr-code-gratuit-sans-inscription": ("#12151c", "#0d8a5f", "#eaf7f1", "#0d8a5f"),
+ "qr-code-avec-logo": ("#5a2ca0", "#2f1a5c", "#f3edfc", "#5a2ca0"),
+ "qr-code-instagram": ("#c13584", "#833ab4", "#fcebf4", "#c13584"),
+ "qr-code-facebook": ("#1877f2", "#1877f2", "#e7f0fd", "#1877f2"),
+ "qr-code-whatsapp": ("#128c4a", "#075e54", "#e6f6ec", "#128c4a"),
+ "qr-code-youtube": ("#d40000", "#12151c", "#fdeaea", "#d40000"),
+ "qr-code-pdf": ("#12151c", "#c2410c", "#fdf0e8", "#c2410c"),
+ "qr-code-mariage": ("#7a1f3d", "#7a1f3d", "#fbeff3", "#7a1f3d"),
+ "qr-code-google-maps": ("#1a73e8", "#d93025", "#eaf2fe", "#1a73e8"),
+ "qr-code-sms": ("#12151c", "#2f45e0", "#eef1fd", "#2f45e0"),
+}
+SOUS = {
+ "qr-code-wifi": "Vos invités se connectent en un scan, sans taper le mot de passe.",
+ "qr-code-menu-restaurant": "Votre carte sur les tables, à vos couleurs, sans abonnement.",
+ "qr-code-avis-google": "Vos clients laissent un avis Google en un scan.",
+ "qr-code-carte-de-visite": "Vos coordonnées ajoutées aux contacts en un scan.",
+ "qr-code-gratuit-sans-inscription": "Pas de compte, pas d'abonnement, pas de date d'expiration.",
+ "qr-code-avec-logo": "Votre logo au centre, vos couleurs, vos formes.",
+ "qr-code-instagram": "Faites scanner votre profil et gagnez des abonnés.",
+ "qr-code-facebook": "Vers votre page, votre groupe ou votre événement.",
+ "qr-code-whatsapp": "Vos clients vous écrivent sur WhatsApp en un scan.",
+ "qr-code-youtube": "Une vidéo, une playlist ou votre chaîne en un scan.",
+ "qr-code-pdf": "Menu, catalogue ou notice : votre PDF s'ouvre en un scan.",
+ "qr-code-mariage": "Album photo, liste, programme et plan d'accès.",
+ "qr-code-google-maps": "Guidez vos clients et invités jusqu'à votre adresse.",
+ "qr-code-sms": "Un message prêt à envoyer en un scan.",
+}
+def tpl(titre, sous, url, c):
+    fg, eye, bg, acc = c
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:{bg};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#12151c;display:flex;align-items:center;padding:0 70px;gap:60px}}
+.t{{flex:1}}.marque{{display:flex;align-items:center;gap:12px;font-weight:800;font-size:30px;margin-bottom:34px}}
+.marque i{{display:inline-grid;grid-template-columns:repeat(3,10px);gap:3px}}.marque b{{width:10px;height:10px;background:#12151c;border-radius:2px}}.marque b:nth-child(2),.marque b:nth-child(4),.marque b:nth-child(9){{background:{acc}}}
+h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1.5px;margin-bottom:22px}}p{{font-size:28px;color:#4a5160;line-height:1.35}}
+.pills{{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}}.pills span{{background:#fff;border-radius:999px;padding:8px 15px;font-size:19px;font-weight:700;color:{acc}}}
+.carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
+<div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</div>
+<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills"><span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span></div></div>
+<div class="carte"><div id="qr"></div></div>
+<script>{LIB}</script><script>
+new QRCodeStyling({{width:400,height:400,type:"canvas",margin:0,data:{json.dumps(url)},qrOptions:{{errorCorrectionLevel:"M"}},
+dotsOptions:{{type:"rounded",color:"{fg}"}},cornersSquareOptions:{{type:"extra-rounded",color:"{eye}"}},cornersDotOptions:{{type:"dot",color:"{eye}"}},backgroundOptions:{{color:"#ffffff"}}}}).append(document.getElementById("qr"));
+</script></body></html>"""
+async def main():
+    os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
+    items = [("", "Générateur de QR code gratuit", "Personnalisable, avec logo et couleurs. Sans inscription.")]
+    for p in PAGES:
+        items.append((p["slug"], p["nav"], SOUS.get(p["slug"], "À vos couleurs, avec votre logo.")))
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
+        for slug, titre, sous in items:
+            url = DOMAIN + "/" + (slug + "/" if slug else "")
+            await pg.set_content(tpl(titre, sous, url, COUL.get(slug, COUL[""])))
+            await pg.wait_for_timeout(250)
+            await pg.screenshot(path=os.path.join(ROOT, "og", (slug or "accueil") + ".jpg"), type="jpeg", quality=88)
+        await b.close()
+    print(len(items), "images")
+asyncio.run(main())
