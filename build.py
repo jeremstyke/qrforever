@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796761114">
+<link rel="stylesheet" href="{p}style.css?v=1796761177">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -353,7 +353,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796761114"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796761177"></script>
 </body></html>
 """
 
@@ -367,7 +367,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796761114">
+<link rel="stylesheet" href="/style.css?v=1796761177">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -548,7 +548,7 @@ def dyn_page():
  </div>
  <div id="n-form" class="esp-new"><p class="esp-h">Créer un QR code dynamique</p>
   <div class="deux"><div><label for="n-nom">Nom (pour vous)</label><input id="n-nom" type="text" maxlength="60" placeholder="Menu d'hiver"></div><div><label for="n-dest">Lien de destination</label><input id="n-dest" type="url" inputmode="url" placeholder="monresto.fr/menu"></div></div>
-  <button type="button" class="btn esp-large" id="n-creer">Créer le QR code</button><p class="erreur" id="n-err" hidden></p></div>
+  <button type="button" class="btn esp-large" id="n-creer">Créer et personnaliser</button><p class="erreur" id="n-err" hidden></p></div>
  <p class="info-pub" id="n-max" hidden>Vous avez atteint votre nombre maximum de QR codes. Supprimez-en un, ou <a href="mailto:contact@pdfdemarches.fr?subject=Plus%20de%20QR%20codes%20dynamiques">écrivez-nous</a> pour en avoir plus.</p>
  <p class="esp-h esp-titre-liste">Mes QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Votre premier QR code apparaîtra ici.</p></div>
@@ -561,7 +561,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796761114"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796761177"></script>
 """ + pied()
 
 def dyn_stats():
@@ -587,7 +587,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796761114"></script>
+<script src="/dyn.js?v=1796761177"></script>
 """ + pied()
 
 
@@ -644,7 +644,7 @@ def dyn_page_en():
  </div>
  <div id="n-form" class="esp-new"><p class="esp-h">Create a dynamic QR code</p>
   <div class="deux"><div><label for="n-nom">Name (just for you)</label><input id="n-nom" type="text" maxlength="60" placeholder="Winter menu"></div><div><label for="n-dest">Destination link</label><input id="n-dest" type="url" inputmode="url" placeholder="myrestaurant.com/menu"></div></div>
-  <button type="button" class="btn esp-large" id="n-creer">Create the QR code</button><p class="erreur" id="n-err" hidden></p></div>
+  <button type="button" class="btn esp-large" id="n-creer">Create and customize</button><p class="erreur" id="n-err" hidden></p></div>
  <p class="info-pub" id="n-max" hidden>You have reached your maximum number of QR codes. Delete one, or <a href="mailto:contact@pdfdemarches.fr?subject=More%20dynamic%20QR%20codes">email us</a> to get more.</p>
  <p class="esp-h esp-titre-liste">My QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Your first QR code will appear here.</p></div>
@@ -657,7 +657,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796761114"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796761177"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -683,7 +683,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796761114"></script>
+<script src="/dyn.js?v=1796761177"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -706,7 +706,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796761114"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796761177"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -735,7 +735,7 @@ def outil_verif(h, lg):
       f'<p class="erreur" id="v-err" hidden role="alert"></p><div id="v-res" hidden aria-live="polite"></div>'
       f'<p class="petit v-note">{v["note"]}</p><p class="petit v-note">{v["gen"]}</p></div></section>')
     h = h[:a] + bloc + h[e:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796761114"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796761177"></script>', h)
     return h
 
 def w(rel, s):

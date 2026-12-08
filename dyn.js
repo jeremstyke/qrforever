@@ -112,7 +112,9 @@
       api({ action: "creer", nom: $("n-nom").value, dest: $("n-dest").value }).then(function (j) {
         b.disabled = false;
         if (!j.ok) return err($("n-err"), j);
-        $("n-nom").value = ""; $("n-dest").value = ""; hit("qr", "dyn:cree"); afficher(j);
+        hit("qr", "dyn:cree");
+        if (j.id) { try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: j.id, nom: $("n-nom").value || "", style: null, neuf: true })); } catch (x) {} location.href = t("/", "/en/") + "?u=" + encodeURIComponent(lien(j.id)); return; }
+        $("n-nom").value = ""; $("n-dest").value = ""; afficher(j);
       });
     });
     $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); vueConnexion(); });

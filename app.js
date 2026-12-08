@@ -282,8 +282,17 @@
     if (S.dots) $("s-dots").value = S.dots; if (S.eyes) $("s-eye").value = S.eyes; if (S.eyedot) $("s-eyedot").value = S.eyedot;
     if (S.logo) { if (/^data:/.test(S.logo)) { logo = S.logo; $("logo-x").hidden = false; } else choisirLogo(S.logo); }
     try { $("plus").open = true; } catch (e) {}
+    // Même page que le générateur classique, avec « QR code dynamique » sélectionné
+    var ch = document.querySelectorAll(".choix .choix-item");
+    if (ch.length === 2) {
+      ch[0].classList.remove("actif"); ch[0].removeAttribute("aria-current"); ch[0].style.cursor = "pointer";
+      ch[0].addEventListener("click", function () { try { sessionStorage.removeItem("qrd_edit"); } catch (e) {} location.href = F ? "/" : "/en/"; });
+      ch[1].classList.add("actif"); ch[1].setAttribute("aria-current", "true"); ch[1].setAttribute("href", compte);
+      var fl = ch[1].querySelector(".choix-fleche"); if (fl) fl.hidden = true;
+    }
+    var og = document.querySelector(".onglets"); if (og) og.hidden = true;
     var b = document.createElement("div"); b.className = "dynmode";
-    b.innerHTML = '<p><b>' + (F ? "Design de votre QR code dynamique" : "Design of your dynamic QR code") + (ed.nom ? " « " + ed.nom.replace(/[<>&]/g, "") + " »" : "") + '</b><br>' +
+    b.innerHTML = '<p><b>' + (ed.neuf ? (F ? "QR code dynamique créé" : "Dynamic QR code created") : (F ? "Design de votre QR code dynamique" : "Design of your dynamic QR code")) + (ed.nom ? " « " + ed.nom.replace(/[<>&]/g, "") + " »" : "") + '</b><br>' +
       (F ? "Choisissez couleurs, formes et logo, puis enregistrez : le design sera gardé dans votre compte. Le lien se change depuis le compte." : "Pick colors, shapes and logo, then save: the design is kept in your account. The link is changed from your account.") + '</p>' +
       '<button type="button" class="btn" id="dyn-save">' + (F ? "Enregistrer le design" : "Save the design") + '</button> <a href="' + compte + '">' + (F ? "Retour à mes QR codes" : "Back to my QR codes") + '</a> <span id="dyn-ok" class="petit" role="status"></span>';
     $("btns").parentNode.insertBefore(b, $("btns"));
