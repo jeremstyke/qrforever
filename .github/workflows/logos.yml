@@ -1,0 +1,26 @@
+name: Liste des logos
+on:
+  push:
+    paths: ["logos/**", "!logos/index.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerer logos/index.json
+        run: |
+          python3 - <<'P'
+          import os, json
+          fs = sorted(f for f in os.listdir("logos") if f.lower().endswith((".svg", ".png", ".jpg", ".jpeg", ".webp")))
+          fs = [f for f in fs if not f.startswith("ic-")] + [f for f in fs if f.startswith("ic-")]
+          open("logos/index.json", "w").write(json.dumps(fs, ensure_ascii=False))
+          P
+      - name: Publier si change
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add logos/index.json
+          git diff --cached --quiet || (git commit -m "logos : liste a jour" && git push)
