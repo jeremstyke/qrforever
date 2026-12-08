@@ -5,3 +5,4 @@ pizza4.png https://replicate.delivery/xezq/dxQj2IV51fyf9Eh0Dcfk9GG06Vkrb1cbXafsH
 jardin1.png https://replicate.delivery/xezq/IDGd4oeF9H0NYK14MHeLfwMCfLZX69d530BRlP7NdJxhjPmeC/output-0.png
 plage1.png https://replicate.delivery/xezq/WbdDGSZ5gZ7TJtrgUYisNfrz6ihrQCkeVyn7VYMBZpTG7jpXA/output-0.png
 pizzeria1.png https://replicate.delivery/xezq/vwsSXMtln5JMDtPO4tNbrXBrB6QsYUwSHwAaM4eyqWXMejpXA/output-0.png
+lavande1.png https://replicate.delivery/xezq/Z7eiVXQX4wWgDaYuiV9b4biPHDq0MBXCCzCzcso7VhWNCy0LA/output-0.png
