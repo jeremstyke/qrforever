@@ -2,3 +2,4 @@ pizza1.png https://replicate.delivery/czjl/6yyPfwd2ZY1POS8pQ5CohNa1C2CdbildxfR6u
 pizza2.png https://replicate.delivery/czjl/btXcefinRVrtK0ruvFfxsddZLAnfT0aUX5vEJwF4jCZ7fdM9C/output-0.png
 pizza3.png https://replicate.delivery/xezq/k4PT0ioMotonLBeJQtGTyWgp8ufrmbFVaphlDOyyGLNv0jpXA/output-0.png
 pizza4.png https://replicate.delivery/xezq/dxQj2IV51fyf9Eh0Dcfk9GG06Vkrb1cbXafsHxVJRs7YZPmeC/output-0.png
+jardin1.png https://replicate.delivery/xezq/IDGd4oeF9H0NYK14MHeLfwMCfLZX69d530BRlP7NdJxhjPmeC/output-0.png
