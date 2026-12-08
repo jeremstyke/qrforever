@@ -198,7 +198,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796750264">
+<link rel="stylesheet" href="{p}style.css?v=1796750362">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -255,7 +255,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796750264"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796750362"></script>
 </body></html>
 """
 
@@ -267,7 +267,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796750264">
+<link rel="stylesheet" href="/style.css?v=1796750362">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -352,7 +352,7 @@ def dyn_page():
 <ul class="promesse"><li>20 codes gratuits</li><li>Scans illimités</li><li>Lien modifiable</li><li>Statistiques des scans</li><li>Jamais coupé</li></ul></div>
 <div id="dyn-app" class="carte dyn">
 <div id="dyn-login">
- <div id="l-etape1"><h2 class="sous" style="margin-top:0">Connexion ou inscription</h2><p class="petit">Pas de mot de passe : nous vous envoyons un code par e-mail.</p>
+ <div id="l-etape1"><h2 class="sous" style="margin-top:0">Connexion ou inscription</h2><p class="petit">Pas de mot de passe : nous vous envoyons un code par e-mail.</p><p class="info-pub">Gratuit pour toujours, financé par la pub : avant de voir vos statistiques détaillées, une courte pub s'affiche 10 secondes, une fois par jour. Vos QR codes marchent toujours, et nous ne vous demanderons jamais de payer.</p>
  <label for="l-email">Votre e-mail</label><input id="l-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
  <button type="button" class="btn" id="l-envoyer" style="margin-top:12px">Recevoir mon code</button><p class="erreur" id="l-err" hidden></p></div>
  <div id="l-etape2" hidden><h2 class="sous" style="margin-top:0">Entrez le code reçu</h2><p class="petit">Envoyé à <b id="l-qui"></b>. Pensez à regarder dans les spams.</p>
@@ -361,6 +361,7 @@ def dyn_page():
 </div>
 <div id="dyn-compte" hidden>
  <div class="dtete"><p>Connecté : <b id="c-email"></b></p><p>QR codes : <b id="c-nb"></b> · Scans ce mois : <b id="c-mois"></b></p></div>
+ <p class="info-pub">Rappel : les statistiques détaillées s'affichent après une courte pub de 10 secondes, une fois par jour. C'est ce qui finance le service.</p>
  <div id="n-form" class="dnew"><h2 class="sous">Nouveau QR code dynamique</h2>
  <div class="deux"><div><label for="n-nom">Nom (pour vous)</label><input id="n-nom" type="text" maxlength="60" placeholder="Menu d'hiver"></div><div><label for="n-dest">Lien de destination</label><input id="n-dest" type="url" inputmode="url" placeholder="monresto.fr/menu"></div></div>
  <button type="button" class="btn" id="n-creer" style="margin-top:12px">Créer le QR code</button><p class="erreur" id="n-err" hidden></p></div>
@@ -373,7 +374,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796750264"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796750362"></script>
 """ + pied()
 
 def dyn_stats():
@@ -390,7 +391,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796750264"></script>
+<script src="/dyn.js?v=1796750362"></script>
 """ + pied()
 
 LEGAL = {
@@ -403,7 +404,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796750264"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796750362"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
