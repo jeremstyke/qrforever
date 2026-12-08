@@ -111,3 +111,13 @@ footer a{color:var(--mute)}
  .onglets button{flex:0 0 auto;font-size:14px;padding:7px 12px}
 }
 .outil>div,.outil .carte,.apercu{min-width:0}
+/* guides */
+.article{max-width:760px}
+.ariane{font-size:14px;color:var(--mute);margin:18px 0 6px}.ariane a{color:inherit}
+.article h1{font-size:clamp(26px,4.4vw,38px);margin:6px 0 6px}
+.date{font-size:13px;color:var(--mute);margin:0 0 12px}
+.cta-guide{background:#eef1fd;border-radius:14px;padding:16px 18px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta-guide p{margin:0;flex:1 1 260px}.cta-guide .btn{text-decoration:none;display:inline-block}
+.liste-guides{list-style:none;padding:0}.liste-guides li{padding:14px 0;border-bottom:1px solid var(--line)}
+.article .compare{width:100%;font-size:15px}
+@media(max-width:600px){.article .compare{font-size:13px}}

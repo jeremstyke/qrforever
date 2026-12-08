@@ -100,7 +100,7 @@ L = {
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
 <details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
-  foot='Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a>',
+  foot='Générateur de QR code gratuit. Fait en France. <a href="/guides/">Guides</a> · <a href="/mentions-legales/">Mentions légales</a>',
  ),
 }
 
@@ -109,6 +109,7 @@ def champ(id_, lab, typ="text", ph="", extra=""):
 
 import html as _h
 from pages_fr import PAGES
+from guides_fr import GUIDES
 
 # Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
 USAGES = [
@@ -127,7 +128,8 @@ USAGE_SLUG = {u[2]: u[0] for u in USAGES}
 def autres(courant, pre):
     li = "".join(f'<li><a href="{pre}{x["slug"]}/">{x["nav"]}</a></li>' for x in PAGES if x["slug"] != courant)
     accueil = '' if courant is None else f'<li><a href="{pre}">Générateur de QR code</a></li>'
-    return f'<section class="texte"><h2>Autres QR codes gratuits</h2><ul class="autres">{accueil}{li}</ul></section>'
+    gl = '' if courant == '__guide__' else '<h2>Guides</h2><ul class="autres">' + "".join(f'<li><a href="/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES) + '</ul>'
+    return f'<section class="texte"><h2>Autres QR codes gratuits</h2><ul class="autres">{accueil}{li}</ul>{gl}</section>'
 
 def faq_html(faq):
     return '<h2>Questions fréquentes</h2><div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
@@ -253,6 +255,61 @@ def page(lg, cfg=None):
 </body></html>
 """
 
+def entete(title, desc, canon, og, ld, pre="/"):
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=1796746141">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
+"""
+
+def pied():
+    return f"""<footer><div class="wrap">{L['fr']['foot']}</div></footer>
+<script src="/track.js" defer></script>
+</body></html>
+"""
+
+CTA = '<div class="cta-guide"><p><b>Créez votre QR code gratuit</b> : lien, PDF, Wi-Fi, contact, avec vos couleurs et votre logo. Sans compte, il n\'expire jamais.</p><a class="btn" href="/">Créer mon QR code</a></div>'
+
+def date_fr(d):
+    mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
+    a, m, j = d.split("-"); return f"{int(j)} {mois[int(m)-1]} {a}"
+
+def guide_page(g):
+    canon = f"{DOMAIN}/guides/{g['slug']}/"
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"fr","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"QR Code Gratuit","url":DOMAIN+"/"}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Gratuit","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
+    autres_g = "".join(f'<li><a href="/guides/{x["slug"]}/">{x["nav"]}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
+    return entete(g["title"], g["desc"], canon, "accueil", ld) + f"""<main class="wrap article">
+<nav class="ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a></nav>
+<h1>{g['h1']}</h1><p class="date">Mis à jour le {date_fr(g['date'])}</p>
+<p class="lead">{g['lead']}</p>
+{CTA}
+<section class="texte">{g['body']}{faq_html(g['faq'])}</section>
+{CTA}
+<section class="texte">{('<h2>Autres guides</h2><ul class="autres">'+autres_g+'</ul>') if autres_g else ''}</section>
+{autres('__guide__', '/')}
+</main>
+""" + pied()
+
+def guides_index():
+    canon = f"{DOMAIN}/guides/"
+    ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Guides QR code","url":canon,"inLanguage":"fr"}
+    li = "".join(f'<li><a href="/guides/{g["slug"]}/"><b>{g["nav"]}</b></a><br><span class="petit">{g["desc"]}</span></li>' for g in sorted(GUIDES, key=lambda x: x["date"], reverse=True))
+    return entete("Guides QR code : conseils, comparatifs et problèmes courants | QR Code Gratuit", "Tous nos guides pour créer, imprimer et dépanner un QR code, et comparer les générateurs gratuits.", canon, "accueil", ld) + f"""<main class="wrap article">
+<nav class="ariane"><a href="/">Accueil</a> › Guides</nav>
+<h1>Guides QR code</h1><p class="lead">Conseils pratiques, comparatifs honnêtes et solutions aux problèmes courants.</p>
+<ul class="liste-guides">{li}</ul>
+{CTA}
+</main>
+""" + pied()
+
 LEGAL = {
  "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
@@ -274,11 +331,13 @@ def w(rel, s):
 
 for lg in LANGS: w(L[lg]["file"], page(lg))
 for c in PAGES: w(c["slug"] + "/index.html", page("fr", c))
+for g in GUIDES: w(f"guides/{g['slug']}/index.html", guide_page(g))
+w("guides/index.html", guides_index())
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1>Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', ""))
 w(".nojekyll", "")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + '</urlset>\n')
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES) + '</urlset>\n')
 print("ok")
