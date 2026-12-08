@@ -115,9 +115,9 @@ dict(slug="ai-qr-code-logo", fr="logo-qr-code-ia", type="url", cap="", nav="AI Q
 title="Free AI logo for your QR code: describe it, it appears in the center",
 desc="Create a free logo for your QR code with AI: describe it in a few words, it goes in the center and the code colors match. No sign-up.",
 h1="AI-made QR code logo, free",
-lead="No logo? Open \"More options\", then \"Create a logo with AI\", and describe what you want: a pizza, hair scissors, a coffee cup, your initials. The AI draws an original icon, puts it in the center of the code and picks matching colors.",
+lead="Tap \"Create my QR code with AI\" and describe your business or the style you want: Neapolitan pizzeria, chic hair salon black and gold, rustic wedding. The AI draws an original logo for the center and picks matching colors, dot shapes and a caption.",
 body="""<h2>How it works</h2>
-<p>Write a short description, for example "a slice of pizza" or "initials JD in gold". The AI draws a small SVG icon designed to stay clear in the center of a QR code, even printed small. It also picks two colors from the same theme for the dots and corners of the code: tomato red and brown for a pizzeria, coffee tones for a tea room, green for a florist. The colors stay dark on a white background so every phone can read the code.</p>
+<p>Write a short description, for example "a slice of pizza" or "initials JD in gold". The AI draws a small SVG icon designed to stay clear in the center of a QR code, even printed small. It also picks everything else in the same theme: the dot color (sometimes a gradient), the corner color, a lightly tinted background, the dot shape and a caption such as \"Scan for our menu\": tomato red and brown for a pizzeria, coffee tones for a tea room, green for a florist. The colors stay dark on a light background so every phone can read the code.</p>
 <h2>Free, with a daily limit</h2>
 <p>You get one free AI logo per day. If you do not like the result, a short 10-second ad lets you create another one, up to 3 more that day. That is what pays for the service. The QR code itself stays free, with no sign-up and no end date.</p>
 <h2>Describe your logo well</h2>

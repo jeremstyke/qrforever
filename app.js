@@ -272,6 +272,7 @@
     $("ia-ouvrir").addEventListener("click", function () { var o = $("ia-form").hidden; $("ia-form").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); if (o) $("ia-desc").focus(); });
     // Page dédiée au logo IA : options et formulaire déjà ouverts
     if (/\/(logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
+    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(); $("ia-err").hidden = true;
