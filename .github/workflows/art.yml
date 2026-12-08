@@ -1,0 +1,25 @@
+name: Images art IA
+on:
+  push:
+    paths: ["art/liste.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les images listees (nom url)
+        run: |
+          while read -r nom url; do
+            [ -z "$nom" ] && continue
+            [ -f "art/$nom" ] && continue
+            curl -sfL "$url" -o "art/$nom" || echo "echec $nom"
+          done < art/liste.txt
+      - name: Publier
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add art
+          git diff --cached --quiet || (git commit -m "art : images" && git push)
