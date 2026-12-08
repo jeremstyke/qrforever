@@ -148,7 +148,7 @@ def page(lg, cfg=None):
 <link rel="stylesheet" href="{p}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
-<header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
 <main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
 <ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul></div>
@@ -215,7 +215,7 @@ LEGAL = {
 def legal(path, lg, title, pre, body, other):
     home = pre
     return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css"><script src="{pre}track.js" defer></script></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
 

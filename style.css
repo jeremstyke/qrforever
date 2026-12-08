@@ -64,3 +64,9 @@ footer a{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){#qr{transition:none}}
 .reseau{background:#eef1fd;border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:15px}.reseau .btn{padding:7px 12px;font-size:14px;margin-left:6px}
 .autres{columns:2;column-gap:24px;padding-left:18px}.autres li{margin:0 0 6px;break-inside:avoid}@media(max-width:560px){.autres{columns:1}}
+.encart{margin:28px 0;padding:16px 18px;border:1px solid #d9dde6;border-radius:12px;background:#f7f8fb}
+.encart p{margin:0 0 10px}.encart p:last-child{margin:0}
+.encart-btn{display:inline-block;padding:9px 16px;border-radius:8px;background:#4687ff;color:#fff;font-weight:600;text-decoration:none;margin-right:10px}
+.encart-btn:hover{background:#2f6fe8}.encart small{color:#667;display:inline-block;margin-top:6px}
+.logo .nom{display:flex;flex-direction:column;line-height:1.1}
+.logo .nom small{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:0}

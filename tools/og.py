@@ -21,6 +21,7 @@ COUL = {  # points, coins, fond de la carte, accent
  "qr-code-pdf": ("#12151c", "#c2410c", "#fdf0e8", "#c2410c"),
  "qr-code-mariage": ("#7a1f3d", "#7a1f3d", "#fbeff3", "#7a1f3d"),
  "qr-code-google-maps": ("#1a73e8", "#d93025", "#eaf2fe", "#1a73e8"),
+ "qr-code-arnaque": ("#1b1d22", "#c62828", "#fdeeee", "#c62828"),
  "qr-code-sms": ("#12151c", "#2f45e0", "#eef1fd", "#2f45e0"),
 }
 SOUS = {
@@ -37,6 +38,7 @@ SOUS = {
  "qr-code-pdf": "Menu, catalogue ou notice : votre PDF s'ouvre en un scan.",
  "qr-code-mariage": "Album photo, liste, programme et plan d'accès.",
  "qr-code-google-maps": "Guidez vos clients et invités jusqu'à votre adresse.",
+ "qr-code-arnaque": "Repérez un faux QR code avant de scanner.",
  "qr-code-sms": "Un message prêt à envoyer en un scan.",
 }
 def tpl(titre, sous, url, c):

@@ -17,7 +17,9 @@ body="""<h2>Comment marche un QR code Wi-Fi</h2>
 <li><b>Bureau ou salle de réunion</b> : pour le réseau invités.</li></ul>
 <h2>Bon à savoir</h2>
 <p>Si vous changez le mot de passe de votre box, il faut créer un nouveau QR code : l'ancien contiendra toujours l'ancien mot de passe. Choisissez « WPA / WPA2 / WPA3 » pour la quasi-totalité des box actuelles. Pour un réseau ouvert sans mot de passe, choisissez « Aucune ». Si votre réseau est masqué, cochez « Réseau masqué ».</p>
-<p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>""",
+<p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>
+<aside class="encart"><p><b>Côté clients : prudence sur les Wi-Fi publics.</b> Sur un réseau partagé (café, gare, hôtel), les autres connectés peuvent parfois voir passer une partie de votre trafic, et de faux réseaux imitent les vrais noms. Un VPN chiffre votre connexion entre votre téléphone et Internet.</p>
+<p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-wifi" rel="sponsored noopener" target="_blank">Essayer NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
 faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iPhone reconnaît les QR codes Wi-Fi et propose de rejoindre le réseau. Sur Android, l'appareil photo ou Google Lens font de même."),
 ("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur."),
 ("Le QR code Wi-Fi expire-t-il ?","Non. Il marche tant que le nom du réseau et le mot de passe ne changent pas.")]),
@@ -241,6 +243,41 @@ body="""<h2>Récupérer le lien</h2>
 faq=[("Le QR code ouvre-t-il l'application Google Maps ?","Oui, si elle est installée. Sinon, la carte s'ouvre dans le navigateur."),
 ("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps."),
 ("Et pour Apple Plans ?","Vous pouvez aussi partager un lieu depuis Plans sur iPhone et coller ce lien.")]),
+
+dict(slug="qr-code-arnaque", type="url", cap="", nav="QR code arnaque",
+title="QR code arnaque (quishing) : comment repérer un faux QR code",
+desc="Faux QR code sur un parcmètre, une borne ou dans un mail : comment marche l'arnaque au QR code (quishing), les signes qui alertent et que faire si vous avez scanné.",
+h1="QR code arnaque : repérer un faux QR code avant de scanner",
+lead="Un QR code n'est qu'un lien caché dans une image. Les escrocs en profitent pour vous envoyer vers un faux site. Voici comment le repérer, et que faire si c'est trop tard.",
+body="""<h2>Qu'est-ce que le quishing ?</h2>
+<p>Le mot vient de « QR code » et « phishing » (hameçonnage). L'escroc crée un QR code qui mène vers un site frauduleux, puis le place là où vous avez une bonne raison de le scanner : collé par-dessus le vrai code d'un parcmètre ou d'une borne de recharge, glissé dans un faux avis de stationnement sur un pare-brise, ou envoyé par e-mail avec un message pressant. Le dispositif public Cybermalveillance.gouv.fr signale ce type d'arnaque régulièrement depuis 2023.</p>
+<p>Le piège marche parce qu'on ne voit pas l'adresse avant de scanner. Avec un lien classique, on peut lire « ameli-remboursement.info » et se méfier. Avec un QR code, on ne voit qu'un carré noir et blanc.</p>
+<h2>Les arnaques les plus courantes</h2>
+<ul><li><b>Parcmètres et bornes de recharge</b> : un autocollant recouvre le QR code officiel et mène vers une fausse page de paiement qui récupère votre carte bancaire.</li>
+<li><b>Fausses amendes</b> : un papier sur le pare-brise vous invite à payer une amende de stationnement en scannant un code.</li>
+<li><b>E-mails « urgents »</b> : colis bloqué, compte de messagerie à confirmer, facture impayée, remboursement en attente. Le QR code est mis dans le mail pour passer à travers les filtres anti-spam, qui lisent mal les images.</li>
+<li><b>Affiches et prospectus</b> : jeu concours, offre trop belle, faux menu collé sur une table de restaurant.</li></ul>
+<h2>Les signes qui doivent vous alerter</h2>
+<ul><li><b>Un autocollant</b> : un QR code collé par-dessus un autre, mal aligné, ou qui se décolle, est suspect. Passez le doigt dessus.</li>
+<li><b>L'adresse affichée</b> : avant d'ouvrir, votre téléphone montre l'adresse du site. Lisez-la en entier. Une lettre changée, un tiret en trop ou une extension inhabituelle (.info, .top, .xyz au lieu de .fr ou .gouv.fr) doit vous arrêter.</li>
+<li><b>Le cadenas ne prouve rien</b> : un site frauduleux peut afficher « https » et un cadenas, ce certificat s'obtient gratuitement.</li>
+<li><b>L'urgence</b> : « payez sous 24 h », « dernier avis », « votre compte sera fermé ». Les vrais organismes laissent du temps.</li>
+<li><b>Ce que la page demande</b> : carte bancaire, mot de passe, code reçu par SMS. Une page ouverte par un QR code de parking n'a aucune raison de demander votre mot de passe de messagerie.</li></ul>
+<h2>Les bons réflexes</h2>
+<p>Un QR code n'est presque jamais obligatoire. Pour payer un stationnement, vous pouvez passer par l'application officielle de la ville ou de l'opérateur, ou par l'horodateur lui-même. Pour une amende, la seule adresse officielle en France est antai.gouv.fr : tapez-la vous-même. Pour un colis ou une banque, ouvrez l'application ou le site que vous connaissez déjà plutôt que le lien du QR code.</p>
+<p>Gardez votre téléphone à jour : les mises à jour corrigent des failles que les sites malveillants exploitent. Et n'installez jamais une application proposée par un QR code en dehors de l'App Store ou de Google Play.</p>
+<h2>Vous avez scanné et donné vos informations ?</h2>
+<ul><li><b>Carte bancaire</b> : faites opposition tout de suite auprès de votre banque, puis signalez la fraude sur Perceval, le service en ligne accessible depuis service-public.gouv.fr.</li>
+<li><b>Mot de passe</b> : changez-le immédiatement, partout où vous l'utilisez, et activez la double authentification.</li>
+<li><b>Aide et plainte</b> : faites un diagnostic sur 17Cyber ou Cybermalveillance.gouv.fr, et déposez plainte en gardant une photo du QR code et une capture de la page.</li></ul>
+<h2>Et les QR codes créés ici ?</h2>
+<p>Les QR codes de ce site sont statiques : l'adresse est écrite directement dans le code, sans passer par un lien intermédiaire. Personne, pas même nous, ne peut changer plus tard l'endroit où ils mènent. Si vous affichez un QR code dans un lieu public, vérifiez de temps en temps que personne n'a collé un autre code par-dessus, et écrivez l'adresse en clair à côté (avec l'option légende) pour que vos clients puissent comparer.</p>
+<aside class="encart"><p><b>Une protection en plus.</b> Certains VPN ajoutent un filtre qui bloque l'accès aux sites malveillants connus, comme la Protection Anti-menaces de NordVPN. Ça ne remplace pas les réflexes ci-dessus (un site tout neuf peut ne pas encore être repéré), mais c'est un filet de sécurité, surtout sur les Wi-Fi publics.</p>
+<p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-arnaque" rel="sponsored noopener" target="_blank">Découvrir NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
+faq=[("Comment savoir si un QR code est une arnaque ?","Regardez s'il est collé par-dessus un autre, puis lisez l'adresse que le téléphone affiche avant d'ouvrir le lien. Une adresse étrange, une demande urgente de paiement ou de mot de passe sont les signes les plus fréquents."),
+("Scanner un QR code suffit-il à pirater mon téléphone ?","Le scan seul ouvre seulement une adresse. Le danger vient de ce que vous faites ensuite : saisir vos informations, payer ou installer une application. Un téléphone à jour limite fortement les autres risques."),
+("Que faire après avoir payé sur un faux site ?","Appelez votre banque pour faire opposition, signalez la fraude sur Perceval (service-public.gouv.fr) et déposez plainte en gardant des preuves."),
+("Un VPN protège-t-il des QR codes piégés ?","Pas complètement. Il chiffre votre connexion et certains bloquent des sites malveillants déjà connus, mais il ne vous empêche pas de taper vos informations sur un faux site récent. La vigilance reste la vraie protection.")]),
 
 dict(slug="qr-code-sms", type="sms", cap="Envoyez-nous un SMS", nav="QR code SMS",
 title="QR code SMS gratuit : un message prêt à envoyer en un scan",
