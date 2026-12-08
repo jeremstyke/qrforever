@@ -126,10 +126,13 @@ USAGES = [
 USAGE_SLUG = {u[2]: u[0] for u in USAGES}
 
 def autres(courant, pre):
-    li = "".join(f'<li><a href="{pre}{x["slug"]}/">{x["nav"]}</a></li>' for x in PAGES if x["slug"] != courant)
-    accueil = '' if courant is None else f'<li><a href="{pre}">Générateur de QR code</a></li>'
-    gl = '' if courant == '__guide__' else '<h2>Guides</h2><ul class="autres">' + "".join(f'<li><a href="/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES) + '</ul>'
-    return f'<section class="texte"><h2>Autres QR codes gratuits</h2><ul class="autres">{accueil}{li}</ul>{gl}</section>'
+    """Plan compact en bas de page : liens courts sur 2 colonnes (maillage interne sans prendre de place)."""
+    court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace("QR code ", "").strip())
+    li = "".join(f'<li><a href="/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES if x["slug"] != courant)
+    acc = '' if courant is None else '<li><a href="/">Générateur</a></li>'
+    gl = "".join(f'<li><a href="/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES if g["slug"] != courant)
+    return (f'<nav class="plan" aria-label="Plan du site"><div><p class="plan-t">QR codes gratuits</p><ul>{acc}{li}</ul></div>'
+            f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/guides/">Tous les guides</a></li></ul></div></nav>')
 
 def faq_html(faq):
     return '<h2>Questions fréquentes</h2><div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
@@ -195,7 +198,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796746141">
+<link rel="stylesheet" href="{p}style.css?v=1796748954">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -252,7 +255,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796746141"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796748954"></script>
 </body></html>
 """
 
@@ -264,7 +267,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796746141">
+<link rel="stylesheet" href="/style.css?v=1796748954">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -295,8 +298,7 @@ def guide_page(g):
 {CTA}
 <section class="texte">{g['body']}{faq_html(g['faq'])}</section>
 {CTA}
-<section class="texte">{('<h2>Autres guides</h2><ul class="autres">'+autres_g+'</ul>') if autres_g else ''}</section>
-{autres('__guide__', '/')}
+{autres(g['slug'], '/')}
 </main>
 """ + pied()
 
@@ -322,7 +324,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796746141"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796748954"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
