@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://qrcodegratuit.org/sitemap.xml

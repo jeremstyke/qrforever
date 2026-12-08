@@ -1,13 +1,14 @@
 # Génère les pages FR et EN de QR Forever. Lancer : python3 build.py
 import os, json
 
-DOMAIN = ""  # à remplir quand le domaine sera acheté, ex. "https://qrforever.com"
+DOMAIN = "https://qrcodegratuit.org"
+LANGS = ["fr"]  # 8 déc 2026 : site en français seulement ; la version anglaise est gardée ici pour plus tard
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 L = {
  "en": dict(
   pre="", other="fr/", other_label="Français", file="index.html",
-  title="Free QR Code Generator, customizable, never expires | QR Forever",
+  title="Free QR Code Generator, customizable, never expires | QR Code Gratuit",
   desc="Create a free QR code with your colors and logo. No sign-up, no subscription, and your QR code works forever. Link, Wi-Fi, contact card, SMS, email.",
   h1="Free QR code generator. Custom design, no sign-up, never expires.",
   lead="Make a QR code with your own colors, shapes and logo in seconds. Download it in high quality. It is free today, free tomorrow, and it never stops working.",
@@ -28,7 +29,7 @@ L = {
 <h2>A QR code that never stops working</h2>
 <p>Many QR code sites create a "dynamic" code that sends people through their own server. After a free trial, often 14 days, the code stops working until you pay a subscription. Flyers, menus and business cards that are already printed become useless.</p>
 <p>QR Forever creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work.</p>
-<table class="compare"><thead><tr><th></th><th>QR Forever</th><th>Many other sites</th></tr></thead><tbody>
+<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>Many other sites</th></tr></thead><tbody>
 <tr><td>Price</td><td>Free, forever</td><td>Free trial, then subscription</td></tr>
 <tr><td>Sign-up</td><td>None</td><td>Account required</td></tr>
 <tr><td>Expiry</td><td>Never</td><td>Code stops after the trial</td></tr>
@@ -54,8 +55,8 @@ L = {
   foot='Free QR code generator. Made in France. <a href="legal/">Legal notice</a> · <a href="fr/">Version française</a>',
  ),
  "fr": dict(
-  pre="../", other="../", other_label="English", file="fr/index.html",
-  title="Générateur de QR code gratuit, personnalisable, sans limite | QR Forever",
+  pre="", other="", other_label="", file="index.html",
+  title="Générateur de QR code gratuit, personnalisable, sans limite | QR Code Gratuit",
   desc="Créez un QR code gratuit avec vos couleurs et votre logo. Sans inscription, sans abonnement, et votre QR code marche pour toujours. Lien, Wi-Fi, contact, SMS, e-mail.",
   h1="QR code gratuit, personnalisable, sans inscription, qui ne s'arrête jamais.",
   lead="Créez un QR code à vos couleurs, avec vos formes et votre logo, en quelques secondes. Téléchargez-le en haute qualité. Gratuit aujourd'hui, gratuit demain, et il marche pour toujours.",
@@ -75,8 +76,8 @@ L = {
 <section class="texte">
 <h2>Un QR code qui ne s'arrête jamais</h2>
 <p>Beaucoup de sites de QR code créent un code « dynamique » qui fait passer les gens par leur propre serveur. Après un essai gratuit, souvent de 14 jours, le code arrête de marcher tant que vous ne payez pas un abonnement. Les flyers, menus et cartes de visite déjà imprimés deviennent inutiles.</p>
-<p>QR Forever crée des <b>QR codes statiques</b> : votre lien ou votre texte est écrit dans le code lui-même. Il ne dépend d'aucun serveur, pas même du nôtre. Si ce site disparaissait demain, votre QR code marcherait toujours.</p>
-<table class="compare"><thead><tr><th></th><th>QR Forever</th><th>Beaucoup d'autres sites</th></tr></thead><tbody>
+<p>QR Code Gratuit crée des <b>QR codes statiques</b> : votre lien ou votre texte est écrit dans le code lui-même. Il ne dépend d'aucun serveur, pas même du nôtre. Si ce site disparaissait demain, votre QR code marcherait toujours.</p>
+<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>Beaucoup d'autres sites</th></tr></thead><tbody>
 <tr><td>Prix</td><td>Gratuit, pour toujours</td><td>Essai gratuit, puis abonnement</td></tr>
 <tr><td>Inscription</td><td>Aucune</td><td>Compte obligatoire</td></tr>
 <tr><td>Expiration</td><td>Jamais</td><td>Le code s'arrête après l'essai</td></tr>
@@ -99,7 +100,7 @@ L = {
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
 <details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
-  foot='Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a> · <a href="../">English version</a>',
+  foot='Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a>',
  ),
 }
 
@@ -108,11 +109,9 @@ def champ(id_, lab, typ="text", ph="", extra=""):
 
 def page(lg):
     d = L[lg]; f = d["f"]; p = d["pre"]
-    canon = (DOMAIN + ("/fr/" if lg == "fr" else "/")) if DOMAIN else ""
-    alt = ""
-    if DOMAIN:
-        alt = f'<link rel="canonical" href="{canon}"><link rel="alternate" hreflang="en" href="{DOMAIN}/"><link rel="alternate" hreflang="fr" href="{DOMAIN}/fr/"><link rel="alternate" hreflang="x-default" href="{DOMAIN}/">'
-    ld = {"@context":"https://schema.org","@type":"WebApplication","name":"QR Forever","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
+    canon = DOMAIN + "/"
+    alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">'
+    ld = {"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Gratuit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}
     if DOMAIN: ld["url"] = canon
     tabs = "".join(f'<button type="button" data-type="{k}" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(k,n) in enumerate(d["tabs"]))
@@ -127,7 +126,7 @@ def page(lg):
 <link rel="stylesheet" href="{p}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Forever</a><a class="lang" href="{d['other']}" hreflang="{'en' if lg=='fr' else 'fr'}">{d['other_label']}</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
 <main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
 <ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul></div>
@@ -183,22 +182,17 @@ def page(lg):
 """
 
 LEGAL = {
- "legal/index.html": ("en", "Legal notice | QR Forever", "../", """<h1>Legal notice</h1>
-<h2>Publisher</h2><p>Jérémy Dacier-Jury, private individual (non-professional website), 9 passage des Tisserands, 38790 Charantonnay, France. Contact: contact@pdfdemarches.fr. Publication director: Jérémy Dacier-Jury.</p>
-<h2>Hosting</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-<h2>Your data</h2><p>QR codes are created entirely in your browser. The text, links, Wi-Fi passwords and logos you enter are not sent to us or stored anywhere. We do not use an account system.</p>
-<h2>Liability</h2><p>QR codes are provided as they are. Test every code before printing or distributing it. The library used to draw the codes is qr-code-styling (MIT license).</p>""", "fr/mentions-legales/"),
- "fr/mentions-legales/index.html": ("fr", "Mentions légales | QR Forever", "../../", """<h1>Mentions légales</h1>
+ "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part. Il n'y a pas de compte utilisateur.</p>
-<h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", "legal/"),
+<h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", ""),
 }
 
 def legal(path, lg, title, pre, body, other):
-    home = pre + ("fr/" if lg == "fr" else "")
+    home = pre
     return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css"></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Forever</a><a class="lang" href="{pre}{other}">{'English' if lg=='fr' else 'Français'}</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
 
@@ -206,12 +200,12 @@ def w(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
-for lg in L: w(L[lg]["file"], page(lg))
+for lg in LANGS: w(L[lg]["file"], page(lg))
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
-w("404.html", legal("404.html", "en", "Page not found | QR Forever", "/", '<h1>Page not found</h1><p><a href="/">Create a free QR code</a> · <a href="/fr/">Créer un QR code gratuit</a></p>', "fr/"))
+w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1>Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', ""))
 w(".nojekyll", "")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url><url><loc>{DOMAIN}/fr/</loc></url></urlset>\n')
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url></urlset>\n')
 print("ok")
