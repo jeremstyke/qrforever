@@ -654,7 +654,14 @@ def legal(path, lg, title, pre, body, other):
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
 
+CMP = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cmp.html"), encoding="utf-8").read().strip()
 def w(rel, s):
+    # Gestionnaire de consentement (The Moneytizer / InMobi Choice) en tete de chaque page, avant les scripts pub
+    if rel.endswith(".html") and rel != "404.html" and "cmp.inmobi.com" not in s and "<head>" in s:
+        i = s.find("<script", s.find("<head>"))
+        j = s.find("</head>")
+        k = i if 0 <= i < j else j
+        s = s[:k] + CMP + "\n" + s[k:]
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
