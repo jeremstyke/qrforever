@@ -18,7 +18,6 @@ body="""<h2>Comment marche un QR code Wi-Fi</h2>
 <h2>Bon à savoir</h2>
 <p>Si vous changez le mot de passe de votre box, il faut créer un nouveau QR code : l'ancien contiendra toujours l'ancien mot de passe. Choisissez « WPA / WPA2 / WPA3 » pour la quasi-totalité des box actuelles. Pour un réseau ouvert sans mot de passe, choisissez « Aucune ». Si votre réseau est masqué, cochez « Réseau masqué ».</p>
 <p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>
-[[PROMO:vpn:wifi]]
 [[AMZ:wifi]]""",
 faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iPhone reconnaît les QR codes Wi-Fi et propose de rejoindre le réseau. Sur Android, l'appareil photo ou Google Lens font de même."),
 ("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur."),

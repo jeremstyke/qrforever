@@ -18,7 +18,7 @@ body="""<h2>How a Wi-Fi QR code works</h2>
 <h2>Good to know</h2>
 <p>If you change your router password, make a new QR code: the old one still contains the old password. Choose "WPA / WPA2 / WPA3" for almost every modern router, "None" for an open network, and tick "Hidden network" if your network is hidden.</p>
 <p>For a public place, use a guest network separate from your main one: it is safer, and most routers let you create one.</p>
-[[PROMO:vpn_en:en-wifi]]""",
+""",
 faq=[("Does a Wi-Fi QR code work on iPhone?","Yes. The iPhone camera recognizes Wi-Fi QR codes and offers to join the network. On Android, the camera or Google Lens does the same."),
 ("Is my password sent anywhere?","No. The code is calculated in your browser and nothing is sent to a server."),
 ("Does a Wi-Fi QR code expire?","No. It works as long as your network name and password stay the same.")]),
