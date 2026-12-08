@@ -662,7 +662,13 @@ fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POS
 .catch(function(){document.documentElement.className="";document.getElementById("t404").textContent="Connexion impossible, réessayez"});})();</script><style>.redir main{visibility:hidden}.redir body:after{content:"Redirection...";display:block;text-align:center;margin-top:30vh;font:16px system-ui;color:#667}</style>"""
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
 w(".nojekyll", "")
-w("ads.txt", "google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0\n")
+_ads = ["google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0"]
+if os.path.exists("ads_tm.txt"): _ads += open("ads_tm.txt").read().split("\n")
+_vus, _out = set(), []
+for _l in _ads:
+    _l = _l.strip(); _k = _l.replace(" ", "").lower()
+    if _l and _k not in _vus: _vus.add(_k); _out.append(_l)
+w("ads.txt", "\n".join(_out) + "\n")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
     w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/qr-code-dynamique/</loc></url><url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES)
