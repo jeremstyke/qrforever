@@ -188,6 +188,7 @@ def page(lg, cfg=None):
     pre_html = "".join(f'<button type="button" data-preset="{a},{b},{c}" style="background:linear-gradient(135deg,{a} 50%,{c} 50%)" aria-label="{a}"></button>' for a,b,c in presets)
     return f"""<!DOCTYPE html>
 <html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
