@@ -110,6 +110,20 @@ def champ(id_, lab, typ="text", ph="", extra=""):
 import html as _h
 from pages_fr import PAGES
 
+# Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
+USAGES = [
+ ("pdf", "PDF", "qr-code-pdf", "Lien de votre PDF", "drive.google.com/..."),
+ ("menu", "Menu", "qr-code-menu-restaurant", "Lien de votre menu en ligne", "monresto.fr/menu"),
+ ("avis", "Avis Google", "qr-code-avis-google", "Lien d'avis de votre fiche Google", "g.page/r/.../review"),
+ ("instagram", "Instagram", "qr-code-instagram", "Lien de votre profil Instagram", "instagram.com/votre-compte"),
+ ("facebook", "Facebook", "qr-code-facebook", "Lien de votre page Facebook", "facebook.com/votre-page"),
+ ("whatsapp", "WhatsApp", "qr-code-whatsapp", "Lien WhatsApp (wa.me + votre numéro)", "wa.me/33612345678"),
+ ("youtube", "YouTube", "qr-code-youtube", "Lien de votre chaîne ou vidéo", "youtube.com/@votre-chaine"),
+ ("maps", "Google Maps", "qr-code-google-maps", "Lien Google Maps de votre adresse", "maps.app.goo.gl/..."),
+ ("mariage", "Mariage", "qr-code-mariage", "Lien de votre album, site ou liste", "monmariage.fr"),
+]
+USAGE_SLUG = {u[2]: u[0] for u in USAGES}
+
 def autres(courant, pre):
     li = "".join(f'<li><a href="{pre}{x["slug"]}/">{x["nav"]}</a></li>' for x in PAGES if x["slug"] != courant)
     accueil = '' if courant is None else f'<li><a href="{pre}">Générateur de QR code</a></li>'
@@ -148,7 +162,7 @@ def page(lg, cfg=None):
         d["title"] = cfg["title"] + " | QR Code Gratuit" if "QR Code Gratuit" not in cfg["title"] else cfg["title"]
         d["desc"], d["h1"], d["lead"] = cfg["desc"], cfg["h1"], cfg["lead"]
         d["body"] = '<section class="texte">' + plier(cfg["body"]) + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
-        start = f' data-start="{cfg["type"]}" data-cap="{_h.escape(cfg["cap"])}"'
+        start = f' data-start="{cfg["type"]}" data-usage="{USAGE_SLUG.get(cfg["slug"], "")}" data-cap="{_h.escape(cfg["cap"])}"'
     else:
         d["body"] = plier(d["body"]) + autres(None, p)
     alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">'
@@ -157,7 +171,18 @@ def page(lg, cfg=None):
     ld["url"] = canon
     if cfg:
         ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in cfg["faq"]]}]
-    tabs = "".join(f'<button type="button" data-type="{k}" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(k,n) in enumerate(d["tabs"]))
+    base = dict(d["tabs"])
+    ordre = [("url", base["url"], None)]
+    if lg == "fr":
+        ordre += [("url", u[1], u) for u in USAGES[:1]]
+    ordre += [("wifi", base["wifi"], None), ("vcard", base["vcard"], None)]
+    if lg == "fr":
+        ordre += [("url", u[1], u) for u in USAGES[1:]]
+    ordre += [(k, base[k], None) for k in ("text", "email", "sms", "tel")]
+    def bouton(i, k, n, u):
+        extra = f' data-u="{u[0]}" data-lab="{_h.escape(u[3])}" data-ph="{_h.escape(u[4])}" data-aide="{p}{u[2]}/"' if u else ''
+        return f'<button type="button" role="tab" data-type="{k}"{extra} aria-selected="{"true" if i==0 else "false"}">{n}</button>'
+    tabs = "".join(bouton(i, k, n, u) for i, (k, n, u) in enumerate(ordre))
     opt = lambda l, sel=None: "".join(f'<option value="{k}"{" selected" if k==sel else ""}>{n}</option>' for k,n in l)
     presets = [("#12151c","#12151c","#ffffff"),("#2f45e0","#12151c","#ffffff"),("#0d6e4f","#0d6e4f","#f1fbf6"),("#7a1f3d","#7a1f3d","#fff6f8"),("#5a2ca0","#2f1a5c","#ffffff"),("#b45309","#7c2d12","#fffbeb")]
     pre_html = "".join(f'<button type="button" data-preset="{a},{b},{c}" style="background:linear-gradient(135deg,{a} 50%,{c} 50%)" aria-label="{a}"></button>' for a,b,c in presets)
@@ -166,7 +191,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796745861">
+<link rel="stylesheet" href="{p}style.css?v=1796746141">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -177,7 +202,7 @@ def page(lg, cfg=None):
 <div>
 <div class="carte">
 <div class="onglets" role="tablist">{tabs}</div>
-<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off">
+<div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">Comment trouver ce lien ?</a></p>
 <div id="reseau" class="reseau" hidden><span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p></div>
 <label class="chk"><input id="u-on" type="checkbox"> {f['utm']}</label>
 <div id="u-box" hidden><p class="petit" style="margin:6px 0 0">{f['utm_help']}</p>{champ('u-camp', f['campaign'], ph=f['campaign_ph'])}<div class="deux">{champ('u-src', f['source'], ph='qrcode', extra='value="qrcode"')}{champ('u-med', f['medium'], ph='qr', extra='value="qr"')}</div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
@@ -223,7 +248,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796745861"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796746141"></script>
 </body></html>
 """
 
@@ -237,7 +262,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796745861"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796746141"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """

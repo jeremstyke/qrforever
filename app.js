@@ -89,12 +89,20 @@
 
   // Onglets de type
   [].forEach.call(document.querySelectorAll("[data-type]"), function (b) {
-    b.addEventListener("click", function () {
+    b.addEventListener("click", function (e) {
       type = b.dataset.type;
       [].forEach.call(document.querySelectorAll("[data-type]"), function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
       [].forEach.call(document.querySelectorAll("[data-panel]"), function (p) { p.hidden = p.dataset.panel !== type; });
+      if (type === "url") {
+        var lab = document.querySelector('label[for="f-url"]');
+        if (!lab.dataset.def) { lab.dataset.def = lab.textContent; $("f-url").dataset.def = $("f-url").placeholder; }
+        lab.textContent = b.dataset.lab || lab.dataset.def;
+        $("f-url").placeholder = b.dataset.ph || $("f-url").dataset.def;
+        $("u-aide").hidden = !b.dataset.aide; if (b.dataset.aide) $("u-aide-a").href = b.dataset.aide;
+        if (b.dataset.u && window.qrHit) qrHit("etape", "usage:" + b.dataset.u);
+      }
       maj();
-      var f = document.querySelector('[data-panel="' + type + '"] input, [data-panel="' + type + '"] textarea'); if (f) f.focus();
+      var f = document.querySelector('[data-panel="' + type + '"] input, [data-panel="' + type + '"] textarea'); if (f && e && e.isTrusted) f.focus();
     });
   });
   document.addEventListener("input", maj);
@@ -204,7 +212,7 @@
   }
   // Pages par usage : ouvrir le bon onglet et proposer la légende
   var st = document.body.dataset.start;
-  if (st) { var tb = document.querySelector('[data-type="' + st + '"]'); if (tb && st !== "url") tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
+  if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
   maj();
 })();
 try{if(matchMedia('(min-width:861px)').matches)document.getElementById('plus').open=true}catch(e){}

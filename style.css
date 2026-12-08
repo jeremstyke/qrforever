@@ -104,3 +104,10 @@ footer a{color:var(--mute)}
  .texte h2{font-size:19px}
  .bloc>summary h2{font-size:17px;padding:12px 0}
 }
+/* onglets : une seule ligne qui défile sur mobile */
+@media(max-width:860px){
+ .onglets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px 2px}
+ .onglets::-webkit-scrollbar{display:none}
+ .onglets button{flex:0 0 auto;font-size:14px;padding:7px 12px}
+}
+.outil>div,.outil .carte,.apercu{min-width:0}
