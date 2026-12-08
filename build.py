@@ -83,10 +83,22 @@ L = {
 <tr><td>Expiration</td><td>Jamais</td><td>Le code s'arrête après l'essai</td></tr>
 <tr><td>Logo, couleurs, formes</td><td>Gratuits</td><td>Souvent payants</td></tr>
 <tr><td>Vos données</td><td>Restent sur votre appareil</td><td>Passent par leurs serveurs</td></tr></tbody></table>
+<h2>Comment créer votre QR code</h2>
+<ol><li><b>Choisissez le type</b> : lien, texte, Wi-Fi, carte de contact, e-mail, SMS ou téléphone.</li>
+<li><b>Remplissez les champs.</b> L'aperçu se met à jour pendant que vous écrivez.</li>
+<li><b>Personnalisez-le</b> : couleurs, dégradé, forme des points, coins, votre logo et une légende comme « Scannez-moi ».</li>
+<li><b>Téléchargez</b> un PNG haute définition pour l'écran et les documents, ou un SVG pour imprimer à n'importe quelle taille.</li></ol>
+<h2>Conseils pour un QR code qui se scanne à tous les coups</h2>
+<ul><li>Gardez des <b>points foncés sur un fond clair</b>. Des points clairs sur fond foncé ne passent pas sur beaucoup de téléphones.</li>
+<li>Taille imprimée : au moins <b>2 cm</b> de large, et plus si on le scanne de loin.</li>
+<li>Un logo, c'est possible : nous augmentons automatiquement la correction d'erreurs du code pour qu'il reste lisible. Testez-le quand même.</li>
+<li>Un lien court donne un code plus simple, qui se lit plus vite.</li></ul>
 <h2>Questions fréquentes</h2><div class="faq">
 <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
 <details><summary>Puis-je changer le lien après l'impression ?</summary><p>Non, c'est la contrepartie d'un code qui n'expire jamais. Pour changer de destination, créez un nouveau code. Astuce : faites-le pointer vers une page que vous gérez, dont vous pourrez changer le contenu.</p></details>
+<details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
+<details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
   foot='Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a>',
  ),
@@ -106,6 +118,27 @@ def autres(courant, pre):
 def faq_html(faq):
     return '<h2>Questions fréquentes</h2><div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
 
+def plier(h):
+    """Sections h2 en accordeons : texte present dans le HTML (SEO), page courte a l'ecran."""
+    import re as _re
+    encart = ""
+    k = h.find('<aside class="encart">')
+    if k >= 0:
+        e = h.find('</aside>', k) + 8
+        encart = h[k:e]; h = h[:k] + h[e:]
+    parts = _re.split(r'(?=<h2>)', h)
+    out = [parts[0]] if not parts[0].lstrip().startswith('<h2>') else []
+    n = 0
+    for x in parts:
+        if not x.lstrip().startswith('<h2>'): continue
+        m = _re.match(r'\s*<h2>(.*?)</h2>(.*)', x, _re.S)
+        t, c = m.group(1), m.group(2)
+        if t.startswith('Questions fréquentes') or t.startswith('Frequently'):
+            out.append(x); continue
+        out.append(f'<details class="bloc"><summary><h2>{t}</h2></summary>{c}</details>')
+        n += 1
+    return "".join(out) + encart
+
 def page(lg, cfg=None):
     d = dict(L[lg]); f = d["f"]; p = d["pre"]
     canon = DOMAIN + "/"
@@ -114,10 +147,10 @@ def page(lg, cfg=None):
         p = "../"; d["pre"] = p; canon = DOMAIN + "/" + cfg["slug"] + "/"
         d["title"] = cfg["title"] + " | QR Code Gratuit" if "QR Code Gratuit" not in cfg["title"] else cfg["title"]
         d["desc"], d["h1"], d["lead"] = cfg["desc"], cfg["h1"], cfg["lead"]
-        d["body"] = '<section class="texte">' + cfg["body"] + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
+        d["body"] = '<section class="texte">' + plier(cfg["body"]) + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
         start = f' data-start="{cfg["type"]}" data-cap="{_h.escape(cfg["cap"])}"'
     else:
-        d["body"] = d["body"] + autres(None, p)
+        d["body"] = plier(d["body"]) + autres(None, p)
     alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">'
     ld = {"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Gratuit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}

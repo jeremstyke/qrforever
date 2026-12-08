@@ -75,3 +75,31 @@ footer a{color:var(--mute)}
 .plus summary::-webkit-details-marker{display:none}
 .plus summary::before{content:"+ ";font-weight:800}
 .plus[open] summary::before{content:"- "}
+/* accordeons de texte */
+.bloc{border-bottom:1px solid var(--line)}
+.bloc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bloc summary::-webkit-details-marker{display:none}
+.bloc summary h2{margin:14px 0;font-size:20px}
+.bloc summary::after{content:"+";font-size:22px;font-weight:700;color:var(--blue)}
+.bloc[open] summary::after{content:"-"}
+/* liens vers les autres pages : puces compactes */
+.autres{display:flex;flex-wrap:wrap;gap:6px;columns:auto;padding:0;list-style:none}
+.autres li{margin:0}
+.autres a{display:inline-block;padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none}
+@media(max-width:860px){
+ .hero{padding:16px 0 4px}
+ h1{font-size:25px;letter-spacing:-.5px}
+ .lead{font-size:15px;margin-bottom:10px}
+ .promesse{gap:5px;margin-bottom:12px}.promesse li{font-size:12px;padding:3px 9px}
+ .sticker{padding:12px}
+ #qr canvas{width:190px!important}
+ #btns{grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+ #btns #dl-png{grid-column:1/-1}
+ #btns .btn{font-size:14px;padding:10px 8px}
+ .test{font-size:12px;margin-top:6px}
+}
+@media(max-width:860px){
+ .encart{margin:18px 0;padding:12px 14px;font-size:14px}
+ .texte h2{font-size:19px}
+ .bloc summary h2{font-size:17px;margin:12px 0}
+}

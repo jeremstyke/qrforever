@@ -10,13 +10,19 @@ lead="Entrez le nom de votre réseau et son mot de passe : vos invités, clients
 body="""<h2>Comment marche un QR code Wi-Fi</h2>
 <p>Le QR code contient le nom du réseau (SSID), le type de sécurité et le mot de passe dans un format que les téléphones reconnaissent. Sur un iPhone récent comme sur Android, il suffit d'ouvrir l'appareil photo, de viser le code et d'appuyer sur la notification « Rejoindre le réseau ». Personne n'a besoin de lire ni de taper le mot de passe.</p>
 <p>Le code est créé dans votre navigateur : votre mot de passe Wi-Fi n'est envoyé nulle part, ni à nous ni à un autre site.</p>
+<h2>Où l'utiliser</h2>
+<ul><li><b>À la maison</b> : sur le frigo ou dans l'entrée, pour les amis et la famille.</li>
+<li><b>Gîte, chambre d'hôtes, location saisonnière</b> : dans le livret d'accueil, pour éviter les messages « c'est quoi le code Wi-Fi ? ».</li>
+<li><b>Café, restaurant, salon d'attente</b> : sur les tables ou au comptoir, avec une légende « Wi-Fi gratuit ».</li>
+<li><b>Bureau ou salle de réunion</b> : pour le réseau invités.</li></ul>
 <h2>Bon à savoir</h2>
 <p>Si vous changez le mot de passe de votre box, il faut créer un nouveau QR code : l'ancien contiendra toujours l'ancien mot de passe. Choisissez « WPA / WPA2 / WPA3 » pour la quasi-totalité des box actuelles. Pour un réseau ouvert sans mot de passe, choisissez « Aucune ». Si votre réseau est masqué, cochez « Réseau masqué ».</p>
 <p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>
 <aside class="encart"><p><b>Côté clients : prudence sur les Wi-Fi publics.</b> Sur un réseau partagé (café, gare, hôtel), les autres connectés peuvent parfois voir passer une partie de votre trafic, et de faux réseaux imitent les vrais noms. Un VPN chiffre votre connexion entre votre téléphone et Internet.</p>
 <p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-wifi" rel="sponsored noopener" target="_blank">Essayer NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
 faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iPhone reconnaît les QR codes Wi-Fi et propose de rejoindre le réseau. Sur Android, l'appareil photo ou Google Lens font de même."),
-("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur.")]),
+("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur."),
+("Le QR code Wi-Fi expire-t-il ?","Non. Il marche tant que le nom du réseau et le mot de passe ne changent pas.")]),
 
 dict(slug="qr-code-menu-restaurant", type="url", cap="Notre menu", nav="QR code menu restaurant",
 title="QR code menu restaurant gratuit : afficher sa carte sur les tables",
@@ -28,9 +34,15 @@ body="""<h2>En 3 étapes</h2>
 <li><b>Collez le lien</b> dans l'outil ci-dessus, ajoutez votre logo et vos couleurs, et la légende « Notre menu ».</li>
 <li><b>Téléchargez en SVG</b> pour l'imprimeur, ou en PNG pour vos documents, et testez le code avec plusieurs téléphones avant d'imprimer.</li></ol>
 <h2>Astuce : un lien qui ne change jamais</h2>
-<p>Notre QR code est statique : il contient directement le lien et ne passe par aucun serveur, donc il ne s'arrête jamais, même sans abonnement. La contrepartie : on ne peut pas modifier le lien après impression. La solution simple est de pointer vers une adresse qui reste la même (par exemple « votresite.fr/menu ») et de changer le contenu de cette page quand votre carte évolue. Avec un PDF sur Google Drive, remplacez le fichier par une nouvelle version au lieu d'en créer un nouveau, pour garder le même lien.</p>""",
+<p>Notre QR code est statique : il contient directement le lien et ne passe par aucun serveur, donc il ne s'arrête jamais, même sans abonnement. La contrepartie : on ne peut pas modifier le lien après impression. La solution simple est de pointer vers une adresse qui reste la même (par exemple « votresite.fr/menu ») et de changer le contenu de cette page quand votre carte évolue. Avec un PDF sur Google Drive, remplacez le fichier par une nouvelle version au lieu d'en créer un nouveau, pour garder le même lien.</p>
+<h2>Conseils d'impression</h2>
+<ul><li>Au moins 2,5 cm de large sur une table, plus sur une vitrine lue de loin.</li>
+<li>Points foncés sur fond clair, avec une marge blanche autour du code.</li>
+<li>Évitez le papier très brillant sous une lumière forte : les reflets gênent le scan.</li>
+<li>Gardez un menu papier pour les clients qui n'ont pas de téléphone.</li></ul>""",
 faq=[("Faut-il payer un abonnement pour un QR code menu ?","Non. Ici le code est gratuit et ne s'arrête jamais. Méfiez-vous des sites qui offrent un essai : leur code cesse souvent de marcher à la fin de la période gratuite."),
-("Puis-je changer mon menu sans réimprimer ?","Oui, si le QR code pointe vers une page ou un fichier dont vous changez le contenu sans changer l'adresse.")]),
+("Puis-je changer mon menu sans réimprimer ?","Oui, si le QR code pointe vers une page ou un fichier dont vous changez le contenu sans changer l'adresse."),
+("Quel format pour l'imprimeur ?","Le SVG : il reste net à n'importe quelle taille.")]),
 
 dict(slug="qr-code-avis-google", type="url", cap="Votre avis compte", nav="QR code avis Google",
 title="QR code avis Google gratuit : récoltez plus d'avis clients",
@@ -43,9 +55,12 @@ body="""<h2>Trouver le lien de votre fiche Google</h2>
 <ul><li>Sur un petit chevalet en caisse ou sur le comptoir.</li>
 <li>Au dos des tickets, factures ou cartes de fidélité.</li>
 <li>Dans les colis, sur une carte de remerciement.</li>
-<li>Sur la porte ou la vitrine, côté intérieur, pour les clients qui sortent.</li></ul>""",
+<li>Sur la porte ou la vitrine, côté intérieur, pour les clients qui sortent.</li></ul>
+<h2>Ce qui marche (et ce qu'il faut éviter)</h2>
+<p>Demandez simplement, au bon moment : quand le client vient de vous remercier. Une légende courte aide, comme « Votre avis compte ». En revanche, les règles de Google interdisent d'offrir une récompense en échange d'un avis ou de ne solliciter que les clients satisfaits : restez sur une demande ouverte à tous.</p>""",
 faq=[("Le QR code avis Google est-il gratuit ?","Oui, ici il est gratuit et sans limite de durée. Google ne fait pas payer non plus le lien pour demander des avis."),
-("Le client doit-il avoir un compte Google ?","Oui, Google demande d'être connecté pour publier un avis.")]),
+("Le client doit-il avoir un compte Google ?","Oui, Google demande d'être connecté pour publier un avis."),
+("Et si mon lien change ?","Le lien « Demander des avis » de votre fiche reste en principe le même. S'il changeait, il suffirait de créer un nouveau code.")]),
 
 dict(slug="qr-code-carte-de-visite", type="vcard", cap="Mes coordonnées", nav="QR code carte de visite",
 title="QR code carte de visite (vCard) gratuit : enregistrer vos coordonnées en un scan",
@@ -58,9 +73,13 @@ body="""<h2>Comment ça marche</h2>
 <ul><li>Au dos de votre carte de visite papier.</li>
 <li>Sur votre badge de salon, votre stand ou votre kakémono.</li>
 <li>En bas d'une plaquette, d'un devis ou d'une signature imprimée.</li>
-<li>Sur l'écran de votre téléphone, à montrer en rendez-vous.</li></ul>""",
+<li>Sur l'écran de votre téléphone, à montrer en rendez-vous.</li></ul>
+<h2>Conseils</h2>
+<p>Restez sur l'essentiel : plus il y a d'informations, plus le code est dense et plus il doit être imprimé grand. Sur une carte de visite standard, un code de 2 cm suffit si vous gardez nom, téléphone, e-mail et site. Écrivez le numéro au format international (+33 6...) pour qu'il marche aussi pour vos contacts à l'étranger.</p>
+<p>Si vous changez de numéro ou d'e-mail, il faudra un nouveau code : les informations sont dans le code lui-même. C'est aussi ce qui garantit qu'il marche sans dépendre d'aucun site.</p>""",
 faq=[("Le QR code vCard marche-t-il sur iPhone et Android ?","Oui, les deux reconnaissent les fiches vCard et proposent d'ajouter le contact."),
-("Mes coordonnées sont-elles enregistrées sur votre site ?","Non, tout est calculé dans votre navigateur.")]),
+("Mes coordonnées sont-elles enregistrées sur votre site ?","Non, tout est calculé dans votre navigateur."),
+("Quelle taille sur une carte de visite ?","Environ 2 cm de côté avec les champs essentiels. Testez toujours avant d'imprimer.")]),
 
 dict(slug="qr-code-gratuit-sans-inscription", type="url", cap="", nav="QR code sans inscription",
 title="QR code gratuit sans inscription et sans limite de temps",
@@ -75,9 +94,12 @@ body="""<h2>Pourquoi tant de QR codes « gratuits » s'arrêtent</h2>
 <li>Toute la personnalisation : couleurs, dégradé, formes, logo, légende.</li>
 <li>Les téléchargements en PNG haute définition et en SVG pour l'impression.</li>
 <li>Un usage commercial, sans mention obligatoire.</li></ul>
-<p>Le site se finance par la publicité, pas en bloquant vos codes.</p>""",
+<p>Le site se finance par la publicité, pas en bloquant vos codes.</p>
+<h2>La seule contrepartie</h2>
+<p>Un code statique ne se modifie pas après impression. Si vous voulez pouvoir changer la destination, faites pointer le code vers une page que vous gérez et dont vous pourrez changer le contenu.</p>""",
 faq=[("Y a-t-il une limite de QR codes ?","Non, créez-en autant que vous voulez."),
-("Pourquoi c'est gratuit ?","Le site est financé par la publicité. Les codes ne dépendent d'aucun serveur, ils ne nous coûtent donc rien à faire marcher.")]),
+("Pourquoi c'est gratuit ?","Le site est financé par la publicité. Les codes ne dépendent d'aucun serveur, ils ne nous coûtent donc rien à faire marcher."),
+("Puis-je l'utiliser pour mon entreprise ?","Oui, sans restriction et sans mention obligatoire.")]),
 
 dict(slug="qr-code-avec-logo", type="url", cap="", nav="QR code avec logo",
 title="QR code avec logo gratuit : ajoutez votre logo au centre",
@@ -90,9 +112,12 @@ body="""<h2>Pourquoi le code reste lisible avec un logo</h2>
 <ul><li><b>Logo simple et contrasté</b> : une icône ou des initiales passent mieux qu'un logo long avec du texte fin.</li>
 <li><b>Format PNG transparent ou SVG</b> pour un rendu propre.</li>
 <li><b>Couleurs</b> : gardez des points foncés sur fond clair, même si vous utilisez vos couleurs de marque.</li>
-<li><b>Testez</b> le code avec deux ou trois téléphones différents avant d'imprimer en quantité.</li></ul>""",
+<li><b>Testez</b> le code avec deux ou trois téléphones différents avant d'imprimer en quantité.</li></ul>
+<h2>Pour aller plus loin</h2>
+<p>Choisissez la forme des points (ronds, arrondis, élégants), la forme des coins et une légende sous le code, comme « Scannez-moi ». Téléchargez en SVG pour l'impression : le logo et le code restent nets à toutes les tailles.</p>""",
 faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
-("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur.")]),
+("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur."),
+("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
 title="QR code Instagram gratuit : faites scanner votre profil",
@@ -104,9 +129,12 @@ body="""<h2>Trouver le lien de votre profil</h2>
 <h2>Où l'afficher</h2>
 <ul><li>En caisse, sur la vitrine, sur les sacs et emballages.</li>
 <li>Sur vos flyers, cartes de visite et cartes de fidélité.</li>
-<li>Lors d'un événement, d'un salon ou d'un marché.</li></ul>""",
+<li>Lors d'un événement, d'un salon ou d'un marché.</li></ul>
+<h2>Conseils</h2>
+<p>Appuyez sur « Appliquer le style » pour reprendre les couleurs d'Instagram, ou gardez les vôtres. Ajoutez une raison de vous suivre dans la légende ou à côté du code (nouveautés, coulisses, offres). Vous pouvez aussi importer votre logo au centre. Pour savoir combien de visites viennent du code, l'option UTM ne sert pas ici : Instagram ne vous montre pas ces étiquettes. Comptez plutôt vos nouveaux abonnés après chaque campagne.</p>""",
 faq=[("Instagram a déjà un QR code, pourquoi en créer un ici ?","Celui d'Instagram a un design imposé. Ici vous choisissez vos couleurs, vos formes, votre logo, et vous téléchargez en haute définition ou en SVG pour l'impression."),
-("Le code marchera-t-il si je change de nom d'utilisateur ?","Non, le lien contient votre nom. Si vous le changez, créez un nouveau code.")]),
+("Le code marchera-t-il si je change de nom d'utilisateur ?","Non, le lien contient votre nom. Si vous le changez, créez un nouveau code."),
+("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps.")]),
 
 dict(slug="qr-code-facebook", type="url", cap="Suivez-nous sur Facebook", nav="QR code Facebook",
 title="QR code Facebook gratuit : vers votre page ou votre groupe",
@@ -118,9 +146,12 @@ body="""<h2>Quel lien utiliser</h2>
 <h2>Idées d'utilisation</h2>
 <ul><li>Association, club, école : sur les affiches et les invitations, vers le groupe.</li>
 <li>Commerce : sur la vitrine et les flyers, vers la page.</li>
-<li>Événement : sur l'affiche, vers l'événement Facebook pour que les gens indiquent leur participation.</li></ul>""",
+<li>Événement : sur l'affiche, vers l'événement Facebook pour que les gens indiquent leur participation.</li></ul>
+<h2>Conseils</h2>
+<p>Vérifiez que la page ou le groupe est visible par tout le monde, sinon les personnes qui scannent tomberont sur un message d'accès refusé. Testez le code avec un téléphone non connecté à votre compte pour voir ce que voient vos visiteurs.</p>""",
 faq=[("Le QR code Facebook est-il gratuit ?","Oui, sans inscription, et il ne s'arrête jamais."),
-("Puis-je mettre le logo de Facebook au centre ?","Vous pouvez importer un logo dans « Logo au centre ». Pour le logo Facebook, utilisez celui fourni par Meta sur sa page dédiée et respectez ses règles d'utilisation.")]),
+("Puis-je mettre le logo de Facebook au centre ?","Vous pouvez importer un logo dans « Logo au centre ». Pour le logo Facebook, utilisez celui fourni par Meta sur sa page dédiée et respectez ses règles d'utilisation."),
+("Et pour un groupe privé ?","Le code marchera, mais les personnes non membres devront demander à rejoindre le groupe.")]),
 
 dict(slug="qr-code-whatsapp", type="url", cap="Écrivez-nous sur WhatsApp", nav="QR code WhatsApp",
 title="QR code WhatsApp gratuit : ouvrir une conversation en un scan",
@@ -133,9 +164,12 @@ body="""<h2>Créer le bon lien</h2>
 <h2>Pour qui</h2>
 <ul><li>Artisans et dépanneurs : sur le véhicule ou les devis, pour être contacté vite.</li>
 <li>Restaurants et traiteurs : pour les commandes et réservations.</li>
-<li>Locations et gîtes : dans le livret d'accueil, pour joindre l'hôte.</li></ul>""",
+<li>Locations et gîtes : dans le livret d'accueil, pour joindre l'hôte.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Le numéro est visible dans le code : n'utilisez qu'un numéro que vous êtes prêt à donner. Avec WhatsApp Business, vous pouvez prévoir des réponses automatiques pour les messages reçus hors horaires.</p>""",
 faq=[("Faut-il un compte WhatsApp Business ?","Non, un compte WhatsApp normal suffit. WhatsApp Business ajoute des réponses automatiques et une fiche entreprise."),
-("Le message pré-rempli est-il obligatoire ?","Non, c'est une option. Il aide la personne à savoir quoi écrire.")]),
+("Le message pré-rempli est-il obligatoire ?","Non, c'est une option. Il aide la personne à savoir quoi écrire."),
+("Le QR code expire-t-il ?","Non, il marche tant que votre numéro reste le même.")]),
 
 dict(slug="qr-code-youtube", type="url", cap="Abonnez-vous", nav="QR code YouTube",
 title="QR code YouTube gratuit : vers une vidéo ou une chaîne",
@@ -148,9 +182,12 @@ body="""<h2>Quel lien choisir</h2>
 <ul><li>Notice ou mode d'emploi : un code sur l'emballage vers la vidéo de montage.</li>
 <li>Recette : un code sur la fiche vers la vidéo pas à pas.</li>
 <li>Cours et formations : un code sur le support papier vers la vidéo du chapitre.</li>
-<li>Artistes et vidéastes : sur les affiches et cartes, vers la chaîne.</li></ul>""",
+<li>Artistes et vidéastes : sur les affiches et cartes, vers la chaîne.</li></ul>
+<h2>Conseil</h2>
+<p>Une vidéo publiée en « non répertoriée » reste accessible avec le lien sans apparaître dans les recherches : pratique pour un contenu réservé à vos clients. Évitez « privée », qui bloque l'accès.</p>""",
 faq=[("Le QR code YouTube est-il gratuit ?","Oui, sans inscription et sans date d'expiration."),
-("Peut-on faire démarrer la vidéo à un moment précis ?","Oui : utilisez « Partager », cochez « Démarrer à », et copiez le lien obtenu.")]),
+("Peut-on faire démarrer la vidéo à un moment précis ?","Oui : utilisez « Partager », cochez « Démarrer à », et copiez le lien obtenu."),
+("Que se passe-t-il si je supprime la vidéo ?","Le code mènera à une vidéo indisponible. Créez un nouveau code vers le nouveau lien.")]),
 
 dict(slug="qr-code-pdf", type="url", cap="Télécharger le document", nav="QR code PDF",
 title="QR code PDF gratuit : faire ouvrir un document en un scan",
@@ -162,10 +199,13 @@ body="""<h2>Mettre votre PDF en ligne</h2>
 <li><b>Dropbox ou OneDrive</b> : même principe, créez un lien de partage en lecture.</li>
 <li><b>Votre site</b> : déposez le fichier sur votre site et copiez son adresse.</li></ol>
 <p>Collez ensuite ce lien dans l'outil ci-dessus, et testez avec un téléphone qui n'est pas connecté à votre compte.</p>
+<h2>Garder le même QR code quand le PDF change</h2>
+<p>Le code contient le lien, pas le fichier. Pour mettre à jour votre document sans réimprimer, remplacez le fichier en gardant le même lien : sur Google Drive, utilisez « Gérer les versions » pour importer une nouvelle version au lieu d'un nouveau fichier.</p>
 <h2>Votre PDF est trop lourd ?</h2>
 <p>Un PDF léger s'ouvre plus vite sur téléphone. Vous pouvez le compresser gratuitement sur <a href="https://pdfdemarches.fr/compresser-pdf/">PDF Démarches</a>, sans inscription.</p>""",
 faq=[("Le QR code peut-il contenir le PDF directement ?","Non, un QR code ne peut contenir que peu de données. Il contient le lien vers le fichier."),
-("Le code expire-t-il ?","Non. Il marche tant que le lien de votre fichier reste valable.")]),
+("Le code expire-t-il ?","Non. Il marche tant que le lien de votre fichier reste valable."),
+("Pourquoi le PDF ne s'ouvre pas ?","Le plus souvent, le partage n'est pas ouvert à « tous les utilisateurs disposant du lien ».")]),
 
 dict(slug="qr-code-mariage", type="url", cap="Partagez vos photos", nav="QR code mariage",
 title="QR code mariage gratuit : photos, liste, programme, Wi-Fi",
@@ -179,9 +219,12 @@ body="""<h2>Les idées qui servent vraiment</h2>
 <li><b>Programme et plan de table</b> : une page simple ou un PDF partagé.</li>
 <li><b>Wi-Fi de la salle</b> : utilisez notre <a href="../qr-code-wifi/">QR code Wi-Fi</a>.</li></ul>
 <h2>Des codes assortis à votre décoration</h2>
-<p>Choisissez la couleur de votre thème pour les points et les coins, une forme arrondie ou élégante, et une légende. Le fond transparent permet de poser le code sur un faire-part coloré, à condition que la couleur du fond reste claire.</p>""",
+<p>Choisissez la couleur de votre thème pour les points et les coins, une forme arrondie ou élégante, et une légende. Le fond transparent permet de poser le code sur un faire-part coloré, à condition que la couleur du fond reste claire.</p>
+<h2>Avant d'imprimer</h2>
+<p>Testez chaque code avec plusieurs téléphones, surtout s'il est en couleur ou très petit. Sur un faire-part, comptez au moins 2 cm de large.</p>""",
 faq=[("Les QR codes de mariage sont-ils gratuits ?","Oui, tous les codes et toutes les options sont gratuits."),
-("Les codes marcheront-ils après le mariage ?","Oui, ils ne s'arrêtent jamais : l'album photo restera accessible tant que vous le partagez.")]),
+("Les codes marcheront-ils après le mariage ?","Oui, ils ne s'arrêtent jamais : l'album photo restera accessible tant que vous le partagez."),
+("Puis-je mettre nos initiales au centre ?","Oui, importez une image de vos initiales dans « Logo au centre ».")]),
 
 dict(slug="qr-code-google-maps", type="url", cap="Venir nous voir", nav="QR code Google Maps",
 title="QR code Google Maps gratuit : guider vers une adresse",
@@ -194,28 +237,47 @@ body="""<h2>Récupérer le lien</h2>
 <ul><li>Invitations et faire-part : vers le lieu de la fête ou de la cérémonie.</li>
 <li>Commerces : sur les flyers et cartes de visite.</li>
 <li>Locations : dans le livret d'accueil, vers le parking ou le point de remise des clés.</li>
-<li>Événements : sur les affiches, vers l'entrée exacte.</li></ul>""",
+<li>Événements : sur les affiches, vers l'entrée exacte.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Pour un lieu sans adresse précise (entrée de parc, parking), posez une épingle sur la carte, puis partagez-la : le lien pointera exactement à cet endroit. Pour récolter des avis, utilisez plutôt notre <a href="../qr-code-avis-google/">QR code avis Google</a>.</p>""",
 faq=[("Le QR code ouvre-t-il l'application Google Maps ?","Oui, si elle est installée. Sinon, la carte s'ouvre dans le navigateur."),
-("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps.")]),
+("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps."),
+("Et pour Apple Plans ?","Vous pouvez aussi partager un lieu depuis Plans sur iPhone et coller ce lien.")]),
 
 dict(slug="qr-code-arnaque", type="url", cap="", nav="QR code arnaque",
 title="QR code arnaque (quishing) : comment repérer un faux QR code",
 desc="Faux QR code sur un parcmètre, une borne ou dans un mail : comment marche l'arnaque au QR code (quishing), les signes qui alertent et que faire si vous avez scanné.",
 h1="QR code arnaque : repérer un faux QR code avant de scanner",
 lead="Un QR code n'est qu'un lien caché dans une image. Les escrocs en profitent pour vous envoyer vers un faux site. Voici comment le repérer, et que faire si c'est trop tard.",
-body="""<h2>Comment marche l'arnaque</h2>
-<p>Le « quishing » (QR code + phishing) : un escroc colle un faux QR code par-dessus le vrai sur un parcmètre ou une borne de recharge, le glisse dans une fausse amende sur un pare-brise, ou l'envoie par e-mail (« colis bloqué », « compte à confirmer »). Le code mène vers un faux site qui demande votre carte bancaire ou vos mots de passe.</p>
-<h2>Les signes qui alertent</h2>
-<ul><li><b>Un autocollant</b> collé par-dessus un autre code, mal aligné ou qui se décolle.</li>
-<li><b>Une adresse bizarre</b> : avant d'ouvrir, lisez l'adresse affichée par le téléphone. Une lettre changée ou une extension inhabituelle (.info, .top) doit vous arrêter. Le cadenas ne prouve rien.</li>
-<li><b>L'urgence</b> : « payez sous 24 h », « dernier avis ».</li></ul>
-<p>Le bon réflexe : un QR code n'est presque jamais obligatoire. Payez via l'appli officielle, et pour une amende tapez vous-même antai.gouv.fr.</p>
-<h2>Si vous avez donné vos informations</h2>
-<p>Faites opposition sur votre carte auprès de votre banque, changez vos mots de passe, signalez la fraude sur Perceval (service-public.gouv.fr) et faites un diagnostic sur 17Cyber.</p>
-<aside class="encart"><p><b>Une protection en plus.</b> La Protection Anti-menaces de NordVPN bloque l'accès à des sites malveillants déjà connus. Ça ne remplace pas la vigilance (un faux site tout neuf peut passer), mais c'est un filet de sécurité.</p>
+body="""<h2>Qu'est-ce que le quishing ?</h2>
+<p>Le mot vient de « QR code » et « phishing » (hameçonnage). L'escroc crée un QR code qui mène vers un site frauduleux, puis le place là où vous avez une bonne raison de le scanner : collé par-dessus le vrai code d'un parcmètre ou d'une borne de recharge, glissé dans un faux avis de stationnement sur un pare-brise, ou envoyé par e-mail avec un message pressant. Le dispositif public Cybermalveillance.gouv.fr signale ce type d'arnaque régulièrement depuis 2023.</p>
+<p>Le piège marche parce qu'on ne voit pas l'adresse avant de scanner. Avec un lien classique, on peut lire « ameli-remboursement.info » et se méfier. Avec un QR code, on ne voit qu'un carré noir et blanc.</p>
+<h2>Les arnaques les plus courantes</h2>
+<ul><li><b>Parcmètres et bornes de recharge</b> : un autocollant recouvre le QR code officiel et mène vers une fausse page de paiement qui récupère votre carte bancaire.</li>
+<li><b>Fausses amendes</b> : un papier sur le pare-brise vous invite à payer une amende de stationnement en scannant un code.</li>
+<li><b>E-mails « urgents »</b> : colis bloqué, compte de messagerie à confirmer, facture impayée, remboursement en attente. Le QR code est mis dans le mail pour passer à travers les filtres anti-spam, qui lisent mal les images.</li>
+<li><b>Affiches et prospectus</b> : jeu concours, offre trop belle, faux menu collé sur une table de restaurant.</li></ul>
+<h2>Les signes qui doivent vous alerter</h2>
+<ul><li><b>Un autocollant</b> : un QR code collé par-dessus un autre, mal aligné, ou qui se décolle, est suspect. Passez le doigt dessus.</li>
+<li><b>L'adresse affichée</b> : avant d'ouvrir, votre téléphone montre l'adresse du site. Lisez-la en entier. Une lettre changée, un tiret en trop ou une extension inhabituelle (.info, .top, .xyz au lieu de .fr ou .gouv.fr) doit vous arrêter.</li>
+<li><b>Le cadenas ne prouve rien</b> : un site frauduleux peut afficher « https » et un cadenas, ce certificat s'obtient gratuitement.</li>
+<li><b>L'urgence</b> : « payez sous 24 h », « dernier avis », « votre compte sera fermé ». Les vrais organismes laissent du temps.</li>
+<li><b>Ce que la page demande</b> : carte bancaire, mot de passe, code reçu par SMS. Une page ouverte par un QR code de parking n'a aucune raison de demander votre mot de passe de messagerie.</li></ul>
+<h2>Les bons réflexes</h2>
+<p>Un QR code n'est presque jamais obligatoire. Pour payer un stationnement, vous pouvez passer par l'application officielle de la ville ou de l'opérateur, ou par l'horodateur lui-même. Pour une amende, la seule adresse officielle en France est antai.gouv.fr : tapez-la vous-même. Pour un colis ou une banque, ouvrez l'application ou le site que vous connaissez déjà plutôt que le lien du QR code.</p>
+<p>Gardez votre téléphone à jour : les mises à jour corrigent des failles que les sites malveillants exploitent. Et n'installez jamais une application proposée par un QR code en dehors de l'App Store ou de Google Play.</p>
+<h2>Vous avez scanné et donné vos informations ?</h2>
+<ul><li><b>Carte bancaire</b> : faites opposition tout de suite auprès de votre banque, puis signalez la fraude sur Perceval, le service en ligne accessible depuis service-public.gouv.fr.</li>
+<li><b>Mot de passe</b> : changez-le immédiatement, partout où vous l'utilisez, et activez la double authentification.</li>
+<li><b>Aide et plainte</b> : faites un diagnostic sur 17Cyber ou Cybermalveillance.gouv.fr, et déposez plainte en gardant une photo du QR code et une capture de la page.</li></ul>
+<h2>Et les QR codes créés ici ?</h2>
+<p>Les QR codes de ce site sont statiques : l'adresse est écrite directement dans le code, sans passer par un lien intermédiaire. Personne, pas même nous, ne peut changer plus tard l'endroit où ils mènent. Si vous affichez un QR code dans un lieu public, vérifiez de temps en temps que personne n'a collé un autre code par-dessus, et écrivez l'adresse en clair à côté (avec l'option légende) pour que vos clients puissent comparer.</p>
+<aside class="encart"><p><b>Une protection en plus.</b> Certains VPN ajoutent un filtre qui bloque l'accès aux sites malveillants connus, comme la Protection Anti-menaces de NordVPN. Ça ne remplace pas les réflexes ci-dessus (un site tout neuf peut ne pas encore être repéré), mais c'est un filet de sécurité, surtout sur les Wi-Fi publics.</p>
 <p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-arnaque" rel="sponsored noopener" target="_blank">Découvrir NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
 faq=[("Comment savoir si un QR code est une arnaque ?","Regardez s'il est collé par-dessus un autre, puis lisez l'adresse que le téléphone affiche avant d'ouvrir le lien. Une adresse étrange, une demande urgente de paiement ou de mot de passe sont les signes les plus fréquents."),
-("Que faire après avoir payé sur un faux site ?","Appelez votre banque pour faire opposition, signalez la fraude sur Perceval (service-public.gouv.fr) et déposez plainte en gardant des preuves.")]),
+("Scanner un QR code suffit-il à pirater mon téléphone ?","Le scan seul ouvre seulement une adresse. Le danger vient de ce que vous faites ensuite : saisir vos informations, payer ou installer une application. Un téléphone à jour limite fortement les autres risques."),
+("Que faire après avoir payé sur un faux site ?","Appelez votre banque pour faire opposition, signalez la fraude sur Perceval (service-public.gouv.fr) et déposez plainte en gardant des preuves."),
+("Un VPN protège-t-il des QR codes piégés ?","Pas complètement. Il chiffre votre connexion et certains bloquent des sites malveillants déjà connus, mais il ne vous empêche pas de taper vos informations sur un faux site récent. La vigilance reste la vraie protection.")]),
 
 dict(slug="qr-code-sms", type="sms", cap="Envoyez-nous un SMS", nav="QR code SMS",
 title="QR code SMS gratuit : un message prêt à envoyer en un scan",
@@ -229,5 +291,6 @@ body="""<h2>À quoi ça sert</h2>
 <h2>Conseils</h2>
 <p>Gardez un message court et clair. Écrivez le numéro au format international (+33 6...) s'il peut être scanné par des téléphones étrangers. La personne garde toujours la main : rien n'est envoyé tant qu'elle n'appuie pas sur Envoyer.</p>""",
 faq=[("Le SMS part-il tout seul ?","Non, la personne doit appuyer sur Envoyer."),
-("Est-ce gratuit ?","Oui. Seul le SMS lui-même dépend du forfait de la personne qui l'envoie.")]),
+("Est-ce gratuit ?","Oui. Seul le SMS lui-même dépend du forfait de la personne qui l'envoie."),
+("Le QR code SMS marche-t-il sur iPhone ?","Oui, sur iPhone comme sur Android.")]),
 ]

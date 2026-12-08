@@ -208,3 +208,4 @@
   maj();
 })();
 try{if(matchMedia('(min-width:861px)').matches)document.getElementById('plus').open=true}catch(e){}
+try{if(matchMedia('(min-width:861px)').matches)document.querySelectorAll('details.bloc').forEach(function(d){d.open=true})}catch(e){}
