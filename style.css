@@ -366,3 +366,6 @@ a.choix-item:hover{border-color:var(--blue)}
 @media(max-width:480px){.lg-l{display:none}.lg-s{display:inline}.lang{padding:5px 9px;font-weight:700}.mes-qr{font-size:13px;padding:6px 11px}.top-d{gap:6px}.top .nom{font-size:16px}.logo .nom small{font-size:11px}}
 .v-pub{margin-top:12px}
 .v-pub[hidden]{display:none}
+.esp-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.esp-grille{grid-template-columns:minmax(0,1fr)}}
+.espace,.qcarte,.qc-info{min-width:0}.qc-info{flex:1}
