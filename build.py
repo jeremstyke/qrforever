@@ -56,8 +56,8 @@ L = {
  ),
  "fr": dict(
   pre="", other="", other_label="", file="index.html",
-  title="Générateur de QR code gratuit, personnalisable, sans limite | QR Code Gratuit",
-  desc="Créez un QR code gratuit avec vos couleurs et votre logo. Sans inscription, sans abonnement, et votre QR code marche pour toujours. Lien, Wi-Fi, contact, SMS, e-mail.",
+  title="Générateur de QR code gratuit, sans inscription ni limite",
+  desc="Créez un QR code gratuit à vos couleurs, avec votre logo, sans inscription ni abonnement. Il marche pour toujours. Lien, PDF, Wi-Fi, contact, menu.",
   h1="QR code gratuit, personnalisable, sans inscription, qui ne s'arrête jamais.",
   lead="Créez un QR code à vos couleurs, avec vos formes et votre logo, en quelques secondes. Téléchargez-le en haute qualité. Gratuit aujourd'hui, gratuit demain, et il marche pour toujours.",
   promise=["100 % gratuit", "Sans inscription", "N'expire jamais", "Logo et couleurs offerts", "Rien ne quitte votre appareil"],
@@ -183,7 +183,7 @@ def page(lg, cfg=None):
     start = ""
     if cfg:
         p = "../"; d["pre"] = p; canon = DOMAIN + "/" + cfg["slug"] + "/"
-        d["title"] = cfg["title"] + " | QR Code Gratuit" if "QR Code Gratuit" not in cfg["title"] else cfg["title"]
+        d["title"] = cfg["title"]
         d["desc"], d["h1"], d["lead"] = cfg["desc"], cfg["h1"], cfg["lead"]
         d["body"] = '<section class="texte">' + plier(cfg["body"]) + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
         start = f' data-start="{cfg["type"]}" data-usage="{USAGE_SLUG.get(cfg["slug"], "")}" data-cap="{_h.escape(cfg["cap"])}"'
@@ -328,7 +328,7 @@ def guides_index():
     canon = f"{DOMAIN}/guides/"
     ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Guides QR code","url":canon,"inLanguage":"fr"}
     li = "".join(f'<li><a href="/guides/{g["slug"]}/"><b>{g["nav"]}</b></a><br><span class="petit">{g["desc"]}</span></li>' for g in sorted(GUIDES, key=lambda x: x["date"], reverse=True))
-    return entete("Guides QR code : conseils, comparatifs et problèmes courants | QR Code Gratuit", "Tous nos guides pour créer, imprimer et dépanner un QR code, et comparer les générateurs gratuits.", canon, "accueil", ld) + f"""<main class="wrap article">
+    return entete("Guides QR code : conseils, comparatifs et dépannage", "Tous nos guides pour créer, imprimer et dépanner un QR code, et comparer les générateurs gratuits.", canon, "accueil", ld) + f"""<main class="wrap article">
 <nav class="ariane"><a href="/">Accueil</a> › Guides</nav>
 <h1>Guides QR code</h1><p class="lead">Conseils pratiques, comparatifs honnêtes et solutions aux problèmes courants.</p>
 <ul class="liste-guides">{li}</ul>
@@ -342,7 +342,7 @@ def pub_sio(ou):
 PUB_SIO = f'<aside class="encart sio"><p><b>Vous avez une activité ?</b> Systeme.io propose une offre gratuite pour créer votre site, vos pages de vente et vos e-mails, sans savoir coder.</p><p><a class="encart-btn" href="{SIO}" rel="sponsored noopener" target="_blank">Découvrir Systeme.io</a> <small>Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous.</small></p></aside>'
 
 DYN = dict(slug="qr-code-dynamique",
- title="QR code dynamique gratuit : modifiez le lien après impression",
+ title="QR code dynamique gratuit : changez le lien après impression",
  desc="Créez un QR code dynamique gratuit : changez le lien quand vous voulez sans réimprimer et suivez les scans. 20 codes, scans illimités, sans abonnement.",
  h1="QR code dynamique gratuit",
  lead="Changez la destination de votre QR code quand vous voulez, sans le réimprimer, et voyez combien de personnes le scannent. Gratuit, sans abonnement, et vos codes ne sont jamais coupés.",

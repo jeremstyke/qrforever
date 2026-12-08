@@ -3,8 +3,8 @@
 
 GUIDES = [
 dict(slug="qr-code-ne-marche-plus", date="2026-12-08", nav="QR code qui ne marche plus",
-title="QR code qui ne marche plus : pourquoi il a expiré et que faire",
-desc="Votre QR code ne fonctionne plus ou mène vers une page « code désactivé » ? Les causes (abonnement, essai gratuit terminé, lien mort) et les solutions, sans repayer.",
+title="QR code qui ne marche plus : pourquoi et que faire",
+desc="Votre QR code ne marche plus ou affiche « code désactivé » ? Les causes (essai terminé, abonnement, lien mort) et les solutions, sans repayer.",
 h1="Mon QR code ne marche plus : pourquoi, et comment réparer",
 lead="Un QR code ne s'use pas. S'il s'arrête du jour au lendemain, c'est presque toujours que le site qui l'a créé l'a coupé, ou que le lien qu'il contient ne marche plus. Voici comment trouver la cause en deux minutes et quoi faire ensuite.",
 body="""<h2>La cause la plus fréquente : un QR code « dynamique » coupé</h2>
@@ -36,8 +36,8 @@ faq=[("Un QR code peut-il expirer tout seul ?","Non. Un QR code statique contien
 ("Comment savoir si mon QR code est statique ou dynamique ?","Scannez-le et regardez l'adresse affichée. Si c'est directement l'adresse de votre site, il est statique. Si c'est une adresse courte du générateur, il est dynamique.")]),
 
 dict(slug="alternative-qr-code-generator", date="2026-12-08", nav="Alternative à QR Code Generator",
-title="Alternative gratuite à QR Code Generator : des QR codes sans essai ni abonnement",
-desc="QR Code Generator PRO désactive les QR codes dynamiques à la fin de l'essai de 14 jours. Comparatif honnête et alternative gratuite, sans compte, qui n'expire jamais.",
+title="Alternative gratuite à QR Code Generator, sans abonnement",
+desc="QR Code Generator PRO coupe les QR codes dynamiques après l'essai de 14 jours. Comparatif honnête et alternative gratuite qui n'expire jamais.",
 h1="Alternative gratuite à QR Code Generator, sans essai de 14 jours",
 lead="QR Code Generator (qr-code-generator.com) est l'un des sites les plus connus pour créer un QR code. Son modèle repose sur un essai gratuit puis un abonnement. Voici ce que ça implique concrètement, et quand une alternative gratuite suffit.",
 body="""<h2>Comment marche QR Code Generator PRO</h2>

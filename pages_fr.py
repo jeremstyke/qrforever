@@ -3,7 +3,7 @@
 
 PAGES = [
 dict(slug="qr-code-wifi", type="wifi", cap="Wi-Fi gratuit", nav="QR code Wi-Fi",
-title="QR code Wi-Fi gratuit : partager son réseau sans donner le mot de passe",
+title="QR code Wi-Fi gratuit : partager son Wi-Fi sans mot de passe",
 desc="Créez un QR code Wi-Fi gratuit : vos invités scannent et se connectent sans taper le mot de passe. Sans inscription, il marche à vie.",
 h1="QR code Wi-Fi : vos invités se connectent en un scan",
 lead="Entrez le nom de votre réseau et son mot de passe : vos invités, clients ou locataires scannent le code avec l'appareil photo et se connectent, sans rien taper.",
@@ -24,7 +24,7 @@ faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iP
 ("Le QR code Wi-Fi expire-t-il ?","Non. Il marche tant que le nom du réseau et le mot de passe ne changent pas.")]),
 
 dict(slug="qr-code-menu-restaurant", type="url", cap="Notre menu", nav="QR code menu restaurant",
-title="QR code menu restaurant gratuit : afficher sa carte sur les tables",
+title="QR code menu restaurant gratuit pour vos tables",
 desc="Créez gratuitement le QR code de votre menu de restaurant, à vos couleurs et avec votre logo. Sans abonnement, il ne s'arrête jamais.",
 h1="QR code pour le menu de votre restaurant",
 lead="Mettez votre carte en ligne (site, PDF ou page Google), collez le lien ici et imprimez le QR code sur vos tables, votre vitrine ou vos sets de table.",
@@ -44,7 +44,7 @@ faq=[("Faut-il payer un abonnement pour un QR code menu ?","Non. Ici le code est
 ("Quel format pour l'imprimeur ?","Le SVG : il reste net à n'importe quelle taille.")]),
 
 dict(slug="qr-code-avis-google", type="url", cap="Votre avis compte", nav="QR code avis Google",
-title="QR code avis Google gratuit : récoltez plus d'avis clients",
+title="QR code avis Google gratuit : récoltez plus d'avis",
 desc="Créez un QR code qui ouvre directement la page pour laisser un avis Google sur votre commerce. Gratuit, sans inscription, il marche à vie.",
 h1="QR code pour récolter des avis Google",
 lead="Récupérez le lien « Demander des avis » de votre fiche Google, collez-le ici et affichez le code en caisse, sur vos factures ou vos cartes de visite.",
@@ -62,7 +62,7 @@ faq=[("Le QR code avis Google est-il gratuit ?","Oui, ici il est gratuit et sans
 ("Et si mon lien change ?","Le lien « Demander des avis » de votre fiche reste en principe le même. S'il changeait, il suffirait de créer un nouveau code.")]),
 
 dict(slug="qr-code-carte-de-visite", type="vcard", cap="Mes coordonnées", nav="QR code carte de visite",
-title="QR code carte de visite (vCard) gratuit : enregistrer vos coordonnées en un scan",
+title="QR code carte de visite gratuit (vCard)",
 desc="Créez un QR code vCard gratuit : on scanne et vos nom, téléphone, e-mail et site s'ajoutent aux contacts. Sans inscription, à vie.",
 h1="QR code carte de visite : vos coordonnées en un scan",
 lead="Remplissez vos nom, entreprise, téléphone, e-mail et site : la personne qui scanne peut ajouter votre fiche à ses contacts en un appui.",
@@ -81,7 +81,7 @@ faq=[("Le QR code vCard marche-t-il sur iPhone et Android ?","Oui, les deux reco
 ("Quelle taille sur une carte de visite ?","Environ 2 cm de côté avec les champs essentiels. Testez toujours avant d'imprimer.")]),
 
 dict(slug="qr-code-gratuit-sans-inscription", type="url", cap="", nav="QR code sans inscription",
-title="QR code gratuit sans inscription et sans limite de temps",
+title="QR code gratuit sans inscription et sans limite",
 desc="Créez un QR code 100 % gratuit, sans inscription, sans abonnement et sans date d'expiration. Logo, couleurs, PNG et SVG offerts.",
 h1="QR code gratuit, sans inscription, sans limite de temps",
 lead="Pas de compte, pas d'e-mail, pas de carte bancaire : vous créez votre QR code, vous le téléchargez, il est à vous et il marche pour toujours.",
@@ -119,7 +119,7 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
-title="QR code Instagram gratuit : faites scanner votre profil",
+title="QR code Instagram gratuit pour votre profil",
 desc="Créez un QR code vers votre profil Instagram, aux couleurs d'Instagram ou aux vôtres, avec une légende. Gratuit, sans inscription, à vie.",
 h1="QR code Instagram : gagnez des abonnés en boutique et sur vos supports",
 lead="Collez le lien de votre profil (instagram.com/votrenom) : le site reconnaît Instagram et vous propose les couleurs et la légende « Suivez-nous sur Instagram ».",
@@ -136,7 +136,7 @@ faq=[("Instagram a déjà un QR code, pourquoi en créer un ici ?","Celui d'Inst
 ("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps.")]),
 
 dict(slug="qr-code-facebook", type="url", cap="Suivez-nous sur Facebook", nav="QR code Facebook",
-title="QR code Facebook gratuit : vers votre page ou votre groupe",
+title="QR code Facebook gratuit pour votre page ou groupe",
 desc="Créez un QR code vers votre page Facebook, votre groupe ou un événement, avec vos couleurs ou celles de Facebook. Gratuit, à vie.",
 h1="QR code Facebook : page, groupe ou événement",
 lead="Collez le lien de votre page, groupe ou événement Facebook : le site le reconnaît et propose les couleurs de Facebook et une légende adaptée.",
@@ -153,7 +153,7 @@ faq=[("Le QR code Facebook est-il gratuit ?","Oui, sans inscription, et il ne s'
 ("Et pour un groupe privé ?","Le code marchera, mais les personnes non membres devront demander à rejoindre le groupe.")]),
 
 dict(slug="qr-code-whatsapp", type="url", cap="Écrivez-nous sur WhatsApp", nav="QR code WhatsApp",
-title="QR code WhatsApp gratuit : ouvrir une conversation en un scan",
+title="QR code WhatsApp gratuit : discussion en un scan",
 desc="Créez un QR code qui ouvre une conversation WhatsApp avec vous, avec un message déjà écrit si vous voulez. Gratuit, sans inscription.",
 h1="QR code WhatsApp : vos clients vous écrivent en un scan",
 lead="Utilisez un lien wa.me avec votre numéro : le scan ouvre directement une conversation WhatsApp avec vous.",
@@ -171,7 +171,7 @@ faq=[("Faut-il un compte WhatsApp Business ?","Non, un compte WhatsApp normal su
 ("Le QR code expire-t-il ?","Non, il marche tant que votre numéro reste le même.")]),
 
 dict(slug="qr-code-youtube", type="url", cap="Abonnez-vous", nav="QR code YouTube",
-title="QR code YouTube gratuit : vers une vidéo ou une chaîne",
+title="QR code YouTube gratuit vers une vidéo ou une chaîne",
 desc="Créez un QR code vers une vidéo ou une chaîne YouTube, avec vos couleurs ou celles de YouTube. Gratuit, sans inscription, il marche à vie.",
 h1="QR code YouTube : faites regarder une vidéo en un scan",
 lead="Collez le lien d'une vidéo, d'une playlist ou de votre chaîne : idéal pour un tutoriel, une notice de montage ou une présentation produit.",
@@ -189,7 +189,7 @@ faq=[("Le QR code YouTube est-il gratuit ?","Oui, sans inscription et sans date 
 ("Que se passe-t-il si je supprime la vidéo ?","Le code mènera à une vidéo indisponible. Créez un nouveau code vers le nouveau lien.")]),
 
 dict(slug="qr-code-pdf", type="url", cap="Télécharger le document", nav="QR code PDF",
-title="QR code PDF gratuit : faire ouvrir un document en un scan",
+title="QR code PDF gratuit : ouvrir un document en un scan",
 desc="Faites ouvrir un PDF (menu, catalogue, notice, plaquette) avec un QR code gratuit. La méthode pour héberger le fichier et garder le même lien.",
 h1="QR code vers un PDF",
 lead="Un QR code ne contient pas le fichier lui-même, mais un lien vers lui. Mettez votre PDF en ligne, collez son lien de partage ici, c'est prêt.",
@@ -207,7 +207,7 @@ faq=[("Le QR code peut-il contenir le PDF directement ?","Non, un QR code ne peu
 ("Pourquoi le PDF ne s'ouvre pas ?","Le plus souvent, le partage n'est pas ouvert à « tous les utilisateurs disposant du lien ».")]),
 
 dict(slug="qr-code-mariage", type="url", cap="Partagez vos photos", nav="QR code mariage",
-title="QR code mariage gratuit : photos, liste, programme, Wi-Fi",
+title="QR code mariage gratuit : photos, liste, programme",
 desc="Créez gratuitement les QR codes de votre mariage : album photo partagé, liste de mariage, programme, plan d'accès. À vos couleurs, avec légende.",
 h1="QR codes pour votre mariage",
 lead="Un QR code sur le faire-part ou les tables guide vos invités : album photo partagé, liste de mariage, programme du jour ou plan d'accès.",
@@ -226,7 +226,7 @@ faq=[("Les QR codes de mariage sont-ils gratuits ?","Oui, tous les codes et tout
 ("Puis-je mettre nos initiales au centre ?","Oui, importez une image de vos initiales dans « Logo au centre ».")]),
 
 dict(slug="qr-code-google-maps", type="url", cap="Venir nous voir", nav="QR code Google Maps",
-title="QR code Google Maps gratuit : guider vers une adresse",
+title="QR code Google Maps gratuit vers une adresse",
 desc="Créez un QR code qui ouvre votre adresse dans Google Maps pour guider vos clients ou invités. Gratuit, sans inscription, il marche à vie.",
 h1="QR code Google Maps : guidez vers votre adresse",
 lead="Cherchez votre adresse ou votre établissement dans Google Maps, appuyez sur « Partager », copiez le lien et collez-le ici.",
@@ -244,8 +244,8 @@ faq=[("Le QR code ouvre-t-il l'application Google Maps ?","Oui, si elle est inst
 ("Et pour Apple Plans ?","Vous pouvez aussi partager un lieu depuis Plans sur iPhone et coller ce lien.")]),
 
 dict(slug="qr-code-arnaque", type="url", cap="", nav="QR code arnaque",
-title="QR code arnaque (quishing) : comment repérer un faux QR code",
-desc="Faux QR code sur un parcmètre, une borne ou dans un mail : comment marche l'arnaque au QR code (quishing), les signes qui alertent et que faire si vous avez scanné.",
+title="QR code arnaque : comment repérer un faux QR code",
+desc="Faux QR code sur un parcmètre ou dans un mail : comment marche l'arnaque au QR code (quishing), les signes qui alertent et que faire après.",
 h1="QR code arnaque : repérer un faux QR code avant de scanner",
 lead="Un QR code n'est qu'un lien caché dans une image. Les escrocs en profitent pour vous envoyer vers un faux site. Voici comment le repérer, et que faire si c'est trop tard.",
 body="""<h2>Qu'est-ce que le quishing ?</h2>
@@ -278,7 +278,7 @@ faq=[("Comment savoir si un QR code est une arnaque ?","Regardez s'il est collé
 ("Un VPN protège-t-il des QR codes piégés ?","Pas complètement. Il chiffre votre connexion et certains bloquent des sites malveillants déjà connus, mais il ne vous empêche pas de taper vos informations sur un faux site récent. La vigilance reste la vraie protection.")]),
 
 dict(slug="qr-code-sms", type="sms", cap="Envoyez-nous un SMS", nav="QR code SMS",
-title="QR code SMS gratuit : un message prêt à envoyer en un scan",
+title="QR code SMS gratuit : un message prêt à envoyer",
 desc="Créez un QR code qui prépare un SMS vers votre numéro, avec un texte déjà écrit. Gratuit, sans inscription, il marche à vie.",
 h1="QR code SMS : un message prêt à envoyer",
 lead="Entrez votre numéro et le message : au scan, le téléphone ouvre l'application SMS avec tout déjà rempli, il ne reste qu'à appuyer sur Envoyer.",
