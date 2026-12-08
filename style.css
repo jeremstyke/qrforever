@@ -370,3 +370,18 @@ a.choix-item:hover{border-color:var(--blue)}
 @media(max-width:700px){.esp-grille{grid-template-columns:minmax(0,1fr)}}
 .espace,.qcarte,.qc-info{min-width:0}.qc-info{flex:1}
 .v-promo{margin:14px 0 20px}
+/* accordeons en cartes douces (dec 2026) */
+.bloc{border:0;background:#f6f7fb;border-radius:16px;padding:0 16px;margin:0 0 10px}
+.bloc>summary{padding-right:44px}
+.bloc>summary h2{font-size:17px;font-weight:750;letter-spacing:-.2px;padding:16px 0}
+.bloc[open]{background:#fff;box-shadow:0 0 0 1.5px #dfe4f5}
+.bloc[open]>summary h2{color:var(--blue)}
+.bloc>*:last-child{padding-bottom:6px}
+.bloc>summary::after,.faq summary::after{width:30px;height:30px;border-radius:50%;background:#e8ecfc;color:var(--blue);font-size:20px;line-height:30px;text-align:center;right:0;transition:background .15s}
+.bloc[open]>summary::after,.faq details[open]>summary::after{background:var(--blue);color:#fff}
+.faq details{border:1px solid #e6e9f2;border-radius:14px;padding:0 14px;margin:0 0 8px;background:#fff}
+.faq summary{font-weight:650;font-size:16px;line-height:1.35;padding:14px 40px 14px 0}
+.faq p{margin:0 0 14px}
+.texte>h2,.faq-t{font-size:24px;letter-spacing:-.4px;margin:28px 0 12px}
+@media(max-width:700px){.bloc>summary h2{font-size:16px;padding:14px 0}.bloc{padding:0 14px}}
+.bloc ul,.bloc ol{padding-left:20px}
