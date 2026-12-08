@@ -107,13 +107,35 @@ L = {
 def champ(id_, lab, typ="text", ph="", extra=""):
     return f'<div><label for="{id_}">{lab}</label><input id="{id_}" type="{typ}" placeholder="{ph}" autocomplete="off" {extra}></div>'
 
-def page(lg):
-    d = L[lg]; f = d["f"]; p = d["pre"]
+import html as _h
+from pages_fr import PAGES
+
+def autres(courant, pre):
+    li = "".join(f'<li><a href="{pre}{x["slug"]}/">{x["nav"]}</a></li>' for x in PAGES if x["slug"] != courant)
+    accueil = '' if courant is None else f'<li><a href="{pre}">Générateur de QR code</a></li>'
+    return f'<section class="texte"><h2>Autres QR codes gratuits</h2><ul class="autres">{accueil}{li}</ul></section>'
+
+def faq_html(faq):
+    return '<h2>Questions fréquentes</h2><div class="faq">' + "".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in faq) + '</div>'
+
+def page(lg, cfg=None):
+    d = dict(L[lg]); f = d["f"]; p = d["pre"]
     canon = DOMAIN + "/"
+    start = ""
+    if cfg:
+        p = "../"; d["pre"] = p; canon = DOMAIN + "/" + cfg["slug"] + "/"
+        d["title"] = cfg["title"] + " | QR Code Gratuit" if "QR Code Gratuit" not in cfg["title"] else cfg["title"]
+        d["desc"], d["h1"], d["lead"] = cfg["desc"], cfg["h1"], cfg["lead"]
+        d["body"] = '<section class="texte">' + cfg["body"] + faq_html(cfg["faq"]) + '</section>' + autres(cfg["slug"], p)
+        start = f' data-start="{cfg["type"]}" data-cap="{_h.escape(cfg["cap"])}"'
+    else:
+        d["body"] = d["body"] + autres(None, p)
     alt = f'<link rel="canonical" href="{canon}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="fr_FR">'
     ld = {"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Gratuit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}
-    if DOMAIN: ld["url"] = canon
+    ld["url"] = canon
+    if cfg:
+        ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in cfg["faq"]]}]
     tabs = "".join(f'<button type="button" data-type="{k}" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(k,n) in enumerate(d["tabs"]))
     opt = lambda l, sel=None: "".join(f'<option value="{k}"{" selected" if k==sel else ""}>{n}</option>' for k,n in l)
     presets = [("#12151c","#12151c","#ffffff"),("#2f45e0","#12151c","#ffffff"),("#0d6e4f","#0d6e4f","#f1fbf6"),("#7a1f3d","#7a1f3d","#fff6f8"),("#5a2ca0","#2f1a5c","#ffffff"),("#b45309","#7c2d12","#fffbeb")]
@@ -125,8 +147,8 @@ def page(lg):
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head><body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
+</head><body{start}>
+<header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
 <main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
 <ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul></div>
@@ -202,11 +224,12 @@ def w(rel, s):
     open(p, "w", encoding="utf-8").write(s)
 
 for lg in LANGS: w(L[lg]["file"], page(lg))
+for c in PAGES: w(c["slug"] + "/index.html", page("fr", c))
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1>Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', ""))
 w(".nojekyll", "")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url></urlset>\n')
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + '</urlset>\n')
 print("ok")

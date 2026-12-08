@@ -202,5 +202,8 @@
       png(function (blob) { navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () { var t = b.textContent; b.textContent = T.copied; setTimeout(function () { b.textContent = t; }, 1600); }).catch(function () {}); });
     });
   }
+  // Pages par usage : ouvrir le bon onglet et proposer la légende
+  var st = document.body.dataset.start;
+  if (st) { var tb = document.querySelector('[data-type="' + st + '"]'); if (tb && st !== "url") tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
   maj();
 })();

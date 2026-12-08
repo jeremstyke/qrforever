@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR code PDF gratuit : faire ouvrir un document en un scan | QR Code Gratuit</title><meta name="description" content="Faites ouvrir un PDF (menu, catalogue, notice, plaquette) avec un QR code gratuit. La méthode pour héberger le fichier et garder le même lien.">
+<link rel="canonical" href="https://qrcodegratuit.org/qr-code-pdf/"><meta property="og:url" content="https://qrcodegratuit.org/qr-code-pdf/"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="QR code PDF gratuit : faire ouvrir un document en un scan | QR Code Gratuit"><meta property="og:description" content="Faites ouvrir un PDF (menu, catalogue, notice, plaquette) avec un QR code gratuit. La méthode pour héberger le fichier et garder le même lien."><meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Gratuit", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Faites ouvrir un PDF (menu, catalogue, notice, plaquette) avec un QR code gratuit. La méthode pour héberger le fichier et garder le même lien.", "url": "https://qrcodegratuit.org/qr-code-pdf/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le QR code peut-il contenir le PDF directement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, un QR code ne peut contenir que peu de données. Il contient le lien vers le fichier."}}, {"@type": "Question", "name": "Le code expire-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il marche tant que le lien de votre fichier reste valable."}}, {"@type": "Question", "name": "Pourquoi le PDF ne s'ouvre pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plus souvent, le partage n'est pas ouvert à « tous les utilisateurs disposant du lien »."}}]}]</script>
+</head><body data-start="url" data-cap="Télécharger le document">
+<header class="top"><div class="wrap"><a class="logo" href="../"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</a></div></header>
+<main class="wrap">
+<div class="hero"><h1>QR code vers un PDF</h1><p class="lead">Un QR code ne contient pas le fichier lui-même, mais un lien vers lui. Mettez votre PDF en ligne, collez son lien de partage ici, c'est prêt.</p>
+<ul class="promesse"><li>100 % gratuit</li><li>Sans inscription</li><li>N'expire jamais</li><li>Logo et couleurs offerts</li><li>Rien ne quitte votre appareil</li></ul></div>
+<div class="outil">
+<div>
+<div class="carte">
+<div class="onglets" role="tablist"><button type="button" data-type="url" aria-selected="true">Lien</button><button type="button" data-type="text" aria-selected="false">Texte</button><button type="button" data-type="wifi" aria-selected="false">Wi-Fi</button><button type="button" data-type="vcard" aria-selected="false">Contact</button><button type="button" data-type="email" aria-selected="false">E-mail</button><button type="button" data-type="sms" aria-selected="false">SMS</button><button type="button" data-type="tel" aria-selected="false">Téléphone</button></div>
+<div data-panel="url"><label for="f-url">Site ou lien</label><input id="f-url" type="url" inputmode="url" placeholder="exemple.fr" autocomplete="off">
+<div id="reseau" class="reseau" hidden><span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p></div>
+<label class="chk"><input id="u-on" type="checkbox"> Suivre les visites dans vos statistiques (UTM)</label>
+<div id="u-box" hidden><p class="petit" style="margin:6px 0 0">Ajoute des étiquettes à votre lien pour voir les visites venues de ce QR code dans Google Analytics, Shopify, Wix et les autres.</p><div><label for="u-camp">Nom de la campagne</label><input id="u-camp" type="text" placeholder="ex. flyer-noel" autocomplete="off" ></div><div class="deux"><div><label for="u-src">Source</label><input id="u-src" type="text" placeholder="qrcode" autocomplete="off" value="qrcode"></div><div><label for="u-med">Support</label><input id="u-med" type="text" placeholder="qr" autocomplete="off" value="qr"></div></div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
+<div data-panel="text" hidden><label for="f-text">Votre texte</label><textarea id="f-text" placeholder="Écrivez un texte"></textarea></div>
+<div data-panel="wifi" hidden><div><label for="f-ssid">Nom du réseau (SSID)</label><input id="f-ssid" type="text" placeholder="" autocomplete="off" ></div>
+<div class="deux"><div><label for="f-sec">Sécurité</label><select id="f-sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Aucune</option></select></div><div><label for="f-pass">Mot de passe</label><input id="f-pass" type="text" placeholder="" autocomplete="off" ></div></div>
+<label class="chk"><input id="f-hidden" type="checkbox"> Réseau masqué</label></div>
+<div data-panel="vcard" hidden><div class="deux"><div><label for="f-first">Prénom</label><input id="f-first" type="text" placeholder="" autocomplete="off" ></div><div><label for="f-last">Nom</label><input id="f-last" type="text" placeholder="" autocomplete="off" ></div></div><div><label for="f-org">Entreprise</label><input id="f-org" type="text" placeholder="" autocomplete="off" ></div><div class="deux"><div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" placeholder="" autocomplete="off" ></div><div><label for="f-mail">E-mail</label><input id="f-mail" type="email" placeholder="" autocomplete="off" ></div></div><div><label for="f-site">Site web</label><input id="f-site" type="url" placeholder="" autocomplete="off" ></div></div>
+<div data-panel="email" hidden><div><label for="f-to">Destinataire</label><input id="f-to" type="email" placeholder="" autocomplete="off" ></div><div><label for="f-subj">Objet</label><input id="f-subj" type="text" placeholder="" autocomplete="off" ></div><label for="f-body">Message</label><textarea id="f-body"></textarea></div>
+<div data-panel="sms" hidden><div><label for="f-smsnum">Numéro</label><input id="f-smsnum" type="tel" placeholder="" autocomplete="off" ></div><label for="f-smsmsg">Message</label><textarea id="f-smsmsg"></textarea></div>
+<div data-panel="tel" hidden><div><label for="f-telnum">Numéro</label><input id="f-telnum" type="tel" placeholder="" autocomplete="off" ></div></div>
+</div>
+<div class="carte" style="margin-top:14px">
+<h2 class="sous" style="margin-top:0">Personnalisation</h2>
+<p class="petit" style="margin:2px 0 0">Couleurs rapides</p><div class="presets"><button type="button" data-preset="#12151c,#12151c,#ffffff" style="background:linear-gradient(135deg,#12151c 50%,#ffffff 50%)" aria-label="#12151c"></button><button type="button" data-preset="#2f45e0,#12151c,#ffffff" style="background:linear-gradient(135deg,#2f45e0 50%,#ffffff 50%)" aria-label="#2f45e0"></button><button type="button" data-preset="#0d6e4f,#0d6e4f,#f1fbf6" style="background:linear-gradient(135deg,#0d6e4f 50%,#f1fbf6 50%)" aria-label="#0d6e4f"></button><button type="button" data-preset="#7a1f3d,#7a1f3d,#fff6f8" style="background:linear-gradient(135deg,#7a1f3d 50%,#fff6f8 50%)" aria-label="#7a1f3d"></button><button type="button" data-preset="#5a2ca0,#2f1a5c,#ffffff" style="background:linear-gradient(135deg,#5a2ca0 50%,#ffffff 50%)" aria-label="#5a2ca0"></button><button type="button" data-preset="#b45309,#7c2d12,#fffbeb" style="background:linear-gradient(135deg,#b45309 50%,#fffbeb 50%)" aria-label="#b45309"></button></div>
+<div class="reglages">
+<div><label for="c-fg">Points</label><div class="couleur"><input id="c-fg" type="color" value="#12151c"></div></div>
+<div><label for="c-eye">Coins</label><div class="couleur"><input id="c-eye" type="color" value="#12151c"></div></div>
+<div><label for="c-bg">Fond</label><div class="couleur"><input id="c-bg" type="color" value="#ffffff"></div></div>
+<div hidden><label for="c-fg2">Deuxième couleur</label><div class="couleur"><input id="c-fg2" type="color" value="#2f45e0"></div></div>
+</div>
+<label class="chk"><input id="c-grad" type="checkbox"> Dégradé</label>
+<label class="chk"><input id="c-transp" type="checkbox"> Fond transparent</label>
+<div class="reglages" style="margin-top:6px">
+<div><label for="s-dots">Forme des points</label><select id="s-dots"><option value="square">Carrés</option><option value="dots">Ronds</option><option value="rounded" selected>Arrondis</option><option value="extra-rounded">Très arrondis</option><option value="classy">Élégants</option><option value="classy-rounded">Élégants arrondis</option></select></div>
+<div><label for="s-eye">Forme des coins</label><select id="s-eye"><option value="square">Carrés</option><option value="extra-rounded" selected>Arrondis</option><option value="dot">Cercles</option></select></div>
+<div><label for="s-eyedot">Centre des coins</label><select id="s-eyedot"><option value="square">Carré</option><option value="dot">Rond</option></select></div>
+</div>
+<label for="logo">Logo au centre</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+<button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">Retirer le logo</button>
+<label class="chk"><input id="t-on" type="checkbox"> Légende sous le code</label>
+<input id="t-cap" type="text" maxlength="28" placeholder="Scannez-moi" style="margin-top:8px">
+</div>
+</div>
+<aside class="apercu"><div class="sticker">
+<div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
+<p id="vide">Écrivez quelque chose pour créer votre QR code.</p><p id="alerte" hidden></p>
+<div id="btns"><button type="button" class="btn" id="dl-png">Télécharger en PNG (HD)</button><button type="button" class="btn s" id="dl-svg">Télécharger en SVG (impression)</button><button type="button" class="btn s" id="cp-png" hidden>Copier l'image</button></div>
+<p class="test">Testez toujours votre code avec l'appareil photo de votre téléphone avant d'imprimer.</p></div></aside>
+</div>
+<section class="texte"><h2>Mettre votre PDF en ligne</h2>
+<ol><li><b>Google Drive</b> : importez le PDF, faites « Partager », choisissez « Tous les utilisateurs disposant du lien », puis copiez le lien.</li>
+<li><b>Dropbox ou OneDrive</b> : même principe, créez un lien de partage en lecture.</li>
+<li><b>Votre site</b> : déposez le fichier sur votre site et copiez son adresse.</li></ol>
+<p>Collez ensuite ce lien dans l'outil ci-dessus, et testez avec un téléphone qui n'est pas connecté à votre compte.</p>
+<h2>Garder le même QR code quand le PDF change</h2>
+<p>Le code contient le lien, pas le fichier. Pour mettre à jour votre document sans réimprimer, remplacez le fichier en gardant le même lien : sur Google Drive, utilisez « Gérer les versions » pour importer une nouvelle version au lieu d'un nouveau fichier.</p>
+<h2>Votre PDF est trop lourd ?</h2>
+<p>Un PDF léger s'ouvre plus vite sur téléphone. Vous pouvez le compresser gratuitement sur <a href="https://pdfdemarches.fr/compresser-pdf/">PDF Démarches</a>, sans inscription.</p><h2>Questions fréquentes</h2><div class="faq"><details><summary>Le QR code peut-il contenir le PDF directement ?</summary><p>Non, un QR code ne peut contenir que peu de données. Il contient le lien vers le fichier.</p></details><details><summary>Le code expire-t-il ?</summary><p>Non. Il marche tant que le lien de votre fichier reste valable.</p></details><details><summary>Pourquoi le PDF ne s'ouvre pas ?</summary><p>Le plus souvent, le partage n'est pas ouvert à « tous les utilisateurs disposant du lien ».</p></details></div></section><section class="texte"><h2>Autres QR codes gratuits</h2><ul class="autres"><li><a href="../">Générateur de QR code</a></li><li><a href="../qr-code-wifi/">QR code Wi-Fi</a></li><li><a href="../qr-code-menu-restaurant/">QR code menu restaurant</a></li><li><a href="../qr-code-avis-google/">QR code avis Google</a></li><li><a href="../qr-code-carte-de-visite/">QR code carte de visite</a></li><li><a href="../qr-code-gratuit-sans-inscription/">QR code sans inscription</a></li><li><a href="../qr-code-avec-logo/">QR code avec logo</a></li><li><a href="../qr-code-instagram/">QR code Instagram</a></li><li><a href="../qr-code-facebook/">QR code Facebook</a></li><li><a href="../qr-code-whatsapp/">QR code WhatsApp</a></li><li><a href="../qr-code-youtube/">QR code YouTube</a></li><li><a href="../qr-code-mariage/">QR code mariage</a></li><li><a href="../qr-code-google-maps/">QR code Google Maps</a></li><li><a href="../qr-code-sms/">QR code SMS</a></li></ul></section>
+</main>
+<footer><div class="wrap">Générateur de QR code gratuit. Fait en France. <a href="mentions-legales/">Mentions légales</a></div></footer>
+<script src="../track.js" defer></script><script src="../qr-code-styling.js"></script><script src="../app.js"></script>
+</body></html>
