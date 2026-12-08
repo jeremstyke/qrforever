@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796759843">
+<link rel="stylesheet" href="{p}style.css?v=1796760043">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -353,7 +353,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796759843"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796760043"></script>
 </body></html>
 """
 
@@ -367,7 +367,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796759843">
+<link rel="stylesheet" href="/style.css?v=1796760043">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -518,7 +518,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796759843"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760043"></script>
 """ + pied()
 
 def dyn_stats():
@@ -534,13 +534,17 @@ def dyn_stats():
 <p id="s-msg" hidden></p>
 <div id="s-corps" hidden>
 <h1 id="s-nom"></h1><p class="petit">Mène vers <span id="s-dest"></span></p>
-<div class="chiffres"><div><b id="s-total"></b><span>scans au total</span></div><div><b id="s-30"></b><span>sur 30 jours</span></div><div><b id="s-mois"></b><span>scans du compte ce mois</span></div><div><b id="s-dernier"></b><span>dernier scan</span></div></div>
+<div class="chiffres"><div><b id="s-total"></b><span>scans au total</span></div><div><b id="s-30"></b><span>sur 30 jours</span></div><div><b id="s-mois"></b><span>scans du compte ce mois</span></div><div><b id="s-uniq"></b><span>scans uniques sur 30 jours</span></div><div><b id="s-dernier"></b><span>dernier scan</span></div></div>
 <h2 class="sous">Scans par jour (30 jours)</h2><div class="barres" id="s-barres"></div>
 <div class="deux"><div><h2 class="sous">Téléphones</h2><ul class="repart" id="s-os"></ul></div><div><h2 class="sous">Pays (approximatif)</h2><ul class="repart" id="s-pays"></ul></div></div>
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
+<h2 class="sous">Jours de la semaine</h2><div class="semaine" id="s-semaine"></div>
+<div class="deux"><div><h2 class="sous">Langue du téléphone</h2><ul class="repart" id="s-langue"></ul></div><div><h2 class="sous">Navigateur</h2><ul class="repart" id="s-nav"></ul></div></div>
+<p class="petit">Scans uniques : une seule fois par téléphone (comptés depuis le 8 décembre 2026). Langue et navigateur : depuis le 8 décembre 2026.</p>
+<button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796759843"></script>
+<script src="/dyn.js?v=1796760043"></script>
 """ + pied()
 
 
@@ -610,7 +614,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796759843"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796760043"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -626,20 +630,24 @@ def dyn_stats_en():
 <p id="s-msg" hidden></p>
 <div id="s-corps" hidden>
 <h1 id="s-nom"></h1><p class="petit">Leads to <span id="s-dest"></span></p>
-<div class="chiffres"><div><b id="s-total"></b><span>total scans</span></div><div><b id="s-30"></b><span>last 30 days</span></div><div><b id="s-mois"></b><span>account scans this month</span></div><div><b id="s-dernier"></b><span>last scan</span></div></div>
+<div class="chiffres"><div><b id="s-total"></b><span>total scans</span></div><div><b id="s-30"></b><span>last 30 days</span></div><div><b id="s-mois"></b><span>account scans this month</span></div><div><b id="s-uniq"></b><span>unique scans, last 30 days</span></div><div><b id="s-dernier"></b><span>last scan</span></div></div>
 <h2 class="sous">Scans per day (30 days)</h2><div class="barres" id="s-barres"></div>
 <div class="deux"><div><h2 class="sous">Phones</h2><ul class="repart" id="s-os"></ul></div><div><h2 class="sous">Country (approximate)</h2><ul class="repart" id="s-pays"></ul></div></div>
 <h2 class="sous">Scan times</h2><div class="barres h24" id="s-heures"></div><p class="petit">From 0:00 to 23:00, local time of the people scanning. Statistics over 90 days.</p>
+<h2 class="sous">Days of the week</h2><div class="semaine" id="s-semaine"></div>
+<div class="deux"><div><h2 class="sous">Phone language</h2><ul class="repart" id="s-langue"></ul></div><div><h2 class="sous">Browser</h2><ul class="repart" id="s-nav"></ul></div></div>
+<p class="petit">Unique scans: once per phone (counted since December 8, 2026). Language and browser: since December 8, 2026.</p>
+<button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796759843"></script>
+<script src="/dyn.js?v=1796760043"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
 <h2>Publisher</h2><p>Jérémy Dacier-Jury, private individual (non-professional website), 9 passage des Tisserands, 38790 Charantonnay, France. Contact: contact@pdfdemarches.fr. Publication director: Jérémy Dacier-Jury.</p>
 <h2>Hosting</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 <h2>Your data</h2><p>Static QR codes are created entirely in your browser. The text, links, Wi-Fi passwords and logos you enter are not sent to us and are not stored anywhere.</p>
-<h2>Dynamic QR codes</h2><p>If you create an account for dynamic QR codes, we store your email address, the name and destination of your codes, and scan counts (per day, phone type, time zone and hour). No personal data about the people who scan is stored (no IP address, no identifier). This data is used only to run the service. You can delete your account and all its data at any time from your account page, or by emailing contact@pdfdemarches.fr. Login emails are sent with Resend; data is hosted by Supabase (European Union).</p>
+<h2>Dynamic QR codes</h2><p>If you create an account for dynamic QR codes, we store your email address, the name and destination of your codes, and scan counts (per day, phone type, time zone, hour, phone language and browser). To count unique scans, a simple marker with no identifier is kept on the scanning phone (browser local storage); it is used only for that count. No personal data about the people who scan is stored (no IP address, no identifier). This data is used only to run the service. You can delete your account and all its data at any time from your account page, or by emailing contact@pdfdemarches.fr. Login emails are sent with Resend; data is hosted by Supabase (European Union).</p>
 <h2>Audience measurement</h2><p>We anonymously count page views, time spent and the number of QR codes downloaded (with their type and the options used). The content of your QR codes is never transmitted. No cookie is used: a random identifier is kept on your device so the same visit is not counted twice.</p>
 <h2>Advertising and partners</h2><p>The site shows ads (Google AdSense) and partner offers (NordVPN, Systeme.io). Partner links are marked: if you buy through them, we may earn a commission at no extra cost to you.</p>
 <h2>Liability</h2><p>QR codes are provided as is. Test each code before printing or sharing it. The library that draws the codes is qr-code-styling (MIT license).</p>"""
@@ -648,14 +656,14 @@ LEGAL = {
  "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire et heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@pdfdemarches.fr. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne).</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
+<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire, heure, langue du téléphone et navigateur). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@pdfdemarches.fr. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne). Pour compter les scans uniques, un simple repère sans identifiant est gardé sur le téléphone qui scanne (stockage local du navigateur) ; il ne sert qu'à ce comptage.</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires (Amazon, NordVPN, Systeme.io), signalés comme tels. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. Ces liens ne changent pas le prix pour vous et aucun clic n'est nécessaire pour utiliser le site.</p>
 <h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", ""),
 }
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796759843"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796760043"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -692,7 +700,8 @@ w("en/legal/index.html", legal("en/legal/index.html", "en", "Legal notice | Free
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
 REDIR = """<script>(function(){var m=/^\\/r\\/([a-z0-9]{6})\\/?$/.exec(location.pathname);if(!m)return;document.documentElement.className="redir";
 var ua=navigator.userAgent,o=/iPhone|iPad|iPod/.test(ua)?"iphone":/Android/.test(ua)?"android":/Windows/.test(ua)?"windows":/Mac OS/.test(ua)?"mac":/Linux/.test(ua)?"linux":"autre",tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
-fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"},body:JSON.stringify({c:m[1],o:o,t:tz,h:new Date().getHours()})})
+var un=false;try{if(!localStorage.getItem("qrv_"+m[1])){un=true;localStorage.setItem("qrv_"+m[1],"1")}}catch(e){}
+fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"},body:JSON.stringify({c:m[1],o:o,t:tz,h:new Date().getHours(),u:un,l:(navigator.language||"").slice(0,2).toLowerCase(),b:/SamsungBrowser/.test(ua)?"samsung":/Edg/.test(ua)?"edge":/Firefox|FxiOS/.test(ua)?"firefox":/CriOS|Chrome/.test(ua)?"chrome":/Safari/.test(ua)?"safari":"autre"})})
 .then(function(r){return r.json()}).then(function(u){if(typeof u==="string"&&/^https?:\\/\\//.test(u)){location.replace(u)}else{document.documentElement.className="";document.getElementById("t404").textContent="Ce QR code n'existe plus"}})
 .catch(function(){document.documentElement.className="";document.getElementById("t404").textContent="Connexion impossible, réessayez"});})();</script><style>.redir main{visibility:hidden}.redir body:after{content:"Redirection...";display:block;text-align:center;margin-top:30vh;font:16px system-ui;color:#667}</style>"""
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))

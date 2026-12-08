@@ -224,7 +224,7 @@ Deno.serve(async (req) => {
     const { data: c } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at").eq("id", b.id).eq("email", em).maybeSingle();
     if (!c) return J({ ok: false, raison: "inconnu" }, 404);
     const depuis = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
-    const { data: jours } = await sb.from("qrd_jour").select("day,n").eq("id", b.id).gte("day", depuis).order("day");
+    const { data: jours } = await sb.from("qrd_jour").select("day,n,u").eq("id", b.id).gte("day", depuis).order("day");
     const { data: det } = await sb.from("qrd_det").select("k,v,n").eq("id", b.id).gte("day", depuis);
     const agg: Record<string, Record<string, number>> = {};
     (det || []).forEach((x: any) => { (agg[x.k] ||= {})[x.v] = (agg[x.k][x.v] || 0) + x.n; });

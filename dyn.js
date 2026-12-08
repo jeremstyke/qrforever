@@ -157,6 +157,29 @@
         var h = j.det.heure || {}, hm = 1; for (var k in h) if (h[k] > hm) hm = h[k];
         var hh = ""; for (var x = 0; x < 24; x++) hh += '<div class="barre" title="' + x + ' h : ' + (h[x] || 0) + ' scan(s)"><i style="height:' + Math.round((h[x] || 0) / hm * 100) + '%"></i></div>';
         $("s-heures").innerHTML = hh;
+        // Scans uniques sur 30 jours
+        var mu = {}; j.jours.forEach(function (x) { mu[x.day] = x.u || 0; });
+        $("s-uniq").textContent = jrs.reduce(function (a, x) { return a + (mu[x[0]] || 0); }, 0).toLocaleString(LOC);
+        // Jours de la semaine (90 jours), lundi en premier
+        var NJ = EN ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"], sem = [0, 0, 0, 0, 0, 0, 0];
+        j.jours.forEach(function (x) { var d = new Date(x.day + "T12:00:00Z").getUTCDay(); sem[(d + 6) % 7] += x.n; });
+        var sm = Math.max.apply(null, sem.concat([1]));
+        $("s-semaine").innerHTML = sem.map(function (n, i) { return '<div class="sj"><div class="barre" title="' + NJ[i] + " : " + n + ' scan(s)"><i style="height:' + Math.round(n / sm * 100) + '%"></i></div><span>' + NJ[i] + "</span></div>"; }).join("");
+        var DN = null; try { DN = new Intl.DisplayNames([LOC], { type: "language" }); } catch (e) {}
+        liste("s-langue", j.det.langue, function (k) { var n = DN ? DN.of(k) : k; return n ? n.charAt(0).toUpperCase() + n.slice(1) : k; });
+        var NAV = { safari: "Safari", chrome: "Chrome", firefox: "Firefox", edge: "Edge", samsung: "Samsung Internet", autre: t("Autre", "Other") };
+        liste("s-nav", j.det.nav, function (k) { return NAV[k] || k; });
+        // Export CSV (séparateur ; pour Excel en français)
+        $("s-csv").onclick = function () {
+          var sep = EN ? "," : ";", L2 = [[t("date", "date"), "scans", t("scans uniques", "unique scans")].join(sep)];
+          j.jours.forEach(function (x) { L2.push([x.day, x.n, x.u || 0].join(sep)); });
+          L2.push(""); L2.push([t("type", "type"), t("valeur", "value"), "scans"].join(sep));
+          var TY = { os: t("téléphone", "phone"), tz: t("fuseau horaire", "time zone"), heure: t("heure", "hour"), langue: t("langue", "language"), nav: t("navigateur", "browser") };
+          Object.keys(j.det || {}).forEach(function (k) { Object.keys(j.det[k]).forEach(function (v) { L2.push([TY[k] || k, '"' + String(v).replace(/"/g, '""') + '"', j.det[k][v]].join(sep)); }); });
+          var bl = new Blob(["\ufeff" + L2.join("\r\n")], { type: "text/csv;charset=utf-8" });
+          var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "stats-qr-" + (j.code.nom || id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+          hit("etape", "dyn:csv");
+        };
       });
     }
     if (lsGet("qrd_pub") === jour) montrer();
