@@ -9,7 +9,7 @@
   var lsSet = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
   var hit = function (a, b) { if (window.qrHit) window.qrHit(a, b); };
   var T = lsGet("qrd_t");
-  var MSG = { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", vide: "Entrez un lien.", long: "Lien trop long.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez atteint 10 QR codes dynamiques. Supprimez-en un pour en créer un autre.", jeton: "Session expirée, reconnectez-vous.", serveur: "Erreur du serveur, réessayez." };
+  var MSG = { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", vide: "Entrez un lien.", long: "Lien trop long.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez atteint votre nombre maximum de QR codes dynamiques. Supprimez-en un, ou écrivez-nous pour en avoir plus.", jeton: "Session expirée, reconnectez-vous.", serveur: "Erreur du serveur, réessayez." };
   function api(o) {
     if (T && !o.t) o.t = T;
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) })
@@ -53,8 +53,7 @@
       $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
       $("c-email").textContent = j.email || $("c-email").textContent;
       $("c-nb").textContent = j.codes.length + " / " + j.max_codes;
-      $("c-mois").textContent = j.mois.toLocaleString("fr-FR") + " / " + j.max_mois.toLocaleString("fr-FR");
-      $("c-plein").hidden = j.mois < j.max_mois;
+      $("c-mois").textContent = j.mois.toLocaleString("fr-FR");
       $("n-form").hidden = j.codes.length >= j.max_codes; $("n-max").hidden = j.codes.length < j.max_codes;
       var L = $("c-liste"); L.innerHTML = "";
       $("c-vide").hidden = j.codes.length > 0;
@@ -120,7 +119,7 @@
         $("s-nom").textContent = j.code.nom || "Sans nom";
         $("s-dest").textContent = j.code.dest;
         $("s-total").textContent = (j.code.scans || 0).toLocaleString("fr-FR");
-        $("s-mois").textContent = j.mois.toLocaleString("fr-FR") + " / " + j.max_mois.toLocaleString("fr-FR");
+        $("s-mois").textContent = j.mois.toLocaleString("fr-FR");
         $("s-dernier").textContent = j.code.dernier_scan ? new Date(j.code.dernier_scan).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }) : "jamais";
         // 30 derniers jours
         var m = {}; j.jours.forEach(function (x) { m[x.day] = x.n; });
