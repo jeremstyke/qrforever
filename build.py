@@ -191,6 +191,7 @@ def page(lg, cfg=None):
     return f"""<!DOCTYPE html>
 <html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
@@ -259,6 +260,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -337,6 +339,7 @@ for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t,
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1>Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', ""))
 w(".nojekyll", "")
+w("ads.txt", "google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0\n")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
     w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES) + '</urlset>\n')
