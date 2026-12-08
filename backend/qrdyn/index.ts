@@ -1,0 +1,192 @@
+// QR Code Gratuit : QR codes dynamiques (compte par code e-mail, 10 codes, 5 000 scans par mois, le code marche toujours).
+// La redirection passe par la fonction SQL qrd_go (appelée depuis 404.html du site).
+import { createClient } from "npm:@supabase/supabase-js@2";
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const ORIGINS = ["https://qrcodegratuit.org", "https://www.qrcodegratuit.org", "https://jeremstyke.github.io", "http://localhost:8765"];
+const SITE = "https://qrcodegratuit.org";
+const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
+const MAX_CODES = 10, MAX_MOIS = 5000;
+const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
+const ID = /^[a-z0-9]{6}$/;
+
+function cors(req: Request) {
+  const o = req.headers.get("origin") || "";
+  return { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : SITE, "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST,OPTIONS", "Vary": "Origin" };
+}
+async function sha(s: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+function nouvelId() { const a = new Uint8Array(6); crypto.getRandomValues(a); return [...a].map((x) => ALPHA[x % ALPHA.length]).join(""); }
+function propre(x: unknown, n: number) { return String(x ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, n); }
+
+function nettoyer(brut: string): { url?: string; hote?: string; refus?: string } {
+  let v = String(brut || "").trim().replace(/[\u0000-\u001f\u007f]/g, "");
+  if (!v) return { refus: "vide" };
+  if (v.length > 2000) return { refus: "long" };
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v;
+  let u: URL;
+  try { u = new URL(v); } catch { return { refus: "invalide" }; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return { refus: "protocole" };
+  if (u.username || u.password) return { refus: "invalide" };
+  const h = u.hostname.toLowerCase().replace(/\.$/, "");
+  if (!h.includes(".") || /^[\d.]+$/.test(h) || h.includes(":") || h === "localhost" || /\.(local|internal|localhost)$/.test(h)) return { refus: "invalide" };
+  if (h === "qrcodegratuit.org" || h === "www.qrcodegratuit.org") return { refus: "boucle" };
+  return { url: u.toString(), hote: h.replace(/^www\./, "") };
+}
+// Liste de blocage partagée avec Hoplien + Google Safe Browsing si une clé existe
+async function bloque(hote: string) {
+  const parts = hote.split("."), cands: string[] = [];
+  for (let i = 0; i < parts.length - 1; i++) cands.push(parts.slice(i).join("."));
+  const { data } = await sb.from("hop_bloques").select("hote,motif").in("hote", cands).limit(1);
+  return !!(data && data.length);
+}
+let GSB = "";
+async function dangereux(url: string) {
+  if (!GSB) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "gsb_key").maybeSingle(); GSB = data?.v || "-"; }
+  if (GSB === "-") return false;
+  try {
+    const r = await fetch(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${GSB}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      client: { clientId: "qrcodegratuit", clientVersion: "1.0" },
+      threatInfo: { threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"], platformTypes: ["ANY_PLATFORM"], threatEntryTypes: ["URL"], threatEntries: [{ url }] } }) });
+    if (!r.ok) return false;
+    const j = await r.json();
+    return !!(j.matches && j.matches.length);
+  } catch { return false; }
+}
+
+// Jeton de session signé (pas de mot de passe)
+const b64u = (x: string) => btoa(unescape(encodeURIComponent(x))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const deb64u = (x: string) => { try { return decodeURIComponent(escape(atob(x.replace(/-/g, "+").replace(/_/g, "/")))); } catch { return ""; } };
+async function jeton(email: string) { const exp = Math.floor(Date.now() / 1000) + 180 * 86400; return `${b64u(email)}.${exp}.${(await sha(`qrdc|${email}|${exp}|${SECRET}`)).slice(0, 32)}`; }
+async function lireJeton(t: string) {
+  const m = /^([A-Za-z0-9_-]{4,400})\.(\d{9,11})\.([a-f0-9]{32})$/.exec(String(t || ""));
+  if (!m || +m[2] < Date.now() / 1000) return null;
+  const e = deb64u(m[1]).toLowerCase();
+  if (!EMAIL.test(e) || (await sha(`qrdc|${e}|${m[2]}|${SECRET}`)).slice(0, 32) !== m[3]) return null;
+  const { data: sup } = await sb.from("qrd_supprimes").select("at").eq("email_hash", await sha("qrde|" + e)).maybeSingle();
+  if (sup && (+m[2] - 180 * 86400) * 1000 <= new Date(sup.at).getTime()) return null;
+  return e;
+}
+async function envoyer(to: string, sujet: string, html: string, text: string) {
+  const { data } = await sb.from("tm_cfg").select("k,v").in("k", ["resend_cvlibre", "resend_qoaq"]);
+  const cles: Record<string, string> = {}; (data || []).forEach((x: any) => { cles[x.k] = x.v; });
+  const essais: [string, string][] = [["resend_cvlibre", "QR Code Gratuit <nepasrepondre@cvlibre.com>"], ["resend_qoaq", "QR Code Gratuit <nepasrepondre@qui-offre-a-qui.fr>"]];
+  for (const [k, from] of essais) {
+    if (!cles[k]) continue;
+    try {
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${cles[k]}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject: sujet, html, text }) });
+      if (r.ok) return true;
+      console.log("resend", from, (await r.text()).slice(0, 200));
+    } catch (e) { console.log("resend", String(e).slice(0, 200)); }
+  }
+  return false;
+}
+const moisCourant = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }).slice(0, 7);
+async function mesCodes(em: string) {
+  const { data: cs } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at").eq("email", em).order("created_at", { ascending: false }).limit(50);
+  const { data: m } = await sb.from("qrd_mois").select("n").eq("email", em).eq("mois", moisCourant()).maybeSingle();
+  return { codes: cs || [], mois: m?.n || 0, max_codes: MAX_CODES, max_mois: MAX_MOIS };
+}
+
+Deno.serve(async (req) => {
+  const H = cors(req);
+  const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...H, "Content-Type": "application/json" } });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: H });
+  if (req.method !== "POST") return J({ ok: false }, 405);
+  let b: any;
+  try { b = await req.json(); } catch { return J({ ok: false, raison: "format" }, 400); }
+  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
+  const ipH = await sha("qrd|" + ip);
+
+  if (b.action === "connexion") {
+    const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
+    if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
+    const eh = await sha("qrde|" + em), dep = new Date(Date.now() - 3600e3).toISOString();
+    const { count: ni } = await sb.from("qrd_envois").select("ip_hash", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", dep);
+    const { count: ne } = await sb.from("qrd_envois").select("ip_hash", { count: "exact", head: true }).eq("email_hash", eh).gte("at", dep);
+    if ((ni || 0) >= 8 || (ne || 0) >= 3) return J({ ok: false, raison: "limite" }, 429);
+    await sb.from("qrd_envois").insert({ email_hash: eh, ip_hash: ipH });
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await sb.from("qrd_login").upsert({ email: em, code_hash: await sha(`qrdk|${em}|${code}|${SECRET}`), expire: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0 }, { onConflict: "email" });
+    const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f4f6fb"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12151c;padding:28px 24px"><p style="margin:0 0 18px;font-size:20px;font-weight:bold">QR Code Gratuit</p><h1 style="font-size:22px;margin:0 0 12px">Votre code de connexion</h1><p style="font-size:34px;letter-spacing:6px;font-weight:bold;margin:18px 0;color:#2f45e0">${code}</p><p style="font-size:15px;line-height:1.5">Entrez ce code sur qrcodegratuit.org pour accéder à vos QR codes dynamiques. Il est valable 15 minutes.</p><p style="font-size:13px;color:#667;line-height:1.5">Vous n'avez rien demandé ? Ignorez simplement ce message.<br>E-mail automatique, merci de ne pas y répondre.</p></div></body></html>`;
+    const ok = await envoyer(em, `${code} : votre code de connexion QR Code Gratuit`, html, `Votre code de connexion QR Code Gratuit : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.`);
+    return J({ ok });
+  }
+  if (b.action === "verifier") {
+    const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
+    const code = String(b.code || "").replace(/\D/g, "");
+    const { data: c } = await sb.from("qrd_login").select("code_hash,expire,essais").eq("email", em).maybeSingle();
+    if (!c || new Date(c.expire).getTime() < Date.now()) return J({ ok: false, raison: "expire" }, 400);
+    if (c.essais >= 5) return J({ ok: false, raison: "essais" }, 429);
+    if ((await sha(`qrdk|${em}|${code}|${SECRET}`)) !== c.code_hash) {
+      await sb.from("qrd_login").update({ essais: c.essais + 1 }).eq("email", em);
+      return J({ ok: false, raison: "code", reste: 4 - c.essais }, 400);
+    }
+    await sb.from("qrd_login").delete().eq("email", em);
+    await sb.from("qrd_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" });
+    return J({ ok: true, t: await jeton(em) });
+  }
+
+  // Tout le reste demande d'être connecté
+  const em = await lireJeton(b.t);
+  if (!em) return J({ ok: false, raison: "jeton" }, 401);
+
+  if (b.action === "moi") return J({ ok: true, email: em, ...(await mesCodes(em)) });
+
+  if (b.action === "creer" || b.action === "modifier") {
+    const c = nettoyer(b.dest);
+    if (c.refus) return J({ ok: false, raison: c.refus }, 400);
+    if (await bloque(c.hote!)) return J({ ok: false, raison: "interdit" }, 400);
+    if (await dangereux(c.url!)) return J({ ok: false, raison: "dangereux" }, 400);
+    const nom = propre(b.nom, 60);
+    if (b.action === "modifier") {
+      if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
+      const { data, error } = await sb.from("qrd_codes").update({ dest: c.url, nom, updated_at: new Date().toISOString() }).eq("id", b.id).eq("email", em).select("id");
+      if (error || !data?.length) return J({ ok: false, raison: "inconnu" }, 404);
+      return J({ ok: true, ...(await mesCodes(em)) });
+    }
+    const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em);
+    if ((count || 0) >= MAX_CODES) return J({ ok: false, raison: "max" }, 400);
+    for (let i = 0; i < 6; i++) {
+      const id = nouvelId();
+      const { error } = await sb.from("qrd_codes").insert({ id, email: em, nom, dest: c.url });
+      if (!error) return J({ ok: true, id, ...(await mesCodes(em)) });
+      if (!String(error.code).startsWith("23505")) return J({ ok: false, raison: "serveur" }, 500);
+    }
+    return J({ ok: false, raison: "serveur" }, 500);
+  }
+
+  if (b.action === "supprimer") {
+    if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
+    await sb.from("qrd_codes").delete().eq("id", b.id).eq("email", em);
+    return J({ ok: true, ...(await mesCodes(em)) });
+  }
+
+  if (b.action === "stats") {
+    if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
+    const { data: c } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at").eq("id", b.id).eq("email", em).maybeSingle();
+    if (!c) return J({ ok: false, raison: "inconnu" }, 404);
+    const depuis = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+    const { data: jours } = await sb.from("qrd_jour").select("day,n").eq("id", b.id).gte("day", depuis).order("day");
+    const { data: det } = await sb.from("qrd_det").select("k,v,n").eq("id", b.id).gte("day", depuis);
+    const agg: Record<string, Record<string, number>> = {};
+    (det || []).forEach((x: any) => { (agg[x.k] ||= {})[x.v] = (agg[x.k][x.v] || 0) + x.n; });
+    const { data: m } = await sb.from("qrd_mois").select("n").eq("email", em).eq("mois", moisCourant()).maybeSingle();
+    return J({ ok: true, code: c, jours: jours || [], det: agg, mois: m?.n || 0, max_mois: MAX_MOIS });
+  }
+
+  if (b.action === "supprimer_compte") {
+    const eh = await sha("qrde|" + em);
+    const { data: cs } = await sb.from("qrd_codes").select("id").eq("email", em);
+    await sb.from("qrd_codes").delete().eq("email", em);
+    await sb.from("qrd_mois").delete().eq("email", em);
+    await sb.from("qrd_login").delete().eq("email", em);
+    await sb.from("qrd_envois").delete().eq("email_hash", eh);
+    await sb.from("qrd_comptes").delete().eq("email", em);
+    await sb.from("qrd_supprimes").upsert({ email_hash: eh, at: new Date().toISOString() }, { onConflict: "email_hash" });
+    return J({ ok: true, codes: (cs || []).length });
+  }
+  return J({ ok: false }, 400);
+});
