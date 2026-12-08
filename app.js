@@ -12,7 +12,7 @@
   function v(id) { var e = $(id); return e ? e.value.trim() : ""; }
   function esc(s) { return String(s).replace(/([\\;,:"])/g, "\\$1"); }
 
-  var type = "url", logo = null;
+  var type = "url", logo = null, art = null, artData = null;
 
   function contenu() {
     switch (type) {
@@ -71,8 +71,17 @@
   var qr = new QRCodeStyling(options(300));
   qr.append($("qr"));
 
+  function montrerArt() {
+    var im = $("qr").querySelector(".art-img"), cv = $("qr").querySelector("canvas");
+    if (art) {
+      if (!im) { im = document.createElement("img"); im.className = "art-img"; im.alt = L === "fr" ? "QR code créé par l'IA" : "AI-made QR code"; $("qr").appendChild(im); }
+      im.src = art; if (cv) cv.style.display = "none";
+    } else { if (im) im.remove(); if (cv) cv.style.display = ""; }
+    document.body.classList.toggle("mode-art", !!art);
+  }
   function maj() {
     var c = contenu();
+    if (art && c !== artData) { art = null; artData = null; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau lien." : "The content changed: the AI image no longer matched, create it again for this new link."; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
     qr.update(options(300));
@@ -85,6 +94,7 @@
     $("legende").style.color = $("c-eye").value;
     $("btns").classList.toggle("off", !c);
     $("u-prev").textContent = (type === "url" && $("u-on").checked && c) ? c : "";
+    montrerArt();
   }
 
   // Onglets de type
@@ -196,7 +206,7 @@
   function png(cb, taille) {
     var size = taille || 1024, cap = legende(), h = cap ? Math.round(size * 0.16) : 0;
     var q = new QRCodeStyling(options(size));
-    q.getRawData("png").then(function (blob) {
+    (art ? fetch(art).then(function (r) { return r.blob(); }) : q.getRawData("png")).then(function (blob) {
       var img = new Image(); img.onload = function () {
         var cv = document.createElement("canvas"); cv.width = size; cv.height = size + h; var g = cv.getContext("2d");
         g.fillStyle = $("c-transp").checked ? "rgba(0,0,0,0)" : $("c-bg").value; g.fillRect(0, 0, cv.width, cv.height);
@@ -210,6 +220,7 @@
   $("dl-png").addEventListener("click", function () { if (contenu()) { mesure("png"); png(function (b) { save(b, "png"); }); } });
   $("dl-svg").addEventListener("click", function () {
     if (!contenu()) return;
+    if (art) { mesure("png-art"); png(function (b) { save(b, "png"); }); return; }
     mesure("svg");
     var o = options(1024); o.type = "svg";
     new QRCodeStyling(o).getRawData("svg").then(function (blob) { return blob.text(); }).then(function (svg) {
@@ -280,9 +291,9 @@
       if (!z) { z = document.createElement("div"); z.id = "ia-attente"; z.className = "ia-attente"; z.innerHTML = '<div class="ia-barre"><i></i></div><p class="petit" id="ia-att-txt"></p>'; $("ia-form").appendChild(z); }
       var q = document.querySelector(".sticker"); if (q) q.classList.toggle("ia-dessine", on);
       clearInterval(chT); z.hidden = !on; if (!on) return;
-      var msgs = F ? ["L'IA choisit le thème et les couleurs...", "Elle dessine le logo...", "Elle ajuste les formes et la légende...", "Presque fini, encore quelques secondes..."] : ["The AI is picking the theme and colors...", "Drawing the logo...", "Adjusting shapes and caption...", "Almost done, a few more seconds..."];
+      var msgs = F ? ["L'IA imagine votre scène...", "Elle peint l'image autour de votre QR code...", "Elle ajoute les détails et la lumière...", "On vérifie que le code se scanne bien...", "Presque fini, encore quelques secondes..."] : ["The AI is imagining your scene...", "Painting the image around your QR code...", "Adding details and light...", "Checking that the code scans well...", "Almost done, a few more seconds..."];
       var i = 0; $("ia-att-txt").textContent = msgs[0];
-      chT = setInterval(function () { i = Math.min(i + 1, msgs.length - 1); $("ia-att-txt").textContent = msgs[i]; }, 8000);
+      chT = setInterval(function () { i = Math.min(i + 1, msgs.length - 1); $("ia-att-txt").textContent = msgs[i]; }, 12000);
       z.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     var JOUR = new Date().toISOString().slice(0, 10);
@@ -302,37 +313,58 @@
       } else if (j.couleurs && H.test(j.couleurs.points) && H.test(j.couleurs.coins)) { $("c-fg").value = j.couleurs.points; $("c-eye").value = j.couleurs.coins; $("c-bg").value = "#ffffff"; $("c-grad").checked = false; }
       [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", "false"); });
     }
-    // En revenant sur le site : proposer de reprendre le dernier design IA
-    (function () { var der = null; try { der = JSON.parse(localStorage.getItem("qr_ia_der") || "null"); } catch (e) {}
-      if (!der || !der.svg) return;
-      var b = document.createElement("button"); b.type = "button"; b.className = "lienbtn ia-reprendre"; b.textContent = F ? "Reprendre mon dernier design IA" + (der.desc ? " (« " + der.desc.slice(0, 30) + " »)" : "") : "Reuse my last AI design" + (der.desc ? ' ("' + der.desc.slice(0, 30) + '")' : "");
-      b.addEventListener("click", function () { appliquer(der); maj(); b.hidden = true; if (der.desc) $("ia-desc").value = der.desc; });
+    // En revenant sur le site : proposer de reprendre le dernier QR code IA (lien simple)
+    (function () { var der = null; try { der = JSON.parse(localStorage.getItem("qr_art_der") || "null"); } catch (e) {}
+      if (!der || !der.art || !der.data) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "lienbtn ia-reprendre"; b.textContent = F ? "Reprendre mon dernier QR code IA" : "Reuse my last AI QR code";
+      b.addEventListener("click", function () {
+        var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click();
+        if ($("f-url")) { $("f-url").value = der.data; }
+        if ($("u-on")) $("u-on").checked = false;
+        art = der.art; artData = contenu(); if (artData !== der.data) { art = null; artData = null; }
+        if (der.desc) $("ia-desc").value = der.desc; b.hidden = true; maj();
+      });
       $("ia").insertBefore(b, $("ia-form")); })();
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     function lancer(bonus) {
-      var d = $("ia-desc").value.trim(); $("ia-err").hidden = true;
-      if (d.length < 2) { err(F ? "Décrivez votre activité ou le style voulu en quelques mots." : "Describe your business or style in a few words."); return; }
+      var d = $("ia-desc").value.trim(), c = contenu(); $("ia-err").hidden = true;
+      if (!c) { err(F ? "Entrez d'abord votre lien (ou votre texte) en haut, puis décrivez l'image." : "First enter your link (or text) above, then describe the image."); return; }
+      if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
-      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logo_ia", desc: d, couleur: $("c-fg").value, bonus: !!bonus, lang: L }) })
-        .then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; })
-        .then(function (j) {
-          bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false);
-          if (j.ok && j.svg) {
-            $("ia-pub").hidden = true; if (bonus) setCredit(false); garder(j);
-            appliquer(j);
-            maj(); try { window.qrHit && window.qrHit("etape", "logo_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
-            $("ia-info").textContent = F ? "Design créé : logo, couleurs, formes et légende. Tout reste modifiable dans « Plus d'options ». Pas convaincu ? Changez la description et recommencez." : "Design created: logo, colors, shapes and caption. Everything stays editable in \"More options\". Not convinced? Change the description and try again.";
-            return;
+      function fin() { bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false); }
+      function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
+      function suivre(id, t0) {
+        post({ action: "art_etat", id: id }).then(function (j) {
+          if (j.ok && j.etat === "ok" && j.image) {
+            if (j.lisible) {
+              fin(); art = j.image; artData = c; $("ia-pub").hidden = true; maj(); try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: c, desc: d })); } catch (e) {}
+              try { window.qrHit && window.qrHit("etape", "art_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
+              $("ia-info").textContent = F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le avec les boutons sous l'aperçu. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it with the buttons under the preview. Not convinced? Change the description and try again.";
+              return;
+            }
+            // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
+            return post({ action: "art_start", parent: id, desc: d, data: c, lang: L }).then(function (r) {
+              if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
+              fin(); err(F ? "L'IA n'a pas réussi une image qui se scanne. Essayez une scène plus large, par exemple vue du ciel (jardin, terrasse, village, plage)." : "The AI couldn't make an image that scans. Try a wider scene, for example an aerial view (garden, terrace, village, beach).");
+            });
           }
-          if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-          if (j.raison === "max") return err(F ? "Vous avez créé 4 designs IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 AI designs today, that's the maximum. Come back tomorrow!");
-          if (j.raison === "plein") return err(F ? "L'IA est très demandée aujourd'hui. Réessayez demain." : "The AI is very busy today. Try again tomorrow.");
-          err(F ? "L'IA n'a pas réussi ce design. Reformulez et réessayez." : "The AI couldn't make this design. Rephrase and try again.");
+          if (j.ok && j.etat === "echec") { fin(); return err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again."); }
+          if (Date.now() - t0 > 180000) { fin(); return err(F ? "C'est plus long que prévu. Réessayez dans un instant." : "This is taking longer than expected. Try again in a moment."); }
+          setTimeout(function () { suivre(id, t0); }, 4000);
         });
+      }
+      post({ action: "art_start", desc: d, data: c, bonus: !!bonus, lang: L }).then(function (j) {
+        if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }
+        fin();
+        if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
+        if (j.raison === "max") return err(F ? "Vous avez créé 4 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 AI QR codes today, that's the maximum. Come back tomorrow!");
+        if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
+        err(F ? "L'IA n'a pas pu démarrer. Réessayez." : "The AI couldn't start. Try again.");
+      });
     }
     function pub() {
       $("ia-pub").hidden = false; $("ia-bonus").disabled = true; if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
-      try { window.qrHit && window.qrHit("etape", "logo_ia:pub_vue"); } catch (e) {}
+      try { window.qrHit && window.qrHit("etape", "art_ia:pub_vue"); } catch (e) {}
       var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
       var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
       var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; setCredit(true); } }, 1000);

@@ -411,3 +411,5 @@ a.choix-item:hover{border-color:var(--blue)}
 .sticker.ia-dessine #qr{opacity:.35;transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){.ia-barre i{animation:none;width:100%;opacity:.5}}
 .ia-reprendre{display:block;margin:0 0 10px;font-size:14px}
+/* QR code art IA dans l'aperçu */
+#qr .art-img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px}

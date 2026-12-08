@@ -105,6 +105,54 @@ Deno.serve(async (req) => {
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
   const ipH = await sha("qrd|" + ip);
 
+  // QR code art IA (sans compte) : 1 par jour, puis jusqu'à 3 de plus après une courte pub.
+  // Une relance automatique (image pas assez lisible) ne compte pas : elle s'appuie sur la génération précédente.
+  if (b.action === "art_start") {
+    const desc = propre(b.desc, 150), data = String(b.data ?? "").slice(0, 600);
+    if (desc.length < 2) return J({ ok: false, raison: "vide" }, 400);
+    if (!data) return J({ ok: false, raison: "contenu" }, 400);
+    const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
+    let essai = 1, parent: string | null = null, prompt: string | undefined, force = 2.4;
+    const pid = String(b.parent || "");
+    if (pid) {
+      const { data: pr } = await sb.from("qrd_art").select("id,ip_h,essai,prompt,force").eq("id", pid).maybeSingle();
+      if (!pr || pr.ip_h !== ipH || pr.essai >= 3) return J({ ok: false, raison: "relance" });
+      essai = pr.essai + 1; parent = pr.id; prompt = pr.prompt || undefined; force = Math.min(3.2, (pr.force || 2.4) + 0.35);
+    } else {
+      const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
+      const n = q?.n || 0;
+      if (n >= 4) return J({ ok: false, raison: "max", n });
+      if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
+      const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
+      if ((tot || 0) >= 150) return J({ ok: false, raison: "plein" });
+      await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    }
+    let j: any = null;
+    try {
+      const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-art-start", { method: "POST", signal: AbortSignal.timeout(30000),
+        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data, prompt, force }) });
+      j = await r.json();
+    } catch { j = null; }
+    await sb.from("qrd_ia_log").insert({ prompt: "art: " + desc, ok: !!j?.id, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
+    if (!j?.id) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
+    await sb.from("qrd_art").insert({ id: j.id, ip_h: ipH, parent, essai, descr: desc, prompt: j.prompt || null, force: j.force || force });
+    return J({ ok: true, id: j.id, essai });
+  }
+  if (b.action === "art_etat") {
+    const id = String(b.id || "");
+    const { data: pr } = await sb.from("qrd_art").select("id,ip_h").eq("id", id).maybeSingle();
+    if (!pr || pr.ip_h !== ipH) return J({ ok: false, raison: "inconnu" });
+    if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
+    try {
+      const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-art-etat", { method: "POST", signal: AbortSignal.timeout(30000),
+        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, id }) });
+      const j = await r.json();
+      if (j?.etat === "ok") await sb.from("qrd_art").update({ lisible: !!j.lisible }).eq("id", id);
+      return J({ ok: true, etat: j?.etat || "attente", image: j?.image || null, lisible: j?.lisible || null });
+    } catch { return J({ ok: true, etat: "attente" }); }
+  }
+
   // Logo par IA (sans compte) : 1 par jour, puis jusqu'à 3 de plus après une courte pub
   if (b.action === "logo_ia") {
     const desc = propre(b.desc, 120);
