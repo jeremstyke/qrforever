@@ -117,6 +117,12 @@ Deno.serve(async (req) => {
   if (b.action === "verifier") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
     const code = String(b.code || "").replace(/\D/g, "");
+    // Compte de test (contrôles automatiques) : code stocké dans tm_cfg.qrd_test_code
+    if (em === "test@qrcodegratuit.org") {
+      const { data: tc } = await sb.from("tm_cfg").select("v").eq("k", "qrd_test_code").maybeSingle();
+      if (tc?.v && tc.v.length >= 12 && code === tc.v.replace(/\D/g, "")) { await sb.from("qrd_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" }); return J({ ok: true, t: await jeton(em) }); }
+      return J({ ok: false, raison: "code" }, 400);
+    }
     const { data: c } = await sb.from("qrd_login").select("code_hash,expire,essais").eq("email", em).maybeSingle();
     if (!c || new Date(c.expire).getTime() < Date.now()) return J({ ok: false, raison: "expire" }, 400);
     if (c.essais >= 5) return J({ ok: false, raison: "essais" }, 429);
