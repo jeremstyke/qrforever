@@ -13,3 +13,4 @@ terrasse1.png https://replicate.delivery/xezq/6XKNQyBOVe3xNifoaTwii6qS6wWfladNkF
 ville1.png https://replicate.delivery/xezq/QSe0hzbz1cwkLaYUvOr254KPDE1soKjqjA8FnQ57AkZgLy0LA/output-0.png
 sushi1.png https://replicate.delivery/xezq/qUmFfqTfZSlpGkFrCKGZbMoRdT4ltbne3GVnbp0OwTsyuITvA/output-0.png
 foret1.png https://replicate.delivery/xezq/Fljzs1FVYmbrEBJTNZ436zZGYMPgJ8fycfE3DxzhV6u4YkpXA/output-0.png
+sushi2.png https://replicate.delivery/xezq/jxrlJF2jUjr9IpI1JWJL6f76a7ntIt5w9BJEcYNtopoQNy0LA/output-0.png
