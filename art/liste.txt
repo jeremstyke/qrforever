@@ -21,3 +21,6 @@ zy4.png https://replicate.delivery/xezq/wc6WA1JLfWSmU6zTWze9lO3ThJcbiud8K2Cf1REl
 zy5.png https://replicate.delivery/xezq/2sa0CEzrjdovEZtnORTJF7OfpDmvZSaabCwRvX8RuLFTSy0LA/seed-63937.png
 zy6.png https://replicate.delivery/xezq/OQyxmjGhl0olCFMyF5RCNfre25Se0bZLpQ6ePe6yNSv8lkM9C/seed-63938.png
 fond1.png https://ai-gateway-outputs.0d37909e38d3e99c29fa2cd343ac421a.r2.cloudflarestorage.com/provider-outputs/01a25812-6f34-742b-81f6-266436291109/4f7173b7-294e-493b-9ade-0a4c14ba1320?X-Amz-Expires=86400&X-Amz-Date=20261208T235215Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=766732b82d28513d70fca8df61685d41%2F20261208%2Fauto%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=ec6124c31940dcc9b257d7ccf23fa2bafd37146c12c6bd89f4d3b14c6e78a7a8
+su1.png https://replicate.delivery/xezq/IlvlATeMQKSYNKxg7caXLh8lux7DyXZZ81SFdSzTZuEKWy0LA/output-0.png
+su2.png https://replicate.delivery/xezq/4TsMkQeoXpV4cyyX5UPMZtQnkZzA3f4GetXnqQYR2u5jYJTvA/output-0.png
+su3.png https://replicate.delivery/xezq/j0yNMRskfGwacikL09vXififH5edQjnqCqRcIIrYZMUywSmeC/output-0.png
