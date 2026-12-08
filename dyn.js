@@ -143,11 +143,19 @@
     }
     if (lsGet("qrd_pub") === jour) montrer();
     else {
-      $("s-pub").hidden = false; hit("etape", "dyn:pub_vue");
-      var n = PUB_SEC; $("s-compte").textContent = n;
-      var it = setInterval(function () { n--; $("s-compte").textContent = n; if (n <= 0) { clearInterval(it); lsSet("qrd_pub", jour); $("s-attente").hidden = true; $("s-voir").hidden = false; } }, 1000);
+      $("s-pub").hidden = false;
+      // Un seul partenaire affiché, tiré au hasard (Systeme.io 2 fois sur 3)
+      var pubs = document.querySelectorAll("#s-pub .promo"), choix = Math.random() < 0.67 ? "sio" : "vpn";
+      [].forEach.call(pubs, function (p) { p.hidden = p.getAttribute("data-partenaire") !== choix; var a = p.querySelector("a"); if (a) a.addEventListener("click", function () { hit("etape", "dyn:pub_clic:" + choix); }); });
+      hit("etape", "dyn:pub_vue:" + choix);
+      var n = PUB_SEC, tour = 2 * Math.PI * 19, ring = $("s-anneau");
+      ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0;
+      $("s-compte").textContent = n;
+      var it = setInterval(function () {
+        n--; $("s-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / PUB_SEC);
+        if (n <= 0) { clearInterval(it); lsSet("qrd_pub", jour); $("s-compte").textContent = "✓"; $("s-voir").disabled = false; $("s-voir").focus(); }
+      }, 1000);
       $("s-voir").addEventListener("click", montrer);
-      var a = document.querySelector("#s-pub a.encart-btn"); if (a) a.addEventListener("click", function () { hit("etape", "dyn:pub_clic"); });
     }
   }
 })();

@@ -154,3 +154,34 @@ footer a{color:var(--mute)}
 .repart{list-style:none;padding:0;margin:0}.repart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .dynlien{font-size:13px;margin:8px 0 0}
 .info-pub{background:#fff8e6;border:1px solid #f2dfa8;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+/* bannières partenaires */
+.promo{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;border-radius:18px;padding:20px 20px 16px;margin:26px 0;position:relative;overflow:hidden}
+.promo-ico svg{width:56px;height:56px;display:block}
+.promo-sur{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:.2px;opacity:.8}
+.promo-titre{margin:0 0 10px;font-size:20px;line-height:1.25;font-weight:800}
+.promo-pts{list-style:none;margin:0 0 14px;padding:0}
+.promo-pts li{position:relative;padding-left:24px;margin:0 0 6px;font-size:15px;line-height:1.4}
+.promo-pts li:before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:7px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);opacity:.9}
+.promo-btn{display:inline-block;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:16px;transition:transform .12s}
+.promo-btn:hover{transform:translateY(-1px)}
+.promo-note{margin:10px 0 0;font-size:12px;opacity:.75;line-height:1.4}
+.promo-vpn{background:radial-gradient(120% 140% at 100% 0%,#1f4f8f 0%,#0f2350 45%,#0a1633 100%);color:#e9f1ff}
+.promo-vpn .promo-ico{color:#5fe3c8}.promo-vpn .promo-pts li:before{color:#5fe3c8}
+.promo-vpn .promo-btn{background:#5fe3c8;color:#08203a}
+.promo-vpn:after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(95,227,200,.08);pointer-events:none}
+.promo-sio{background:linear-gradient(135deg,#f1f4ff 0%,#eefaf5 100%);color:#12151c;border:1px solid #dfe6f7}
+.promo-sio .promo-ico{color:#2f45e0}.promo-sio .promo-pts li:before{color:#0d8a5f}
+.promo-sio .promo-btn{background:#2f45e0;color:#fff}
+@media(max-width:520px){.promo{grid-template-columns:1fr;gap:10px;padding:18px 16px 14px}.promo-ico svg{width:44px;height:44px}.promo-titre{font-size:18px}}
+.promo[hidden]{display:none}
+/* offerwall avant les stats */
+.gate{max-width:620px;margin:22px auto 40px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(18,21,28,.07)}
+.gate-tete{display:flex;gap:16px;align-items:center}
+.gate-titre{margin:0;font-size:20px;font-weight:800}.gate-sous{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.anneau{position:relative;width:64px;height:64px;flex:0 0 64px}
+.anneau svg{width:64px;height:64px;transform:rotate(-90deg)}
+.anneau circle{fill:none;stroke-width:4}.anneau-fond{stroke:#e8ebf3}.anneau-plein{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.anneau b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.gate-pubs .promo{margin:18px 0}
+.gate-btn{width:100%}.gate-btn:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.anneau-plein{transition:none}.promo-btn{transition:none}}

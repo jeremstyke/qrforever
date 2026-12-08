@@ -18,8 +18,7 @@ body="""<h2>Comment marche un QR code Wi-Fi</h2>
 <h2>Bon à savoir</h2>
 <p>Si vous changez le mot de passe de votre box, il faut créer un nouveau QR code : l'ancien contiendra toujours l'ancien mot de passe. Choisissez « WPA / WPA2 / WPA3 » pour la quasi-totalité des box actuelles. Pour un réseau ouvert sans mot de passe, choisissez « Aucune ». Si votre réseau est masqué, cochez « Réseau masqué ».</p>
 <p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>
-<aside class="encart"><p><b>Côté clients : prudence sur les Wi-Fi publics.</b> Sur un réseau partagé (café, gare, hôtel), les autres connectés peuvent parfois voir passer une partie de votre trafic, et de faux réseaux imitent les vrais noms. Un VPN chiffre votre connexion entre votre téléphone et Internet.</p>
-<p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-wifi" rel="sponsored noopener" target="_blank">Essayer NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
+[[PROMO:vpn:wifi]]""",
 faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iPhone reconnaît les QR codes Wi-Fi et propose de rejoindre le réseau. Sur Android, l'appareil photo ou Google Lens font de même."),
 ("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur."),
 ("Le QR code Wi-Fi expire-t-il ?","Non. Il marche tant que le nom du réseau et le mot de passe ne changent pas.")]),
@@ -272,8 +271,7 @@ body="""<h2>Qu'est-ce que le quishing ?</h2>
 <li><b>Aide et plainte</b> : faites un diagnostic sur 17Cyber ou Cybermalveillance.gouv.fr, et déposez plainte en gardant une photo du QR code et une capture de la page.</li></ul>
 <h2>Et les QR codes créés ici ?</h2>
 <p>Les QR codes de ce site sont statiques : l'adresse est écrite directement dans le code, sans passer par un lien intermédiaire. Personne, pas même nous, ne peut changer plus tard l'endroit où ils mènent. Si vous affichez un QR code dans un lieu public, vérifiez de temps en temps que personne n'a collé un autre code par-dessus, et écrivez l'adresse en clair à côté (avec l'option légende) pour que vos clients puissent comparer.</p>
-<aside class="encart"><p><b>Une protection en plus.</b> Certains VPN ajoutent un filtre qui bloque l'accès aux sites malveillants connus, comme la Protection Anti-menaces de NordVPN. Ça ne remplace pas les réflexes ci-dessus (un site tout neuf peut ne pas encore être repéré), mais c'est un filet de sécurité, surtout sur les Wi-Fi publics.</p>
-<p><a class="encart-btn" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-arnaque" rel="sponsored noopener" target="_blank">Découvrir NordVPN</a> <small>Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous.</small></p></aside>""",
+[[PROMO:vpnmenace:arnaque]]""",
 faq=[("Comment savoir si un QR code est une arnaque ?","Regardez s'il est collé par-dessus un autre, puis lisez l'adresse que le téléphone affiche avant d'ouvrir le lien. Une adresse étrange, une demande urgente de paiement ou de mot de passe sont les signes les plus fréquents."),
 ("Scanner un QR code suffit-il à pirater mon téléphone ?","Le scan seul ouvre seulement une adresse. Le danger vient de ce que vous faites ensuite : saisir vos informations, payer ou installer une application. Un téléphone à jour limite fortement les autres risques."),
 ("Que faire après avoir payé sur un faux site ?","Appelez votre banque pour faire opposition, signalez la fraude sur Perceval (service-public.gouv.fr) et déposez plainte en gardant des preuves."),

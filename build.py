@@ -1,5 +1,5 @@
 # Génère les pages FR et EN de QR Forever. Lancer : python3 build.py
-import os, json
+import os, json, re
 
 DOMAIN = "https://qrcodegratuit.org"
 LANGS = ["fr"]  # 8 déc 2026 : site en français seulement ; la version anglaise est gardée ici pour plus tard
@@ -125,6 +125,24 @@ USAGES = [
 ]
 USAGE_SLUG = {u[2]: u[0] for u in USAGES}
 
+# Bannières partenaires (dessinées ici, sans logo de marque)
+NV = "https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=155375&amp;source=qrcodegratuit-"
+ICO_VPN = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10L24 4z" fill="currentColor" opacity=".18"/><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10L24 4z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="17" y="21" width="14" height="11" rx="2.5" fill="currentColor"/><path d="M19.5 21v-3a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>'
+ICO_SIO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="4" fill="currentColor" opacity=".18"/><rect x="5" y="9" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 16h38" stroke="currentColor" stroke-width="2.5"/><circle cx="10" cy="12.5" r="1.3" fill="currentColor"/><circle cx="14" cy="12.5" r="1.3" fill="currentColor"/><path d="M13 29l6-6 5 4 9-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 18h5v5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 41h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
+PROMOS = {
+ "vpn": dict(cls="promo-vpn", ico=ICO_VPN, sur="Côté clients, sur un Wi-Fi public", titre="Votre connexion chiffrée, même au café", pts=["Chiffre la connexion entre le téléphone et Internet", "Utile dans les cafés, gares, hôtels et gîtes", "Une application pour téléphone et ordinateur"], btn="Essayer NordVPN", url=lambda o: NV + o, note="Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous."),
+ "vpnmenace": dict(cls="promo-vpn", ico=ICO_VPN, sur="Une protection en plus", titre="Bloquer les sites piégés déjà connus", pts=["La Protection Anti-menaces de NordVPN filtre les sites malveillants connus", "Un filet de sécurité, surtout sur les Wi-Fi publics", "Ne remplace pas la vigilance : un faux site tout neuf peut passer"], btn="Découvrir NordVPN", url=lambda o: NV + o, note="Lien affilié : si vous vous abonnez, nous touchons une commission, sans surcoût pour vous."),
+ "sio": dict(cls="promo-sio", ico=ICO_SIO, sur="Vous avez une activité ?", titre="Votre site, vos ventes et vos e-mails au même endroit", pts=["Offre gratuite pour démarrer, sans carte bancaire", "Site, pages de vente, boutique et e-mails", "Pas besoin de savoir coder"], btn="Découvrir Systeme.io", url=lambda o: f"{SIO}&amp;tk=qrcodegratuit-{o}&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign={o}", note="Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous."),
+}
+def promo(kind, ou):
+    x = PROMOS[kind]
+    pts = "".join(f"<li>{t}</li>" for t in x["pts"])
+    return (f'<aside class="promo {x["cls"]}" data-partenaire="{kind}"><div class="promo-ico">{x["ico"]}</div><div class="promo-txt">'
+            f'<p class="promo-sur">{x["sur"]}</p><p class="promo-titre">{x["titre"]}</p><ul class="promo-pts">{pts}</ul>'
+            f'<a class="promo-btn" href="{x["url"](ou)}" rel="sponsored noopener" target="_blank">{x["btn"]}</a><p class="promo-note">{x["note"]}</p></div></aside>')
+def promos_dans(h):
+    return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
+
 def autres(courant, pre):
     """Plan compact en bas de page : liens courts sur 2 colonnes (maillage interne sans prendre de place)."""
     court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace("QR code ", "").strip())
@@ -141,9 +159,10 @@ def plier(h):
     """Sections h2 en accordeons : texte present dans le HTML (SEO), page courte a l'ecran."""
     import re as _re
     encart = ""
-    k = h.find('<aside class="encart">')
-    if k >= 0:
-        e = h.find('</aside>', k) + 8
+    h = promos_dans(h)
+    m = re.search(r'<aside class="(encart|promo)[^"]*"', h)
+    if m:
+        k = m.start(); e = h.find('</aside>', k) + 8
         encart = h[k:e]; h = h[:k] + h[e:]
     parts = _re.split(r'(?=<h2>)', h)
     out = [parts[0]] if not parts[0].lstrip().startswith('<h2>') else []
@@ -198,7 +217,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796750444">
+<link rel="stylesheet" href="{p}style.css?v=1796751190">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -255,7 +274,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796750444"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796751190"></script>
 </body></html>
 """
 
@@ -267,7 +286,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796750444">
+<link rel="stylesheet" href="/style.css?v=1796751190">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -369,21 +388,26 @@ def dyn_page():
  <button type="button" class="btn" id="n-creer" style="margin-top:12px">Créer le QR code</button><p class="erreur" id="n-err" hidden></p></div>
  <p class="petit" id="n-max" hidden>Vous avez atteint votre nombre maximum de QR codes. Supprimez-en un, ou <a href="mailto:contact@pdfdemarches.fr?subject=Plus%20de%20QR%20codes%20dynamiques">écrivez-nous</a> pour en avoir plus.</p>
  <h2 class="sous">Mes QR codes</h2><p class="petit" id="c-vide">Aucun QR code pour l'instant : créez le premier ci-dessus.</p><div id="c-liste"></div>
- {pub_sio('compte')}
+ {promo('sio', 'compte')}
  <p class="dpied"><button type="button" class="lienbtn" id="c-sortir">Se déconnecter</button> · <button type="button" class="lienbtn" id="c-suppr">Supprimer mon compte</button></p>
 </div>
 </div>
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796750444"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796751190"></script>
 """ + pied()
 
 def dyn_stats():
     canon = f"{DOMAIN}/qr-code-dynamique/stats/"
     return entete("Statistiques de mon QR code dynamique | QR Code Gratuit", "Statistiques de scans de votre QR code dynamique.", canon, "accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistiques"}).replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
 <nav class="ariane"><a href="/qr-code-dynamique/">Mes QR codes</a> › Statistiques</nav>
-<div id="s-pub" hidden class="pubgate"><p class="petit">Les statistiques sont gratuites grâce à cette courte pub, une fois par jour. Nous ne vous demanderons jamais de payer.</p>{pub_sio('stats')}<p class="attente" id="s-attente">Vos statistiques s'affichent dans <b id="s-compte"></b> s</p><button type="button" class="btn" id="s-voir" hidden>Voir mes statistiques</button></div>
+<div id="s-pub" hidden class="gate">
+<div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="s-anneau"/></svg><b id="s-compte"></b></div>
+<div><p class="gate-titre">Vos statistiques arrivent</p><p class="gate-sous">Le service est gratuit grâce à cette courte pub, une fois par jour. Nous ne vous demanderons jamais de payer.</p></div></div>
+<div class="gate-pubs">{promo('sio', 'stats')}{promo('vpn', 'offerwall')}</div>
+<button type="button" class="btn gate-btn" id="s-voir" disabled>Voir mes statistiques</button>
+</div>
 <p id="s-msg" hidden></p>
 <div id="s-corps" hidden>
 <h1 id="s-nom"></h1><p class="petit">Mène vers <span id="s-dest"></span></p>
@@ -393,7 +417,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796750444"></script>
+<script src="/dyn.js?v=1796751190"></script>
 """ + pied()
 
 LEGAL = {
@@ -406,7 +430,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796750444"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796751190"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
