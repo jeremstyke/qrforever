@@ -273,15 +273,27 @@
     // Page dédiée au logo IA : options et formulaire déjà ouverts
     if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
     [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
+    // Attente visible pendant que l'IA travaille (20 à 40 secondes)
+    var chT = null;
+    function charge(on) {
+      var z = $("ia-attente");
+      if (!z) { z = document.createElement("div"); z.id = "ia-attente"; z.className = "ia-attente"; z.innerHTML = '<div class="ia-barre"><i></i></div><p class="petit" id="ia-att-txt"></p>'; $("ia-form").appendChild(z); }
+      var q = document.querySelector(".sticker"); if (q) q.classList.toggle("ia-dessine", on);
+      clearInterval(chT); z.hidden = !on; if (!on) return;
+      var msgs = F ? ["L'IA choisit le thème et les couleurs...", "Elle dessine le logo...", "Elle ajuste les formes et la légende...", "Presque fini, encore quelques secondes..."] : ["The AI is picking the theme and colors...", "Drawing the logo...", "Adjusting shapes and caption...", "Almost done, a few more seconds..."];
+      var i = 0; $("ia-att-txt").textContent = msgs[0];
+      chT = setInterval(function () { i = Math.min(i + 1, msgs.length - 1); $("ia-att-txt").textContent = msgs[i]; }, 8000);
+      z.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(); $("ia-err").hidden = true;
       if (d.length < 2) { err(F ? "Décrivez votre activité ou le style voulu en quelques mots." : "Describe your business or style in a few words."); return; }
-      var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating...";
+      var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
       fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logo_ia", desc: d, couleur: $("c-fg").value, bonus: !!bonus, lang: L }) })
         .then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; })
         .then(function (j) {
-          bt.disabled = false; bt.textContent = txt;
+          bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false);
           if (j.ok && j.svg) {
             $("ia-pub").hidden = true;
             logo = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(j.svg)));

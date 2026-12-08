@@ -395,8 +395,8 @@ a.choix-item:hover{border-color:var(--blue)}
 .ia-pousse>span:last-child{margin-left:auto;font-size:22px;line-height:1}
 .ia-pousse-n{flex:none;background:#fff;color:#4c2fd0;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
 /* pub IA en interstitiel plein écran */
-.ia-bloque,.ia-bloque body{overflow:hidden}
-.ia-gate.ia-plein,.gate.ia-plein{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;background:rgba(12,14,22,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;padding:18px;overflow:auto}
+.ia-bloque body{overflow:hidden}
+.ia-gate.ia-plein,.gate.ia-plein{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;background:rgba(12,14,22,.82);display:flex;flex-direction:column;justify-content:center;padding:18px;overflow:auto}
 .ia-carte{background:#fff;border-radius:20px;padding:16px;width:100%;max-width:440px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .ia-gate:not(.ia-plein) .ia-carte,.gate:not(.ia-plein) .ia-carte{box-shadow:none;padding:0;max-width:none}
 .ia-plein .promo{margin:12px 0!important}
@@ -404,3 +404,9 @@ a.choix-item:hover{border-color:var(--blue)}
 .gate.ia-plein .gate-pubs .promo{margin:12px 0!important}
 .gate.ia-plein .gate-btn{width:100%}
 .gate.ia-plein{max-width:none;box-shadow:none}
+.ia-attente{margin-top:10px}
+.ia-barre{height:6px;border-radius:99px;background:#e3e0fb;overflow:hidden}
+.ia-barre i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,#6d4bff,#2f45e0);animation:iaBarre 1.4s ease-in-out infinite}
+@keyframes iaBarre{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.sticker.ia-dessine #qr{opacity:.35;transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){.ia-barre i{animation:none;width:100%;opacity:.5}}
