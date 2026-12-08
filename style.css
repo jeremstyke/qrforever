@@ -410,3 +410,4 @@ a.choix-item:hover{border-color:var(--blue)}
 @keyframes iaBarre{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 .sticker.ia-dessine #qr{opacity:.35;transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){.ia-barre i{animation:none;width:100%;opacity:.5}}
+.ia-reprendre{display:block;margin:0 0 10px;font-size:14px}
