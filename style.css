@@ -62,3 +62,4 @@ footer{border-top:1px solid var(--line);padding:20px 0 30px;font-size:14px;color
 footer a{color:var(--mute)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#qr{transition:none}}
+.reseau{background:#eef1fd;border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:15px}.reseau .btn{padding:7px 12px;font-size:14px;margin-left:6px}

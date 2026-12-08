@@ -135,6 +135,7 @@ def page(lg):
 <div class="carte">
 <div class="onglets" role="tablist">{tabs}</div>
 <div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off">
+<div id="reseau" class="reseau" hidden><span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p></div>
 <label class="chk"><input id="u-on" type="checkbox"> {f['utm']}</label>
 <div id="u-box" hidden><p class="petit" style="margin:6px 0 0">{f['utm_help']}</p>{champ('u-camp', f['campaign'], ph=f['campaign_ph'])}<div class="deux">{champ('u-src', f['source'], ph='qrcode', extra='value="qrcode"')}{champ('u-med', f['medium'], ph='qr', extra='value="qr"')}</div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
 <div data-panel="text" hidden><label for="f-text">{f['text']}</label><textarea id="f-text" placeholder="{f['text_ph']}"></textarea></div>

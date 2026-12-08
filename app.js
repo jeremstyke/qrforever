@@ -103,6 +103,39 @@
   $("c-grad").addEventListener("change", function () { $("c-fg2").parentNode.parentNode.hidden = !this.checked; });
   $("f-sec").addEventListener("change", function () { $("f-pass").parentNode.hidden = this.value === "nopass"; });
 
+
+  // Détection du type de lien : propose les couleurs de la plateforme et une légende (sans logo de marque)
+  var RESEAUX = [
+    [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, "Facebook", "#1877f2", "#1877f2", "Suivez-nous sur Facebook", "Follow us on Facebook"],
+    [/(^|\.)instagram\.com$/, "Instagram", "#c13584", "#833ab4", "Suivez-nous sur Instagram", "Follow us on Instagram", "#f56040"],
+    [/(^|\.)(wa\.me|whatsapp\.com)$/, "WhatsApp", "#128c4a", "#075e54", "Écrivez-nous sur WhatsApp", "Message us on WhatsApp"],
+    [/(^|\.)(youtube\.com|youtu\.be)$/, "YouTube", "#d40000", "#12151c", "Abonnez-vous sur YouTube", "Subscribe on YouTube"],
+    [/(^|\.)tiktok\.com$/, "TikTok", "#12151c", "#e1306c", "Suivez-nous sur TikTok", "Follow us on TikTok"],
+    [/(^|\.)linkedin\.com$/, "LinkedIn", "#0a66c2", "#0a66c2", "Retrouvez-nous sur LinkedIn", "Find us on LinkedIn"],
+    [/(^|\.)(x\.com|twitter\.com)$/, "X", "#12151c", "#12151c", "Suivez-nous sur X", "Follow us on X"],
+    [/(^|\.)pinterest\.[a-z.]+$/, "Pinterest", "#c8001e", "#c8001e", "Suivez-nous sur Pinterest", "Follow us on Pinterest"],
+    [/(^|\.)(maps\.google\.[a-z.]+|maps\.app\.goo\.gl|g\.page)$/, "Google Maps", "#1a73e8", "#d93025", "Laissez-nous un avis", "Leave us a review"],
+    [/(^|\.)(open\.spotify\.com|spotify\.com)$/, "Spotify", "#12151c", "#1db954", "Écoutez-nous sur Spotify", "Listen on Spotify"],
+    [/(^|\.)(t\.me|telegram\.me)$/, "Telegram", "#229ed9", "#229ed9", "Rejoignez-nous sur Telegram", "Join us on Telegram"],
+    [/(^|\.)snapchat\.com$/, "Snapchat", "#12151c", "#12151c", "Ajoutez-nous sur Snapchat", "Add us on Snapchat", null, "#fffc00"]
+  ];
+  var detecte = null;
+  function detecter() {
+    var r = null;
+    if (type === "url") { try { var h = new URL(contenu()).hostname.replace(/^www\./, ""); RESEAUX.forEach(function (x) { if (!r && x[0].test(h)) r = x; }); } catch (e) {} }
+    detecte = r;
+    $("reseau").hidden = !r;
+    if (r) $("reseau-nom").textContent = r[1];
+  }
+  $("reseau-ok").addEventListener("click", function () {
+    var r = detecte; if (!r) return;
+    $("c-fg").value = r[2]; $("c-eye").value = r[3]; $("c-bg").value = r[9] || "#ffffff";
+    $("c-grad").checked = !!r[6]; if (r[6]) $("c-fg2").value = r[6]; $("c-fg2").parentNode.parentNode.hidden = !r[6];
+    $("t-on").checked = true; $("t-cap").value = L === "fr" ? r[4] : r[5];
+    $("reseau").hidden = true; maj();
+  });
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "f-url") detecter(); });
+
   // Préréglages de couleurs
   [].forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
     b.addEventListener("click", function () {
