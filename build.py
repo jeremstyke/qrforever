@@ -96,7 +96,7 @@ L = {
 <h2>Questions fréquentes</h2><div class="faq">
 <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
-<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Non, c'est la contrepartie d'un code qui n'expire jamais. Pour changer de destination, créez un nouveau code. Astuce : faites-le pointer vers une page que vous gérez, dont vous pourrez changer le contenu.</p></details>
+<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Si vous voulez pouvoir le changer, créez un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> (10 codes, sans abonnement, jamais coupé).</p></details>
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
 <details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
@@ -129,7 +129,7 @@ def autres(courant, pre):
     """Plan compact en bas de page : liens courts sur 2 colonnes (maillage interne sans prendre de place)."""
     court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace("QR code ", "").strip())
     li = "".join(f'<li><a href="/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES if x["slug"] != courant)
-    acc = '' if courant is None else '<li><a href="/">Générateur</a></li>'
+    acc = ('' if courant is None else '<li><a href="/">Générateur</a></li>') + ('' if courant == 'qr-code-dynamique' else '<li><a href="/qr-code-dynamique/">QR code dynamique</a></li>')
     gl = "".join(f'<li><a href="/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES if g["slug"] != courant)
     return (f'<nav class="plan" aria-label="Plan du site"><div><p class="plan-t">QR codes gratuits</p><ul>{acc}{li}</ul></div>'
             f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/guides/">Tous les guides</a></li></ul></div></nav>')
@@ -198,7 +198,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796748954">
+<link rel="stylesheet" href="{p}style.css?v=1796749707">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -250,12 +250,12 @@ def page(lg, cfg=None):
 <div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
 <p id="vide">{d['empty']}</p><p id="alerte" hidden></p>
 <div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button></div>
-<p class="test">{d['test']}</p></div></aside>
+<p class="test">{d['test']}</p><p class="dynlien">Besoin de changer le lien après impression ? <a href="/qr-code-dynamique/">QR code dynamique gratuit</a></p></div></aside>
 </div>
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796748954"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796749707"></script>
 </body></html>
 """
 
@@ -267,7 +267,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796748954">
+<link rel="stylesheet" href="/style.css?v=1796749707">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -314,17 +314,94 @@ def guides_index():
 </main>
 """ + pied()
 
+SIO = "https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107"
+PUB_SIO = f'<aside class="encart sio"><p><b>Vous avez une activité ?</b> Systeme.io propose une offre gratuite pour créer votre site, vos pages de vente et vos e-mails, sans savoir coder.</p><p><a class="encart-btn" href="{SIO}" rel="sponsored noopener" target="_blank">Découvrir Systeme.io</a> <small>Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous.</small></p></aside>'
+
+DYN = dict(slug="qr-code-dynamique",
+ title="QR code dynamique gratuit : modifiez le lien après impression",
+ desc="Créez un QR code dynamique gratuit : changez le lien quand vous voulez sans réimprimer et suivez les scans. 10 codes, sans abonnement, ils ne sont jamais coupés.",
+ h1="QR code dynamique gratuit",
+ lead="Changez la destination de votre QR code quand vous voulez, sans le réimprimer, et voyez combien de personnes le scannent. Gratuit, sans abonnement, et vos codes ne sont jamais coupés.",
+ body="""<h2>Comment ça marche</h2>
+<p>Un QR code dynamique ne contient pas directement votre lien : il contient une adresse courte de QR Code Gratuit (qrcodegratuit.org/r/...), qui renvoie vers la destination de votre choix. Vous pouvez changer cette destination à tout moment depuis votre compte, et le QR code imprimé suit automatiquement.</p>
+<p>Chaque scan est compté : nombre de scans par jour, type de téléphone, pays approximatif et heures de la journée. Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée.</p>
+<h2>Ce qui est gratuit</h2>
+<ul><li><b>10 QR codes dynamiques</b> par compte.</li>
+<li><b>5 000 scans par mois</b> détaillés dans les statistiques.</li>
+<li>Au-delà de 5 000 scans, <b>le QR code continue de marcher</b> : seuls les détails ne sont plus enregistrés jusqu'au mois suivant.</li>
+<li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Nous ne coupons jamais un QR code pour vous faire payer.</li></ul>
+<h2>Statique ou dynamique : lequel choisir ?</h2>
+<p>Si votre lien ne changera jamais (votre site, votre fiche d'avis Google, votre Wi-Fi), un <a href="/">QR code statique</a> suffit : il ne dépend d'aucun service, même pas du nôtre. Choisissez le dynamique quand la destination va changer (menu de saison, promotion du mois, document mis à jour) ou quand vous voulez compter les scans.</p>
+<p>Un QR code dynamique passe par notre service pour rediriger les visiteurs. Pour un code imprimé à des milliers d'exemplaires dont le lien ne changera jamais, le statique reste le choix le plus sûr.</p>
+<h2>Personnaliser votre QR code dynamique</h2>
+<p>Depuis votre compte, le bouton « Personnaliser » ouvre le générateur avec l'adresse de votre code déjà remplie : couleurs, logo, forme des points et légende, comme pour un QR code statique.</p>""",
+ faq=[("Le QR code dynamique est-il vraiment gratuit ?","Oui. 10 codes par compte et 5 000 scans détaillés par mois, sans abonnement ni carte bancaire. Au-delà de 5 000 scans, le code marche toujours."),
+ ("Puis-je changer le lien après l'impression ?","Oui, depuis votre compte, autant de fois que vous voulez. Le QR code imprimé mène aussitôt vers la nouvelle adresse."),
+ ("Que se passe-t-il si je supprime mon compte ?","Vos QR codes dynamiques sont supprimés et les codes déjà imprimés ne marchent plus. Pensez à les remplacer avant."),
+ ("Quelles statistiques sont disponibles ?","Le nombre total de scans, les scans par jour sur 30 jours, le type de téléphone, le pays approximatif et les heures de scan.")])
+
+def dyn_page():
+    d = DYN; canon = f"{DOMAIN}/qr-code-dynamique/"
+    ld = [{"@context":"https://schema.org","@type":"WebApplication","name":"QR code dynamique gratuit","url":canon,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in d["faq"]]}]
+    return entete(d["title"], d["desc"], canon, "accueil", ld).replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">') + f"""<main class="wrap">
+<div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
+<ul class="promesse"><li>10 codes gratuits</li><li>Lien modifiable</li><li>Statistiques des scans</li><li>Jamais coupé</li></ul></div>
+<div id="dyn-app" class="carte dyn">
+<div id="dyn-login">
+ <div id="l-etape1"><h2 class="sous" style="margin-top:0">Connexion ou inscription</h2><p class="petit">Pas de mot de passe : nous vous envoyons un code par e-mail.</p>
+ <label for="l-email">Votre e-mail</label><input id="l-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
+ <button type="button" class="btn" id="l-envoyer" style="margin-top:12px">Recevoir mon code</button><p class="erreur" id="l-err" hidden></p></div>
+ <div id="l-etape2" hidden><h2 class="sous" style="margin-top:0">Entrez le code reçu</h2><p class="petit">Envoyé à <b id="l-qui"></b>. Pensez à regarder dans les spams.</p>
+ <label for="l-code">Code à 6 chiffres</label><input id="l-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20">
+ <button type="button" class="btn" id="l-valider" style="margin-top:12px">Me connecter</button> <button type="button" class="lienbtn" id="l-retour">Changer d'e-mail</button><p class="erreur" id="l-err2" hidden></p></div>
+</div>
+<div id="dyn-compte" hidden>
+ <div class="dtete"><p>Connecté : <b id="c-email"></b></p><p>QR codes : <b id="c-nb"></b> · Scans ce mois : <b id="c-mois"></b></p></div>
+ <p class="petit" id="c-plein" hidden>Limite de 5 000 scans atteinte ce mois-ci : vos QR codes marchent toujours, seuls les détails ne sont plus comptés jusqu'au mois prochain.</p>
+ <div id="n-form" class="dnew"><h2 class="sous">Nouveau QR code dynamique</h2>
+ <div class="deux"><div><label for="n-nom">Nom (pour vous)</label><input id="n-nom" type="text" maxlength="60" placeholder="Menu d'hiver"></div><div><label for="n-dest">Lien de destination</label><input id="n-dest" type="url" inputmode="url" placeholder="monresto.fr/menu"></div></div>
+ <button type="button" class="btn" id="n-creer" style="margin-top:12px">Créer le QR code</button><p class="erreur" id="n-err" hidden></p></div>
+ <p class="petit" id="n-max" hidden>Vous avez vos 10 QR codes dynamiques. Supprimez-en un pour en créer un autre.</p>
+ <h2 class="sous">Mes QR codes</h2><p class="petit" id="c-vide">Aucun QR code pour l'instant : créez le premier ci-dessus.</p><div id="c-liste"></div>
+ {PUB_SIO}
+ <p class="dpied"><button type="button" class="lienbtn" id="c-sortir">Se déconnecter</button> · <button type="button" class="lienbtn" id="c-suppr">Supprimer mon compte</button></p>
+</div>
+</div>
+<section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
+{autres('qr-code-dynamique', '/')}
+</main>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796749707"></script>
+""" + pied()
+
+def dyn_stats():
+    canon = f"{DOMAIN}/qr-code-dynamique/stats/"
+    return entete("Statistiques de mon QR code dynamique | QR Code Gratuit", "Statistiques de scans de votre QR code dynamique.", canon, "accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistiques"}).replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
+<nav class="ariane"><a href="/qr-code-dynamique/">Mes QR codes</a> › Statistiques</nav>
+<div id="s-pub" hidden class="pubgate"><p class="petit">Les statistiques détaillées sont gratuites grâce à notre partenaire.</p>{PUB_SIO}<p class="attente" id="s-attente">Vos statistiques s'affichent dans <b id="s-compte"></b> s</p><button type="button" class="btn" id="s-voir" hidden>Voir mes statistiques</button></div>
+<p id="s-msg" hidden></p>
+<div id="s-corps" hidden>
+<h1 id="s-nom"></h1><p class="petit">Mène vers <span id="s-dest"></span></p>
+<div class="chiffres"><div><b id="s-total"></b><span>scans au total</span></div><div><b id="s-30"></b><span>sur 30 jours</span></div><div><b id="s-mois"></b><span>scans du compte ce mois</span></div><div><b id="s-dernier"></b><span>dernier scan</span></div></div>
+<h2 class="sous">Scans par jour (30 jours)</h2><div class="barres" id="s-barres"></div>
+<div class="deux"><div><h2 class="sous">Téléphones</h2><ul class="repart" id="s-os"></ul></div><div><h2 class="sous">Pays (approximatif)</h2><ul class="repart" id="s-pays"></ul></div></div>
+<h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
+</div>
+</main>
+<script src="/dyn.js?v=1796749707"></script>
+""" + pied()
+
 LEGAL = {
  "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part. Il n'y a pas de compte utilisateur.</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
+<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire et heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@pdfdemarches.fr. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne).</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
 <h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", ""),
 }
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796748954"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796749707"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -337,12 +414,19 @@ for lg in LANGS: w(L[lg]["file"], page(lg))
 for c in PAGES: w(c["slug"] + "/index.html", page("fr", c))
 for g in GUIDES: w(f"guides/{g['slug']}/index.html", guide_page(g))
 w("guides/index.html", guides_index())
+w("qr-code-dynamique/index.html", dyn_page())
+w("qr-code-dynamique/stats/index.html", dyn_stats())
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><g fill="#12151c"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></g><rect x="14" y="14" width="3" height="3" fill="#2f45e0"/><rect x="18" y="18" width="3" height="3" fill="#2f45e0"/><rect x="18" y="14" width="3" height="3" fill="#12151c"/></svg>')
-w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1>Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', ""))
+REDIR = """<script>(function(){var m=/^\\/r\\/([a-z0-9]{6})\\/?$/.exec(location.pathname);if(!m)return;document.documentElement.className="redir";
+var ua=navigator.userAgent,o=/iPhone|iPad|iPod/.test(ua)?"iphone":/Android/.test(ua)?"android":/Windows/.test(ua)?"windows":/Mac OS/.test(ua)?"mac":/Linux/.test(ua)?"linux":"autre",tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"},body:JSON.stringify({c:m[1],o:o,t:tz,h:new Date().getHours()})})
+.then(function(r){return r.json()}).then(function(u){if(typeof u==="string"&&/^https?:\\/\\//.test(u)){location.replace(u)}else{document.documentElement.className="";document.getElementById("t404").textContent="Ce QR code n'existe plus"}})
+.catch(function(){document.documentElement.className="";document.getElementById("t404").textContent="Connexion impossible, réessayez"});})();</script><style>.redir main{visibility:hidden}.redir body:after{content:"Redirection...";display:block;text-align:center;margin-top:30vh;font:16px system-ui;color:#667}</style>"""
+w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
 w(".nojekyll", "")
 w("ads.txt", "google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0\n")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES) + '</urlset>\n')
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/qr-code-dynamique/</loc></url><url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES) + '</urlset>\n')
 print("ok")

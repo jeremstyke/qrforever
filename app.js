@@ -211,6 +211,7 @@
     });
   }
   // Pages par usage : ouvrir le bon onglet et proposer la légende
+  try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
   maj();

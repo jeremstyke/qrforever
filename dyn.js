@@ -1,0 +1,154 @@
+// QR codes dynamiques : connexion par code e-mail, liste des codes, création, modification, stats (avec pub Systeme.io 10 s par jour)
+(function () {
+  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
+  var SITE = "https://qrcodegratuit.org";
+  var PUB_SEC = 10; // durée de la pub avant les stats détaillées (une fois par jour)
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var lsGet = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var lsSet = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  var hit = function (a, b) { if (window.qrHit) window.qrHit(a, b); };
+  var T = lsGet("qrd_t");
+  var MSG = { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", vide: "Entrez un lien.", long: "Lien trop long.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez atteint 10 QR codes dynamiques. Supprimez-en un pour en créer un autre.", jeton: "Session expirée, reconnectez-vous.", serveur: "Erreur du serveur, réessayez." };
+  function api(o) {
+    if (T && !o.t) o.t = T;
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, raison: "serveur" }; })
+      .then(function (j) { if (j && j.raison === "jeton") { T = null; lsSet("qrd_t", null); } return j; });
+  }
+  function err(el, j) { el.textContent = MSG[j && j.raison] || "Une erreur est survenue."; el.hidden = false; }
+  function lien(id) { return SITE + "/r/" + id; }
+  function qrOpts(data, size) { return { width: size, height: size, type: "canvas", data: data, margin: 8, qrOptions: { errorCorrectionLevel: "M" }, dotsOptions: { type: "rounded", color: "#12151c" }, cornersSquareOptions: { type: "extra-rounded", color: "#12151c" }, cornersDotOptions: { type: "square", color: "#12151c" }, backgroundOptions: { color: "#ffffff" } }; }
+
+  // ---------- Page compte ----------
+  var app = $("dyn-app");
+  if (app) {
+    var em = "";
+    function vueConnexion() {
+      $("dyn-login").hidden = false; $("dyn-compte").hidden = true;
+      $("l-etape1").hidden = false; $("l-etape2").hidden = true;
+    }
+    $("l-envoyer").addEventListener("click", function () {
+      var b = this; em = $("l-email").value.trim(); $("l-err").hidden = true; b.disabled = true;
+      api({ action: "connexion", email: em }).then(function (j) {
+        b.disabled = false;
+        if (!j.ok) return err($("l-err"), j.raison ? j : { raison: "serveur" });
+        $("l-etape1").hidden = true; $("l-etape2").hidden = false; $("l-qui").textContent = em; $("l-code").focus();
+        hit("etape", "dyn:code_envoye");
+      });
+    });
+    $("l-valider").addEventListener("click", function () {
+      var b = this; $("l-err2").hidden = true; b.disabled = true;
+      api({ action: "verifier", email: em, code: $("l-code").value }).then(function (j) {
+        b.disabled = false;
+        if (!j.ok) return err($("l-err2"), j);
+        T = j.t; lsSet("qrd_t", T); hit("etape", "dyn:connecte"); charger();
+      });
+    });
+    $("l-retour").addEventListener("click", vueConnexion);
+    [["l-email", "l-envoyer"], ["l-code", "l-valider"]].forEach(function (p) { $(p[0]).addEventListener("keydown", function (e) { if (e.key === "Enter") $(p[1]).click(); }); });
+
+    function afficher(j) {
+      $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
+      $("c-email").textContent = j.email || $("c-email").textContent;
+      $("c-nb").textContent = j.codes.length + " / " + j.max_codes;
+      $("c-mois").textContent = j.mois.toLocaleString("fr-FR") + " / " + j.max_mois.toLocaleString("fr-FR");
+      $("c-plein").hidden = j.mois < j.max_mois;
+      $("n-form").hidden = j.codes.length >= j.max_codes; $("n-max").hidden = j.codes.length < j.max_codes;
+      var L = $("c-liste"); L.innerHTML = "";
+      $("c-vide").hidden = j.codes.length > 0;
+      j.codes.forEach(function (c) {
+        var d = document.createElement("div"); d.className = "dcode";
+        d.innerHTML = '<div class="dqr"></div><div class="dinfo"><p class="dnom">' + esc(c.nom || "Sans nom") + '</p>' +
+          '<p class="dlien"><span>Mène vers</span> <a href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow">' + esc(c.dest) + '</a></p>' +
+          '<p class="dlien"><span>Adresse du code</span> ' + esc(lien(c.id)) + '</p>' +
+          '<p class="dscans"><b>' + (c.scans || 0).toLocaleString("fr-FR") + '</b> scan' + ((c.scans || 0) > 1 ? "s" : "") + ' au total</p>' +
+          '<div class="dbtns"><button type="button" class="btn s" data-a="png">PNG</button><button type="button" class="btn s" data-a="svg">SVG</button>' +
+          '<a class="btn s" href="/?u=' + encodeURIComponent(lien(c.id)) + '">Personnaliser</a>' +
+          '<a class="btn s" href="stats/#' + c.id + '">Statistiques</a>' +
+          '<button type="button" class="btn s" data-a="edit">Changer le lien</button><button type="button" class="btn s danger" data-a="del">Supprimer</button></div>' +
+          '<div class="dedit" hidden><label>Nom<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>Nouveau lien<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><button type="button" class="btn" data-a="save">Enregistrer</button> <span class="erreur" hidden></span></div></div>';
+        L.appendChild(d);
+        var q = new QRCodeStyling(qrOpts(lien(c.id), 120)); q.append(d.querySelector(".dqr"));
+        d.addEventListener("click", function (e) {
+          var a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a) return;
+          if (a === "png" || a === "svg") { new QRCodeStyling(Object.assign(qrOpts(lien(c.id), 1024), { type: a === "svg" ? "svg" : "canvas" })).download({ name: "qr-code-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40), extension: a }); hit("qr", "dyn:" + a); }
+          if (a === "edit") { var ed = d.querySelector(".dedit"); ed.hidden = !ed.hidden; }
+          if (a === "save") {
+            var ins = d.querySelectorAll(".dedit input"), er = d.querySelector(".dedit .erreur"); er.hidden = true;
+            api({ action: "modifier", id: c.id, nom: ins[0].value, dest: ins[1].value }).then(function (r) { if (!r.ok) return err(er, r); hit("etape", "dyn:modifie"); afficher(Object.assign({ email: j.email }, r)); });
+          }
+          if (a === "del") {
+            if (!window.confirm("Supprimer ce QR code ? Les codes déjà imprimés ne marcheront plus.")) return;
+            api({ action: "supprimer", id: c.id }).then(function (r) { if (r.ok) afficher(Object.assign({ email: j.email }, r)); });
+          }
+        });
+      });
+    }
+    function charger() {
+      if (!T) return vueConnexion();
+      api({ action: "moi" }).then(function (j) { if (!j.ok) return vueConnexion(); afficher(j); });
+    }
+    $("n-creer").addEventListener("click", function () {
+      var b = this; $("n-err").hidden = true; b.disabled = true;
+      api({ action: "creer", nom: $("n-nom").value, dest: $("n-dest").value }).then(function (j) {
+        b.disabled = false;
+        if (!j.ok) return err($("n-err"), j);
+        $("n-nom").value = ""; $("n-dest").value = ""; hit("qr", "dyn:cree"); afficher(j);
+      });
+    });
+    $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); vueConnexion(); });
+    $("c-suppr").addEventListener("click", function () {
+      if (!window.confirm("Supprimer votre compte et tous vos QR codes dynamiques ? Les codes déjà imprimés ne marcheront plus. Cette action est définitive.")) return;
+      api({ action: "supprimer_compte" }).then(function (j) { if (j.ok) { T = null; lsSet("qrd_t", null); vueConnexion(); window.alert("Votre compte a été supprimé."); } });
+    });
+    charger();
+  }
+
+  // ---------- Page stats ----------
+  var st = $("dyn-stats");
+  if (st) {
+    var id = (location.hash || "").replace("#", "");
+    var jour = new Date().toISOString().slice(0, 10);
+    function montrer() {
+      $("s-pub").hidden = true;
+      if (!T) { $("s-msg").innerHTML = 'Connectez-vous d\'abord sur la page <a href="../">QR code dynamique</a>.'; $("s-msg").hidden = false; return; }
+      api({ action: "stats", id: id }).then(function (j) {
+        if (!j.ok) { $("s-msg").innerHTML = 'QR code introuvable. <a href="../">Retour à mes QR codes</a>'; $("s-msg").hidden = false; return; }
+        $("s-corps").hidden = false;
+        $("s-nom").textContent = j.code.nom || "Sans nom";
+        $("s-dest").textContent = j.code.dest;
+        $("s-total").textContent = (j.code.scans || 0).toLocaleString("fr-FR");
+        $("s-mois").textContent = j.mois.toLocaleString("fr-FR") + " / " + j.max_mois.toLocaleString("fr-FR");
+        $("s-dernier").textContent = j.code.dernier_scan ? new Date(j.code.dernier_scan).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }) : "jamais";
+        // 30 derniers jours
+        var m = {}; j.jours.forEach(function (x) { m[x.day] = x.n; });
+        var jrs = [], max = 1;
+        for (var i = 29; i >= 0; i--) { var dt = new Date(Date.now() - i * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }); var n = m[dt] || 0; jrs.push([dt, n]); if (n > max) max = n; }
+        var t30 = jrs.reduce(function (a, x) { return a + x[1]; }, 0);
+        $("s-30").textContent = t30.toLocaleString("fr-FR");
+        $("s-barres").innerHTML = jrs.map(function (x) { return '<div class="barre" title="' + x[0].split("-").reverse().join("/") + " : " + x[1] + ' scan(s)"><i style="height:' + Math.round(x[1] / max * 100) + '%"></i></div>'; }).join("");
+        function liste(el, o, nom) {
+          var ks = Object.keys(o || {}).sort(function (a, b) { return o[b] - o[a]; }).slice(0, 8), tot = ks.reduce(function (a, k) { return a + o[k]; }, 0);
+          $(el).innerHTML = ks.length ? ks.map(function (k) { return '<li><span>' + esc(nom(k)) + '</span><b>' + Math.round(o[k] / tot * 100) + ' %</b></li>'; }).join("") : '<li class="petit">Pas encore de données</li>';
+        }
+        var OS = { iphone: "iPhone", android: "Android", windows: "Windows", mac: "Mac", linux: "Linux", autre: "Autre" };
+        var PAYS = { "Europe/Paris": "France", "Europe/Brussels": "Belgique", "Europe/Zurich": "Suisse", "America/Montreal": "Canada", "America/Toronto": "Canada", "Europe/Luxembourg": "Luxembourg", "Africa/Casablanca": "Maroc", "Africa/Algiers": "Algérie", "Africa/Tunis": "Tunisie", "Europe/London": "Royaume-Uni", "Europe/Madrid": "Espagne", "Europe/Berlin": "Allemagne", "Europe/Rome": "Italie", "Indian/Reunion": "La Réunion", "America/Martinique": "Martinique", "America/Guadeloupe": "Guadeloupe" };
+        liste("s-os", j.det.os, function (k) { return OS[k] || k; });
+        liste("s-pays", j.det.tz, function (k) { return PAYS[k] || k.split("/").pop().replace(/_/g, " "); });
+        var h = j.det.heure || {}, hm = 1; for (var k in h) if (h[k] > hm) hm = h[k];
+        var hh = ""; for (var x = 0; x < 24; x++) hh += '<div class="barre" title="' + x + ' h : ' + (h[x] || 0) + ' scan(s)"><i style="height:' + Math.round((h[x] || 0) / hm * 100) + '%"></i></div>';
+        $("s-heures").innerHTML = hh;
+      });
+    }
+    if (lsGet("qrd_pub") === jour) montrer();
+    else {
+      $("s-pub").hidden = false; hit("etape", "dyn:pub_vue");
+      var n = PUB_SEC; $("s-compte").textContent = n;
+      var it = setInterval(function () { n--; $("s-compte").textContent = n; if (n <= 0) { clearInterval(it); lsSet("qrd_pub", jour); $("s-attente").hidden = true; $("s-voir").hidden = false; } }, 1000);
+      $("s-voir").addEventListener("click", montrer);
+      var a = document.querySelector("#s-pub a.encart-btn"); if (a) a.addEventListener("click", function () { hit("etape", "dyn:pub_clic"); });
+    }
+  }
+})();
