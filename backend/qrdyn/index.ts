@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
     let svg = "";
     try {
-      const r = await fetch("https://cvlibre-ai-production.up.railway.app/logo-ia", { method: "POST", signal: AbortSignal.timeout(60000),
+      const r = await fetch("https://qr-logo-ia-production.up.railway.app/logo-ia", { method: "POST", signal: AbortSignal.timeout(60000),
         headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, couleur: coul }) });
       const j = await r.json(); svg = String(j?.svg || "");
     } catch { svg = ""; }
