@@ -1,11 +1,11 @@
-// QR Code Gratuit : QR codes dynamiques (compte par code e-mail, 20 codes par défaut, scans illimités).
+// QR Code Gratuit : QR codes dynamiques (compte par code e-mail, codes illimités, scans illimités).
 // La redirection passe par la fonction SQL qrd_go (appelée depuis 404.html du site).
 import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const ORIGINS = ["https://qrcodegratuit.org", "https://www.qrcodegratuit.org", "https://jeremstyke.github.io", "http://localhost:8765"];
 const SITE = "https://qrcodegratuit.org";
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
-const MAX_CODES = 20; // limite par défaut ; qrd_comptes.max_codes permet d'en donner plus à un compte
+const PAR_JOUR = 50; // codes illimités ; seul garde-fou anti-spam : 50 créations par jour et par compte
 let AKEY = "";
 const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
@@ -85,14 +85,10 @@ async function envoyer(to: string, sujet: string, html: string, text: string, ma
   return false;
 }
 const moisCourant = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }).slice(0, 7);
-async function maxCodes(em: string) {
-  const { data } = await sb.from("qrd_comptes").select("max_codes").eq("email", em).maybeSingle();
-  return data?.max_codes || MAX_CODES;
-}
 async function mesCodes(em: string) {
-  const { data: cs } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at,style").eq("email", em).order("created_at", { ascending: false }).limit(50);
+  const { data: cs } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at,style").eq("email", em).order("created_at", { ascending: false }).limit(2000);
   const { data: m } = await sb.from("qrd_mois").select("n").eq("email", em).eq("mois", moisCourant()).maybeSingle();
-  return { codes: cs || [], mois: m?.n || 0, max_codes: await maxCodes(em) };
+  return { codes: cs || [], mois: m?.n || 0, max_codes: 0 };
 }
 
 Deno.serve(async (req) => {
@@ -271,8 +267,9 @@ Deno.serve(async (req) => {
       if (error || !data?.length) return J({ ok: false, raison: "inconnu" }, 404);
       return J({ ok: true, ...(await mesCodes(em)) });
     }
-    const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em);
-    if ((count || 0) >= await maxCodes(em)) return J({ ok: false, raison: "max" }, 400);
+    const jour = new Date(Date.now() - 864e5).toISOString();
+    const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em).gte("created_at", jour);
+    if ((count || 0) >= PAR_JOUR) return J({ ok: false, raison: "max" }, 400);
     for (let i = 0; i < 6; i++) {
       const id = nouvelId();
       const { error } = await sb.from("qrd_codes").insert({ id, email: em, nom, dest: c.url });

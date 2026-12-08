@@ -11,8 +11,8 @@
   var lsSet = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
   var hit = function (a, b) { if (window.qrHit) window.qrHit(a, b); };
   var T = lsGet("qrd_t");
-  var MSG = EN ? { email: "Invalid email address.", limite: "Too many requests. Try again in an hour.", expire: "Code expired. Ask for a new one.", essais: "Too many attempts. Ask for a new code.", code: "Wrong code.", vide: "Enter a link.", long: "Link too long.", invalide: "Invalid link.", protocole: "The link must start with http or https.", boucle: "This link points to Free QR Code itself.", interdit: "This website is not accepted.", dangereux: "Google flags this link as dangerous.", max: "You have reached your maximum number of dynamic QR codes. Delete one, or email us to get more.", jeton: "Session expired, please log in again.", serveur: "Server error, please try again." }
-    : { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", vide: "Entrez un lien.", long: "Lien trop long.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez atteint votre nombre maximum de QR codes dynamiques. Supprimez-en un, ou écrivez-nous pour en avoir plus.", jeton: "Session expirée, reconnectez-vous.", serveur: "Erreur du serveur, réessayez." };
+  var MSG = EN ? { email: "Invalid email address.", limite: "Too many requests. Try again in an hour.", expire: "Code expired. Ask for a new one.", essais: "Too many attempts. Ask for a new code.", code: "Wrong code.", vide: "Enter a link.", long: "Link too long.", invalide: "Invalid link.", protocole: "The link must start with http or https.", boucle: "This link points to Free QR Code itself.", interdit: "This website is not accepted.", dangereux: "Google flags this link as dangerous.", max: "You created 50 QR codes in 24 hours (anti-spam limit). Try again tomorrow.", jeton: "Session expired, please log in again.", serveur: "Server error, please try again." }
+    : { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", vide: "Entrez un lien.", long: "Lien trop long.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez créé 50 QR codes en 24 h (limite anti-spam). Réessayez demain.", jeton: "Session expirée, reconnectez-vous.", serveur: "Erreur du serveur, réessayez." };
   function api(o) {
     if (T && !o.t) o.t = T;
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) })
@@ -67,11 +67,10 @@
       $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
       if (j.email) { $("c-email").textContent = j.email; $("c-init").textContent = j.email.charAt(0).toUpperCase(); }
       var tot = j.codes.reduce(function (a, c) { return a + (c.scans || 0); }, 0);
-      $("c-nb").textContent = j.codes.length + " / " + j.max_codes;
-      $("c-jauge").style.width = Math.min(100, Math.round(j.codes.length / j.max_codes * 100)) + "%";
+      $("c-nb").textContent = j.codes.length.toLocaleString(LOC);
       $("c-mois").textContent = (j.mois || 0).toLocaleString(LOC);
       $("c-total").textContent = tot.toLocaleString(LOC);
-      $("n-form").hidden = j.codes.length >= j.max_codes; $("n-max").hidden = j.codes.length < j.max_codes;
+      $("n-form").hidden = false; $("n-max").hidden = true;
       var L = $("c-liste"); L.innerHTML = "";
       $("c-vide").hidden = j.codes.length > 0;
       j.codes.forEach(function (c) {

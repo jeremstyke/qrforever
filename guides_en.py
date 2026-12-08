@@ -26,7 +26,7 @@ body="""<h2>The most common cause: a "dynamic" QR code that was switched off</h2
 <p>If you do want to change the destination later, point the code to a page on <b>your own</b> website, such as yoursite.com/menu, and update that page whenever you want. Or use a dynamic QR code from a service that does not switch codes off when you stop paying.</p>
 <p>Finally, always test the code with two different phones before printing, and keep the original file (SVG or HD PNG) so you can reprint it.</p>
 <h2>QR codes that never get switched off</h2>
-<p>On Free QR Code, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. If you need to change the link after printing, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too: 20 codes per account, unlimited scans, and we never switch a code off to make you pay.</p>""",
+<p>On Free QR Code, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. If you need to change the link after printing, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too: unlimited codes and scans, and we never switch a code off to make you pay.</p>""",
 faq=[("Can a QR code expire on its own?","No. A static QR code contains the information itself and works as long as the link exists. Only dynamic QR codes, which go through a generator's server, can be switched off."),
 ("I never paid, so why was my QR code deactivated?","You probably created a dynamic QR code during a free trial. When the trial ends, the generator stops the redirect until you subscribe."),
 ("Can I fix a printed QR code for free?","Not if it is a deactivated dynamic code: the redirect belongs to the generator. The free fix is a new static code stuck over the old one."),
@@ -61,15 +61,15 @@ body="""<h2>How QR Code Generator PRO works</h2>
 <tr><td>QR code type</td><td>Static, and free dynamic</td><td>Dynamic (and static)</td></tr>
 <tr><td>After 14 days</td><td>Codes keep working</td><td>Dynamic codes deactivated without a subscription</td></tr>
 <tr><td>Colors, logo, caption</td><td>Free</td><td>Included in the trial</td></tr>
-<tr><td>Change the link after printing</td><td>Yes, with the free dynamic QR code (account, 20 codes)</td><td>Yes, with an active subscription</td></tr>
+<tr><td>Change the link after printing</td><td>Yes, with the free dynamic QR code (account, unlimited codes)</td><td>Yes, with an active subscription</td></tr>
 <tr><td>Scan statistics</td><td>Yes, with the free dynamic QR code</td><td>Yes, with an active subscription</td></tr></tbody></table>
-<p>With our classic generator, your link is written directly in the QR code. It goes through no server, ours or anyone else's, so nobody can switch it off. If you need to change the destination or count scans, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free: 20 codes and unlimited scans.</p>
+<p>With our classic generator, your link is written directly in the QR code. It goes through no server, ours or anyone else's, so nobody can switch it off. If you need to change the destination or count scans, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free: unlimited codes and scans.</p>
 <h2>Already have deactivated QR codes?</h2>
 <p>If your printed codes lead to a "QR code deactivated" page, you can either subscribe again to reactivate them, or create a static code and stick it over the old one. Both options are explained in our guide <a href="../qr-code-not-working/">QR code not working</a>.</p>
 <h2>Other free alternatives</h2>
 <p>Other sites offer free static QR codes, and tools such as Canva can also create a static code. Before choosing one, check three things: that the code is really static (the address shown when scanning must be yours), that downloading does not require an account, and that the logo or colors are not reserved for a paid plan.</p>""",
 faq=[("Is QR Code Generator free?","It offers a 14-day free trial. When the trial ends, dynamic QR codes are deactivated unless you subscribe; static QR codes keep working."),
 ("Does my account switch to a paid plan automatically?","No, according to its official help: the trial simply ends if you do nothing. But your dynamic codes stop working."),
-("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On Free QR Code, static codes are free with no account, and dynamic codes are free too (20 per account)."),
+("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On Free QR Code, static codes are free with no account, and dynamic codes are free too, with no limit."),
 ("What do I lose with a static QR code?","The ability to change the destination after printing and scan counts. If you need them, our free dynamic QR code offers both without a subscription.")]),
 ]

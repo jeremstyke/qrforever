@@ -30,7 +30,7 @@ EN_HOME_BODY = """
 <h2>Frequently asked questions</h2><div class="faq">
 <details><summary>Is it really free?</summary><p>Yes. Every feature is free, including the logo, colors and high-resolution downloads. The site is funded by ads, and we will never ask you to pay.</p></details>
 <details><summary>Will my QR code expire?</summary><p>No. It is a static QR code: the content is stored in the code itself, so it works as long as the link or text inside it is valid.</p></details>
-<details><summary>Can I change the link after printing?</summary><p>Not with a static code: the link is written inside it. If you need that, create a <a href="/en/dynamic-qr-code/">free dynamic QR code</a> (20 codes, unlimited scans, no subscription).</p></details>
+<details><summary>Can I change the link after printing?</summary><p>Not with a static code: the link is written inside it. If you need that, create a <a href="/en/dynamic-qr-code/">free dynamic QR code</a> (unlimited codes and scans, no subscription).</p></details>
 </div></section>"""
 
 L = {
@@ -97,7 +97,7 @@ L = {
 <h2>Questions fréquentes</h2><div class="faq">
 <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
-<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Si vous voulez pouvoir le changer, créez un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> (20 codes, scans illimités, sans abonnement).</p></details>
+<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Si vous voulez pouvoir le changer, créez un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> (codes et scans illimités, sans abonnement).</p></details>
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
 <details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
@@ -504,14 +504,14 @@ PUB_SIO = f'<aside class="encart sio"><p><b>Vous avez une activité ?</b> System
 
 DYN = dict(slug="qr-code-dynamique",
  title="QR code dynamique gratuit : changez le lien après impression",
- desc="Créez un QR code dynamique gratuit : changez le lien quand vous voulez sans réimprimer et suivez les scans. 20 codes, scans illimités, sans abonnement.",
+ desc="Créez un QR code dynamique gratuit : changez le lien quand vous voulez sans réimprimer et suivez les scans. Codes et scans illimités, sans abonnement.",
  h1="QR code dynamique gratuit",
  lead="Changez la destination de votre QR code quand vous voulez, sans le réimprimer, et voyez combien de personnes le scannent. Gratuit, sans abonnement, et vos codes ne sont jamais coupés.",
  body="""<h2>Comment ça marche</h2>
 <p>Un QR code dynamique ne contient pas directement votre lien : il contient une adresse courte de QR Code Gratuit (qrcodegratuit.org/r/...), qui renvoie vers la destination de votre choix. Vous pouvez changer cette destination à tout moment depuis votre compte, et le QR code imprimé suit automatiquement.</p>
 <p>Chaque scan est compté : nombre de scans par jour, type de téléphone, pays approximatif et heures de la journée. Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée.</p>
 <h2>Ce qui est gratuit</h2>
-<ul><li><b>20 QR codes dynamiques</b> par compte. Besoin de plus ? Écrivez-nous.</li>
+<ul><li><b>QR codes dynamiques illimités</b> dans votre compte.</li>
 <li><b>Scans illimités</b>, tous détaillés dans les statistiques.</li>
 <li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Nous ne vous demanderons jamais de payer, et nous ne coupons jamais un QR code.</li></ul>
 <h2>Comment c'est financé</h2>
@@ -522,7 +522,7 @@ DYN = dict(slug="qr-code-dynamique",
 <p>Un QR code dynamique passe par notre service pour rediriger les visiteurs. Pour un code imprimé à des milliers d'exemplaires dont le lien ne changera jamais, le statique reste le choix le plus sûr.</p>
 <h2>Personnaliser votre QR code dynamique</h2>
 <p>Depuis votre compte, le bouton « Personnaliser » ouvre le générateur avec l'adresse de votre code déjà remplie : couleurs, logo, forme des points et légende, comme pour un QR code statique.</p>""",
- faq=[("Le QR code dynamique est-il vraiment gratuit ?","Oui. 20 codes par compte et des scans illimités, sans abonnement ni carte bancaire. Si vous avez besoin de plus de codes, écrivez-nous."),
+ faq=[("Le QR code dynamique est-il vraiment gratuit ?","Oui. Des codes et des scans illimités, sans abonnement ni carte bancaire."),
  ("Puis-je changer le lien après l'impression ?","Oui, depuis votre compte, autant de fois que vous voulez. Le QR code imprimé mène aussitôt vers la nouvelle adresse."),
  ("Que se passe-t-il si je supprime mon compte ?","Vos QR codes dynamiques sont supprimés et les codes déjà imprimés ne marchent plus. Pensez à les remplacer avant."),
  ("Faut-il payer à un moment ?","Non, jamais. Le service est financé par une courte pub avant les statistiques. Un abonnement annuel facultatif permettra seulement d'enlever la pub, pour ceux qui le préfèrent : toutes les fonctions restent gratuites."),
@@ -534,7 +534,7 @@ def dyn_page():
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in d["faq"]]}]
     return entete(d["title"], d["desc"], canon, "accueil", ld).replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">') + f"""<main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
-<ul class="promesse"><li>20 codes gratuits</li><li>Scans illimités</li><li>Lien modifiable</li><li>Statistiques des scans</li><li>Jamais coupé</li></ul></div>
+<ul class="promesse"><li>Codes illimités</li><li>Scans illimités</li><li>Lien modifiable</li><li>Statistiques des scans</li><li>Jamais coupé</li></ul></div>
 <div id="dyn-app" class="dyn">
 <div id="dyn-login" class="esp-login">
  <div class="esp-login-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3"/><rect x="28" y="6" width="14" height="14" rx="3"/><rect x="6" y="28" width="14" height="14" rx="3"/><path d="M30 30h4v4h-4zM38 30h4v4h-4zM30 38h4v4h-4zM38 38h4v4h-4z"/></svg></div>
@@ -549,7 +549,7 @@ def dyn_page():
 <div id="dyn-compte" class="espace" hidden>
  <div class="esp-tete"><div class="esp-avatar" id="c-init"></div><div class="esp-qui"><p class="esp-petit">Mon espace</p><p class="esp-mail" id="c-email"></p></div><button type="button" class="lienbtn" id="c-sortir">Se déconnecter</button></div>
  <div class="esp-chiffres">
-  <div><span>QR codes</span><b id="c-nb"></b><i class="jauge"><i id="c-jauge"></i></i></div>
+  <div><span>QR codes</span><b id="c-nb"></b></div>
   <div><span>Scans ce mois</span><b id="c-mois"></b></div>
   <div><span>Scans au total</span><b id="c-total"></b></div>
  </div>
@@ -600,14 +600,14 @@ def dyn_stats():
 
 DYN_EN = dict(slug="dynamic-qr-code",
  title="Free dynamic QR code: change the link after printing",
- desc="Create a free dynamic QR code: change the link anytime without reprinting and track scans. 20 codes, unlimited scans, no subscription.",
+ desc="Create a free dynamic QR code: change the link anytime without reprinting and track scans. Unlimited codes and scans, no subscription.",
  h1="Free dynamic QR code",
  lead="Change where your QR code leads whenever you want, without reprinting it, and see how many people scan it. Free, no subscription, and your codes are never switched off.",
  body="""<h2>How it works</h2>
 <p>A dynamic QR code does not contain your link directly: it contains a short Free QR Code address (qrcodegratuit.org/r/...), which redirects to the destination of your choice. You can change that destination at any time from your account, and the printed QR code follows automatically.</p>
 <p>Every scan is counted: scans per day, phone type, approximate country and time of day. No personal data about the people who scan is stored.</p>
 <h2>What is free</h2>
-<ul><li><b>20 dynamic QR codes</b> per account. Need more? Email us.</li>
+<ul><li><b>Unlimited dynamic QR codes</b> in your account.</li>
 <li><b>Unlimited scans</b>, all detailed in the statistics.</li>
 <li>No trial that ends, no subscription, no credit card. We will never ask you to pay, and we never switch a QR code off.</li></ul>
 <h2>How it is funded</h2>
@@ -618,7 +618,7 @@ DYN_EN = dict(slug="dynamic-qr-code",
 <p>A dynamic QR code goes through our service to redirect visitors. For a code printed thousands of times whose link will never change, static remains the safest choice.</p>
 <h2>Customize your dynamic QR code</h2>
 <p>From your account, the "Customize the design" option opens the generator with your code's address already filled in: colors, logo, dot shape and caption, just like a static QR code.</p>""",
- faq=[("Is the dynamic QR code really free?","Yes. 20 codes per account and unlimited scans, with no subscription and no credit card. If you need more codes, email us."),
+ faq=[("Is the dynamic QR code really free?","Yes. Unlimited codes and scans, with no subscription and no credit card."),
  ("Can I change the link after printing?","Yes, from your account, as often as you like. The printed QR code leads to the new address right away."),
  ("What happens if I delete my account?","Your dynamic QR codes are deleted and printed codes stop working. Replace them first."),
  ("Will I have to pay at some point?","No, never. The service is funded by a short ad before the statistics. An optional yearly plan will only remove the ads, for those who prefer: every feature stays free."),
@@ -630,7 +630,7 @@ def dyn_page_en():
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in d["faq"]]}]
     return entete(d["title"], d["desc"], canon, "en-accueil", ld, lg="en").replace('<meta property="og:type" content="article">','<meta property="og:type" content="website">') + f"""<main class="wrap">
 <div class="hero"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
-<ul class="promesse"><li>20 free codes</li><li>Unlimited scans</li><li>Editable link</li><li>Scan statistics</li><li>Never switched off</li></ul></div>
+<ul class="promesse"><li>Unlimited codes</li><li>Unlimited scans</li><li>Editable link</li><li>Scan statistics</li><li>Never switched off</li></ul></div>
 <div id="dyn-app" class="dyn">
 <div id="dyn-login" class="esp-login">
  <div class="esp-login-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3"/><rect x="28" y="6" width="14" height="14" rx="3"/><rect x="6" y="28" width="14" height="14" rx="3"/><path d="M30 30h4v4h-4zM38 30h4v4h-4zM30 38h4v4h-4zM38 38h4v4h-4z"/></svg></div>
@@ -645,7 +645,7 @@ def dyn_page_en():
 <div id="dyn-compte" class="espace" hidden>
  <div class="esp-tete"><div class="esp-avatar" id="c-init"></div><div class="esp-qui"><p class="esp-petit">My account</p><p class="esp-mail" id="c-email"></p></div><button type="button" class="lienbtn" id="c-sortir">Log out</button></div>
  <div class="esp-chiffres">
-  <div><span>QR codes</span><b id="c-nb"></b><i class="jauge"><i id="c-jauge"></i></i></div>
+  <div><span>QR codes</span><b id="c-nb"></b></div>
   <div><span>Scans this month</span><b id="c-mois"></b></div>
   <div><span>Total scans</span><b id="c-total"></b></div>
  </div>
