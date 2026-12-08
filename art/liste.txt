@@ -6,3 +6,4 @@ jardin1.png https://replicate.delivery/xezq/IDGd4oeF9H0NYK14MHeLfwMCfLZX69d530BR
 plage1.png https://replicate.delivery/xezq/WbdDGSZ5gZ7TJtrgUYisNfrz6ihrQCkeVyn7VYMBZpTG7jpXA/output-0.png
 pizzeria1.png https://replicate.delivery/xezq/vwsSXMtln5JMDtPO4tNbrXBrB6QsYUwSHwAaM4eyqWXMejpXA/output-0.png
 lavande1.png https://replicate.delivery/xezq/Z7eiVXQX4wWgDaYuiV9b4biPHDq0MBXCCzCzcso7VhWNCy0LA/output-0.png
+neige1.png https://replicate.delivery/xezq/adt8Dhk24vJXMp3btoqbBz5rvFf3RXbOuJU8henUNWjPFkpXA/output-0.png
