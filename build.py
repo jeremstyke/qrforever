@@ -198,7 +198,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796750362">
+<link rel="stylesheet" href="{p}style.css?v=1796750444">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -255,7 +255,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796750362"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796750444"></script>
 </body></html>
 """
 
@@ -267,7 +267,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796750362">
+<link rel="stylesheet" href="/style.css?v=1796750444">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -331,7 +331,7 @@ DYN = dict(slug="qr-code-dynamique",
 <li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Nous ne vous demanderons jamais de payer, et nous ne coupons jamais un QR code.</li></ul>
 <h2>Comment c'est financé</h2>
 <p>Le service est financé par la publicité. Avant d'afficher les statistiques détaillées, une courte pub s'affiche quelques secondes, une fois par jour. Vos QR codes, eux, marchent toujours, que vous regardiez la pub ou non.</p>
-<p>Si vous préférez ne pas voir de pub, un abonnement annuel facultatif sera proposé. Il ne sera jamais obligatoire : la version gratuite restera complète.</p>
+<p>Si vous préférez ne pas voir de pub, un abonnement annuel facultatif sera proposé. Il servira uniquement à enlever la pub : toutes les fonctions restent gratuites pour tout le monde, et il ne sera jamais obligatoire.</p>
 <h2>Statique ou dynamique : lequel choisir ?</h2>
 <p>Si votre lien ne changera jamais (votre site, votre fiche d'avis Google, votre Wi-Fi), un <a href="/">QR code statique</a> suffit : il ne dépend d'aucun service, même pas du nôtre. Choisissez le dynamique quand la destination va changer (menu de saison, promotion du mois, document mis à jour) ou quand vous voulez compter les scans.</p>
 <p>Un QR code dynamique passe par notre service pour rediriger les visiteurs. Pour un code imprimé à des milliers d'exemplaires dont le lien ne changera jamais, le statique reste le choix le plus sûr.</p>
@@ -340,7 +340,7 @@ DYN = dict(slug="qr-code-dynamique",
  faq=[("Le QR code dynamique est-il vraiment gratuit ?","Oui. 20 codes par compte et des scans illimités, sans abonnement ni carte bancaire. Si vous avez besoin de plus de codes, écrivez-nous."),
  ("Puis-je changer le lien après l'impression ?","Oui, depuis votre compte, autant de fois que vous voulez. Le QR code imprimé mène aussitôt vers la nouvelle adresse."),
  ("Que se passe-t-il si je supprime mon compte ?","Vos QR codes dynamiques sont supprimés et les codes déjà imprimés ne marchent plus. Pensez à les remplacer avant."),
- ("Faut-il payer à un moment ?","Non, jamais. Le service est financé par une courte pub avant les statistiques. Un abonnement annuel facultatif permettra de ne plus la voir, pour ceux qui le préfèrent."),
+ ("Faut-il payer à un moment ?","Non, jamais. Le service est financé par une courte pub avant les statistiques. Un abonnement annuel facultatif permettra seulement d'enlever la pub, pour ceux qui le préfèrent : toutes les fonctions restent gratuites."),
  ("Quelles statistiques sont disponibles ?","Le nombre total de scans, les scans par jour sur 30 jours, le type de téléphone, le pays approximatif et les heures de scan.")])
 
 def dyn_page():
@@ -374,7 +374,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796750362"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796750444"></script>
 """ + pied()
 
 def dyn_stats():
@@ -391,7 +391,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796750362"></script>
+<script src="/dyn.js?v=1796750444"></script>
 """ + pied()
 
 LEGAL = {
@@ -404,7 +404,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796750362"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796750444"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
