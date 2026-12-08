@@ -305,17 +305,18 @@
         });
     }
     function pub() {
-      $("ia-pub").hidden = false; $("ia-bonus").disabled = true;
+      $("ia-pub").hidden = false; $("ia-bonus").disabled = true; if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
       try { window.qrHit && window.qrHit("etape", "logo_ia:pub_vue"); } catch (e) {}
       var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
       var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
       var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; } }, 1000);
-      $("ia-pub").scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+    $("ia-pub").addEventListener("click", function (e) { if (e.target === this && !$("ia-bonus").disabled) fermerPub(); });
+    function fermerPub() { $("ia-pub").classList.remove("ia-plein"); document.documentElement.classList.remove("ia-bloque"); }
     // Aperçu de la pub de 10 s sans consommer de design (?voirpub=1)
-    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ block: "center" }); pub(); }, 600);
+    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); pub(); }, 600);
     $("ia-go").addEventListener("click", function () { lancer(false); });
-    $("ia-bonus").addEventListener("click", function () { lancer(true); });
+    $("ia-bonus").addEventListener("click", function () { fermerPub(); $("ia").scrollIntoView({ block: "center" }); lancer(true); });
     $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
   })();
   // Design d'un QR code dynamique : arrivée depuis « Personnaliser » dans le compte
