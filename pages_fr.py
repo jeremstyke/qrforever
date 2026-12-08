@@ -121,10 +121,10 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
-dict(slug="logo-qr-code-ia", type="url", cap="", nav="Logo QR code IA",
-title="Logo de QR code par IA, gratuit : décrivez-le, il apparaît au centre",
-desc="Créez gratuitement un logo pour votre QR code avec l'IA : décrivez-le en quelques mots, il se place au centre et les couleurs du code s'accordent. Sans inscription.",
-h1="Logo de QR code créé par IA, gratuit",
+dict(slug="qr-code-ia", type="url", cap="", nav="QR code IA",
+title="QR code IA gratuit : décrivez votre activité, l'IA crée le design",
+desc="Créez gratuitement un QR code avec l'IA : décrivez votre activité, elle dessine le logo et choisit les couleurs, les formes et la légende. Sans inscription.",
+h1="QR code IA gratuit : l'IA crée le design pour vous",
 lead="Touchez « Créer mon QR code avec l'IA » et décrivez votre activité ou le style voulu : pizzeria napolitaine, coiffeur chic noir et or, mariage champêtre. L'IA dessine un logo original pour le centre et choisit les couleurs, les formes des points et une légende assorties.",
 body="""<h2>Comment ça marche</h2>
 <p>Vous écrivez une courte description, par exemple « une part de pizza » ou « initiales JD en doré ». L'IA dessine une petite icône au format SVG, pensée pour rester lisible au centre d'un QR code, même imprimée en petit. Elle choisit aussi tout le reste dans le même thème : la couleur des points (parfois en dégradé), celle des coins, un fond légèrement teinté, la forme des points et une légende comme « Scannez notre carte » : du rouge tomate et du brun pour une pizzeria, des tons café pour un salon de thé, du vert pour un fleuriste. Les couleurs restent foncées sur fond clair pour que tous les téléphones lisent le code.</p>

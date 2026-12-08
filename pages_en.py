@@ -111,10 +111,10 @@ faq=[("Is adding a logo free?","Yes, with no account and no watermark."),
 ("Which file formats are accepted?","PNG, JPG, SVG and WebP."),
 ("Is my logo uploaded to your server?","No. It stays in your browser.")]),
 
-dict(slug="ai-qr-code-logo", fr="logo-qr-code-ia", type="url", cap="", nav="AI QR code logo",
-title="Free AI logo for your QR code: describe it, it appears in the center",
-desc="Create a free logo for your QR code with AI: describe it in a few words, it goes in the center and the code colors match. No sign-up.",
-h1="AI-made QR code logo, free",
+dict(slug="ai-qr-code", fr="qr-code-ia", type="url", cap="", nav="AI QR code",
+title="Free AI QR code generator: describe your business, AI designs it",
+desc="Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up.",
+h1="Free AI QR code: AI designs it for you",
 lead="Tap \"Create my QR code with AI\" and describe your business or the style you want: Neapolitan pizzeria, chic hair salon black and gold, rustic wedding. The AI draws an original logo for the center and picks matching colors, dot shapes and a caption.",
 body="""<h2>How it works</h2>
 <p>Write a short description, for example "a slice of pizza" or "initials JD in gold". The AI draws a small SVG icon designed to stay clear in the center of a QR code, even printed small. It also picks everything else in the same theme: the dot color (sometimes a gradient), the corner color, a lightly tinted background, the dot shape and a caption such as \"Scan for our menu\": tomato red and brown for a pizzeria, coffee tones for a tea room, green for a florist. The colors stay dark on a light background so every phone can read the code.</p>

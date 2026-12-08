@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
+<!-- InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.3) -->
+<script type="text/javascript" async=true>
+(function() {
+  var host = "www.themoneytizer.com";
+  var element = document.createElement('script');
+  var firstScript = document.getElementsByTagName('script')[0];
+  var url = 'https://cmp.inmobi.com'
+    .concat('/choice/', '6Fv0cGNfc_bw8', '/', host, '/choice.js?tag_version=V3');
+  var uspTries = 0;
+  var uspTriesLimit = 3;
+  element.async = true;
+  element.type = 'text/javascript';
+  element.src = url;
+
+  firstScript.parentNode.insertBefore(element, firstScript);
+
+  function makeStub() {
+    var TCF_LOCATOR_NAME = '__tcfapiLocator';
+    var queue = [];
+    var win = window;
+    var cmpFrame;
+
+    function addFrame() {
+      var doc = win.document;
+      var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+      if (!otherCMP) {
+        if (doc.body) {
+          var iframe = doc.createElement('iframe');
+
+          iframe.style.cssText = 'display:none';
+          iframe.name = TCF_LOCATOR_NAME;
+          doc.body.appendChild(iframe);
+        } else {
+          setTimeout(addFrame, 5);
+        }
+      }
+      return !otherCMP;
+    }
+
+    function tcfAPIHandler() {
+      var gdprApplies;
+      var args = arguments;
+
+      if (!args.length) {
+        return queue;
+      } else if (args[0] === 'setGdprApplies') {
+        if (
+          args.length > 3 &&
+          args[2] === 2 &&
+          typeof args[3] === 'boolean'
+        ) {
+          gdprApplies = args[3];
+          if (typeof args[2] === 'function') {
+            args[2]('set', true);
+          }
+        }
+      } else if (args[0] === 'ping') {
+        var retr = {
+          gdprApplies: gdprApplies,
+          cmpLoaded: false,
+          cmpStatus: 'stub'
+        };
+
+        if (typeof args[2] === 'function') {
+          args[2](retr);
+        }
+      } else {
+        if(args[0] === 'init' && typeof args[3] === 'object') {
+          args[3] = Object.assign(args[3], { tag_version: 'V3' });
+        }
+        queue.push(args);
+      }
+    }
+
+    function postMessageEventHandler(event) {
+      var msgIsString = typeof event.data === 'string';
+      var json = {};
+
+      try {
+        if (msgIsString) {
+          json = JSON.parse(event.data);
+        } else {
+          json = event.data;
+        }
+      } catch (ignore) {}
+
+      var payload = json.__tcfapiCall;
+
+      if (payload) {
+        window.__tcfapi(
+          payload.command,
+          payload.version,
+          function(retValue, success) {
+            var returnMsg = {
+              __tcfapiReturn: {
+                returnValue: retValue,
+                success: success,
+                callId: payload.callId
+              }
+            };
+            if (msgIsString) {
+              returnMsg = JSON.stringify(returnMsg);
+            }
+            if (event && event.source && event.source.postMessage) {
+              event.source.postMessage(returnMsg, '*');
+            }
+          },
+          payload.parameter
+        );
+      }
+    }
+
+    while (win) {
+      try {
+        if (win.frames[TCF_LOCATOR_NAME]) {
+          cmpFrame = win;
+          break;
+        }
+      } catch (ignore) {}
+
+      if (win === window.top) {
+        break;
+      }
+      win = win.parent;
+    }
+    if (!cmpFrame) {
+      addFrame();
+      win.__tcfapi = tcfAPIHandler;
+      win.addEventListener('message', postMessageEventHandler, false);
+    }
+  };
+
+  makeStub();
+
+  var uspStubFunction = function() {
+    var arg = arguments;
+    if (typeof window.__uspapi !== uspStubFunction) {
+      setTimeout(function() {
+        if (typeof window.__uspapi !== 'undefined') {
+          window.__uspapi.apply(window.__uspapi, arg);
+        }
+      }, 500);
+    }
+  };
+
+  var checkIfUspIsReady = function() {
+    uspTries++;
+    if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+      console.warn('USP is not accessible');
+    } else {
+      clearInterval(uspInterval);
+    }
+  };
+
+  if (typeof window.__uspapi === 'undefined') {
+    window.__uspapi = uspStubFunction;
+    var uspInterval = setInterval(checkIfUspIsReady, 6000);
+  }
+})();
+</script>
+<!-- End InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.3) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
+<title>Free AI QR code generator: describe your business, AI designs it</title><meta name="description" content="Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up.">
+<link rel="canonical" href="https://qrcodegratuit.org/en/ai-qr-code/"><meta property="og:url" content="https://qrcodegratuit.org/en/ai-qr-code/"><meta property="og:locale" content="en_US"><link rel="alternate" hreflang="fr" href="https://qrcodegratuit.org/qr-code-ia/"><link rel="alternate" hreflang="en" href="https://qrcodegratuit.org/en/ai-qr-code/"><link rel="alternate" hreflang="x-default" href="https://qrcodegratuit.org/qr-code-ia/"><meta property="og:title" content="Free AI QR code generator: describe your business, AI designs it"><meta property="og:description" content="Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up."><meta property="og:type" content="website"><meta property="og:image" content="https://qrcodegratuit.org/og/en-ai-qr-code.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qrcodegratuit.org/og/ai-qr-code.jpg">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=1796767341">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free QR Code", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up.", "url": "https://qrcodegratuit.org/en/ai-qr-code/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the AI logo free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, one per day for free. After that, a short 10-second ad lets you create up to 3 more."}}, {"@type": "Question", "name": "Can I use the logo elsewhere?", "acceptedAnswer": {"@type": "Answer", "text": "The logo is designed for the center of the QR code. It is original, but for a real company logo, a designer is a better choice."}}, {"@type": "Question", "name": "Can the AI recreate my franchise logo?", "acceptedAnswer": {"@type": "Answer", "text": "No, it does not copy any brand. If you have the right to use that logo, upload the file in \"Logo in the center\"."}}, {"@type": "Question", "name": "Will the code still scan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: we switch to the highest error correction and the chosen colors stay dark on a light background. Still, test before printing."}}]}]</script>
+</head><body data-start="url" data-usage="" data-cap="">
+<header class="top"><div class="wrap"><a class="logo" href="/en/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">Free QR Code<small>qrcodegratuit.org</small></span></a><span class="top-d"><a class="mes-qr" href="/en/dynamic-qr-code/">My QR codes</a><a class="lang" href="/qr-code-ia/" hreflang="fr" lang="fr" aria-label="Français"><span class="lg-l">Français</span><span class="lg-s">FR</span></a></span></div></header>
+<main class="wrap">
+<div class="hero"><h1>Free AI QR code: AI designs it for you</h1><p class="lead">Tap "Create my QR code with AI" and describe your business or the style you want: Neapolitan pizzeria, chic hair salon black and gold, rustic wedding. The AI draws an original logo for the center and picks matching colors, dot shapes and a caption.</p>
+<ul class="promesse"><li>100% free</li><li>No sign-up</li><li>Never expires</li><li>Logo and colors free</li><li>Nothing leaves your device</li></ul><a class="ia-pousse" href="#ia"><span class="ia-pousse-n">New</span>Create your QR code with AI: describe your business, it designs everything<span aria-hidden="true">›</span></a><div class="choix" role="group" aria-label="Choose the QR code type">
+<div class="choix-item actif" aria-current="true"><span class="radio"></span><div class="choix-txt"><b>Static QR code</b><span>The link is written inside the code. No account, it works forever.</span></div></div>
+<a class="choix-item" href="/en/dynamic-qr-code/"><span class="radio"></span><div class="choix-txt"><b>Dynamic QR code</b><span>Change the link after printing and see scans. Free account.</span></div><span class="choix-fleche" aria-hidden="true">›</span></a>
+</div></div>
+<div class="outil">
+<div>
+<div class="carte">
+<div class="onglets" role="tablist"><button type="button" role="tab" data-type="url" aria-selected="true">Link</button><button type="button" role="tab" data-type="url" data-u="pdf" data-lab="Link to your PDF" data-ph="drive.google.com/..." data-aide="/en/pdf-qr-code/" aria-selected="false">PDF</button><button type="button" role="tab" data-type="wifi" aria-selected="false">Wi-Fi</button><button type="button" role="tab" data-type="vcard" aria-selected="false">Contact</button><button type="button" role="tab" data-type="url" data-u="menu" data-lab="Link to your online menu" data-ph="myrestaurant.com/menu" data-aide="/en/restaurant-menu-qr-code/" aria-selected="false">Menu</button><button type="button" role="tab" data-type="url" data-u="avis" data-lab="Your Google review link" data-ph="g.page/r/.../review" data-aide="/en/google-review-qr-code/" aria-selected="false">Google review</button><button type="button" role="tab" data-type="url" data-u="instagram" data-lab="Your Instagram profile link" data-ph="instagram.com/youraccount" data-aide="/en/instagram-qr-code/" aria-selected="false">Instagram</button><button type="button" role="tab" data-type="url" data-u="facebook" data-lab="Your Facebook page link" data-ph="facebook.com/yourpage" data-aide="/en/facebook-qr-code/" aria-selected="false">Facebook</button><button type="button" role="tab" data-type="url" data-u="whatsapp" data-lab="WhatsApp link (wa.me + your number)" data-ph="wa.me/15551234567" data-aide="/en/whatsapp-qr-code/" aria-selected="false">WhatsApp</button><button type="button" role="tab" data-type="url" data-u="youtube" data-lab="Your channel or video link" data-ph="youtube.com/@yourchannel" data-aide="/en/youtube-qr-code/" aria-selected="false">YouTube</button><button type="button" role="tab" data-type="url" data-u="maps" data-lab="Google Maps link to your address" data-ph="maps.app.goo.gl/..." data-aide="/en/google-maps-qr-code/" aria-selected="false">Google Maps</button><button type="button" role="tab" data-type="url" data-u="mariage" data-lab="Link to your album, website or registry" data-ph="ourwedding.com" data-aide="/en/wedding-qr-code/" aria-selected="false">Wedding</button><button type="button" role="tab" data-type="text" aria-selected="false">Text</button><button type="button" role="tab" data-type="email" aria-selected="false">Email</button><button type="button" role="tab" data-type="sms" aria-selected="false">SMS</button><button type="button" role="tab" data-type="tel" aria-selected="false">Phone</button></div>
+<div data-panel="url"><label for="f-url">Website or link</label><input id="f-url" type="url" inputmode="url" placeholder="example.com" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">How to find this link?</a></p>
+<div id="reseau" class="reseau" hidden><span><b id="reseau-nom"></b> link detected.</span> <button type="button" class="btn s" id="reseau-ok">Apply the style</button><p class="petit" style="margin:6px 0 0">Platform colors and a matching caption. To add its logo, upload it in "Logo in the center" (use the official logo provided by the platform).</p></div>
+<label class="chk"><input id="u-on" type="checkbox"> Track visits in your analytics (UTM)</label>
+<div id="u-box" hidden><p class="petit" style="margin:6px 0 0">Adds tags to your link so visits from this QR code show up in Google Analytics, Shopify, Wix and others.</p><div><label for="u-camp">Campaign name</label><input id="u-camp" type="text" placeholder="e.g. christmas-flyer" autocomplete="off" ></div><div class="deux"><div><label for="u-src">Source</label><input id="u-src" type="text" placeholder="qrcode" autocomplete="off" value="qrcode"></div><div><label for="u-med">Medium</label><input id="u-med" type="text" placeholder="qr" autocomplete="off" value="qr"></div></div><p class="petit" id="u-prev" style="word-break:break-all;margin:8px 0 0"></p></div></div>
+<div data-panel="text" hidden><label for="f-text">Your text</label><textarea id="f-text" placeholder="Type any text"></textarea></div>
+<div data-panel="wifi" hidden><div><label for="f-ssid">Network name (SSID)</label><input id="f-ssid" type="text" placeholder="" autocomplete="off" ></div>
+<div class="deux"><div><label for="f-sec">Security</label><select id="f-sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select></div><div><label for="f-pass">Password</label><input id="f-pass" type="text" placeholder="" autocomplete="off" ></div></div>
+<label class="chk"><input id="f-hidden" type="checkbox"> Hidden network</label></div>
+<div data-panel="vcard" hidden><div class="deux"><div><label for="f-first">First name</label><input id="f-first" type="text" placeholder="" autocomplete="off" ></div><div><label for="f-last">Last name</label><input id="f-last" type="text" placeholder="" autocomplete="off" ></div></div><div><label for="f-org">Company</label><input id="f-org" type="text" placeholder="" autocomplete="off" ></div><div class="deux"><div><label for="f-tel">Phone</label><input id="f-tel" type="tel" placeholder="" autocomplete="off" ></div><div><label for="f-mail">Email</label><input id="f-mail" type="email" placeholder="" autocomplete="off" ></div></div><div><label for="f-site">Website</label><input id="f-site" type="url" placeholder="" autocomplete="off" ></div></div>
+<div data-panel="email" hidden><div><label for="f-to">Send to</label><input id="f-to" type="email" placeholder="" autocomplete="off" ></div><div><label for="f-subj">Subject</label><input id="f-subj" type="text" placeholder="" autocomplete="off" ></div><label for="f-body">Message</label><textarea id="f-body"></textarea></div>
+<div data-panel="sms" hidden><div><label for="f-smsnum">Phone number</label><input id="f-smsnum" type="tel" placeholder="" autocomplete="off" ></div><label for="f-smsmsg">Message</label><textarea id="f-smsmsg"></textarea></div>
+<div data-panel="tel" hidden><div><label for="f-telnum">Phone number</label><input id="f-telnum" type="tel" placeholder="" autocomplete="off" ></div></div>
+</div>
+<div class="carte" style="margin-top:14px">
+<h2 class="sous" style="margin-top:0">Design</h2>
+<div class="ia" id="ia"><button type="button" class="btn s ia-ouvrir" id="ia-ouvrir" aria-expanded="false" aria-controls="ia-form"><span class="ia-etoile" aria-hidden="true">✦</span> Create my QR code with AI</button>
+<div id="ia-form" hidden><label for="ia-desc">Describe your business, event or style</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Neapolitan pizzeria, chic hair salon black and gold"><button type="button" class="btn" id="ia-go">Create</button></div>
+<p class="petit" id="ia-info">The AI picks the logo, colors, shapes and caption. 1 free design per day, then a short 10-second ad for another one (up to 3 more).</p>
+<p class="erreur" id="ia-err" hidden role="alert"></p>
+<div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0">Your free AI design for today is used. This short ad keeps the service free: no payment, ever.</p></div>
+<aside class="promo promo-sio" data-partenaire="sio"><div class="promo-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="4" fill="currentColor" opacity=".18"/><rect x="5" y="9" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 16h38" stroke="currentColor" stroke-width="2.5"/><circle cx="10" cy="12.5" r="1.3" fill="currentColor"/><circle cx="14" cy="12.5" r="1.3" fill="currentColor"/><path d="M13 29l6-6 5 4 9-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 18h5v5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 41h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="promo-txt"><p class="promo-sur">Run a business?</p><p class="promo-titre">Your website, sales and emails in one place</p><ul class="promo-pts"><li>Free plan to get started, no credit card</li><li>Website, sales pages, online store and emails</li><li>No coding needed</li></ul><a class="promo-btn" href="https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107&amp;tk=qrcodegratuit-logo-ia&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign=logo-ia" rel="sponsored noopener" target="_blank">Discover Systeme.io</a><p class="promo-note">Partner link: if you upgrade to a paid plan, we earn a commission at no extra cost to you.</p></div></aside>
+<button type="button" class="btn" id="ia-bonus" disabled>Create my design</button></div></div></div>
+<p class="petit" style="margin:2px 0 0">Quick colors</p><div class="presets"><button type="button" data-preset="#12151c,#12151c,#ffffff" style="background:linear-gradient(135deg,#12151c 50%,#ffffff 50%)" aria-label="#12151c"></button><button type="button" data-preset="#2f45e0,#12151c,#ffffff" style="background:linear-gradient(135deg,#2f45e0 50%,#ffffff 50%)" aria-label="#2f45e0"></button><button type="button" data-preset="#0d6e4f,#0d6e4f,#f1fbf6" style="background:linear-gradient(135deg,#0d6e4f 50%,#f1fbf6 50%)" aria-label="#0d6e4f"></button><button type="button" data-preset="#7a1f3d,#7a1f3d,#fff6f8" style="background:linear-gradient(135deg,#7a1f3d 50%,#fff6f8 50%)" aria-label="#7a1f3d"></button><button type="button" data-preset="#5a2ca0,#2f1a5c,#ffffff" style="background:linear-gradient(135deg,#5a2ca0 50%,#ffffff 50%)" aria-label="#5a2ca0"></button><button type="button" data-preset="#b45309,#7c2d12,#fffbeb" style="background:linear-gradient(135deg,#b45309 50%,#fffbeb 50%)" aria-label="#b45309"></button></div>
+<details class="plus" id="plus"><summary>More options: colors, shapes, logo, caption</summary>
+<div class="reglages">
+<div><label for="c-fg">Dots</label><div class="couleur"><input id="c-fg" type="color" value="#12151c"></div></div>
+<div><label for="c-eye">Corner color</label><div class="couleur"><input id="c-eye" type="color" value="#12151c"></div></div>
+<div><label for="c-bg">Background</label><div class="couleur"><input id="c-bg" type="color" value="#ffffff"></div></div>
+<div hidden><label for="c-fg2">Second color</label><div class="couleur"><input id="c-fg2" type="color" value="#2f45e0"></div></div>
+</div>
+<label class="chk"><input id="c-grad" type="checkbox"> Gradient</label>
+<label class="chk"><input id="c-transp" type="checkbox"> Transparent background</label>
+<div class="reglages" style="margin-top:6px">
+<div><label for="s-dots">Dot shape</label><select id="s-dots"><option value="square">Square</option><option value="dots">Dots</option><option value="rounded" selected>Rounded</option><option value="extra-rounded">Extra rounded</option><option value="classy">Classy</option><option value="classy-rounded">Classy rounded</option></select></div>
+<div><label for="s-eye">Corner shape</label><select id="s-eye"><option value="square">Square</option><option value="extra-rounded" selected>Rounded</option><option value="dot">Circle</option></select></div>
+<div><label for="s-eyedot">Corner center</label><select id="s-eyedot"><option value="square">Square</option><option value="dot">Dot</option></select></div>
+</div>
+<label for="logo">Logo in the center</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+<div class="galerie" id="galerie" role="group" aria-label="Ready-made icons"></div>
+<button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">Remove logo</button>
+<label class="chk"><input id="t-on" type="checkbox"> Caption under the code</label>
+<input id="t-cap" type="text" maxlength="28" placeholder="Scan me" style="margin-top:8px">
+</details>
+</div>
+</div>
+<aside class="apercu"><div class="sticker">
+<div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
+<p id="vide">Type something to create your QR code.</p><p id="alerte" hidden></p>
+<div id="btns"><button type="button" class="btn" id="dl-png">Download PNG (HD)</button><button type="button" class="btn s" id="dl-svg">Download SVG (print)</button><button type="button" class="btn s" id="cp-png" hidden>Copy image</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">Embed code</button></div>
+<div id="emb-box" class="emb" hidden><p class="petit" style="margin:0 0 6px">Paste this code into your website: the QR code shows up, can be scanned, and opens the link when clicked.</p>
+<textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
+<label class="chk"><input type="checkbox" id="emb-credit" checked> Add a small "Free QR Code" link under the code</label>
+<button type="button" class="btn" id="emb-cp">Copy the code</button></div>
+<p class="test">Always test your code with your phone camera before printing.</p></div></aside>
+</div>
+<section class="texte"><details class="bloc"><summary><h2>How it works</h2></summary>
+<p>Write a short description, for example "a slice of pizza" or "initials JD in gold". The AI draws a small SVG icon designed to stay clear in the center of a QR code, even printed small. It also picks everything else in the same theme: the dot color (sometimes a gradient), the corner color, a lightly tinted background, the dot shape and a caption such as "Scan for our menu": tomato red and brown for a pizzeria, coffee tones for a tea room, green for a florist. The colors stay dark on a light background so every phone can read the code.</p>
+</details><details class="bloc"><summary><h2>Free, with a daily limit</h2></summary>
+<p>You get one free AI logo per day. If you do not like the result, a short 10-second ad lets you create another one, up to 3 more that day. That is what pays for the service. The QR code itself stays free, with no sign-up and no end date.</p>
+</details><details class="bloc"><summary><h2>Describe your logo well</h2></summary>
+<ul><li><b>One object</b>: "a steaming coffee cup" works better than "a coffee with croissants, a shop window and a cat".</li>
+<li><b>Your trade or product</b>: bakery, plumber, hair salon, food truck, mountain cabin.</li>
+<li><b>A color if it matters</b>: "golden scissors", "an apple green leaf".</li>
+<li><b>Initials</b>: up to 3 letters, for example "initials MB, elegant style".</li></ul>
+<p>Not convinced? Change a word and try again. You can also adjust the colors by hand afterwards.</p>
+</details><details class="bloc"><summary><h2>An original logo, never a brand</h2></summary>
+<p>The AI always draws a new icon. It does not copy the logo of a brand, a chain or a famous character, even if asked: it suggests a generic icon for the same activity instead. If you already have your own logo, simply upload it in "Logo in the center".</p>
+</details><details class="bloc"><summary><h2>Before printing</h2></summary>
+<p>Test the code with two or three phones. Download it as SVG for print: the logo and the code stay sharp at any size. If you may change the link later without reprinting, create a free dynamic QR code instead: the logo and colors are saved with it.</p></details><h2>Frequently asked questions</h2><div class="faq"><details><summary>Is the AI logo free?</summary><p>Yes, one per day for free. After that, a short 10-second ad lets you create up to 3 more.</p></details><details><summary>Can I use the logo elsewhere?</summary><p>The logo is designed for the center of the QR code. It is original, but for a real company logo, a designer is a better choice.</p></details><details><summary>Can the AI recreate my franchise logo?</summary><p>No, it does not copy any brand. If you have the right to use that logo, upload the file in "Logo in the center".</p></details><details><summary>Will the code still scan?</summary><p>Yes: we switch to the highest error correction and the chosen colors stay dark on a light background. Still, test before printing.</p></details></div></section><nav class="plan" aria-label="Site map"><div><p class="plan-t">Free QR codes</p><ul><li><a href="/en/">Generator</a></li><li class="o2"><a href="/en/dynamic-qr-code/">Dynamic QR code</a></li><li><a href="/en/wifi-qr-code/">Wi-Fi</a></li><li><a href="/en/restaurant-menu-qr-code/">Restaurant menu</a></li><li><a href="/en/google-review-qr-code/">Google review</a></li><li><a href="/en/business-card-qr-code/">Business card</a></li><li><a href="/en/free-qr-code-no-sign-up/">No sign-up</a></li><li><a href="/en/qr-code-with-logo/">With logo</a></li><li><a href="/en/instagram-qr-code/">Instagram</a></li><li><a href="/en/facebook-qr-code/">Facebook</a></li><li><a href="/en/whatsapp-qr-code/">WhatsApp</a></li><li><a href="/en/youtube-qr-code/">YouTube</a></li><li><a href="/en/pdf-qr-code/">PDF</a></li><li><a href="/en/wedding-qr-code/">Wedding</a></li><li><a href="/en/google-maps-qr-code/">Google Maps</a></li><li><a href="/en/qr-code-scam/">Scams</a></li><li><a href="/en/sms-qr-code/">SMS</a></li></ul></div><div><p class="plan-t">Guides</p><ul><li><a href="/en/guides/qr-code-not-working/">QR code not working</a></li><li><a href="/en/guides/qr-code-generator-alternative/">QR Code Generator alternative</a></li><li><a href="/en/guides/">All guides</a></li></ul></div></nav>
+</main>
+<section class="partage wrap" aria-label="Share"><span class="pa-t">Share</span><span class="pa-btns"><button type="button" class="pa-i pa-nat" hidden title="Share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="pa-i pa-l" data-r="wa" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="/logos/whatsapp.svg" alt=""></a><a class="pa-i pa-l" data-r="fb" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><img src="/logos/facebook.svg" alt=""></a><a class="pa-i pa-l" data-r="x" target="_blank" rel="noopener" title="X" aria-label="X"><img src="/logos/x.svg" alt=""></a><a class="pa-i pa-l" data-r="mail" title="E-mail" aria-label="E-mail"><img src="/logos/ic-mail.svg" alt=""></a><button type="button" class="pa-i pa-cp" data-ok="Link copied" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></section><script>(function(){var b=document.querySelector(".partage");if(!b)return;var u=location.origin+location.pathname,t=document.title,e=encodeURIComponent;var L={wa:"https://wa.me/?text="+e(t+" "+u),fb:"https://www.facebook.com/sharer/sharer.php?u="+e(u),x:"https://x.com/intent/post?url="+e(u)+"&text="+e(t),mail:"mailto:?subject="+e(t)+"&body="+e(u)};[].forEach.call(b.querySelectorAll(".pa-l"),function(a){a.href=L[a.dataset.r];a.addEventListener("click",function(){try{window.qrHit&&window.qrHit("partage","site:"+a.dataset.r)}catch(x){}})});var n=b.querySelector(".pa-nat");if(navigator.share){n.hidden=false;n.onclick=function(){navigator.share({title:t,url:u}).then(function(){try{window.qrHit&&window.qrHit("partage","site:natif")}catch(x){}}).catch(function(){})}}var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>
+<footer><div class="wrap">Free QR code generator. Made in France. <a href="/en/guides/">Guides</a> · <a href="/en/legal/">Legal notice</a></div></footer>
+<script src="/track.js" defer></script><script src="/qr-code-styling.js"></script><script src="/app.js?v=1796767341"></script>
+</body></html>

@@ -23,7 +23,7 @@ COUL = {  # points, coins, fond de la carte, accent
  "qr-code-google-maps": ("#1a73e8", "#d93025", "#eaf2fe", "#1a73e8"),
  "qr-code-arnaque": ("#1b1d22", "#c62828", "#fdeeee", "#c62828"),
  "qr-code-sms": ("#12151c", "#2f45e0", "#eef1fd", "#2f45e0"),
- "logo-qr-code-ia": ("#b3261e", "#4a2208", "#fff1e6", "#b3261e"),
+ "qr-code-ia": ("#b3261e", "#4a2208", "#fff1e6", "#b3261e"),
 }
 SOUS = {
  "qr-code-wifi": "Vos invités se connectent en un scan, sans taper le mot de passe.",
@@ -41,7 +41,7 @@ SOUS = {
  "qr-code-google-maps": "Guidez vos clients et invités jusqu'à votre adresse.",
  "qr-code-arnaque": "Repérez un faux QR code avant de scanner.",
  "qr-code-sms": "Un message prêt à envoyer en un scan.",
- "logo-qr-code-ia": "Décrivez votre logo, l'IA le dessine et assortit les couleurs.",
+ "qr-code-ia": "Décrivez votre activité, l'IA crée tout le design.",
 }
 def tpl(titre, sous, url, c, en=False):
     fg, eye, bg, acc = c
@@ -67,7 +67,7 @@ async def main():
         items.append((p["slug"], p["nav"], SOUS.get(p["slug"], "À vos couleurs, avec votre logo.")))
     sys.path.insert(0, ROOT)
     from pages_en import PAGES_EN
-    SOUS_EN = {"wifi-qr-code": "Guests join your Wi-Fi in one scan, no password typing.", "restaurant-menu-qr-code": "Your menu on every phone, from the table.", "google-review-qr-code": "More Google reviews in one scan.", "business-card-qr-code": "Save your contact in one scan.", "free-qr-code-no-sign-up": "No account, no trial, no expiry.", "qr-code-with-logo": "Your logo in the center, still readable.", "instagram-qr-code": "Get followers in one scan.", "facebook-qr-code": "Your page or group in one scan.", "whatsapp-qr-code": "A WhatsApp chat in one scan.", "youtube-qr-code": "Your video or channel in one scan.", "pdf-qr-code": "Open a document in one scan.", "wedding-qr-code": "Photos, registry and schedule.", "google-maps-qr-code": "Directions to your door.", "qr-code-scam": "Spot a fake QR code before you scan.", "sms-qr-code": "A text ready to send in one scan.", "ai-qr-code-logo": "Describe your logo, AI draws it and matches the colors."}
+    SOUS_EN = {"wifi-qr-code": "Guests join your Wi-Fi in one scan, no password typing.", "restaurant-menu-qr-code": "Your menu on every phone, from the table.", "google-review-qr-code": "More Google reviews in one scan.", "business-card-qr-code": "Save your contact in one scan.", "free-qr-code-no-sign-up": "No account, no trial, no expiry.", "qr-code-with-logo": "Your logo in the center, still readable.", "instagram-qr-code": "Get followers in one scan.", "facebook-qr-code": "Your page or group in one scan.", "whatsapp-qr-code": "A WhatsApp chat in one scan.", "youtube-qr-code": "Your video or channel in one scan.", "pdf-qr-code": "Open a document in one scan.", "wedding-qr-code": "Photos, registry and schedule.", "google-maps-qr-code": "Directions to your door.", "qr-code-scam": "Spot a fake QR code before you scan.", "sms-qr-code": "A text ready to send in one scan.", "ai-qr-code": "Describe your logo, AI draws it and matches the colors."}
     items_en = [("", "Free QR code generator", "Custom colors and logo. No sign-up, never expires.", "")]
     for p in PAGES_EN:
         items_en.append((p["slug"], p["nav"], SOUS_EN.get(p["slug"], "Your colors, your logo."), p["fr"]))
