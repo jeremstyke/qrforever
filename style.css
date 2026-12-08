@@ -362,3 +362,5 @@ a.choix-item:hover{border-color:var(--blue)}
 .mes-qr:hover{background:#2437c4}
 @media(max-width:380px){.mes-qr{padding:5px 9px;font-size:13px}}
 @media(max-width:520px){.texte .promo-vpn{grid-template-columns:40px 1fr;padding:14px}.texte .promo-vpn .promo-ico svg{width:40px;height:40px}.texte .promo-vpn .promo-pts{display:none}.texte .promo-vpn .promo-titre{font-size:17px}.texte .promo-vpn .promo-btn{padding:9px 14px;font-size:15px}}
+.lg-s{display:none}
+@media(max-width:480px){.lg-l{display:none}.lg-s{display:inline}.lang{padding:5px 9px;font-weight:700}.mes-qr{font-size:13px;padding:6px 11px}.top-d{gap:6px}.top .nom{font-size:16px}.logo .nom small{font-size:11px}}
