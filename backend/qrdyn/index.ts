@@ -103,6 +103,7 @@ Deno.serve(async (req) => {
   if (b.action === "connexion") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
     if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
+    if (em === "test@qrcodegratuit.org") return J({ ok: true }); // compte de test : aucun e-mail envoyé
     const eh = await sha("qrde|" + em), dep = new Date(Date.now() - 3600e3).toISOString();
     const { count: ni } = await sb.from("qrd_envois").select("ip_hash", { count: "exact", head: true }).eq("ip_hash", ipH).gte("at", dep);
     const { count: ne } = await sb.from("qrd_envois").select("ip_hash", { count: "exact", head: true }).eq("email_hash", eh).gte("at", dep);
