@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796772084">
+<link rel="stylesheet" href="{p}style.css?v=1796772674">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -318,9 +318,9 @@ def page(lg, cfg=None):
 <div class="carte" style="margin-top:14px">
 <h2 class="sous" style="margin-top:0">{d['design']}</h2>
 <div class="ia" id="ia"><button type="button" class="btn s ia-ouvrir" id="ia-ouvrir" aria-expanded="false" aria-controls="ia-form"><span class="ia-etoile" aria-hidden="true">✦</span> {'Create my QR code with AI' if en else 'Créer mon QR code avec l&#39;IA'}</button>
-<div id="ia-form" hidden><label for="ia-desc">{'Describe the image that will hide your QR code' if en else 'Décrivez l&#39;image qui cachera votre QR code'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. Italian terrace seen from above, Japanese garden in bloom' if en else 'ex : terrasse italienne vue du ciel, jardin japonais en fleurs'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
+<div id="ia-form" hidden><label for="ia-lien">{'1. Your link' if en else '1. Votre lien'}</label><input id="ia-lien" type="url" inputmode="url" autocomplete="off" placeholder="{'yoursite.com' if en else 'votresite.fr'}" style="margin-bottom:12px"><label for="ia-desc">{'2. ' if en else '2. '}{'Describe the image that will hide your QR code' if en else 'Décrivez l&#39;image qui cachera votre QR code'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. Italian terrace seen from above, Japanese garden in bloom' if en else 'ex : terrasse italienne vue du ciel, jardin japonais en fleurs'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
 <p class="petit" id="ia-info">{'The AI paints a unique image with your QR code hidden inside, and checks that it scans. Wide scenes work best (gardens, terraces, villages, beaches seen from above). 1 free per day, then a short 10-second ad for another one (up to 3 more).' if en else 'L&#39;IA peint une image unique où votre QR code est caché, et vérifie qu&#39;il se scanne. Les grandes scènes marchent le mieux (jardin, terrasse, village, plage vus du ciel). 1 gratuit par jour, puis une courte pub de 10 secondes pour en refaire un (jusqu&#39;à 3 de plus).'}</p>
-<p class="erreur" id="ia-err" hidden role="alert"></p>
+<p class="erreur" id="ia-err" hidden role="alert"></p><div id="ia-res" class="ia-res" hidden><img id="ia-res-img" alt=""><div class="ia-res-btns"><button type="button" class="btn" id="ia-res-dl">{'Download my QR code' if en else 'Télécharger mon QR code'}</button><button type="button" class="btn s" id="ia-res-cp">{'Copy the image' if en else 'Copier l&#39;image'}</button></div><p class="petit" style="margin:6px 0 0">{'Checked: it scans. Test it with your phone camera too before printing.' if en else 'Vérifié : il se scanne. Testez-le aussi avec l&#39;appareil photo de votre téléphone avant d&#39;imprimer.'}</p></div>
 <div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0">{'Your free AI QR code for today is used. This short ad keeps the service free: no payment, ever.' if en else 'Votre QR code IA gratuit du jour est utilisé. Cette courte pub garde le service gratuit : jamais de paiement.'}</p></div>
 {promo('sio_en' if en else 'sio', 'logo-ia')}
 <button type="button" class="btn" id="ia-bonus" disabled>{'Create my QR code' if en else 'Créer mon QR code'}</button></div></div></div>
@@ -360,7 +360,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796772084"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796772674"></script>
 </body></html>
 """
 
@@ -374,7 +374,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796772084">
+<link rel="stylesheet" href="/style.css?v=1796772674">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -568,7 +568,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796772084"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796772674"></script>
 """ + pied()
 
 def dyn_stats():
@@ -594,7 +594,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796772084"></script>
+<script src="/dyn.js?v=1796772674"></script>
 """ + pied()
 
 
@@ -664,7 +664,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796772084"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796772674"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -690,7 +690,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796772084"></script>
+<script src="/dyn.js?v=1796772674"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -713,7 +713,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796772084"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796772674"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -752,7 +752,7 @@ def outil_verif(h, lg):
         h = h[:m.start()] + h[m.end():]
         k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
         h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796772084"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796772674"></script>', h)
     return h
 
 def w(rel, s):

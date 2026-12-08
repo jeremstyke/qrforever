@@ -81,7 +81,7 @@
   }
   function maj() {
     var c = contenu();
-    if (art && c !== artData) { art = null; artData = null; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau lien." : "The content changed: the AI image no longer matched, create it again for this new link."; }
+    if (art && c !== artData) { art = null; artData = null; if ($("ia-res")) $("ia-res").hidden = true; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau lien." : "The content changed: the AI image no longer matched, create it again for this new link."; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
     qr.update(options(300));
@@ -325,10 +325,26 @@
         if (der.desc) $("ia-desc").value = der.desc; b.hidden = true; maj();
       });
       $("ia").insertBefore(b, $("ia-form")); })();
+    // Champ « Votre lien » dans le bloc IA : relié au champ lien du générateur
+    function versLien() {
+      var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click();
+      $("f-url").value = $("ia-lien").value; maj();
+    }
+    $("ia-lien").addEventListener("input", versLien);
+    $("f-url").addEventListener("input", function () { if (document.activeElement !== $("ia-lien")) $("ia-lien").value = $("f-url").value; });
+    $("ia-lien").value = $("f-url").value || "";
+    // Résultat affiché directement dans le bloc IA (pas besoin de remonter à l'aperçu)
+    function resultat() {
+      if (!art) { $("ia-res").hidden = true; return; }
+      $("ia-res-img").src = art; $("ia-res").hidden = false;
+      $("ia-res").scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
+    $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(), c = contenu(); $("ia-err").hidden = true;
-      if (!c) { err(F ? "Entrez d'abord votre lien (ou votre texte) en haut, puis décrivez l'image." : "First enter your link (or text) above, then describe the image."); return; }
+      if (!c) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); $("ia-lien").focus(); return; }
       if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
       function fin() { bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false); }
@@ -337,9 +353,9 @@
         post({ action: "art_etat", id: id }).then(function (j) {
           if (j.ok && j.etat === "ok" && j.image) {
             if (j.lisible) {
-              fin(); art = j.image; artData = c; $("ia-pub").hidden = true; maj(); try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: c, desc: d })); } catch (e) {}
+              fin(); art = j.image; artData = c; $("ia-pub").hidden = true; maj(); resultat(); try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: c, desc: d })); } catch (e) {}
               try { window.qrHit && window.qrHit("etape", "art_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
-              $("ia-info").textContent = F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le avec les boutons sous l'aperçu. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it with the buttons under the preview. Not convinced? Change the description and try again.";
+              $("ia-info").textContent = F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le juste en dessous. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it right below. Not convinced? Change the description and try again.";
               return;
             }
             // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)

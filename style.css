@@ -414,3 +414,8 @@ a.choix-item:hover{border-color:var(--blue)}
 /* QR code art IA dans l'aperçu */
 #qr .art-img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px}
 body.mode-art #dl-svg{display:none}
+.ia-res{margin-top:12px;background:#fff;border-radius:16px;padding:12px;border:1px solid #e3dcfb}
+.ia-res img{display:block;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto 10px;border-radius:12px}
+.ia-res-btns{display:grid;gap:8px}
+.ia-res-btns .btn{width:100%}
+#ia-form label{margin-top:2px}
