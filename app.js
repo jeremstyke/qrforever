@@ -133,6 +133,7 @@
     $("c-grad").checked = !!r[6]; if (r[6]) $("c-fg2").value = r[6]; $("c-fg2").parentNode.parentNode.hidden = !r[6];
     $("t-on").checked = true; $("t-cap").value = L === "fr" ? r[4] : r[5];
     $("reseau").hidden = true; maj();
+    try { window.qrHit && window.qrHit("etape", "style:" + r[1]); } catch (e) {}
   });
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "f-url") detecter(); });
 
@@ -152,6 +153,15 @@
   $("logo-x").addEventListener("click", function () { logo = null; $("logo").value = ""; this.hidden = true; maj(); });
 
   // Téléchargements, avec la légende sous le code si elle est activée
+  function mesure(action) {
+    var o = [type];
+    if (logo) o.push("logo");
+    if ($("t-on").checked) o.push("legende");
+    if ($("c-grad").checked) o.push("degrade");
+    if (type === "url" && $("u-on").checked) o.push("utm");
+    if (detecte) o.push("reseau:" + detecte[1]);
+    try { window.qrHit && window.qrHit("qr", action + "|" + o.join("|")); } catch (e) {}
+  }
   function nom() { return T.file + "-" + type; }
   function legende() { return $("t-on").checked ? (v("t-cap") || T.scan) : ""; }
   function png(cb) {
@@ -168,9 +178,10 @@
     });
   }
   function save(blob, ext) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom() + "." + ext; document.body.appendChild(a); a.click(); a.remove(); }
-  $("dl-png").addEventListener("click", function () { if (contenu()) png(function (b) { save(b, "png"); }); });
+  $("dl-png").addEventListener("click", function () { if (contenu()) { mesure("png"); png(function (b) { save(b, "png"); }); } });
   $("dl-svg").addEventListener("click", function () {
     if (!contenu()) return;
+    mesure("svg");
     var o = options(1024); o.type = "svg";
     new QRCodeStyling(o).getRawData("svg").then(function (blob) { return blob.text(); }).then(function (svg) {
       var cap = legende();
@@ -187,7 +198,7 @@
   if (navigator.clipboard && window.ClipboardItem) {
     $("cp-png").hidden = false;
     $("cp-png").addEventListener("click", function () {
-      var b = this; if (!contenu()) return;
+      var b = this; if (!contenu()) return; mesure("copie");
       png(function (blob) { navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () { var t = b.textContent; b.textContent = T.copied; setTimeout(function () { b.textContent = t; }, 1600); }).catch(function () {}); });
     });
   }
