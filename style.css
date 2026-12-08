@@ -233,3 +233,9 @@ footer a{color:var(--mute)}
 .qc-actions{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}
 .qc-actions .qa{text-align:center;padding:8px 6px;font-size:13px}
 .qa-plus{margin-left:0}.qa-plus summary{padding:8px 12px}
+/* choix classique / dynamique */
+.mode{display:grid;grid-template-columns:1fr 1fr;background:#eceff6;border-radius:14px;padding:4px;gap:4px;margin:0 0 14px}
+.mode>*{display:block;text-align:center;border-radius:11px;padding:8px 6px;font-weight:800;font-size:15px;line-height:1.2;text-decoration:none}
+.mode small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.mode-on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(18,21,28,.1)}.mode-on small{color:var(--mute)}
+.mode-off{color:var(--blue)}.mode-off small{color:var(--mute)}.mode-off:hover{background:#f6f7fb}

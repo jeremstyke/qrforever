@@ -217,7 +217,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796751386">
+<link rel="stylesheet" href="{p}style.css?v=1796752340">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{p if p else './'}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a>{('<a class="lang" href="'+d['other']+'">'+d['other_label']+'</a>') if d['other_label'] else ''}</div></header>
@@ -227,7 +227,7 @@ def page(lg, cfg=None):
 <div class="outil">
 <div>
 <div class="carte">
-<div class="onglets" role="tablist">{tabs}</div>
+<div class="mode" role="group" aria-label="Type de QR code"><span class="mode-on">QR code classique<small>Sans compte, ne s'arrête jamais</small></span><a class="mode-off" href="/qr-code-dynamique/">QR code dynamique<small>Lien modifiable et statistiques</small></a></div><div class="onglets" role="tablist">{tabs}</div>
 <div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">Comment trouver ce lien ?</a></p>
 <div id="reseau" class="reseau" hidden><span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p></div>
 <label class="chk"><input id="u-on" type="checkbox"> {f['utm']}</label>
@@ -274,7 +274,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796751386"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796752340"></script>
 </body></html>
 """
 
@@ -286,7 +286,7 @@ def entete(title, desc, canon, og, ld, pre="/"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796751386">
+<link rel="stylesheet" href="/style.css?v=1796752340">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
@@ -404,7 +404,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796751386"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796752340"></script>
 """ + pied()
 
 def dyn_stats():
@@ -426,7 +426,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796751386"></script>
+<script src="/dyn.js?v=1796752340"></script>
 """ + pied()
 
 LEGAL = {
@@ -439,7 +439,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796751386"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796752340"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">QR Code Gratuit<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
