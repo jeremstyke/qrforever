@@ -173,7 +173,24 @@ def promo(kind, ou):
     return (f'<aside class="promo {x["cls"]}" data-partenaire="{kind.replace('_en', '')}"><div class="promo-ico">{x["ico"]}</div><div class="promo-txt">'
             f'<p class="promo-sur">{x["sur"]}</p><p class="promo-titre">{x["titre"]}</p><ul class="promo-pts">{pts}</ul>'
             f'<a class="promo-btn" href="{x["url"](ou)}" rel="sponsored noopener" target="_blank">{x["btn"]}</a><p class="promo-note">{x["note"]}</p></div></aside>')
+
+# Encart Amazon (version française seulement) : liens de recherche avec l'identifiant du site, aucun clic exigé
+AMZ_TAG = "qrcodegratuitorg-21"
+def amz_url(k): return "https://www.amazon.fr/s?k=" + k.replace(" ", "+") + "&amp;tag=" + AMZ_TAG
+AMZ = {
+ "wifi": ("Pour afficher le QR code Wi-Fi", [("Chevalet en plexiglas A6", "Se pose sur le comptoir ou la table, la feuille se change en 10 secondes.", "chevalet plexiglas A6"), ("Cadre photo 10 x 15 cm", "Pour l'accrocher au mur d'un gîte ou d'une chambre d'hôtes.", "cadre photo 10x15"), ("Papier autocollant imprimable A4", "Pour coller le code sur la box ou près de la porte.", "papier autocollant imprimable A4")]),
+ "menu": ("Pour poser le QR code sur les tables", [("Chevalets de table en plexiglas A6", "Le format le plus courant en salle, vendus par lots.", "chevalet plexiglas A6 lot"), ("Porte-étiquettes de table", "Plus discret, idéal sur une petite table ou un bar.", "porte etiquette de table"), ("Papier autocollant imprimable A4", "Pour coller le code sur une vitrine ou une ardoise.", "papier autocollant imprimable A4")]),
+ "avis": ("Pour présenter le QR code d'avis", [("Chevalet en plexiglas A6", "Près de la caisse, là où le client attend.", "chevalet plexiglas A6"), ("Plaque avis Google avec puce NFC", "Le client approche son téléphone ou scanne le code.", "plaque avis google NFC"), ("Papier autocollant imprimable A4", "Pour l'ajouter sur les tickets, sacs ou factures.", "papier autocollant imprimable A4")]),
+ "carte": ("Pour imprimer vos cartes de visite", [("Papier cartes de visite prédécoupé", "S'imprime chez vous sur une imprimante classique.", "papier carte de visite predecoupe imprimante"), ("Porte-cartes de visite de bureau", "Pour laisser vos cartes à disposition sur le comptoir.", "porte carte de visite bureau")]),
+ "mariage": ("Pour afficher le QR code le jour J", [("Chevalets de table en plexiglas", "Un par table pour partager les photos.", "chevalet plexiglas mariage"), ("Grand cadre ou panneau d'accueil", "À l'entrée de la salle, visible par tous les invités.", "panneau bienvenue mariage chevalet"), ("Petites ardoises de table", "Un style champêtre, le code collé dessus.", "ardoise de table mariage")]),
+}
+def amz_bloc(ou):
+    titre, items = AMZ[ou]
+    li = "".join(f'<li><div><b>{n}</b><span>{d}</span></div><a class="amz-btn" href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank">Voir sur Amazon</a></li>' for n, d, k in items)
+    return (f'<aside class="promo promo-amz" data-partenaire="amz"><div class="promo-txt"><p class="promo-titre">{titre}</p>'
+            f'<ul class="amz-liste">{li}</ul><p class="promo-note">En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.</p></div></aside>')
 def promos_dans(h):
+    h = re.sub(r'\[\[AMZ:(\w+)\]\]', lambda m: amz_bloc(m.group(1)), h)
     return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
 
 def autres(courant, pre, lg="fr"):
@@ -200,10 +217,11 @@ def plier(h):
     import re as _re
     encart = ""
     h = promos_dans(h)
-    m = re.search(r'<aside class="(encart|promo)[^"]*"', h)
-    if m:
+    while True:
+        m = re.search(r'<aside class="(encart|promo)[^"]*"', h)
+        if not m: break
         k = m.start(); e = h.find('</aside>', k) + 8
-        encart = h[k:e]; h = h[:k] + h[e:]
+        encart += h[k:e]; h = h[:k] + h[e:]
     parts = _re.split(r'(?=<h2>)', h)
     out = [parts[0]] if not parts[0].lstrip().startswith('<h2>') else []
     n = 0
@@ -272,7 +290,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796754359">
+<link rel="stylesheet" href="{p}style.css?v=1796755258">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -329,7 +347,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796754359"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796755258"></script>
 </body></html>
 """
 
@@ -343,7 +361,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796754359">
+<link rel="stylesheet" href="/style.css?v=1796755258">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -494,7 +512,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796754359"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796755258"></script>
 """ + pied()
 
 def dyn_stats():
@@ -516,7 +534,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796754359"></script>
+<script src="/dyn.js?v=1796755258"></script>
 """ + pied()
 
 
@@ -586,7 +604,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796754359"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796755258"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -608,7 +626,7 @@ def dyn_stats_en():
 <h2 class="sous">Scan times</h2><div class="barres h24" id="s-heures"></div><p class="petit">From 0:00 to 23:00, local time of the people scanning. Statistics over 90 days.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796754359"></script>
+<script src="/dyn.js?v=1796755258"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -625,12 +643,13 @@ LEGAL = {
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire et heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@pdfdemarches.fr. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne).</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
+<h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires (Amazon, NordVPN, Systeme.io), signalés comme tels. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. Ces liens ne changent pas le prix pour vous et aucun clic n'est nécessaire pour utiliser le site.</p>
 <h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", ""),
 }
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796754359"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796755258"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """

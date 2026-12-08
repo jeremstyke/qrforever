@@ -18,7 +18,8 @@ body="""<h2>Comment marche un QR code Wi-Fi</h2>
 <h2>Bon à savoir</h2>
 <p>Si vous changez le mot de passe de votre box, il faut créer un nouveau QR code : l'ancien contiendra toujours l'ancien mot de passe. Choisissez « WPA / WPA2 / WPA3 » pour la quasi-totalité des box actuelles. Pour un réseau ouvert sans mot de passe, choisissez « Aucune ». Si votre réseau est masqué, cochez « Réseau masqué ».</p>
 <p>Pour un lieu ouvert au public, préférez un réseau invités séparé de votre réseau principal : c'est plus sûr, et la plupart des box permettent d'en créer un.</p>
-[[PROMO:vpn:wifi]]""",
+[[PROMO:vpn:wifi]]
+[[AMZ:wifi]]""",
 faq=[("Le QR code Wi-Fi marche-t-il sur iPhone ?","Oui. L'appareil photo de l'iPhone reconnaît les QR codes Wi-Fi et propose de rejoindre le réseau. Sur Android, l'appareil photo ou Google Lens font de même."),
 ("Mon mot de passe est-il envoyé quelque part ?","Non. Le code est calculé dans votre navigateur, rien n'est transmis à un serveur."),
 ("Le QR code Wi-Fi expire-t-il ?","Non. Il marche tant que le nom du réseau et le mot de passe ne changent pas.")]),
@@ -38,7 +39,8 @@ body="""<h2>En 3 étapes</h2>
 <ul><li>Au moins 2,5 cm de large sur une table, plus sur une vitrine lue de loin.</li>
 <li>Points foncés sur fond clair, avec une marge blanche autour du code.</li>
 <li>Évitez le papier très brillant sous une lumière forte : les reflets gênent le scan.</li>
-<li>Gardez un menu papier pour les clients qui n'ont pas de téléphone.</li></ul>""",
+<li>Gardez un menu papier pour les clients qui n'ont pas de téléphone.</li></ul>
+[[AMZ:menu]]""",
 faq=[("Faut-il payer un abonnement pour un QR code menu ?","Non. Ici le code est gratuit et ne s'arrête jamais. Méfiez-vous des sites qui offrent un essai : leur code cesse souvent de marcher à la fin de la période gratuite."),
 ("Puis-je changer mon menu sans réimprimer ?","Oui, si le QR code pointe vers une page ou un fichier dont vous changez le contenu sans changer l'adresse."),
 ("Quel format pour l'imprimeur ?","Le SVG : il reste net à n'importe quelle taille.")]),
@@ -56,7 +58,8 @@ body="""<h2>Trouver le lien de votre fiche Google</h2>
 <li>Dans les colis, sur une carte de remerciement.</li>
 <li>Sur la porte ou la vitrine, côté intérieur, pour les clients qui sortent.</li></ul>
 <h2>Ce qui marche (et ce qu'il faut éviter)</h2>
-<p>Demandez simplement, au bon moment : quand le client vient de vous remercier. Une légende courte aide, comme « Votre avis compte ». En revanche, les règles de Google interdisent d'offrir une récompense en échange d'un avis ou de ne solliciter que les clients satisfaits : restez sur une demande ouverte à tous.</p>""",
+<p>Demandez simplement, au bon moment : quand le client vient de vous remercier. Une légende courte aide, comme « Votre avis compte ». En revanche, les règles de Google interdisent d'offrir une récompense en échange d'un avis ou de ne solliciter que les clients satisfaits : restez sur une demande ouverte à tous.</p>
+[[AMZ:avis]]""",
 faq=[("Le QR code avis Google est-il gratuit ?","Oui, ici il est gratuit et sans limite de durée. Google ne fait pas payer non plus le lien pour demander des avis."),
 ("Le client doit-il avoir un compte Google ?","Oui, Google demande d'être connecté pour publier un avis."),
 ("Et si mon lien change ?","Le lien « Demander des avis » de votre fiche reste en principe le même. S'il changeait, il suffirait de créer un nouveau code.")]),
@@ -75,7 +78,8 @@ body="""<h2>Comment ça marche</h2>
 <li>Sur l'écran de votre téléphone, à montrer en rendez-vous.</li></ul>
 <h2>Conseils</h2>
 <p>Restez sur l'essentiel : plus il y a d'informations, plus le code est dense et plus il doit être imprimé grand. Sur une carte de visite standard, un code de 2 cm suffit si vous gardez nom, téléphone, e-mail et site. Écrivez le numéro au format international (+33 6...) pour qu'il marche aussi pour vos contacts à l'étranger.</p>
-<p>Si vous changez de numéro ou d'e-mail, il faudra un nouveau code : les informations sont dans le code lui-même. C'est aussi ce qui garantit qu'il marche sans dépendre d'aucun site.</p>""",
+<p>Si vous changez de numéro ou d'e-mail, il faudra un nouveau code : les informations sont dans le code lui-même. C'est aussi ce qui garantit qu'il marche sans dépendre d'aucun site.</p>
+[[AMZ:carte]]""",
 faq=[("Le QR code vCard marche-t-il sur iPhone et Android ?","Oui, les deux reconnaissent les fiches vCard et proposent d'ajouter le contact."),
 ("Mes coordonnées sont-elles enregistrées sur votre site ?","Non, tout est calculé dans votre navigateur."),
 ("Quelle taille sur une carte de visite ?","Environ 2 cm de côté avec les champs essentiels. Testez toujours avant d'imprimer.")]),
@@ -220,7 +224,8 @@ body="""<h2>Les idées qui servent vraiment</h2>
 <h2>Des codes assortis à votre décoration</h2>
 <p>Choisissez la couleur de votre thème pour les points et les coins, une forme arrondie ou élégante, et une légende. Le fond transparent permet de poser le code sur un faire-part coloré, à condition que la couleur du fond reste claire.</p>
 <h2>Avant d'imprimer</h2>
-<p>Testez chaque code avec plusieurs téléphones, surtout s'il est en couleur ou très petit. Sur un faire-part, comptez au moins 2 cm de large.</p>""",
+<p>Testez chaque code avec plusieurs téléphones, surtout s'il est en couleur ou très petit. Sur un faire-part, comptez au moins 2 cm de large.</p>
+[[AMZ:mariage]]""",
 faq=[("Les QR codes de mariage sont-ils gratuits ?","Oui, tous les codes et toutes les options sont gratuits."),
 ("Les codes marcheront-ils après le mariage ?","Oui, ils ne s'arrêtent jamais : l'album photo restera accessible tant que vous le partagez."),
 ("Puis-je mettre nos initiales au centre ?","Oui, importez une image de vos initiales dans « Logo au centre ».")]),
