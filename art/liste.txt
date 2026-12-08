@@ -10,3 +10,5 @@ neige1.png https://replicate.delivery/xezq/adt8Dhk24vJXMp3btoqbBz5rvFf3RXbOuJU8h
 labyrinthe1.png https://replicate.delivery/xezq/ZxT0ESiA0S4IONEEMEFTrHIpwifeWqwy0nWrgnNAjjVOHkpXA/output-0.png
 jardin2.png https://replicate.delivery/xezq/2q0aX32Djc5mLdvdwCIll241up0Q2fQMRRhb9p0iBJrmGy0LA/output-0.png
 terrasse1.png https://replicate.delivery/xezq/6XKNQyBOVe3xNifoaTwii6qS6wWfladNkF6MZxGp6XeA4QmeC/output-0.png
+ville1.png https://replicate.delivery/xezq/QSe0hzbz1cwkLaYUvOr254KPDE1soKjqjA8FnQ57AkZgLy0LA/output-0.png
+sushi1.png https://replicate.delivery/xezq/qUmFfqTfZSlpGkFrCKGZbMoRdT4ltbne3GVnbp0OwTsyuITvA/output-0.png
