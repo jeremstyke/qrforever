@@ -12,3 +12,4 @@ jardin2.png https://replicate.delivery/xezq/2q0aX32Djc5mLdvdwCIll241up0Q2fQMRRhb
 terrasse1.png https://replicate.delivery/xezq/6XKNQyBOVe3xNifoaTwii6qS6wWfladNkF6MZxGp6XeA4QmeC/output-0.png
 ville1.png https://replicate.delivery/xezq/QSe0hzbz1cwkLaYUvOr254KPDE1soKjqjA8FnQ57AkZgLy0LA/output-0.png
 sushi1.png https://replicate.delivery/xezq/qUmFfqTfZSlpGkFrCKGZbMoRdT4ltbne3GVnbp0OwTsyuITvA/output-0.png
+foret1.png https://replicate.delivery/xezq/Fljzs1FVYmbrEBJTNZ436zZGYMPgJ8fycfE3DxzhV6u4YkpXA/output-0.png
