@@ -396,8 +396,11 @@ a.choix-item:hover{border-color:var(--blue)}
 .ia-pousse-n{flex:none;background:#fff;color:#4c2fd0;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
 /* pub IA en interstitiel plein écran */
 .ia-bloque,.ia-bloque body{overflow:hidden}
-.ia-gate.ia-plein{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;background:rgba(12,14,22,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;padding:18px;overflow:auto}
+.ia-gate.ia-plein,.gate.ia-plein{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;background:rgba(12,14,22,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;padding:18px;overflow:auto}
 .ia-carte{background:#fff;border-radius:20px;padding:16px;width:100%;max-width:440px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.ia-gate:not(.ia-plein) .ia-carte{box-shadow:none;padding:0;max-width:none}
+.ia-gate:not(.ia-plein) .ia-carte,.gate:not(.ia-plein) .ia-carte{box-shadow:none;padding:0;max-width:none}
 .ia-plein .promo{margin:12px 0!important}
 #ia-bonus:disabled{opacity:.45}
+.gate.ia-plein .gate-pubs .promo{margin:12px 0!important}
+.gate.ia-plein .gate-btn{width:100%}
+.gate.ia-plein{max-width:none;box-shadow:none}

@@ -131,7 +131,7 @@
     var id = (location.hash || "").replace("#", "");
     var jour = new Date().toISOString().slice(0, 10);
     function montrer() {
-      $("s-pub").hidden = true;
+      $("s-pub").hidden = true; $("s-pub").classList.remove("ia-plein"); document.documentElement.classList.remove("ia-bloque");
       if (!T) { $("s-msg").innerHTML = t('Connectez-vous d\'abord sur la page <a href="../">QR code dynamique</a>.', 'Log in first on the <a href="../">dynamic QR code</a> page.'); $("s-msg").hidden = false; return; }
       api({ action: "stats", id: id }).then(function (j) {
         if (!j.ok) { $("s-msg").innerHTML = t('QR code introuvable. <a href="../">Retour à mes QR codes</a>', 'QR code not found. <a href="../">Back to my QR codes</a>'); $("s-msg").hidden = false; return; }
@@ -184,9 +184,12 @@
         };
       });
     }
-    if (lsGet("qrd_pub") === jour) montrer();
+    if (lsGet("qrd_pub") === jour && !/[?&]voirpub=1/.test(location.search)) montrer();
     else {
       $("s-pub").hidden = false;
+      // Interstitiel plein écran
+      var sp = $("s-pub"); if (!sp.querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while (sp.firstChild) w.appendChild(sp.firstChild); sp.appendChild(w); }
+      sp.classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
       // Un seul partenaire affiché, tiré au hasard (Systeme.io 2 fois sur 3)
       var pubs = document.querySelectorAll("#s-pub .promo"), choix = Math.random() < 0.67 ? "sio" : "vpn";
       [].forEach.call(pubs, function (p) { p.hidden = p.getAttribute("data-partenaire") !== choix; var a = p.querySelector("a"); if (a) a.addEventListener("click", function () { hit("etape", "dyn:pub_clic:" + choix); }); });
