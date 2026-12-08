@@ -17,3 +17,6 @@ sushi2.png https://replicate.delivery/xezq/jxrlJF2jUjr9IpI1JWJL6f76a7ntIt5w9BJEc
 zy1.png https://replicate.delivery/xezq/30nJJXbxuEJ2O9gfM9b6sKA2LTIMrmmCQN8ec5ypgcPWhkpXA/seed-38528.png
 zy2.png https://replicate.delivery/xezq/lqtDtECs5YbKGdhlaTanKudHuenf1C6HfTYfBE2rL558FSmeC/seed-38529.png
 zy3.png https://replicate.delivery/xezq/9mxZUKxmvYpLPZnGvC1xXpsWRLHcB0eNOueSFhTTRYYnhkpXA/seed-38530.png
+zy4.png https://replicate.delivery/xezq/wc6WA1JLfWSmU6zTWze9lO3ThJcbiud8K2Cf1RElEeQ6RSmeC/seed-63936.png
+zy5.png https://replicate.delivery/xezq/2sa0CEzrjdovEZtnORTJF7OfpDmvZSaabCwRvX8RuLFTSy0LA/seed-63937.png
+zy6.png https://replicate.delivery/xezq/OQyxmjGhl0olCFMyF5RCNfre25Se0bZLpQ6ePe6yNSv8lkM9C/seed-63938.png
