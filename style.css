@@ -75,13 +75,14 @@ footer a{color:var(--mute)}
 .plus summary::-webkit-details-marker{display:none}
 .plus summary::before{content:"+ ";font-weight:800}
 .plus[open] summary::before{content:"- "}
-/* accordeons de texte */
+/* accordeons de texte (compatible Safari iOS : pas de flex sur summary) */
 .bloc{border-bottom:1px solid var(--line)}
-.bloc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bloc summary::-webkit-details-marker{display:none}
-.bloc summary h2{margin:14px 0;font-size:20px}
-.bloc summary::after{content:"+";font-size:22px;font-weight:700;color:var(--blue)}
-.bloc[open] summary::after{content:"-"}
+.bloc>summary,.faq summary{display:block;list-style:none;cursor:pointer;position:relative;padding-right:34px}
+.bloc>summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.bloc>summary::marker,.faq summary::marker{content:""}
+.bloc>summary h2{display:block;margin:0;padding:14px 0;font-size:20px;line-height:1.25}
+.bloc>summary::after,.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:700;color:var(--blue);line-height:1}
+.bloc[open]>summary::after,.faq details[open]>summary::after{content:"\2212"}
 /* liens vers les autres pages : puces compactes */
 .autres{display:flex;flex-wrap:wrap;gap:6px;columns:auto;padding:0;list-style:none}
 .autres li{margin:0}
@@ -101,5 +102,5 @@ footer a{color:var(--mute)}
 @media(max-width:860px){
  .encart{margin:18px 0;padding:12px 14px;font-size:14px}
  .texte h2{font-size:19px}
- .bloc summary h2{font-size:17px;margin:12px 0}
+ .bloc>summary h2{font-size:17px;padding:12px 0}
 }
