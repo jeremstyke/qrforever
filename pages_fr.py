@@ -248,7 +248,7 @@ faq=[("Le QR code ouvre-t-il l'application Google Maps ?","Oui, si elle est inst
 ("Est-ce gratuit ?","Oui, sans inscription et sans limite de temps."),
 ("Et pour Apple Plans ?","Vous pouvez aussi partager un lieu depuis Plans sur iPhone et coller ce lien.")]),
 
-dict(slug="qr-code-arnaque", type="url", cap="", nav="QR code arnaque",
+dict(slug="qr-code-arnaque", outil="verif", type="url", cap="", nav="QR code arnaque",
 title="QR code arnaque : comment repérer un faux QR code",
 desc="Faux QR code sur un parcmètre ou dans un mail : comment marche l'arnaque au QR code (quishing), les signes qui alertent et que faire après.",
 h1="QR code arnaque : repérer un faux QR code avant de scanner",

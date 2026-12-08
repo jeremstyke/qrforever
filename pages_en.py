@@ -229,7 +229,7 @@ faq=[("Does it open the Maps app?","On Android, yes. On iPhone, it opens Google 
 ("Can I point to a business listing?","Yes, share the business listing from Google Maps."),
 ("Is it free?","Yes, with no expiry.")]),
 
-dict(slug="qr-code-scam", fr="qr-code-arnaque", type="url", cap="", nav="QR code scams",
+dict(slug="qr-code-scam", outil="verif", fr="qr-code-arnaque", type="url", cap="", nav="QR code scams",
 title="QR code scams (quishing): how to spot a fake QR code",
 desc="Fake QR codes on parking meters or in emails: how QR code scams (quishing) work, the warning signs, and what to do if you scanned one.",
 h1="QR code scams: spot a fake QR code before you scan",
