@@ -47,9 +47,10 @@ def tpl(titre, sous, url, c):
 .marque i{{display:inline-grid;grid-template-columns:repeat(3,10px);gap:3px}}.marque b{{width:10px;height:10px;background:#12151c;border-radius:2px}}.marque b:nth-child(2),.marque b:nth-child(4),.marque b:nth-child(9){{background:{acc}}}
 h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1.5px;margin-bottom:22px}}p{{font-size:28px;color:#4a5160;line-height:1.35}}
 .pills{{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}}.pills span{{background:#fff;border-radius:999px;padding:8px 15px;font-size:19px;font-weight:700;color:{acc}}}
+.dom{{margin-top:26px;font-size:26px;font-weight:800;color:{acc};letter-spacing:-.3px}}
 .carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
 <div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>QR Code Gratuit</div>
-<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills"><span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span></div></div>
+<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills"><span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span></div><div class="dom">qrcodegratuit.org</div></div>
 <div class="carte"><div id="qr"></div></div>
 <script>{LIB}</script><script>
 new QRCodeStyling({{width:400,height:400,type:"canvas",margin:0,data:{json.dumps(url)},qrOptions:{{errorCorrectionLevel:"M"}},
