@@ -6,6 +6,7 @@ const ORIGINS = ["https://qrcodegratuit.org", "https://www.qrcodegratuit.org", "
 const SITE = "https://qrcodegratuit.org";
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
 const MAX_CODES = 20; // limite par défaut ; qrd_comptes.max_codes permet d'en donner plus à un compte
+let AKEY = "";
 const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
 const ID = /^[a-z0-9]{6}$/;
@@ -103,6 +104,38 @@ Deno.serve(async (req) => {
   try { b = await req.json(); } catch { return J({ ok: false, raison: "format" }, 400); }
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
   const ipH = await sha("qrd|" + ip);
+
+  // Logo par IA (sans compte) : 1 par jour, puis jusqu'à 3 de plus après une courte pub
+  if (b.action === "logo_ia") {
+    const desc = propre(b.desc, 120);
+    if (desc.length < 2) return J({ ok: false, raison: "vide" }, 400);
+    const coul = /^#[0-9a-fA-F]{6}$/.test(String(b.couleur || "")) ? String(b.couleur) : "#2f45e0";
+    const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
+    const n = q?.n || 0;
+    if (n >= 4) return J({ ok: false, raison: "max", n });
+    if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
+    const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
+    if ((tot || 0) >= 600) return J({ ok: false, raison: "plein" });
+    if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
+    const sys = "You design small original logo icons as SVG, for the center of a QR code. Rules: output ONLY one <svg> element, nothing else. viewBox=\"0 0 100 100\", width and height 100. Flat, bold, simple shapes readable at 60 px, 2 or 3 colors, main color " + coul + ", a solid rounded-square or circle background is welcome. No text, except initials of at most 3 letters if the user asks for initials or a name. No filters, no images, no <script>, no <style>, no foreignObject, no external links or fonts. Never reproduce or imitate an existing brand logo, trademark, mascot or copyrighted character, even if asked: in that case draw an original generic icon for the same activity instead.";
+    let svg = "";
+    try {
+      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: AbortSignal.timeout(45000),
+        headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 2500, system: sys, messages: [{ role: "user", content: "Logo: " + desc }] }) });
+      const j = await r.json();
+      const t = (j?.content || []).map((c: any) => c.text || "").join("");
+      const m = t.match(/<svg[\s\S]*<\/svg>/i); svg = m ? m[0] : "";
+    } catch { svg = ""; }
+    const sale = /<script|<style|foreignObject|<image|\bon[a-z]+\s*=|javascript:|href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i;
+    const ok = !!svg && svg.length <= 30000 && !sale.test(svg);
+    await sb.from("qrd_ia_log").insert({ prompt: desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
+    if (!ok) return J({ ok: false, raison: "ia" });
+    await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    if (!/xmlns=/.test(svg)) svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    return J({ ok: true, svg, n: n + 1 });
+  }
 
   if (b.action === "connexion") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);

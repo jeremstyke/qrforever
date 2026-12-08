@@ -338,3 +338,12 @@ a.choix-item:hover{border-color:var(--blue)}
 .g-outils a:hover b{text-decoration:underline}
 .g-outils b{display:block;font-size:16px;margin-bottom:3px}.g-outils span span{display:block;font-size:14px;color:#3d424d;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.glignes li{transition:none}.glignes li:hover{transform:none}}
+/* logo IA */
+.ia{margin:10px 0 2px}
+#ia-ouvrir{width:100%;background:linear-gradient(135deg,#f1ecff,#eef1ff);border-color:#d9d0fb;color:#4c2fd0}
+#ia-form{margin-top:10px}
+.ia-ligne{display:flex;gap:8px}.ia-ligne input{flex:1;min-width:0}.ia-ligne .btn{width:auto;flex:none}
+#ia-info{margin:6px 0 0}
+.ia-gate{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ia-gate .promo{margin:12px 0}
+.ia-gate .btn{width:100%}

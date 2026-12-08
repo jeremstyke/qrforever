@@ -265,6 +265,47 @@
   try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
+  // Logo créé par IA : 1 par jour, puis une courte pub de 10 secondes pour en refaire (max 3 de plus)
+  (function () {
+    if (!$("ia-ouvrir")) return;
+    var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
+    $("ia-ouvrir").addEventListener("click", function () { var o = $("ia-form").hidden; $("ia-form").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); if (o) $("ia-desc").focus(); });
+    function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
+    function lancer(bonus) {
+      var d = $("ia-desc").value.trim(); $("ia-err").hidden = true;
+      if (d.length < 2) { err(F ? "Décrivez votre logo en quelques mots." : "Describe your logo in a few words."); return; }
+      var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating...";
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logo_ia", desc: d, couleur: $("c-fg").value, bonus: !!bonus, lang: L }) })
+        .then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; })
+        .then(function (j) {
+          bt.disabled = false; bt.textContent = txt;
+          if (j.ok && j.svg) {
+            $("ia-pub").hidden = true;
+            logo = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(j.svg)));
+            $("logo").value = ""; $("logo-x").hidden = false;
+            [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+            maj(); try { window.qrHit && window.qrHit("etape", "logo_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
+            $("ia-info").textContent = F ? "Logo placé au centre. Pas convaincu ? Changez la description et recommencez." : "Logo placed in the center. Not convinced? Change the description and try again.";
+            return;
+          }
+          if (j.raison === "quota") return pub();
+          if (j.raison === "max") return err(F ? "Vous avez créé 4 logos aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 logos today, that's the maximum. Come back tomorrow!");
+          if (j.raison === "plein") return err(F ? "L'IA est très demandée aujourd'hui. Réessayez demain." : "The AI is very busy today. Try again tomorrow.");
+          err(F ? "L'IA n'a pas réussi ce logo. Reformulez et réessayez." : "The AI couldn't make this logo. Rephrase and try again.");
+        });
+    }
+    function pub() {
+      $("ia-pub").hidden = false; $("ia-bonus").disabled = true;
+      try { window.qrHit && window.qrHit("etape", "logo_ia:pub_vue"); } catch (e) {}
+      var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
+      var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
+      var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; } }, 1000);
+      $("ia-pub").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    $("ia-go").addEventListener("click", function () { lancer(false); });
+    $("ia-bonus").addEventListener("click", function () { lancer(true); });
+    $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
+  })();
   // Design d'un QR code dynamique : arrivée depuis « Personnaliser » dans le compte
   (function () {
     var ed = null; try { ed = JSON.parse(sessionStorage.getItem("qrd_edit") || "null"); } catch (e) {}
