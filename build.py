@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796764169">
+<link rel="stylesheet" href="{p}style.css?v=1796764323">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -360,7 +360,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796764169"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796764323"></script>
 </body></html>
 """
 
@@ -374,7 +374,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796764169">
+<link rel="stylesheet" href="/style.css?v=1796764323">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -568,7 +568,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764169"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764323"></script>
 """ + pied()
 
 def dyn_stats():
@@ -594,7 +594,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796764169"></script>
+<script src="/dyn.js?v=1796764323"></script>
 """ + pied()
 
 
@@ -664,7 +664,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764169"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764323"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -690,7 +690,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796764169"></script>
+<script src="/dyn.js?v=1796764323"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -713,7 +713,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796764169"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796764323"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -742,7 +742,7 @@ def outil_verif(h, lg):
       f'<p class="erreur" id="v-err" hidden role="alert"></p><div id="v-res" hidden aria-live="polite"></div>'
       f'<p class="petit v-note">{v["note"]}</p><p class="petit v-note">{v["gen"]}</p></div></section>')
     h = h[:a] + bloc + h[e:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796764169"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796764323"></script>', h)
     return h
 
 def w(rel, s):
@@ -755,22 +755,22 @@ def w(rel, s):
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
-        tt = ("Useful? Share it" if en else "Utile ? Partagez-le") 
+        tt = ("Share" if en else "Partager") 
         bt = ("Share" if en else "Partager")
         cp = ("Copy link" if en else "Copier le lien")
         ok = ("Link copied" if en else "Lien copié")
-        bar = (f'<section class="partage wrap" aria-label="{bt}"><p>{tt}</p><div class="pa-btns">'
-          f'<button type="button" class="btn pa-nat" hidden>{bt}</button>'
-          f'<a class="btn s pa-l" data-r="wa" target="_blank" rel="noopener">WhatsApp</a>'
-          f'<a class="btn s pa-l" data-r="fb" target="_blank" rel="noopener">Facebook</a>'
-          f'<a class="btn s pa-l" data-r="x" target="_blank" rel="noopener">X</a>'
-          f'<a class="btn s pa-l" data-r="mail">E-mail</a>'
-          f'<button type="button" class="btn s pa-cp" data-ok="{ok}">{cp}</button></div></section>'
+        bar = (f'<section class="partage wrap" aria-label="{bt}"><span class="pa-t">{tt}</span><span class="pa-btns">'
+          f'<button type="button" class="pa-i pa-nat" hidden title="{bt}" aria-label="{bt}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+          f'<a class="pa-i pa-l" data-r="wa" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="/logos/whatsapp.svg" alt=""></a>'
+          f'<a class="pa-i pa-l" data-r="fb" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><img src="/logos/facebook.svg" alt=""></a>'
+          f'<a class="pa-i pa-l" data-r="x" target="_blank" rel="noopener" title="X" aria-label="X"><img src="/logos/x.svg" alt=""></a>'
+          f'<a class="pa-i pa-l" data-r="mail" title="E-mail" aria-label="E-mail"><img src="/logos/ic-mail.svg" alt=""></a>'
+          f'<button type="button" class="pa-i pa-cp" data-ok="{ok}" title="{cp}" aria-label="{cp}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></section>'
           '<script>(function(){var b=document.querySelector(".partage");if(!b)return;var u=location.origin+location.pathname,t=document.title,e=encodeURIComponent;'
           'var L={wa:"https://wa.me/?text="+e(t+" "+u),fb:"https://www.facebook.com/sharer/sharer.php?u="+e(u),x:"https://x.com/intent/post?url="+e(u)+"&text="+e(t),mail:"mailto:?subject="+e(t)+"&body="+e(u)};'
           '[].forEach.call(b.querySelectorAll(".pa-l"),function(a){a.href=L[a.dataset.r];a.addEventListener("click",function(){try{window.qrHit&&window.qrHit("partage","site:"+a.dataset.r)}catch(x){}})});'
           'var n=b.querySelector(".pa-nat");if(navigator.share){n.hidden=false;n.onclick=function(){navigator.share({title:t,url:u}).then(function(){try{window.qrHit&&window.qrHit("partage","site:natif")}catch(x){}}).catch(function(){})}}'
-          'var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.textContent=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>')
+          'var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>')
         s = s.replace("<footer>", bar + "\n<footer>", 1)
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
