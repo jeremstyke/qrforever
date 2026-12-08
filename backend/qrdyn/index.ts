@@ -115,7 +115,29 @@ Deno.serve(async (req) => {
     await sb.from("qrd_envois").insert({ email_hash: eh, ip_hash: ipH });
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
     await sb.from("qrd_login").upsert({ email: em, code_hash: await sha(`qrdk|${em}|${code}|${SECRET}`), expire: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0 }, { onConflict: "email" });
-    const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f4f6fb"><div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;background:#fff;color:#12151c;padding:28px 24px"><p style="margin:0 0 18px;font-size:20px;font-weight:bold">QR Code Gratuit</p><h1 style="font-size:22px;margin:0 0 12px">Votre code de connexion</h1><p style="font-size:34px;letter-spacing:6px;font-weight:bold;margin:18px 0;color:#2f45e0">${code}</p><p style="font-size:15px;line-height:1.5">Entrez ce code sur qrcodegratuit.org pour accéder à vos QR codes dynamiques. Il est valable 15 minutes.</p><p style="font-size:13px;color:#667;line-height:1.5">Vous n'avez rien demandé ? Ignorez simplement ce message.<br>E-mail automatique, merci de ne pas y répondre.</p></div></body></html>`;
+    const chiffres = code.split("").map((c) => `<td style="width:44px;height:56px;background:#f1f4ff;border:1px solid #dfe5fb;border-radius:10px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;color:#2f45e0">${c}</td><td style="width:6px"></td>`).join("");
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Votre code de connexion</title></head>
+<body style="margin:0;padding:0;background:#eef1f7">
+<div style="display:none;max-height:0;overflow:hidden">Votre code : ${code}. Valable 15 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f7"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#12151c">
+<tr><td style="padding:22px 28px;border-bottom:1px solid #eceff5">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:10px"><table role="presentation" cellpadding="0" cellspacing="2"><tr><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td></tr><tr><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td></tr><tr><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td></tr></table></td>
+<td><div style="font-size:17px;font-weight:bold;line-height:1.1">QR Code Gratuit</div><div style="font-size:12px;color:#2f45e0;font-weight:bold">qrcodegratuit.org</div></td>
+</tr></table></td></tr>
+<tr><td style="padding:30px 28px 8px">
+<h1 style="margin:0 0 8px;font-size:24px;line-height:1.25">Votre code de connexion</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:#4a5263">Entrez ce code sur la page QR code dynamique pour accéder à vos QR codes.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 22px"><tr>${chiffres}</tr></table>
+<p style="margin:0 0 24px;text-align:center;font-size:13px;color:#7a8191">Valable 15 minutes</p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center"><a href="${SITE}/qr-code-dynamique/" style="display:inline-block;background:#2f45e0;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:12px">Ouvrir mon espace</a></td></tr></table>
+</td></tr>
+<tr><td style="padding:26px 28px 26px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7fb;border-radius:14px"><tr><td style="padding:14px 16px;font-size:13px;line-height:1.5;color:#5b6372">Vous n'avez rien demandé ? Ignorez simplement ce message : personne ne peut se connecter sans ce code.</td></tr></table>
+</td></tr>
+<tr><td style="padding:16px 28px 22px;border-top:1px solid #eceff5;font-size:12px;line-height:1.5;color:#9097a6;text-align:center">QR codes gratuits, sans abonnement, qui ne s'arrêtent jamais.<br>E-mail automatique, merci de ne pas y répondre.</td></tr>
+</table></td></tr></table></body></html>`;
     const ok = await envoyer(em, `${code} : votre code de connexion QR Code Gratuit`, html, `Votre code de connexion QR Code Gratuit : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.`);
     return J({ ok });
   }
