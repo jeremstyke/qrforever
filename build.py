@@ -187,9 +187,9 @@ AMZ = {
 }
 def amz_bloc(ou):
     titre, items = AMZ[ou]
-    li = "".join(f'<li><div><b>{n}</b><span>{d}</span></div><a class="amz-btn" href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank">Voir sur Amazon</a></li>' for n, d, k in items)
+    li = "".join(f'<li><a href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank"><b>{n}</b><span class="amz-v">Amazon ›</span></a></li>' for n, d, k in items[:2])
     return (f'<aside class="promo promo-amz" data-partenaire="amz"><div class="promo-txt"><p class="promo-titre">{titre}</p>'
-            f'<ul class="amz-liste">{li}</ul><p class="promo-note">En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.</p></div></aside>')
+            f'<ul class="amz-liste">{li}</ul><p class="promo-note">Lien partenaire Amazon : nous touchons une petite commission sur les achats, sans surcoût pour vous.</p></div></aside>')
 def promos_dans(h):
     h = re.sub(r'\[\[AMZ:(\w+)\]\]', lambda m: amz_bloc(m.group(1)), h)
     return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
@@ -291,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796764323">
+<link rel="stylesheet" href="{p}style.css?v=1796764882">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -360,7 +360,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796764323"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796764882"></script>
 </body></html>
 """
 
@@ -374,7 +374,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796764323">
+<link rel="stylesheet" href="/style.css?v=1796764882">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -568,7 +568,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764323"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764882"></script>
 """ + pied()
 
 def dyn_stats():
@@ -594,7 +594,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796764323"></script>
+<script src="/dyn.js?v=1796764882"></script>
 """ + pied()
 
 
@@ -664,7 +664,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764323"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796764882"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -690,7 +690,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796764323"></script>
+<script src="/dyn.js?v=1796764882"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -713,7 +713,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796764323"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796764882"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -742,7 +742,7 @@ def outil_verif(h, lg):
       f'<p class="erreur" id="v-err" hidden role="alert"></p><div id="v-res" hidden aria-live="polite"></div>'
       f'<p class="petit v-note">{v["note"]}</p><p class="petit v-note">{v["gen"]}</p></div></section>')
     h = h[:a] + bloc + h[e:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796764323"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796764882"></script>', h)
     return h
 
 def w(rel, s):
@@ -752,6 +752,19 @@ def w(rel, s):
         j = s.find("</head>")
         k = i if 0 <= i < j else j
         s = s[:k] + CMP + "\n" + s[k:]
+    # Lien « Mes QR codes » dans l'en-tête de chaque page (accès direct au compte et aux stats)
+    if rel.endswith(".html") and '<header class="top">' in s and 'class="mes-qr"' not in s:
+        en = rel.startswith("en/")
+        lien = ('<a class="mes-qr" href="/en/dynamic-qr-code/">My QR codes</a>' if en else '<a class="mes-qr" href="/qr-code-dynamique/">Mes QR codes</a>')
+        i = s.find('<header class="top">'); j = s.find('</div></header>', i)
+        if j > 0:
+            k = s.rfind('</a>', i, j)
+            seg = s[i:j]
+            if 'class="lang"' in seg:
+                li = s.find('<a class="lang"', i)
+                s = s[:li] + '<span class="top-d">' + lien + s[li:j] + '</span>' + s[j:]
+            else:
+                s = s[:j] + '<span class="top-d">' + lien + '</span>' + s[j:]
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
