@@ -121,6 +121,30 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
+dict(slug="logo-qr-code-ia", type="url", cap="", nav="Logo QR code IA",
+title="Logo de QR code par IA, gratuit : décrivez-le, il apparaît au centre",
+desc="Créez gratuitement un logo pour votre QR code avec l'IA : décrivez-le en quelques mots, il se place au centre et les couleurs du code s'accordent. Sans inscription.",
+h1="Logo de QR code créé par IA, gratuit",
+lead="Pas de logo ? Ouvrez « Plus d'options », puis « Créer un logo avec l'IA », et décrivez ce que vous voulez : une pizza, des ciseaux de coiffeur, une tasse de café, vos initiales. L'IA dessine une icône originale, la place au centre du code et choisit des couleurs assorties.",
+body="""<h2>Comment ça marche</h2>
+<p>Vous écrivez une courte description, par exemple « une part de pizza » ou « initiales JD en doré ». L'IA dessine une petite icône au format SVG, pensée pour rester lisible au centre d'un QR code, même imprimée en petit. Elle choisit aussi deux couleurs dans le même thème pour les points et les coins du code : du rouge tomate et du brun pour une pizzeria, des tons café pour un salon de thé, du vert pour un fleuriste. Les couleurs restent foncées sur fond blanc pour que tous les téléphones lisent le code.</p>
+<h2>Gratuit, avec une limite par jour</h2>
+<p>Vous avez droit à un logo IA gratuit par jour. Si le résultat ne vous plaît pas, une courte pub de 10 secondes permet d'en créer un autre, jusqu'à 3 de plus dans la journée. C'est ce qui paie le service. Le QR code lui-même reste gratuit, sans inscription et sans date de fin.</p>
+<h2>Bien décrire son logo</h2>
+<ul><li><b>Un seul objet</b> : « une tasse de café fumante » donne un meilleur résultat que « un café avec des croissants, une vitrine et un chat ».</li>
+<li><b>Le métier ou le produit</b> : boulangerie, plombier, salon de coiffure, food truck, gîte à la montagne.</li>
+<li><b>Une couleur si vous y tenez</b> : « un ciseau doré », « une feuille vert pomme ».</li>
+<li><b>Des initiales</b> : jusqu'à 3 lettres, par exemple « initiales MB, style élégant ».</li></ul>
+<p>Pas convaincu ? Changez un mot de la description et recommencez. Vous pouvez aussi retoucher les couleurs à la main ensuite.</p>
+<h2>Un logo original, jamais une marque</h2>
+<p>L'IA dessine toujours une icône nouvelle. Elle ne copie pas le logo d'une marque, d'une enseigne ou d'un personnage connu, même si on le lui demande : elle propose à la place une icône générique pour la même activité. Si vous avez déjà votre propre logo, importez-le simplement dans « Logo au centre ».</p>
+<h2>Avant d'imprimer</h2>
+<p>Testez le code avec deux ou trois téléphones. Téléchargez-le en SVG pour l'impression : le logo et le code restent nets à toutes les tailles. Si vous voulez changer le lien plus tard sans réimprimer, créez plutôt un QR code dynamique gratuit : le logo et les couleurs y sont enregistrés aussi.</p>""",
+faq=[("Le logo IA est-il gratuit ?","Oui, un par jour gratuitement. Ensuite, une courte pub de 10 secondes permet d'en créer jusqu'à 3 de plus."),
+("Puis-je utiliser le logo ailleurs ?","Le logo est dessiné pour le centre du QR code. Il est original, mais pour un vrai logo d'entreprise, mieux vaut le faire créer par un graphiste."),
+("L'IA peut-elle reproduire le logo de ma franchise ?","Non, elle ne copie aucune marque. Si vous avez le droit d'utiliser ce logo, importez le fichier dans « Logo au centre »."),
+("Le code reste-t-il lisible ?","Oui : nous passons à la correction d'erreurs la plus élevée et les couleurs choisies restent foncées sur fond clair. Testez quand même avant d'imprimer.")]),
+
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
 title="QR code Instagram gratuit pour votre profil",
 desc="Créez un QR code vers votre profil Instagram, aux couleurs d'Instagram ou aux vôtres, avec une légende. Gratuit, sans inscription, à vie.",
