@@ -315,6 +315,8 @@ def guides_index():
 """ + pied()
 
 SIO = "https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107"
+def pub_sio(ou):
+    return PUB_SIO.replace(SIO, f"{SIO}&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign={ou}")
 PUB_SIO = f'<aside class="encart sio"><p><b>Vous avez une activité ?</b> Systeme.io propose une offre gratuite pour créer votre site, vos pages de vente et vos e-mails, sans savoir coder.</p><p><a class="encart-btn" href="{SIO}" rel="sponsored noopener" target="_blank">Découvrir Systeme.io</a> <small>Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous.</small></p></aside>'
 
 DYN = dict(slug="qr-code-dynamique",
@@ -367,7 +369,7 @@ def dyn_page():
  <button type="button" class="btn" id="n-creer" style="margin-top:12px">Créer le QR code</button><p class="erreur" id="n-err" hidden></p></div>
  <p class="petit" id="n-max" hidden>Vous avez atteint votre nombre maximum de QR codes. Supprimez-en un, ou <a href="mailto:contact@pdfdemarches.fr?subject=Plus%20de%20QR%20codes%20dynamiques">écrivez-nous</a> pour en avoir plus.</p>
  <h2 class="sous">Mes QR codes</h2><p class="petit" id="c-vide">Aucun QR code pour l'instant : créez le premier ci-dessus.</p><div id="c-liste"></div>
- {PUB_SIO}
+ {pub_sio('compte')}
  <p class="dpied"><button type="button" class="lienbtn" id="c-sortir">Se déconnecter</button> · <button type="button" class="lienbtn" id="c-suppr">Supprimer mon compte</button></p>
 </div>
 </div>
@@ -381,7 +383,7 @@ def dyn_stats():
     canon = f"{DOMAIN}/qr-code-dynamique/stats/"
     return entete("Statistiques de mon QR code dynamique | QR Code Gratuit", "Statistiques de scans de votre QR code dynamique.", canon, "accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistiques"}).replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
 <nav class="ariane"><a href="/qr-code-dynamique/">Mes QR codes</a> › Statistiques</nav>
-<div id="s-pub" hidden class="pubgate"><p class="petit">Les statistiques sont gratuites grâce à cette courte pub, une fois par jour. Nous ne vous demanderons jamais de payer.</p>{PUB_SIO}<p class="attente" id="s-attente">Vos statistiques s'affichent dans <b id="s-compte"></b> s</p><button type="button" class="btn" id="s-voir" hidden>Voir mes statistiques</button></div>
+<div id="s-pub" hidden class="pubgate"><p class="petit">Les statistiques sont gratuites grâce à cette courte pub, une fois par jour. Nous ne vous demanderons jamais de payer.</p>{pub_sio('stats')}<p class="attente" id="s-attente">Vos statistiques s'affichent dans <b id="s-compte"></b> s</p><button type="button" class="btn" id="s-voir" hidden>Voir mes statistiques</button></div>
 <p id="s-msg" hidden></p>
 <div id="s-corps" hidden>
 <h1 id="s-nom"></h1><p class="petit">Mène vers <span id="s-dest"></span></p>
