@@ -316,7 +316,7 @@ def guides_index():
 
 SIO = "https://systeme.io/?sa=saf63423d0e3bb82b406a7beae792cc107"
 def pub_sio(ou):
-    return PUB_SIO.replace(SIO, f"{SIO}&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign={ou}")
+    return PUB_SIO.replace(SIO, f"{SIO}&amp;tk=qrcodegratuit-{ou}&amp;utm_source=qrcodegratuit&amp;utm_medium=offerwall&amp;utm_campaign={ou}")
 PUB_SIO = f'<aside class="encart sio"><p><b>Vous avez une activité ?</b> Systeme.io propose une offre gratuite pour créer votre site, vos pages de vente et vos e-mails, sans savoir coder.</p><p><a class="encart-btn" href="{SIO}" rel="sponsored noopener" target="_blank">Découvrir Systeme.io</a> <small>Lien partenaire : si vous passez à une offre payante, nous touchons une commission, sans surcoût pour vous.</small></p></aside>'
 
 DYN = dict(slug="qr-code-dynamique",
