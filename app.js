@@ -140,7 +140,7 @@
     $("c-fg").value = r[2]; $("c-eye").value = r[3]; $("c-bg").value = r[9] || "#ffffff";
     $("c-grad").checked = !!r[6]; if (r[6]) $("c-fg2").value = r[6]; $("c-fg2").parentNode.parentNode.hidden = !r[6];
     $("t-on").checked = true; $("t-cap").value = L === "fr" ? r[4] : r[5];
-    $("reseau").hidden = true; maj();
+    $("reseau").hidden = true; maj(); logoReseau(r[1]);
     try { window.qrHit && window.qrHit("etape", "style:" + r[1]); } catch (e) {}
   });
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "f-url") detecter(); });
@@ -158,7 +158,28 @@
     if (f.size > 5e6) { alert(T.logoBig); this.value = ""; return; }
     var r = new FileReader(); r.onload = function () { logo = r.result; $("logo-x").hidden = false; maj(); }; r.readAsDataURL(f);
   });
-  $("logo-x").addEventListener("click", function () { logo = null; $("logo").value = ""; this.hidden = true; maj(); });
+  $("logo-x").addEventListener("click", function () { logo = null; $("logo").value = ""; this.hidden = true; marquer(null); maj(); });
+
+  // Galerie : toutes les images du dossier /logos/ (liste dans /logos/index.json), un clic les place au centre
+  var GAL = [];
+  function marquer(f) { [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); }); }
+  function choisirLogo(f) {
+    fetch("/logos/" + f).then(function (r) { return r.blob(); }).then(function (bl) {
+      var rd = new FileReader(); rd.onload = function () { logo = rd.result; $("logo").value = ""; $("logo-x").hidden = false; marquer(f); maj(); }; rd.readAsDataURL(bl);
+    });
+    try { window.qrHit && window.qrHit("etape", "logo:" + f); } catch (e) {}
+  }
+  var gal = $("galerie");
+  if (gal) fetch("/logos/index.json").then(function (r) { return r.json(); }).then(function (l) {
+    GAL = l;
+    gal.innerHTML = l.map(function (f) { var n = f.replace(/^ic-/, "").replace(/\.\w+$/, ""); return '<button type="button" data-f="' + f + '" aria-pressed="false" title="' + n + '"><img src="/logos/' + f + '" alt="' + n + '" loading="lazy" width="40" height="40"></button>'; }).join("");
+    [].forEach.call(gal.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") === "true") { $("logo-x").click(); } else choisirLogo(b.dataset.f); }); });
+  }).catch(function () {});
+  function logoReseau(nom) {
+    var k = nom.toLowerCase().replace(/[^a-z]/g, "");
+    var f = GAL.filter(function (x) { return x.replace(/\.\w+$/, "").toLowerCase().replace(/[^a-z]/g, "") === k; })[0];
+    if (f) choisirLogo(f);
+  }
 
   // Téléchargements, avec la légende sous le code si elle est activée
   function mesure(action) {
@@ -172,8 +193,8 @@
   }
   function nom() { return T.file + "-" + type; }
   function legende() { return $("t-on").checked ? (v("t-cap") || T.scan) : ""; }
-  function png(cb) {
-    var size = 1024, cap = legende(), h = cap ? Math.round(size * 0.16) : 0;
+  function png(cb, taille) {
+    var size = taille || 1024, cap = legende(), h = cap ? Math.round(size * 0.16) : 0;
     var q = new QRCodeStyling(options(size));
     q.getRawData("png").then(function (blob) {
       var img = new Image(); img.onload = function () {
@@ -210,6 +231,36 @@
       png(function (blob) { navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () { var t = b.textContent; b.textContent = T.copied; setTimeout(function () { b.textContent = t; }, 1600); }).catch(function () {}); });
     });
   }
+  // Code à intégrer : image PNG incluse dans le code (rien à héberger), cliquable vers le lien
+  function codeInt() {
+    var c = contenu(); if (!c) { $("emb-code").value = ""; return; }
+    $("emb-code").value = ""; $("emb-code").placeholder = L === "fr" ? "Préparation du code..." : "Preparing the code...";
+    png(function (blob) {
+      var rd = new FileReader(); rd.onload = function () {
+        var e = function (x) { return x.replace(/[&<>"]/g, function (k) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[k]; }); };
+        var img = '<img src="' + rd.result + '" alt="QR code' + (type === "url" ? " : " + e(c) : "") + '" width="200" style="display:block;max-width:100%;height:auto;border:0">';
+        var h = type === "url" ? '<a href="' + e(c) + '" target="_blank" rel="noopener">' + img + "</a>" : img;
+        if ($("emb-credit").checked) h += L === "fr" ? '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code créé avec <a href="https://qrcodegratuit.org/">QR Code Gratuit</a></p>' : '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code made with <a href="https://qrcodegratuit.org/en/">Free QR Code</a></p>';
+        $("emb-code").value = '<div class="qr-code" style="display:inline-block;text-align:center">' + h + "</div>";
+      }; rd.readAsDataURL(blob);
+    }, 400);
+  }
+  $("emb").addEventListener("click", function () {
+    if (!contenu()) return;
+    var o = $("emb-box").hidden; $("emb-box").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false");
+    if (o) { mesure("integrer"); codeInt(); }
+  });
+  $("emb-credit").addEventListener("change", codeInt);
+  $("emb-cp").addEventListener("click", function () {
+    var b = this, ta = $("emb-code"); if (!ta.value) return;
+    var ok = function () { var x = b.textContent; b.textContent = L === "fr" ? "Code copié" : "Code copied"; setTimeout(function () { b.textContent = x; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(ok).catch(function () { ta.select(); });
+    else { ta.select(); try { document.execCommand("copy"); ok(); } catch (e) {} }
+    try { window.qrHit && window.qrHit("etape", "integrer:copie"); } catch (e) {}
+  });
+  document.addEventListener("input", function () { if (!$("emb-box").hidden) { clearTimeout(codeInt.t); codeInt.t = setTimeout(codeInt, 500); } });
+  document.addEventListener("change", function (e) { if (!$("emb-box").hidden && e.target.id !== "emb-credit") { clearTimeout(codeInt.t); codeInt.t = setTimeout(codeInt, 500); } });
+
   // Pages par usage : ouvrir le bon onglet et proposer la légende
   try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;

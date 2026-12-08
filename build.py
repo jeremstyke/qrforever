@@ -1,3 +1,4 @@
+import json
 # Génère les pages FR et EN de QR Forever. Lancer : python3 build.py
 import os, json, re
 
@@ -290,7 +291,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796755258">
+<link rel="stylesheet" href="{p}style.css?v=1796756580">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -332,6 +333,7 @@ def page(lg, cfg=None):
 <div><label for="s-eyedot">{d['shape_eyedot']}</label><select id="s-eyedot">{opt(d['opts_eyedot'])}</select></div>
 </div>
 <label for="logo">{d['logo']}</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+<div class="galerie" id="galerie" role="group" aria-label="{'Ready-made icons' if en else 'Icônes prêtes'}"></div>
 <button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">{d['logo_x']}</button>
 <label class="chk"><input id="t-on" type="checkbox"> {d['frame']}</label>
 <input id="t-cap" type="text" maxlength="28" placeholder="{d['cap_ph']}" style="margin-top:8px">
@@ -341,13 +343,17 @@ def page(lg, cfg=None):
 <aside class="apercu"><div class="sticker">
 <div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
 <p id="vide">{d['empty']}</p><p id="alerte" hidden></p>
-<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button></div>
+<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div>
+<div id="emb-box" class="emb" hidden><p class="petit" style="margin:0 0 6px">{'Paste this code into your website: the QR code shows up, can be scanned, and opens the link when clicked.' if en else 'Collez ce code dans votre site : le QR code s&#39;affiche, se scanne, et ouvre le lien quand on clique dessus.'}</p>
+<textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
+<label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "Free QR Code" link under the code' if en else 'Ajouter un petit lien « QR Code Gratuit » sous le code'}</label>
+<button type="button" class="btn" id="emb-cp">{'Copy the code' if en else 'Copier le code'}</button></div>
 <p class="test">{d['test']}</p></div></aside>
 </div>
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796755258"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796756580"></script>
 </body></html>
 """
 
@@ -361,7 +367,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796755258">
+<link rel="stylesheet" href="/style.css?v=1796756580">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -512,7 +518,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796755258"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796756580"></script>
 """ + pied()
 
 def dyn_stats():
@@ -534,7 +540,7 @@ def dyn_stats():
 <h2 class="sous">Heures de scan</h2><div class="barres h24" id="s-heures"></div><p class="petit">De 0 h à 23 h, heure locale des personnes qui scannent. Statistiques sur 90 jours.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796755258"></script>
+<script src="/dyn.js?v=1796756580"></script>
 """ + pied()
 
 
@@ -604,7 +610,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796755258"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796756580"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -626,7 +632,7 @@ def dyn_stats_en():
 <h2 class="sous">Scan times</h2><div class="barres h24" id="s-heures"></div><p class="petit">From 0:00 to 23:00, local time of the people scanning. Statistics over 90 days.</p>
 </div>
 </main>
-<script src="/dyn.js?v=1796755258"></script>
+<script src="/dyn.js?v=1796756580"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -649,7 +655,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796755258"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796756580"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -665,6 +671,9 @@ def w(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
+_lg = sorted(f for f in os.listdir(os.path.join(ROOT, "logos")) if f.lower().endswith((".svg", ".png", ".jpg", ".jpeg", ".webp")))
+_lg = [f for f in _lg if not f.startswith("ic-")] + [f for f in _lg if f.startswith("ic-")]
+w("logos/index.json", json.dumps([f for f in _lg], ensure_ascii=False))
 for lg in LANGS: w(L[lg]["file"], page(lg))
 for c in PAGES: w(c["slug"] + "/index.html", page("fr", c))
 for g in GUIDES: w(f"guides/{g['slug']}/index.html", guide_page(g))
