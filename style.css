@@ -18,7 +18,7 @@ h1{font-size:clamp(28px,5.2vw,46px);line-height:1.08;letter-spacing:-1px;margin:
 .promesse{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
 .promesse li{font-size:14px;font-weight:600;background:#eaf7f1;color:var(--ok);padding:5px 11px;border-radius:999px}
 .outil{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin-bottom:40px}
-@media(max-width:860px){.outil{grid-template-columns:1fr}.apercu{order:-1}}
+@media(max-width:860px){.outil{grid-template-columns:1fr;gap:14px}.outil>div:first-child{display:contents}.outil>div:first-child>.carte:first-child{order:1}.apercu{order:2}.outil>div:first-child>.carte+.carte{order:3;margin-top:0!important}.outil>div:first-child>.promo-amz{order:4;margin:0}}
 .carte{background:var(--panel);border-radius:var(--r);padding:16px}
 .onglets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .onglets button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:10px;cursor:pointer}
@@ -440,3 +440,8 @@ body.mode-art #dl-svg{display:none}
 .qc-art-att{width:100%;aspect-ratio:1;border-radius:10px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:qcatt 1.2s linear infinite}
 @keyframes qcatt{to{background-position:-200% 0}}
 .qa-ia{background:linear-gradient(135deg,#6d4bff,#2f45e0)!important;color:#fff!important;border-color:transparent!important}
+.dyn-case{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:#f3f5ff;border:1px solid #dfe4ff;font-size:14px;line-height:1.35;font-weight:400}
+.dyn-case input{margin-top:2px;flex:none}
+.dyn-case b{font-weight:700}
+.ia-pousse.ia-pill{display:inline-flex;padding:7px 13px;font-size:14px;margin:-8px 0 16px;box-shadow:0 4px 12px rgba(80,60,230,.2)}
+@media(max-width:640px){.hero .lead{display:none}.ia-pousse.ia-pill{margin:-4px 0 12px;font-size:13px}}

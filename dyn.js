@@ -22,6 +22,7 @@
   }
   function err(el, j) { el.textContent = MSG[j && j.raison] || t("Une erreur est survenue.", "Something went wrong."); el.hidden = false; }
   function lien(id) { return SITE + "/r/" + id; }
+  try { var dq = new URLSearchParams(location.search).get("dest"); if (dq && $("n-dest")) { $("n-dest").value = dq.slice(0, 500); lsSet("qrd_dest", dq.slice(0, 500)); } else if ($("n-dest") && lsGet("qrd_dest")) $("n-dest").value = lsGet("qrd_dest"); } catch (e) {}
   function qrOpts(data, size, S) {
     S = S || {};
     var fg = S.fg || "#12151c", eye = S.eye || fg;
@@ -123,7 +124,7 @@
         if (!j.ok) return err($("n-err"), j);
         hit("qr", "dyn:cree");
         if (j.id) { try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: j.id, nom: $("n-nom").value || "", style: null, neuf: true })); } catch (x) {} location.href = t("/", "/en/") + "?u=" + encodeURIComponent(lien(j.id)); return; }
-        $("n-nom").value = ""; $("n-dest").value = ""; afficher(j);
+        $("n-nom").value = ""; $("n-dest").value = ""; lsSet("qrd_dest", null); afficher(j);
       });
     });
     $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); vueConnexion(); });

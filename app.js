@@ -468,6 +468,17 @@
     $("ia-bonus").addEventListener("click", function () { fermerPub(); $("ia").scrollIntoView({ block: "center" }); lancer(true); });
     $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
   })();
+  // Case « Lien modifiable + statistiques » : bascule vers le QR code dynamique avec le lien déjà rempli
+  (function () {
+    var c = $("u-dyn"); if (!c) return;
+    if (/\/r\/[a-z0-9]{6}$/.test(v("f-url"))) { c.parentNode.hidden = true; return; }
+    c.addEventListener("change", function () {
+      if (!c.checked) return;
+      try { window.qrHit && window.qrHit("etape", "dyn:case"); } catch (e) {}
+      var u = v("f-url"), cible = L === "fr" ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/";
+      location.href = cible + (u ? "?dest=" + encodeURIComponent(u) : "") + "#creer";
+    });
+  })();
   // Design d'un QR code dynamique : arrivée depuis « Personnaliser » dans le compte
   (function () {
     var ed = null; try { ed = JSON.parse(sessionStorage.getItem("qrd_edit") || "null"); } catch (e) {}
