@@ -1,0 +1,6 @@
+# Photos des guides (Openverse, source rawpixel, CC0 ou domaine public). Format : slug FR | recherche en anglais | rang
+# Le guide anglais reprend la photo de son guide français (champ fr=). Push = GitHub Actions télécharge dans assets/photos/.
+qr-code-ne-marche-plus | person scanning qr code phone | 0
+alternative-qr-code-generator | laptop desk working | 0
+comment-scanner-un-qr-code | smartphone camera hand | 0
+plus-d-avis-google-qr-code | coffee shop counter customer | 0
