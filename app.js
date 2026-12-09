@@ -340,11 +340,13 @@
         if (der.desc) $("ia-desc").value = der.desc; b.hidden = true; maj();
       });
       $("ia").insertBefore(b, $("ia-form")); })();
-    // Résultat affiché directement dans le bloc IA (pas besoin de remonter à l'aperçu)
+    // Résultat IA : affiché dans le bloc IA et on remonte à l'aperçu du QR code
     function resultat() {
       if (!art) { $("ia-res").hidden = true; return; }
       $("ia-res-img").src = art; $("ia-res").hidden = false;
-      $("ia-res").scrollIntoView({ block: "center", behavior: "smooth" });
+      // Une fois l'IA finie : retour sur la vue du QR code
+      var ap = document.querySelector(".apercu");
+      setTimeout(function () { (ap || $("ia-res")).scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
     }
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
