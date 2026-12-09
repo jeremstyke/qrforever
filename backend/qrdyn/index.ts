@@ -104,6 +104,7 @@ async function sansLimite() {
 const PRODUITS: Record<string, "mois" | "an" | "pack"> = { kxpxqe: "mois", ugbowk: "an", jilebj: "pack" };
 const PRO_IA_MOIS = 100;
 async function alerteJeremy(sujet: string, lignes: string[]) {
+  if (lignes.some((l) => l.includes("test@qrcodegratuit.org"))) return; // achats de test : pas d'e-mail
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5"><b>${sujet}</b><br>${lignes.join("<br>")}</div>`;
   try { await envoyer("juryjeremy@gmail.com", sujet, html, sujet + "\n" + lignes.join("\n"), "QR Code Panda"); } catch { /* rien */ }
 }
