@@ -294,6 +294,8 @@ def page(lg, cfg=None):
     ld = {"@context":"https://schema.org","@type":"WebApplication","name":MARQUE[lg],"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":lg,
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}
     ld["url"] = canon
+    if not cfg:
+        ld = [ld, {"@context":"https://schema.org","@type":"WebSite","name":"QR Code Panda","alternateName":["QR Code Gratuit","qrcodegratuit.org"],"url":DOMAIN+("/en/" if en else "/")}]
     if cfg:
         ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in cfg["faq"]]}]
     base = dict(d["tabs"])
@@ -395,7 +397,7 @@ def page(lg, cfg=None):
 <button type="button" class="btn" id="emb-cp">{'Copy the code' if en else 'Copier le code'}</button></div>
 <p class="test">{d['test']}</p></div></aside>
 </div>
-<section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=2" data-src="/demo/demo-{lg}.mp4?v=2" aria-label="{'Demo: create a QR code, change its color, download it, then make an AI version' if en else 'Démo : créer un QR code, changer sa couleur, le télécharger, puis en faire une version IA'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Describe an image and the AI blends your QR code into it.' if en else 'Envie d&#39;un QR code unique ? Décrivez une image et l&#39;IA y fond votre QR code.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
+<section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=3" data-src="/demo/demo-{lg}.mp4?v=3" aria-label="{'Demo: create a QR code, change its color, download it, then make an AI version' if en else 'Démo : créer un QR code, changer sa couleur, le télécharger, puis en faire une version IA'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Describe an image and the AI blends your QR code into it.' if en else 'Envie d&#39;un QR code unique ? Décrivez une image et l&#39;IA y fond votre QR code.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
