@@ -363,4 +363,5 @@ faq=[("Comment scanner un QR code sans application ?","Utilisez l'appareil photo
 # Lot du 9 déc 2026 : 10 pages par usage
 from pages_usages import PAGES_U
 from pages_usages2 import PAGES_U2
-PAGES += PAGES_U + PAGES_U2
+from pages_masse import PAGES_M
+PAGES += PAGES_U + PAGES_U2 + PAGES_M

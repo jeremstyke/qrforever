@@ -398,7 +398,7 @@ def page(lg, cfg=None):
 <textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
 <label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "QR Code Gratuit" link under the code' if en else 'Ajouter un petit lien « QR Code Gratuit » sous le code'}</label>
 <button type="button" class="btn" id="emb-cp">{'Copy the code' if en else 'Copier le code'}</button></div>
-<p class="test">{d['test']}</p></div></aside>
+<p class="test">{d['test']}</p>{'' if en else '<p class="petit m-lien"><a href="/qr-code-en-masse/">Besoin de dizaines de QR codes ? Créez-les en masse depuis Excel</a></p>'}</div></aside>
 </div>
 <section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=3" data-src="/demo/demo-{lg}.mp4?v=3" aria-label="{'Demo: create a QR code, change its color, download it, then make an AI version' if en else 'Démo : créer un QR code, changer sa couleur, le télécharger, puis en faire une version IA'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Describe an image and the AI blends your QR code into it.' if en else 'Envie d&#39;un QR code unique ? Décrivez une image et l&#39;IA y fond votre QR code.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
 {d['body']}
@@ -805,6 +805,38 @@ def outil_verif(h, lg, c=None):
     h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796852738"></script>', h)
     return h
 
+def outil_masse(h):
+    a = h.index('<ul class="promesse">'); b = h.index('<div class="outil">')
+    e = h.index('</aside>\n</div>', b) + len('</aside>\n</div>')
+    bloc = ('<ul class="promesse"><li>Jusqu&#39;à 1 000 QR codes</li><li>Excel, CSV ou liste</li><li>ZIP ou planches PDF</li><li>Rien n&#39;est envoyé</li></ul></div>'
+      '<section class="masse" id="masse"><div class="carte">'
+      '<div class="m-modes" role="group" aria-label="Source"><button type="button" class="m-mode on" id="m-mode-t" aria-pressed="true">Coller une liste</button><button type="button" class="m-mode" id="m-mode-f" aria-pressed="false">Importer un fichier</button></div>'
+      '<div id="m-zone-t"><label for="m-liste">Une ligne par QR code. Pour ajouter un nom : <code>Nom;contenu</code></label>'
+      '<textarea id="m-liste" rows="8" spellcheck="false" placeholder="https://monsite.fr/produit-1&#10;https://monsite.fr/produit-2&#10;Table 3;https://monresto.fr/menu?table=3"></textarea>'
+      '<p class="petit"><button type="button" class="lienbtn" id="m-exemple">Voir un exemple</button></p></div>'
+      '<div id="m-zone-f" hidden><label class="btn s m-fich">Choisir un fichier Excel ou CSV<input type="file" id="m-fichier" accept=".xlsx,.xls,.ods,.csv,.txt" hidden></label> <span class="petit" id="m-fnom"></span>'
+      '<label class="chk"><input type="checkbox" id="m-titres" checked> La première ligne contient des titres</label>'
+      '<div class="deux" id="m-cols" hidden><div><label for="m-col">Colonne du contenu</label><select id="m-col"></select></div><div><label for="m-colnom">Colonne du nom</label><select id="m-colnom"></select></div></div></div>'
+      '<p class="m-compte" id="m-compte" aria-live="polite"></p>'
+      '<div class="reglages"><div><label for="m-fg">Couleur des points</label><div class="couleur"><input id="m-fg" type="color" value="#12151c"></div></div>'
+      '<div><label for="m-bg">Couleur du fond</label><div class="couleur"><input id="m-bg" type="color" value="#ffffff"></div></div>'
+      '<div><label for="m-forme">Forme</label><select id="m-forme"><option value="square">Carrée</option><option value="rounded" selected>Arrondie</option><option value="dots">Points</option></select></div>'
+      '<div><label for="m-leg">Texte sous le code</label><select id="m-leg"><option value="aucune">Aucun</option><option value="nom" selected>Le nom</option><option value="contenu">Le contenu</option></select></div></div>'
+      '<div class="m-apercu" id="m-apercu"></div><p class="petit" id="m-plus"></p>'
+      '<div id="m-actions" hidden><div class="m-dl"><div class="m-bloc"><p class="m-t">Un fichier par QR code (ZIP)</p><div class="deux"><div><label for="m-fmt">Format</label><select id="m-fmt"><option value="png">PNG</option><option value="svg">SVG (vectoriel)</option></select></div>'
+      '<div id="m-taille-b"><label for="m-taille">Taille</label><select id="m-taille"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px (impression)</option></select></div></div>'
+      '<button type="button" class="btn" id="m-zip">Télécharger le ZIP</button></div>'
+      '<div class="m-bloc"><p class="m-t">Planches A4 à imprimer (PDF)</p><label for="m-grille">Codes par page</label><select id="m-grille"><option value="2x3">6 (grands, tables et affiches)</option><option value="3x4" selected>12 (moyens)</option><option value="4x5">20 (étiquettes)</option></select>'
+      '<label class="chk"><input type="checkbox" id="m-coupe" checked> Traits de coupe</label><button type="button" class="btn s" id="m-pdf">Télécharger le PDF</button></div></div>'
+      '<div class="m-prog" id="m-prog" hidden><div class="m-barre"><span id="m-prog-bar"></span></div><p class="petit" id="m-prog-txt" aria-live="polite"></p></div></div>'
+      '<p class="erreur" id="m-err" hidden role="alert"></p>'
+      '<p class="petit">Tout est créé dans votre navigateur : votre liste et vos fichiers ne sont jamais envoyés. Besoin d&#39;un seul QR code avec logo ? <a href="/">Utilisez le générateur</a>.</p>'
+      '</div></section>')
+    h = h[:a] + bloc + h[e:]
+    h = re.sub(r'<section class="demo">.*?</section>', '', h, count=1, flags=re.S)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', '<script src="/qr-code-styling.js"></script><script src="/vendor/jszip.min.js"></script><script src="/vendor/jspdf.umd.min.js"></script><script src="/masse.js?v=1796854332"></script>', h)
+    return h
+
 def w(rel, s):
     # Encart Amazon sous les boutons de téléchargement : seulement si la page n'a pas déjà son propre encart Amazon
     if "[[AMZ:accueil]]" in s:
@@ -861,7 +893,7 @@ _lg = [f for f in _lg if not f.startswith("ic-")] + [f for f in _lg if f.startsw
 w("logos/index.json", json.dumps([f for f in _lg], ensure_ascii=False))
 for lg in LANGS:
     if lg == "fr" or ANGLAIS: w(L[lg]["file"], page(lg))
-for c in PAGES: w(c["slug"] + "/index.html", outil_verif(page("fr", c), "fr", c) if c.get("outil") == "verif" else page("fr", c))
+for c in PAGES: w(c["slug"] + "/index.html", outil_verif(page("fr", c), "fr", c) if c.get("outil") == "verif" else outil_masse(page("fr", c)) if c.get("outil") == "masse" else page("fr", c))
 for g in GUIDES: w(f"guides/{g['slug']}/index.html", guide_page(g))
 w("guides/index.html", guides_index())
 w("qr-code-dynamique/index.html", dyn_page())

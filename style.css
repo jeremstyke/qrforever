@@ -518,3 +518,22 @@ ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-s
 .pub-man:has(ins[data-ad-status="unfilled"]){display:none}
 .ia-commun{margin-top:8px;font-weight:600}.ia-commun small{display:block;font-weight:400;color:var(--muted,#5b6475);font-size:.82rem;margin-top:4px}.ia-commun .jauge i{background:#1f9d6b}.ia-commun.haut .jauge i{background:#e08a00}.ia-commun.vide .jauge i{background:#d64545}
 .i18n-barre{font-size:.9rem;color:#5b6475;margin:0 0 8px;text-align:right}.i18n-barre select{width:auto;display:inline-block;padding:4px 8px;font-size:.9rem;border-radius:8px;margin:0}.i18n .promo-amz,.i18n .promo-sio{display:none!important}
+/* Génération en masse */
+.masse .carte{padding:18px}
+.m-modes{display:flex;gap:6px;margin:0 0 14px;background:#eef1f5;border-radius:12px;padding:4px}
+.m-mode{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:9px;padding:10px;background:transparent;color:var(--mute);cursor:pointer}
+.m-mode.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#m-liste{width:100%;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid #cfd5de;border-radius:10px;padding:10px;box-sizing:border-box;resize:vertical}
+.m-fich{display:inline-block;margin:4px 0}
+.m-compte{font-weight:700;margin:12px 0}
+.m-apercu{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0 4px}
+.m-apercu figure{margin:0;text-align:center}
+.m-apercu img{width:100%;height:auto;border-radius:8px;border:1px solid #e6e9ee;background:#fff}
+.m-apercu figcaption{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.m-bloc{border:1px solid #e1e5eb;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.m-bloc .btn{margin-top:8px}
+.m-t{font-weight:700;margin:0 0 4px}
+.m-barre{height:8px;background:#e8ebf0;border-radius:6px;overflow:hidden;margin-top:14px}
+.m-barre span{display:block;height:100%;width:0;background:var(--blue);transition:width .15s}
+@media(max-width:700px){.m-dl{grid-template-columns:1fr}}
