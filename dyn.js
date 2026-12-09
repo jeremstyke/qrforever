@@ -194,7 +194,8 @@
         };
       });
     }
-    if (lsGet("qrd_pub") === jour && !/[?&]voirpub=1/.test(location.search)) montrer();
+    // Pub plein écran avant les stats : désactivée pour l'instant (décision de Jeremy du 9 déc), seulement visible avec ?voirpub=1
+    if (!/[?&]voirpub=1/.test(location.search)) montrer();
     else {
       $("s-pub").hidden = false;
       // Interstitiel plein écran

@@ -364,7 +364,8 @@
       function fin() { bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false); }
       function refus(j) {
         fin();
-        if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
+        // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
+        if (j.raison === "quota") return lancer(true);
         if (j.raison === "max") return err(F ? "Vous avez créé 4 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 AI QR codes today, that's the maximum. Come back tomorrow!");
         if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
