@@ -517,4 +517,4 @@ body.mode-art #dl-svg{display:none}
 ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-status="unfilled"]){display:none!important;height:0!important;margin:0!important}
 .pub-man:has(ins[data-ad-status="unfilled"]){display:none}
 .ia-commun{margin-top:8px;font-weight:600}.ia-commun small{display:block;font-weight:400;color:var(--muted,#5b6475);font-size:.82rem;margin-top:4px}.ia-commun .jauge i{background:#1f9d6b}.ia-commun.haut .jauge i{background:#e08a00}.ia-commun.vide .jauge i{background:#d64545}
-.i18n-barre{font-size:.85rem;color:#5b6475;margin:0 0 8px;text-align:right}.i18n .promo-amz,.i18n .promo-sio{display:none!important}
+.i18n-barre{font-size:.9rem;color:#5b6475;margin:0 0 8px;text-align:right}.i18n-barre select{width:auto;display:inline-block;padding:4px 8px;font-size:.9rem;border-radius:8px;margin:0}.i18n .promo-amz,.i18n .promo-sio{display:none!important}
