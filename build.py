@@ -373,6 +373,7 @@ def page(lg, cfg=None):
 <p class="test">{d['test']}</p></div></aside>
 </div>
 <section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg" data-src="/demo/demo-{lg}.mp4" aria-label="{'Demo: create a QR code, change its color, download it, then make an AI version' if en else 'Démo : créer un QR code, changer sa couleur, le télécharger, puis en faire une version IA'}"></video></div><div class="demo-txt"><h2>{'See how it works in 20 seconds' if en else 'Comment ça marche, en 20 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Describe an image and the AI blends your QR code into it.' if en else 'Envie d&#39;un QR code unique ? Décrivez une image et l&#39;IA y fond votre QR code.'}</li></ol></div></section>
+{pub(lg)}
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
@@ -404,6 +405,9 @@ def pied(lg="fr"):
 
 CTA_EN = '<div class="cta-guide"><p><b>Create your free QR code</b>: link, PDF, Wi-Fi, contact, with your colors and logo. No account, it never expires.</p><a class="btn" href="/en/">Create my QR code</a></div>'
 CTA = '<div class="cta-guide"><p><b>Créez votre QR code gratuit</b> : lien, PDF, Wi-Fi, contact, avec vos couleurs et votre logo. Sans compte, il n\'expire jamais.</p><a class="btn" href="/">Créer mon QR code</a></div>'
+
+def pub(lg="fr"):
+    return f'<div class="pub-man"><small>{"Advertisement" if lg == "en" else "Publicité"}</small><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="4143678883" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></div>'
 
 def date_fr(d):
     mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
@@ -458,6 +462,7 @@ def guide_page(g):
 {g_sommaire(g['body'])[1]}
 {CTA}
 <section class="texte guide">{g_sommaire(g['body'])[0]}{faq_html(g['faq'])}</section>
+{pub()}
 {CTA}
 {autres(g['slug'], '/')}
 </main>
@@ -494,6 +499,7 @@ def guide_page_en(g):
 {g_sommaire(g['body'], 'en')[1]}
 {CTA_EN}
 <section class="texte guide">{g_sommaire(g['body'], 'en')[0]}{faq_html(g['faq'], 'en')}</section>
+{pub('en')}
 {CTA_EN}
 {autres(g['slug'], '/', 'en')}
 </main>
