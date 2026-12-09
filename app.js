@@ -396,7 +396,7 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") return err(F ? "Vous avez créé vos 4 QR codes IA gratuits d'aujourd'hui. Revenez demain pour en créer 4 autres !" : "You created your 4 free AI QR codes for today. Come back tomorrow for 4 more!");
+        if (j.raison === "max") return err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!");
         if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
