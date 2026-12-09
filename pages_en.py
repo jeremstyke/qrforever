@@ -33,7 +33,7 @@ body="""<h2>In 3 steps</h2>
 <li><b>Paste the link here</b>, add your colors and logo, and a caption such as "Our menu".</li>
 <li><b>Download and print</b> the SVG for table cards, stickers or the window.</li></ol>
 <h2>Tip: a link that never changes</h2>
-<p>Point the QR code to a page you can update, such as yoursite.com/menu. When the menu changes, update the page, not the code.</p>
+<p>Point the QR code to a page you can update, such as yoursite.com/menu. When the menu changes, update the page, not the code. If you need to switch the link itself, use our <a href="/en/dynamic-qr-code/">free dynamic QR code</a>.</p>
 <h2>Printing tips</h2>
 <p>At least 3 cm (1.2 in) wide on a table card, dark dots on a light background, and a short caption so people know what they will see. Test the code with two different phones before printing a whole batch.</p>""",
 faq=[("Is the menu QR code really free?","Yes. No trial, no subscription, and the code never stops working."),
@@ -88,7 +88,7 @@ body="""<h2>Why so many "free" QR codes stop working</h2>
 <li>HD PNG and SVG downloads for print.</li>
 <li>Link, text, Wi-Fi, contact card, email, SMS and phone codes.</li></ul>
 <h2>The only trade-off</h2>
-<p>A static code cannot be edited after printing, because the link is written inside it. Point it to a page you can update instead, and you will never need to reprint it.</p>""",
+<p>A static code cannot be edited after printing, because the link is written inside it. If you need that, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too, with a free account.</p>""",
 faq=[("Do I need an account?","No, not for static QR codes."),
 ("Is there a limit on how many codes I can make?","No. Make as many as you want."),
 ("Will my QR code expire?","No. A static QR code works as long as the link inside it works.")]),
@@ -211,7 +211,7 @@ lead="Put your PDF online, paste the link, and anyone who scans the code opens t
 body="""<h2>Put your PDF online</h2>
 <p>Upload the file to Google Drive, Dropbox, OneDrive or your website, then share it with "Anyone with the link". Copy that link and paste it above. Test it in a private browser window to check that it opens without signing in.</p>
 <h2>Keep the same QR code when the PDF changes</h2>
-<p>On Google Drive, "Manage versions" lets you replace the file while keeping the same link. On your website, overwrite the file with the same name.</p>
+<p>On Google Drive, "Manage versions" lets you replace the file while keeping the same link. On your website, overwrite the file with the same name. Or use a <a href="/en/dynamic-qr-code/">free dynamic QR code</a> and change the link whenever you want.</p>
 <h2>Is your PDF too heavy?</h2>
 <p>A big PDF loads slowly on mobile data. Compress it before putting it online so it opens quickly.</p>""",
 faq=[("Can a QR code contain the PDF itself?","No, a QR code is too small. It contains a link to the PDF stored online."),

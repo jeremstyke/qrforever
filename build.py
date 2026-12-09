@@ -10,7 +10,7 @@ EN_HOME_BODY = """
 <section class="texte">
 <h2>A QR code that never stops working</h2>
 <p>Many QR code sites create a "dynamic" code that sends people through their own server. After a free trial, often 14 days, the code stops working until you pay. Flyers, menus and business cards already printed then lead to an error page.</p>
-<p>Free QR Code creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work.</p>
+<p>Free QR Code creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work. Need to change the link after printing? Our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too.</p>
 <table class="compare"><thead><tr><th></th><th>Free QR Code</th><th>Many other sites</th></tr></thead><tbody>
 <tr><td>Price</td><td>Free, forever</td><td>Free trial, then subscription</td></tr>
 <tr><td>Sign-up</td><td>None</td><td>Account required</td></tr>
@@ -30,7 +30,7 @@ EN_HOME_BODY = """
 <h2>Frequently asked questions</h2><div class="faq">
 <details><summary>Is it really free?</summary><p>Yes. Every feature is free, including the logo, colors and high-resolution downloads. The site is funded by ads, and we will never ask you to pay.</p></details>
 <details><summary>Will my QR code expire?</summary><p>No. It is a static QR code: the content is stored in the code itself, so it works as long as the link or text inside it is valid.</p></details>
-<details><summary>Can I change the link after printing?</summary><p>Not with a static code: the link is written inside it. Just create a new code, it's free and takes a few seconds. That's also why it never stops working: no server, no subscription.</p></details>
+<details><summary>Can I change the link after printing?</summary><p>Not with a static code: the link is written inside it. If you need that, create a <a href="/en/dynamic-qr-code/">free dynamic QR code</a> (unlimited codes and scans, no subscription).</p></details>
 </div></section>"""
 
 L = {
@@ -97,7 +97,7 @@ L = {
 <h2>Questions fréquentes</h2><div class="faq">
 <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
-<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Il suffit d'en créer un nouveau, c'est gratuit et ça prend quelques secondes. C'est aussi pour ça qu'il ne s'arrête jamais : aucun serveur, aucun abonnement.</p></details>
+<details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Si vous voulez pouvoir le changer, créez un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> (codes et scans illimités, sans abonnement).</p></details>
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
 <details><summary>Puis-je l'utiliser pour mon entreprise ?</summary><p>Oui, pour des menus, flyers, emballages, cartes de visite ou événements, sans mention obligatoire.</p></details>
 </div></section>""",
@@ -200,13 +200,13 @@ def autres(courant, pre, lg="fr"):
     if lg == "en":
         court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace(" QR code", "").replace("QR code ", "").strip())
         li = "".join(f'<li><a href="/en/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES_EN if x["slug"] != courant)
-        acc = ('' if courant is None else '<li><a href="/en/">Generator</a></li>')
+        acc = ('' if courant is None else '<li><a href="/en/">Generator</a></li>') + ('' if courant == 'dynamic-qr-code' else '<li class="o2"><a href="/en/dynamic-qr-code/">Dynamic QR code</a></li>')
         gl = "".join(f'<li><a href="/en/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES_EN if g["slug"] != courant)
         return (f'<nav class="plan" aria-label="Site map"><div><p class="plan-t">Free QR codes</p><ul>{acc}{li}</ul></div>'
                 f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/en/guides/">All guides</a></li></ul></div></nav>')
     court = lambda n: (lambda t: t[:1].upper() + t[1:])(n.replace("QR code ", "").strip())
     li = "".join(f'<li><a href="/{x["slug"]}/">{court(x["nav"])}</a></li>' for x in PAGES if x["slug"] != courant)
-    acc = ('' if courant is None else '<li><a href="/">Générateur</a></li>')
+    acc = ('' if courant is None else '<li><a href="/">Générateur</a></li>') + ('' if courant == 'qr-code-dynamique' else '<li><a href="/qr-code-dynamique/">QR code dynamique</a></li>')
     gl = "".join(f'<li><a href="/guides/{g["slug"]}/">{g["nav"]}</a></li>' for g in GUIDES if g["slug"] != courant)
     return (f'<nav class="plan" aria-label="Plan du site"><div><p class="plan-t">QR codes gratuits</p><ul>{acc}{li}</ul></div>'
             f'<div><p class="plan-t">Guides</p><ul>{gl}<li><a href="/guides/">Tous les guides</a></li></ul></div></nav>')
@@ -292,7 +292,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796777185">
+<link rel="stylesheet" href="{p}style.css?v=1796807173">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{d['other_html']}</div></header>
@@ -305,6 +305,7 @@ def page(lg, cfg=None):
 <div class="onglets" role="tablist">{tabs}</div>
 <div data-panel="url"><label for="f-url">{f['url']}</label><input id="f-url" type="url" inputmode="url" placeholder="{f['url_ph']}" autocomplete="off"><p class="petit" id="u-aide" hidden style="margin:6px 0 0"><a id="u-aide-a" href="#">{'How to find this link?' if en else 'Comment trouver ce lien ?'}</a></p>
 <div id="reseau" class="reseau" hidden>{RESEAU[lg]}</div>
+<label class="chk dyn-case"><input id="u-dyn" type="checkbox"> <span>{'<b>Editable link + scan statistics</b> (free dynamic QR code, free account)' if en else '<b>Lien modifiable + statistiques des scans</b> (QR code dynamique gratuit, compte gratuit)'}</span></label>
 </div>
 <div data-panel="text" hidden><label for="f-text">{f['text']}</label><textarea id="f-text" placeholder="{f['text_ph']}"></textarea></div>
 <div data-panel="wifi" hidden>{champ('f-ssid', f['ssid'])}
@@ -372,7 +373,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796777185"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796807173"></script>
 </body></html>
 """
 
@@ -386,7 +387,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796777185">
+<link rel="stylesheet" href="/style.css?v=1796807173">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -468,7 +469,7 @@ def guides_index():
 <h1>Guides QR code</h1><p class="lead">Conseils pratiques, comparatifs honnêtes et solutions aux problèmes courants.</p></div>
 {g_cartes(GUIDES)}
 <h2 class="g-outils-t">Nos outils gratuits</h2>
-<ul class="g-outils"><li class="o1"><a href="/qr-code-arnaque/"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li class="o3"><a href="/"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
+<ul class="g-outils"><li class="o1"><a href="/qr-code-arnaque/"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li class="o2"><a href="/qr-code-dynamique/"><span><b>QR code dynamique</b><span>Changer le lien après impression, voir les scans</span></span></a></li><li class="o3"><a href="/"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
 {CTA}
 </main>
 """ + pied()
@@ -504,7 +505,7 @@ def guides_index_en():
 <h1>QR code guides</h1><p class="lead">Practical tips, honest comparisons and fixes for common problems.</p></div>
 {g_cartes(GUIDES_EN, "en")}
 <h2 class="g-outils-t">Our free tools</h2>
-<ul class="g-outils"><li class="o1"><a href="/en/qr-code-scam/"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li class="o3"><a href="/en/"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
+<ul class="g-outils"><li class="o1"><a href="/en/qr-code-scam/"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li class="o2"><a href="/en/dynamic-qr-code/"><span><b>Dynamic QR code</b><span>Change the link after printing, see scans</span></span></a></li><li class="o3"><a href="/en/"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
 {CTA_EN}
 </main>
 """ + pied("en")
@@ -580,7 +581,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796777185"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796807173"></script>
 """ + pied()
 
 def dyn_stats():
@@ -606,7 +607,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796777185"></script>
+<script src="/dyn.js?v=1796807173"></script>
 """ + pied()
 
 
@@ -676,7 +677,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796777185"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796807173"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -702,7 +703,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796777185"></script>
+<script src="/dyn.js?v=1796807173"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -725,7 +726,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796777185"><script src="{pre}track.js" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796807173"><script src="{pre}track.js" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">{MARQUE[lg]}<small>qrcodegratuit.org</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -764,12 +765,10 @@ def outil_verif(h, lg):
         h = h[:m.start()] + h[m.end():]
         k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
         h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796777185"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796807173"></script>', h)
     return h
 
 def w(rel, s):
-    if ("qr-code-dynamique" in rel or "dynamic-qr-code" in rel) and "<head>" in s and 'name="robots"' not in s:
-        s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex,follow">', 1)
     # Encart Amazon sous les boutons de téléchargement : seulement si la page n'a pas déjà son propre encart Amazon
     if "[[AMZ:accueil]]" in s:
         m = re.search(r'<aside class="promo promo-amz".*?</aside>', s, re.S)
@@ -785,7 +784,7 @@ def w(rel, s):
         k = i if 0 <= i < j else j
         s = s[:k] + CMP + "\n" + s[k:]
     # Lien « Mes QR codes » dans l'en-tête de chaque page (accès direct au compte et aux stats)
-    if rel.endswith(".html") and '<header class="top">' in s and 'class="mes-qr"' not in s and ("dynamique" in rel or "dynamic" in rel):
+    if rel.endswith(".html") and '<header class="top">' in s and 'class="mes-qr"' not in s:
         en = rel.startswith("en/")
         lien = ('<a class="mes-qr" href="/en/dynamic-qr-code/">My QR codes</a>' if en else '<a class="mes-qr" href="/qr-code-dynamique/">Mes QR codes</a>')
         i = s.find('<header class="top">'); j = s.find('</div></header>', i)
@@ -845,7 +844,7 @@ var un=false;try{if(!localStorage.getItem("qrv_"+m[1])){un=true;localStorage.set
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"},body:JSON.stringify({c:m[1],o:o,t:tz,h:new Date().getHours(),u:un,l:(navigator.language||"").slice(0,2).toLowerCase(),b:/SamsungBrowser/.test(ua)?"samsung":/Edg/.test(ua)?"edge":/Firefox|FxiOS/.test(ua)?"firefox":/CriOS|Chrome/.test(ua)?"chrome":/Safari/.test(ua)?"safari":"autre"})})
 .then(function(r){return r.json()}).then(function(u){if(typeof u==="string"&&/^https?:\\/\\//.test(u)){location.replace(u)}else{document.documentElement.className="";document.getElementById("t404").textContent="Ce QR code n'existe plus"}})
 .catch(function(){document.documentElement.className="";document.getElementById("t404").textContent="Connexion impossible, réessayez"});})();</script><style>.redir main{visibility:hidden}.redir body:after{content:"Redirection...";display:block;text-align:center;margin-top:30vh;font:16px system-ui;color:#667}</style>"""
-w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
+w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
 w(".nojekyll", "")
 _ads = ["google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0"]
 if os.path.exists("ads_tm.txt"): _ads += open("ads_tm.txt").read().split("\n")
@@ -856,8 +855,8 @@ for _l in _ads:
 w("ads.txt", "\n".join(_out) + "\n")
 w("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {DOMAIN}/sitemap.xml\n" if DOMAIN else ""))
 if DOMAIN:
-    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES)
-      + f'<url><loc>{DOMAIN}/en/</loc></url><url><loc>{DOMAIN}/en/guides/</loc></url>'
+    w("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOMAIN}/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/{c["slug"]}/</loc></url>' for c in PAGES) + f'<url><loc>{DOMAIN}/qr-code-dynamique/</loc></url><url><loc>{DOMAIN}/guides/</loc></url>' + "".join(f'<url><loc>{DOMAIN}/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES)
+      + f'<url><loc>{DOMAIN}/en/</loc></url><url><loc>{DOMAIN}/en/dynamic-qr-code/</loc></url><url><loc>{DOMAIN}/en/guides/</loc></url>'
       + "".join(f'<url><loc>{DOMAIN}/en/{c["slug"]}/</loc></url>' for c in PAGES_EN)
       + "".join(f'<url><loc>{DOMAIN}/en/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES_EN) + '</urlset>\n')
 # Anciennes adresses renommées : page de redirection (canonical vers la nouvelle)

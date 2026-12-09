@@ -409,6 +409,9 @@
           refus(j);
         });
       }
+      // Code dynamique du compte (arrivée par « ✦ Version IA ») : l'image IA est gardée dans le compte
+      var md = RX.exec(contenu());
+      if (md && jeton()) return generer(contenu(), md[1]);
       if (!dyn) return generer(RX.test(dest) ? contenu() : dest, null);
       codeDyn(dest, function (e, id) {
         if (e) { fin(); return err(MSGD[e.raison] || (F ? "Impossible de créer le QR code dynamique. Réessayez." : "Couldn't create the dynamic QR code. Try again.")); }
