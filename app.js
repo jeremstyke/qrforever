@@ -362,11 +362,11 @@
     function commun(sn, smax) {
       if (!smax || !$("ia-jauge")) return;
       var el = $("ia-commun");
-      if (!el) { el = document.createElement("div"); el.id = "ia-commun"; el.className = "ia-jauge ia-commun"; el.innerHTML = '<span class="ia-commun-t"></span><span class="jauge"><i></i></span><small class="ia-commun-s"></small>'; $("ia-jauge").parentNode.insertBefore(el, $("ia-jauge").nextSibling); }
+      if (!el) { el = document.createElement("div"); el.id = "ia-commun"; el.className = "ia-jauge ia-commun"; el.innerHTML = '<span class="ia-commun-t"></span><span class="jauge"><i></i></span><small class="ia-commun-s" hidden></small>'; $("ia-jauge").parentNode.insertBefore(el, $("ia-jauge").nextSibling); }
       var pc = Math.min(100, Math.round(sn / smax * 100)), reste = Math.max(0, smax - sn);
       el.querySelector(".ia-commun-t").textContent = F ? "Compteur commun du mois : " + pc + " % utilisé" : "Shared counter this month: " + pc + "% used";
       el.querySelector("i").style.width = pc + "%"; el.classList.toggle("vide", pc >= 100); el.classList.toggle("haut", pc >= 80 && pc < 100);
-      el.querySelector(".ia-commun-s").textContent = F ? "Encore " + reste.toLocaleString("fr-FR") + " images IA gratuites ce mois-ci pour tout le monde. Chaque image nous coûte de l'argent : ce compteur garde le service gratuit." : reste + " free AI images left this month for everyone.";
+      el.querySelector(".ia-commun-s").textContent = ""; // 9 déc 18h05 : n'afficher que le compteur commun
     }
     function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) { jauge(j.n, j.credits || 0); commun(j.site_n, j.site_max); } }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
