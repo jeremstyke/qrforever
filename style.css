@@ -513,3 +513,6 @@ body.mode-art #dl-svg{display:none}
 .ia-chrono{margin:8px 0 0;font-size:15px}.ia-chrono b{font-variant-numeric:tabular-nums;font-size:18px;color:#2f45e0}
 
 .ia-jauge{margin:10px 0 2px;font-size:.92rem;font-weight:600}.ia-jauge .jauge{height:8px}.ia-jauge.vide .jauge i{background:#d64545}
+/* Pub AdSense non remplie (site encore en vérification) : ne pas laisser de grand blanc */
+ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-status="unfilled"]){display:none!important;height:0!important;margin:0!important}
+.pub-man:has(ins[data-ad-status="unfilled"]){display:none}
