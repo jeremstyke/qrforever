@@ -407,7 +407,7 @@ CTA_EN = '<div class="cta-guide"><p><b>Create your free QR code</b>: link, PDF, 
 CTA = '<div class="cta-guide"><p><b>Créez votre QR code gratuit</b> : lien, PDF, Wi-Fi, contact, avec vos couleurs et votre logo. Sans compte, il n\'expire jamais.</p><a class="btn" href="/">Créer mon QR code</a></div>'
 
 def pub(lg="fr"):
-    return f'<div class="pub-man"><small>{"Advertisement" if lg == "en" else "Publicité"}</small><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="4143678883" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(function(s){{var i=s.previousElementSibling;function go(){{(window.adsbygoogle=window.adsbygoogle||[]).push({{}})}}if(i.offsetWidth)go();else if(window.IntersectionObserver){{var o=new IntersectionObserver(function(e){{if(e[0].isIntersecting&&i.offsetWidth){{o.disconnect();go()}}}});o.observe(s.parentNode)}}}})(document.currentScript)</script></div>'
+    return f'<div class="pub-man"><small>{"Advertisement" if lg == "en" else "Publicité"}</small><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8638687738606649" data-ad-slot="4143678883" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></div>'
 
 def date_fr(d):
     mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
@@ -582,7 +582,8 @@ def dyn_page():
  <p class="esp-h esp-titre-liste">Mes QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Votre premier QR code apparaîtra ici.</p></div>
  <div id="c-liste" class="esp-grille"></div>
- {pub()}
+ <p class="esp-rappel">Les statistiques détaillées s'affichent après une courte pub de 10 secondes, une fois par jour. C'est ce qui finance le service.</p>
+ {promo('sio', 'compte')}
  <p class="dpied"><button type="button" class="lienbtn esp-danger" id="c-suppr">Supprimer mon compte</button></p>
 </div>
 </div>
@@ -613,7 +614,6 @@ def dyn_stats():
 <div class="deux"><div><h2 class="sous">Langue du téléphone</h2><ul class="repart" id="s-langue"></ul></div><div><h2 class="sous">Navigateur</h2><ul class="repart" id="s-nav"></ul></div></div>
 <p class="petit">Scans uniques : une seule fois par téléphone (comptés depuis le 8 décembre 2026). Langue et navigateur : depuis le 8 décembre 2026.</p>
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
-{pub()}
 </div>
 </main>
 <script src="/dyn.js?v=1796809068"></script>
@@ -678,7 +678,8 @@ def dyn_page_en():
  <p class="esp-h esp-titre-liste">My QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Your first QR code will appear here.</p></div>
  <div id="c-liste" class="esp-grille"></div>
- {pub('en')}
+ <p class="esp-rappel">Detailed statistics show after a short 10-second ad, once a day. That is what funds the service.</p>
+ {promo('sio_en', 'en-compte')}
  <p class="dpied"><button type="button" class="lienbtn esp-danger" id="c-suppr">Delete my account</button></p>
 </div>
 </div>
@@ -709,7 +710,6 @@ def dyn_stats_en():
 <div class="deux"><div><h2 class="sous">Phone language</h2><ul class="repart" id="s-langue"></ul></div><div><h2 class="sous">Browser</h2><ul class="repart" id="s-nav"></ul></div></div>
 <p class="petit">Unique scans: once per phone (counted since December 8, 2026). Language and browser: since December 8, 2026.</p>
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
-{pub('en')}
 </div>
 </main>
 <script src="/dyn.js?v=1796809068"></script>
