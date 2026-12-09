@@ -355,6 +355,10 @@
       iaL.addEventListener("input", function () { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); if (!$("f-url").readOnly) { $("f-url").value = iaL.value; maj(); } });
       $("f-url").addEventListener("input", function () { if (document.activeElement !== iaL) iaL.value = $("f-url").value; });
     }
+    // Tant que le lien n'est pas rempli, le reste du bloc IA est grisé
+    function majVerrou() { var vide = !(iaL ? iaL.value.trim() : contenu()); $("ia-form").classList.toggle("ia-sans-lien", !!vide); }
+    if (iaL) { iaL.addEventListener("input", majVerrou); $("f-url").addEventListener("input", function () { setTimeout(majVerrou, 0); }); }
+    majVerrou();
     function contenuIA() {
       var u = iaL ? (iaL.value || "").trim() : ""; if (!u || $("f-url").readOnly) return contenu();
       if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
@@ -524,3 +528,11 @@
 })();
 try{if(matchMedia('(min-width:861px)').matches)document.getElementById('plus').open=true}catch(e){}
 try{if(matchMedia('(min-width:861px)').matches)document.querySelectorAll('details.bloc').forEach(function(d){d.open=true})}catch(e){}
+/* Vidéo de démo : chargée et lancée seulement quand elle arrive à l'écran (ne ralentit pas la page) */
+(function () {
+  var v = document.querySelector(".demo video"); if (!v) return;
+  var reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go() { if (!v.src) v.src = v.getAttribute("data-src"); if (!reduit) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.controls = true; }
+  if (!("IntersectionObserver" in window)) return go();
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (v.src) v.pause(); }); }, { rootMargin: "100px" }).observe(v);
+})();

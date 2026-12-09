@@ -468,3 +468,14 @@ body.mode-art #dl-svg{display:none}
 .interrupteur:checked::after{transform:translateX(20px)}
 .interrupteur:focus-visible{outline:3px solid #9fb0ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.interrupteur,.interrupteur::after{transition:none}}
+.ia-lien-aide{margin:0 0 12px;display:none;color:#5b3df0;font-weight:600}
+.ia-sans-lien .ia-lien-aide{display:block}
+.ia-suite{transition:opacity .2s}
+.ia-sans-lien .ia-suite{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+/* Démo vidéo */
+.demo{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin:28px 0 8px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.demo-tel{width:220px;border-radius:28px;padding:8px;background:#12151c;box-shadow:0 12px 30px rgba(20,25,60,.18)}
+.demo-tel video{display:block;width:100%;aspect-ratio:480/912;border-radius:21px;background:#f3f5fa;object-fit:cover}
+.demo-txt h2{margin:0 0 10px}
+.demo-txt ol{margin:0;padding-left:20px;line-height:1.6}
+@media(max-width:640px){.demo{grid-template-columns:1fr;justify-items:center;text-align:left;padding:18px}.demo-tel{width:200px}}
