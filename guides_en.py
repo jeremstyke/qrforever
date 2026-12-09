@@ -26,7 +26,7 @@ body="""<h2>The most common cause: a "dynamic" QR code that was switched off</h2
 <p>If you do want to change the destination later, point the code to a page on <b>your own</b> website, such as yoursite.com/menu, and update that page whenever you want. Or use a dynamic QR code from a service that does not switch codes off when you stop paying.</p>
 <p>Finally, always test the code with two different phones before printing, and keep the original file (SVG or HD PNG) so you can reprint it.</p>
 <h2>QR codes that never get switched off</h2>
-<p>On Free QR Code, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. If you need to change the link after printing, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too: unlimited codes and scans, and we never switch a code off to make you pay.</p>""",
+<p>On Free QR Code, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. Tip: point the code to a page you can update (yoursite.com/menu), and you will never need to reprint it.</p>""",
 faq=[("Can a QR code expire on its own?","No. A static QR code contains the information itself and works as long as the link exists. Only dynamic QR codes, which go through a generator's server, can be switched off."),
 ("I never paid, so why was my QR code deactivated?","You probably created a dynamic QR code during a free trial. When the trial ends, the generator stops the redirect until you subscribe."),
 ("Can I fix a printed QR code for free?","Not if it is a deactivated dynamic code: the redirect belongs to the generator. The free fix is a new static code stuck over the old one."),
@@ -63,7 +63,7 @@ body="""<h2>How QR Code Generator PRO works</h2>
 <tr><td>Colors, logo, caption</td><td>Free</td><td>Included in the trial</td></tr>
 <tr><td>Change the link after printing</td><td>Yes, with the free dynamic QR code (account, unlimited codes)</td><td>Yes, with an active subscription</td></tr>
 <tr><td>Scan statistics</td><td>Yes, with the free dynamic QR code</td><td>Yes, with an active subscription</td></tr></tbody></table>
-<p>With our classic generator, your link is written directly in the QR code. It goes through no server, ours or anyone else's, so nobody can switch it off. If you need to change the destination or count scans, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free: unlimited codes and scans.</p>
+<p>With our classic generator, your link is written directly in the QR code. It goes through no server, ours or anyone else's, so nobody can switch it off. To change the destination later, point the code to a page you control and update that page.</p>
 <h2>Already have deactivated QR codes?</h2>
 <p>If your printed codes lead to a "QR code deactivated" page, you can either subscribe again to reactivate them, or create a static code and stick it over the old one. Both options are explained in our guide <a href="../qr-code-not-working/">QR code not working</a>.</p>
 <h2>Other free alternatives</h2>

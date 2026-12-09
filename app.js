@@ -278,12 +278,11 @@
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
   // Logo créé par IA : 1 par jour, puis une courte pub de 10 secondes pour en refaire (max 3 de plus)
   (function () {
-    if (!$("ia-ouvrir")) return;
+    if (!$("ia-form")) return;
     var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
-    $("ia-ouvrir").addEventListener("click", function () { var o = $("ia-form").hidden; $("ia-form").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); if (o) $("ia-desc").focus(); });
     // Page dédiée au logo IA : options et formulaire déjà ouverts
-    if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname) || /[?&]ia=1/.test(location.search)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
-    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
+    if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname) || /[?&]ia=1/.test(location.search)) { $("sec-ia").open = true; }
+    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-ia").open = true; $("sec-ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
     // Attente visible pendant que l'IA travaille (20 à 40 secondes)
     var chT = null;
     function charge(on) {
@@ -325,14 +324,6 @@
         if (der.desc) $("ia-desc").value = der.desc; b.hidden = true; maj();
       });
       $("ia").insertBefore(b, $("ia-form")); })();
-    // Champ « Votre lien » dans le bloc IA : relié au champ lien du générateur
-    function versLien() {
-      var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click();
-      $("f-url").value = $("ia-lien").value; maj();
-    }
-    $("ia-lien").addEventListener("input", versLien);
-    $("f-url").addEventListener("input", function () { if (document.activeElement !== $("ia-lien")) $("ia-lien").value = $("f-url").value; });
-    $("ia-lien").value = $("f-url").value || "";
     // Résultat affiché directement dans le bloc IA (pas besoin de remonter à l'aperçu)
     function resultat() {
       if (!art) { $("ia-res").hidden = true; return; }
@@ -348,39 +339,10 @@
     function val(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; }
     function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
     var dejaDyn = RX.test(contenu());
-    (function () { var m = document.querySelector('input[name="ia-mode"][value="' + (jeton() || dejaDyn ? "dyn" : "fixe") + '"]'); if (m) m.checked = true; })();
-    function majMode() {
-      var dyn = val("ia-mode") === "dyn";
-      $("ia-log").hidden = !dyn || !!jeton() || RX.test(contenu());
-      $("ia-moi").hidden = !dyn || !jeton();
-      if (dyn && jeton()) $("ia-moi").innerHTML = (F ? "Connecté : votre QR code IA sera gardé dans " : "Logged in: your AI QR code will be kept in ") + '<a href="' + (F ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/") + '">' + (F ? "Mes QR codes" : "My QR codes") + "</a>.";
-    }
-    [].forEach.call(document.querySelectorAll('input[name="ia-mode"]'), function (r) { r.addEventListener("change", function () { majMode(); try { window.qrHit && window.qrHit("etape", "ia:mode_" + r.value); } catch (e) {} }); });
-    majMode();
-    var MSGD = F ? { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez créé 50 QR codes en 24 h (limite anti-spam). Réessayez demain.", long: "Lien trop long." }
-      : { email: "Invalid email address.", limite: "Too many requests. Try again in an hour.", expire: "Code expired. Ask for a new one.", essais: "Too many attempts. Ask for a new code.", code: "Wrong code.", invalide: "Invalid link.", protocole: "The link must start with http or https.", boucle: "This link points to Free QR Code itself.", interdit: "This website is not accepted.", dangereux: "Google flags this link as dangerous.", max: "You created 50 QR codes in 24 hours (anti-spam limit). Try again tomorrow.", long: "Link too long." };
-    var emailLog = "";
-    function errLog(j) { $("ia-log-err").textContent = MSGD[j && j.raison] || (F ? "Une erreur est survenue, réessayez." : "Something went wrong, try again."); $("ia-log-err").hidden = false; }
-    $("ia-log-env").addEventListener("click", function () {
-      var b = this; emailLog = $("ia-email").value.trim(); $("ia-log-err").hidden = true; b.disabled = true;
-      post({ action: "connexion", email: emailLog, lang: L }).then(function (j) {
-        b.disabled = false; if (!j.ok) return errLog(j);
-        $("ia-log1").hidden = true; $("ia-log2").hidden = false; $("ia-log-txt").textContent = (F ? "Code envoyé à " : "Code sent to ") + emailLog + (F ? ". Regardez aussi dans les spams." : ". Check your spam folder too."); $("ia-code").focus();
-        try { window.qrHit && window.qrHit("etape", "ia:code_envoye"); } catch (e) {}
-      });
-    });
-    $("ia-log-ok").addEventListener("click", function () {
-      var b = this; $("ia-log-err").hidden = true; b.disabled = true;
-      post({ action: "verifier", email: emailLog, code: $("ia-code").value }).then(function (j) {
-        b.disabled = false; if (!j.ok || !j.t) return errLog(j);
-        try { localStorage.setItem("qrd_t", j.t); } catch (e) {}
-        majMode(); try { window.qrHit && window.qrHit("etape", "ia:connecte"); } catch (e) {}
-        if ($("ia-desc").value.trim().length >= 2 && contenuIA()) lancer(false); else $("ia-desc").focus();
-      });
-    });
-    [["ia-email", "ia-log-env"], ["ia-code", "ia-log-ok"]].forEach(function (p) { $(p[0]).addEventListener("keydown", function (e) { if (e.key === "Enter") $(p[1]).click(); }); });
+    function majMode() {}
+    var MSGD = {};
     // Le lien de destination saisi dans le bloc IA (le champ du générateur peut contenir le lien court dynamique)
-    function contenuIA() { var u = ($("ia-lien").value || "").trim(); if (!u) return contenu(); if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u; }
+    function contenuIA() { return contenu(); }
     // Obtient le QR code dynamique (créé dans le compte si besoin) pour ce lien
     function codeDyn(dest, cb) {
       var m = RX.exec(dest) || RX.exec(contenu()); if (m) return cb(null, m[1]);
@@ -394,8 +356,8 @@
       });
     }
     function lancer(bonus) {
-      var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = val("ia-mode") === "dyn", sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
-      if (!dest) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); $("ia-lien").focus(); return; }
+      var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = false, sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
+      if (!dest) { err(F ? "Entrez d'abord votre lien tout en haut (le site où mène le QR code)." : "First enter your link at the top (where the QR code leads)."); try { $("f-url").focus(); } catch (e) {} return; }
       if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); $("ia-desc").focus(); return; }
       if (dyn && !jeton() && !RX.test(dest) && !RX.test(contenu())) { majMode(); err(F ? "Pour un lien modifiable, connectez-vous juste au-dessus (gratuit), ou choisissez « Lien fixe »." : "For an editable link, log in just above (free), or choose “Fixed link”."); $("ia-email").focus(); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
@@ -463,7 +425,7 @@
     $("ia-pub").addEventListener("click", function (e) { if (e.target === this && !$("ia-bonus").disabled) fermerPub(); });
     function fermerPub() { $("ia-pub").classList.remove("ia-plein"); document.documentElement.classList.remove("ia-bloque"); }
     // Aperçu de la pub de 10 s sans consommer de design (?voirpub=1)
-    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); pub(); }, 600);
+    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("sec-ia").open = true; pub(); }, 600);
     $("ia-go").addEventListener("click", function () { lancer(false); });
     $("ia-bonus").addEventListener("click", function () { fermerPub(); $("ia").scrollIntoView({ block: "center" }); lancer(true); });
     $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
