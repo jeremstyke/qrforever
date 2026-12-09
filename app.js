@@ -397,7 +397,7 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") { err(F ? "Vous avez atteint le maximum de QR codes IA gratuits pour aujourd'hui. Revenez demain, ou continuez sans attendre :" : "You reached today's maximum of free AI QR codes. Come back tomorrow, or keep going right away:"); return offreIA($("ia-err")); }
+        if (j.raison === "max") return err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!");
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
         if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
@@ -460,8 +460,9 @@
 
     // Offres payantes (pack d'images IA, Pro) : liens Gumroad avec l'e-mail du compte s'il est connecté
     function emailCompte() { try { var p = String(jeton() || "").split(".")[0]; if (!p) return ""; return decodeURIComponent(escape(atob(p.replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { return ""; } }
+    var OFFRES = false; // 9 déc 2026 : Jeremy garde tout gratuit, offres payantes désactivées
     function offreIA(cible) {
-      if (!cible || cible.querySelector(".ia-offre")) return;
+      if (!OFFRES || !cible || cible.querySelector(".ia-offre")) return;
       var em = emailCompte(), q = "?wanted=true" + (em ? "&compte=" + encodeURIComponent(em) : ""), G = "https://jeremstyke.gumroad.com/l/";
       var d = document.createElement("div"); d.className = "ia-offre";
       d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "jilebj" + q + '">' + (F ? "20 images IA : 2,99 €" : "20 AI images: €2.99") + '</a> <a class="btn s" data-o="pro" href="' + G + "kxpxqe" + q + '">' + (F ? "Pro : 100 images par mois, sans pub (4,99 €)" : "Pro: 100 images a month, no ads (€4.99)") + "</a>" +

@@ -46,8 +46,10 @@
   // ---------- Offres payantes (Gumroad) ----------
   var GUM = "https://jeremstyke.gumroad.com/l/";
   function gum(perm, email) { return GUM + perm + "?wanted=true" + (email ? "&compte=" + encodeURIComponent(email) : ""); }
+  var OFFRES = false; // 9 déc 2026 : Jeremy garde tout gratuit, offres payantes désactivées (code gardé pour plus tard)
   function offre(j) {
     var o = $("c-offre"); if (!o) return;
+    if (!OFFRES && !j.pro) { o.innerHTML = ""; return; }
     var dt = j.pro_jusqu ? new Date(j.pro_jusqu).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
     if (j.pro) {
       o.innerHTML = '<div class="of-pro"><p class="of-badge">Pro</p><p><b>' + t("Vous êtes Pro", "You are Pro") + "</b> " + t("jusqu'au ", "until ") + esc(dt) + "</p>" +
