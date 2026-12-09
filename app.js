@@ -398,9 +398,9 @@
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
-        if (j.raison === "max") return err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!");
+        if (j.raison === "max") { err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!"); chrono(); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
-        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} return err(F ? "Chaque image IA nous coûte de l'argent. Pour que le service reste gratuit, nous limitons à 150 images IA par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To keep the service free, we cap it at 150 AI images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); }
+        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour que le service reste gratuit, nous limitons à 150 images IA par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To keep the service free, we cap it at 150 AI images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); return; }
         if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
@@ -471,6 +471,22 @@
         '<p class="petit">' + (F ? "Paiement unique pour le pack, résiliable à tout moment pour le Pro. Payez avec l'e-mail de votre compte QR Code Panda, puis connectez-vous dans « Mes QR codes » avec ce même e-mail." : "One-time payment for the pack, cancel anytime for Pro. Pay with your QR Code Panda account email, then log in to \"My QR codes\" with that same email.") + "</p>";
       d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
       cible.appendChild(d); cible.hidden = false;
+    }
+
+    // Compte à rebours jusqu'à minuit (heure de Paris), quand les quotas IA repartent à zéro
+    var chronoIt = null;
+    function chrono() {
+      var el = $("ia-err"); if (!el) return;
+      var c = document.createElement("p"); c.className = "ia-chrono"; el.appendChild(c);
+      function tic() {
+        var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
+        var r = 86400 - ((p[0] % 24) * 3600 + p[1] * 60 + p[2]);
+        var h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sec = r % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
+        c.innerHTML = (F ? "Nouvelles images IA dans " : "New AI images in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
+        if (r <= 1) { clearInterval(chronoIt); c.textContent = F ? "C'est reparti ! Vous pouvez créer votre image." : "We're back! You can create your image."; }
+      }
+      if (chronoIt) clearInterval(chronoIt);
+      tic(); chronoIt = setInterval(tic, 1000);
     }
     function pub() {
       $("ia-pub").hidden = false; $("ia-bonus").disabled = true; offreIA($("ia-pub").querySelector(".ia-carte") || $("ia-pub")); if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
