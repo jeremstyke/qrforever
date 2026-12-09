@@ -183,16 +183,17 @@ async function consommer(dr: Droits, mode?: string) {
   if (mode === "credit") await sb.from("qrd_comptes").update({ credits: Math.max(0, dr.credits - 1) }).eq("email", dr.em);
 }
 
-// ---------- Quota IA global (décision de Jeremy, 9 déc : 150 images IA par jour pour tout le site, sans plafond mensuel) ----------
-// Au-delà, l'IA répond « revenez demain ». Valeur modifiable dans tm_cfg (qr_ia_par_jour). La table qrd_ia_cout garde un coût estimé par jour.
+// ---------- Quota IA global (décision de Jeremy, 9 déc 18h : compteur commun de 3000 images IA par mois pour tout le site, ~30 €) ----------
+// Au-delà, l'IA répond « revenez le mois prochain ». Valeur modifiable dans tm_cfg (qr_ia_par_mois). La table qrd_ia_cout garde n et un coût estimé par jour.
 const COUT = { photo: 0.6, art: 4, logo: 6 };
-let QJ: { t: number; n: number; max: number; day: string } = { t: 0, n: 0, max: 150, day: "" };
+let QJ: { t: number; n: number; max: number; day: string } = { t: 0, n: 0, max: 3000, day: "" };
 async function quotaJour() {
   const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
   if (Date.now() - QJ.t < 15000 && QJ.day === auj) return QJ;
-  const { data: r } = await sb.from("qrd_ia_cout").select("n").eq("day", auj).maybeSingle();
-  const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "qr_ia_par_jour").maybeSingle();
-  QJ = { t: Date.now(), n: r?.n || 0, max: Number(k?.v) || 150, day: auj };
+  const debut = auj.slice(0, 8) + "01";
+  const { data: rows } = await sb.from("qrd_ia_cout").select("n").gte("day", debut).lte("day", auj);
+  const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "qr_ia_par_mois").maybeSingle();
+  QJ = { t: Date.now(), n: (rows || []).reduce((a: number, r: { n: number }) => a + (r.n || 0), 0), max: Number(k?.v) || 3000, day: auj };
   return QJ;
 }
 async function budgetOk(_type: keyof typeof COUT) { const q = await quotaJour(); return q.n < q.max; }
@@ -222,7 +223,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const qs = await quotaJour();
     const dr = await droits(b.t);
-    return J({ ok: true, n: Math.min(q?.n || 0, 20), max: 20, credits: dr?.credits || 0, plein: qs.n >= qs.max });
+    return J({ ok: true, n: Math.min(q?.n || 0, 20), max: 20, credits: dr?.credits || 0, plein: qs.n >= qs.max, site_n: qs.n, site_max: qs.max });
   }
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);

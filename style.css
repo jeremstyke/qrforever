@@ -516,3 +516,4 @@ body.mode-art #dl-svg{display:none}
 /* Pub AdSense non remplie (site encore en vérification) : ne pas laisser de grand blanc */
 ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-status="unfilled"]){display:none!important;height:0!important;margin:0!important}
 .pub-man:has(ins[data-ad-status="unfilled"]){display:none}
+.ia-commun{margin-top:8px;font-weight:600}.ia-commun small{display:block;font-weight:400;color:var(--muted,#5b6475);font-size:.82rem;margin-top:4px}.ia-commun .jauge i{background:#1f9d6b}.ia-commun.haut .jauge i{background:#e08a00}.ia-commun.vide .jauge i{background:#d64545}

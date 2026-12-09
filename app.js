@@ -357,7 +357,17 @@
       $("ia-jauge-txt").textContent = F ? (r ? "Images IA gratuites aujourd'hui : il vous en reste " + r + " sur " + IA_MAX : "Images IA du jour utilisées, revenez demain") : (r ? "Free AI images today: " + r + " of " + IA_MAX + " left" : "Today's AI images used, come back tomorrow");
       $("ia-jauge-i").style.width = (r / IA_MAX * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r); $("ia-jauge").hidden = false;
     }
-    function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) jauge(j.n, j.credits || 0); }); }
+    // Compteur commun à tout le site : 3000 images IA par mois (9 déc 18h), affiché en pourcentage
+    function commun(sn, smax) {
+      if (!smax || !$("ia-jauge")) return;
+      var el = $("ia-commun");
+      if (!el) { el = document.createElement("div"); el.id = "ia-commun"; el.className = "ia-jauge ia-commun"; el.innerHTML = '<span class="ia-commun-t"></span><span class="jauge"><i></i></span><small class="ia-commun-s"></small>'; $("ia-jauge").parentNode.insertBefore(el, $("ia-jauge").nextSibling); }
+      var pc = Math.min(100, Math.round(sn / smax * 100)), reste = Math.max(0, smax - sn);
+      el.querySelector(".ia-commun-t").textContent = F ? "Compteur commun du mois : " + pc + " % utilisé" : "Shared counter this month: " + pc + "% used";
+      el.querySelector("i").style.width = pc + "%"; el.classList.toggle("vide", pc >= 100); el.classList.toggle("haut", pc >= 80 && pc < 100);
+      el.querySelector(".ia-commun-s").textContent = F ? "Encore " + reste.toLocaleString("fr-FR") + " images IA gratuites ce mois-ci pour tout le monde. Chaque image nous coûte de l'argent : ce compteur garde le service gratuit." : reste + " free AI images left this month for everyone.";
+    }
+    function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) { jauge(j.n, j.credits || 0); commun(j.site_n, j.site_max); } }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
     // Pack : l'acheteur peut dire qu'une image est ratée et la refaire sans perdre d'image (5 fois par pack)
     function rateeBtn(j) {
@@ -428,7 +438,7 @@
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
         if (j.raison === "max") { err(F ? "Vous avez créé vos 20 QR codes IA gratuits d'aujourd'hui. Chaque image nous coûte de l'argent : pour limiter les coûts, c'est 20 par jour et par personne. Revenez demain !" : "You created your 20 free AI QR codes for today. Each image costs us money: to limit costs, it's 20 a day per person. Come back tomorrow!"); chrono(); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
-        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour limiter les coûts et garder le service gratuit, l'IA est limitée pour l'instant à 150 images par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To limit costs and keep the service free, AI is capped for now at 150 images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); return; }
+        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} var mo = new Date(); mo = new Date(mo.getFullYear(), mo.getMonth() + 1, 1).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); err(F ? "Les images IA gratuites du mois sont toutes parties. Chaque image nous coûte de l'argent : pour garder le service gratuit, le site offre un nombre limité d'images IA par mois à tout le monde. Revenez le " + mo + " ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "This month's free AI images are all gone. Come back on the 1st! Meanwhile, classic QR codes are free and unlimited."); chargeJauge(true); return; }
         if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
