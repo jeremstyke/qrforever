@@ -419,3 +419,21 @@ body.mode-art #dl-svg{display:none}
 .ia-res-btns{display:grid;gap:8px}
 .ia-res-btns .btn{width:100%}
 #ia-form label{margin-top:2px}
+/* Bloc IA : type de lien et style */
+.ia-choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.ia-opt{display:flex;gap:8px;align-items:flex-start;padding:10px 11px;border:1.5px solid #ddd6fb;border-radius:14px;background:#fff;cursor:pointer;margin:0;font-weight:400}
+.ia-opt input{margin:3px 0 0;accent-color:#5b3df0;flex:none;width:auto}
+.ia-opt b{display:block;font-size:14px;line-height:1.25}
+.ia-opt small{display:block;color:#5b6170;font-size:12.5px;line-height:1.35;margin-top:3px}
+.ia-opt:has(input:checked){border-color:#5b3df0;background:#f6f3ff;box-shadow:0 0 0 3px rgba(91,61,240,.12)}
+.ia-reco{font-style:normal;font-size:11px;font-weight:800;color:#0a7a45;background:#e3f6ec;border-radius:999px;padding:1px 7px;margin-left:2px;white-space:nowrap}
+.ia-etiq{font-weight:700;margin:0 0 6px}
+.ia-log{margin:-4px 0 12px;padding:11px 12px;border-radius:14px;background:#fff;border:1px dashed #c9bff6}
+.ia-log .petit{margin:0 0 8px}
+.ia-log .ia-ligne+.ia-ligne{margin-top:0}
+.ia-moi{margin:-4px 0 12px}
+@media (max-width:420px){.ia-choix{grid-template-columns:1fr}}
+.qc-art{width:100%;height:auto;display:block;border-radius:10px}
+.qc-art-att{width:100%;aspect-ratio:1;border-radius:10px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:qcatt 1.2s linear infinite}
+@keyframes qcatt{to{background-position:-200% 0}}
+.qa-ia{background:linear-gradient(135deg,#6d4bff,#2f45e0)!important;color:#fff!important;border-color:transparent!important}

@@ -101,6 +101,46 @@ Deno.serve(async (req) => {
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
   const ipH = await sha("qrd|" + ip);
 
+  // QR code « photo » IA : belle image IA + QR fondu (synchrone). Même quota que l'art (1 par jour, puis 3 après une pub).
+  // Si l'utilisateur est connecté et donne l'un de ses QR codes dynamiques (code), l'image est gardée dans son compte.
+  if (b.action === "photo_ia") {
+    const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
+    if (desc.length < 2) return J({ ok: false, raison: "vide" }, 400);
+    let emc: string | null = null, cid = "";
+    if (b.code && ID.test(String(b.code))) {
+      emc = await lireJeton(b.t);
+      if (!emc) return J({ ok: false, raison: "jeton" }, 401);
+      const { data: cd } = await sb.from("qrd_codes").select("id").eq("id", b.code).eq("email", emc).maybeSingle();
+      if (!cd) return J({ ok: false, raison: "inconnu" }, 404);
+      cid = cd.id; data = SITE + "/r/" + cid;
+    }
+    if (!data) return J({ ok: false, raison: "contenu" }, 400);
+    const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
+    const n = q?.n || 0;
+    if (n >= 4) return J({ ok: false, raison: "max", n });
+    if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
+    const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
+    if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
+    if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
+    let j: any = null;
+    try {
+      const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-photo", { method: "POST", signal: AbortSignal.timeout(110000),
+        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data }) });
+      j = await r.json();
+    } catch { j = null; }
+    const ok = !!(j?.image && j?.lisible);
+    await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
+    if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
+    await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    await sb.from("qrd_art").insert({ id: "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });
+    if (cid && ok && j.image.length <= 900000) {
+      const { data: cs } = await sb.from("qrd_codes").select("style").eq("id", cid).maybeSingle();
+      await sb.from("qrd_codes").update({ art: j.image, style: { ...(cs?.style || {}), art: true } }).eq("id", cid).eq("email", emc!);
+    }
+    return J({ ok: true, image: j.image, lisible: ok, data, code: cid || null });
+  }
+
   // QR code art IA (sans compte) : 1 par jour, puis jusqu'à 3 de plus après une courte pub.
   // Une relance automatique (image pas assez lisible) ne compte pas : elle s'appuie sur la génération précédente.
   if (b.action === "art_start") {
@@ -293,9 +333,17 @@ Deno.serve(async (req) => {
       if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(lg) && lg.length <= 150000) propreStyle.logo = lg;
       else if (/^[a-z0-9._-]{1,60}\.(svg|png|jpg|jpeg|webp)$/i.test(lg)) propreStyle.logo = lg;
     }
+    const { data: av } = await sb.from("qrd_codes").select("style").eq("id", b.id).eq("email", em).maybeSingle();
+    if (propreStyle && av?.style?.art) propreStyle.art = true;
     const { data, error } = await sb.from("qrd_codes").update({ style: propreStyle }).eq("id", b.id).eq("email", em).select("id");
     if (error || !data?.length) return J({ ok: false, raison: "inconnu" }, 404);
     return J({ ok: true, ...(await mesCodes(em)) });
+  }
+
+  if (b.action === "art_get") {
+    if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
+    const { data } = await sb.from("qrd_codes").select("art").eq("id", b.id).eq("email", em).maybeSingle();
+    return J({ ok: true, image: data?.art || null });
   }
 
   if (b.action === "supprimer") {

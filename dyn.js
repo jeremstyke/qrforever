@@ -80,13 +80,23 @@
           '<a class="qc-dest" href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow" title="' + esc(c.dest) + '">' + esc(court(c.dest)) + '</a>' +
           '<p class="qc-scans"><b>' + n.toLocaleString(LOC) + '</b> scan' + (n > 1 ? "s" : "") + '</p></div></div>' +
           '<div class="qc-actions"><a class="qa qa-pri" data-a="perso" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '">' + t('Personnaliser', 'Customize') + '</a><button type="button" class="qa" data-a="png">' + t('Télécharger', 'Download') + '</button><a class="qa" href="stats/#' + c.id + '">' + t('Statistiques', 'Statistics') + '</a><button type="button" class="qa" data-a="edit">' + t('Modifier', 'Edit') + '</button>' +
+          '<a class="qa qa-ia" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '&ia=1" data-a="perso">' + (c.style && c.style.art ? t('Nouvelle image IA', 'New AI image') : t('✦ Version IA', '✦ AI version')) + '</a>' +
           '<details class="qa-plus"><summary class="qa" aria-label="' + t('Plus d\'actions', 'More actions') + '">•••</summary><div class="qa-menu"><button type="button" data-a="svg">' + t('Télécharger en SVG (impression)', 'Download SVG (print)') + '</button><button type="button" data-a="copie">' + t('Copier l\'adresse du code', 'Copy the code address') + '</button><button type="button" class="esp-danger" data-a="del">' + t('Supprimer', 'Delete') + '</button></div></details></div>' +
           '<div class="dedit" hidden><label>' + t('Nom', 'Name') + '<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>' + t('Nouveau lien', 'New link') + '<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><p class="petit">' + t('Le QR code déjà imprimé mènera aussitôt vers le nouveau lien.', 'The printed QR code will lead to the new link right away.') + '</p><button type="button" class="btn" data-a="save">' + t('Enregistrer', 'Save') + '</button> <button type="button" class="lienbtn" data-a="edit">' + t('Annuler', 'Cancel') + '</button> <span class="erreur" hidden></span></div>';
         L.appendChild(d);
-        var q = new QRCodeStyling(qrOpts(lien(c.id), 160, c.style)); q.append(d.querySelector(".qc-qr"));
+        var artImg = null;
+        if (c.style && c.style.art) {
+          // QR code IA gardé dans le compte : on affiche et on télécharge l'image IA
+          d.querySelector(".qc-qr").innerHTML = '<div class="qc-art-att"></div>';
+          api({ action: "art_get", id: c.id }).then(function (r) {
+            if (r.ok && r.image) { artImg = r.image; d.querySelector(".qc-qr").innerHTML = '<img class="qc-art" alt="" src="' + r.image + '">'; }
+            else new QRCodeStyling(qrOpts(lien(c.id), 160, c.style)).append(d.querySelector(".qc-qr"));
+          });
+        } else new QRCodeStyling(qrOpts(lien(c.id), 160, c.style)).append(d.querySelector(".qc-qr"));
         d.addEventListener("click", function (e) {
           var a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a) return;
           var plus = d.querySelector(".qa-plus"); if (plus && a !== "edit") plus.open = false;
+          if (a === "png" && artImg) { var al = document.createElement("a"); al.href = artImg; al.download = "qr-code-ia-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40) + ".jpg"; document.body.appendChild(al); al.click(); al.remove(); hit("qr", "dyn:png_ia"); return; }
           if (a === "png" || a === "svg") { new QRCodeStyling(Object.assign(qrOpts(lien(c.id), 1024, c.style), { type: a === "svg" ? "svg" : "canvas" })).download({ name: "qr-code-" + (c.nom || c.id).toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40), extension: a }); hit("qr", "dyn:" + a); }
           if (a === "perso") { try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: c.id, nom: c.nom || "", style: c.style || null })); } catch (x) {} }
           if (a === "copie") { try { navigator.clipboard.writeText(lien(c.id)); e.target.textContent = t("Adresse copiée", "Address copied"); } catch (x) {} }

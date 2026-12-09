@@ -282,7 +282,7 @@
     var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
     $("ia-ouvrir").addEventListener("click", function () { var o = $("ia-form").hidden; $("ia-form").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); if (o) $("ia-desc").focus(); });
     // Page dédiée au logo IA : options et formulaire déjà ouverts
-    if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
+    if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname) || /[?&]ia=1/.test(location.search)) { $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); }
     [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("ia-form").hidden = false; $("ia-ouvrir").setAttribute("aria-expanded", "true"); $("ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
     // Attente visible pendant que l'IA travaille (20 à 40 secondes)
     var chT = null;
@@ -342,40 +342,115 @@
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
+    // Type de lien (modifiable = QR dynamique dans le compte, fixe = classique) et style (photo ou art caché)
+    var SITE = "https://qrcodegratuit.org", RX = /^https:\/\/qrcodegratuit\.org\/r\/([a-z0-9]{6})$/;
+    function jeton() { try { return localStorage.getItem("qrd_t"); } catch (e) { return null; } }
+    function val(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; }
+    function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
+    var dejaDyn = RX.test(contenu());
+    (function () { var m = document.querySelector('input[name="ia-mode"][value="' + (jeton() || dejaDyn ? "dyn" : "fixe") + '"]'); if (m) m.checked = true; })();
+    function majMode() {
+      var dyn = val("ia-mode") === "dyn";
+      $("ia-log").hidden = !dyn || !!jeton() || RX.test(contenu());
+      $("ia-moi").hidden = !dyn || !jeton();
+      if (dyn && jeton()) $("ia-moi").innerHTML = (F ? "Connecté : votre QR code IA sera gardé dans " : "Logged in: your AI QR code will be kept in ") + '<a href="' + (F ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/") + '">' + (F ? "Mes QR codes" : "My QR codes") + "</a>.";
+    }
+    [].forEach.call(document.querySelectorAll('input[name="ia-mode"]'), function (r) { r.addEventListener("change", function () { majMode(); try { window.qrHit && window.qrHit("etape", "ia:mode_" + r.value); } catch (e) {} }); });
+    majMode();
+    var MSGD = F ? { email: "Adresse e-mail invalide.", limite: "Trop de demandes. Réessayez dans une heure.", expire: "Code expiré. Demandez-en un nouveau.", essais: "Trop d'essais. Demandez un nouveau code.", code: "Code incorrect.", invalide: "Lien invalide.", protocole: "Le lien doit commencer par http ou https.", boucle: "Ce lien pointe vers QR Code Gratuit lui-même.", interdit: "Ce site n'est pas accepté.", dangereux: "Ce lien est signalé comme dangereux par Google.", max: "Vous avez créé 50 QR codes en 24 h (limite anti-spam). Réessayez demain.", long: "Lien trop long." }
+      : { email: "Invalid email address.", limite: "Too many requests. Try again in an hour.", expire: "Code expired. Ask for a new one.", essais: "Too many attempts. Ask for a new code.", code: "Wrong code.", invalide: "Invalid link.", protocole: "The link must start with http or https.", boucle: "This link points to Free QR Code itself.", interdit: "This website is not accepted.", dangereux: "Google flags this link as dangerous.", max: "You created 50 QR codes in 24 hours (anti-spam limit). Try again tomorrow.", long: "Link too long." };
+    var emailLog = "";
+    function errLog(j) { $("ia-log-err").textContent = MSGD[j && j.raison] || (F ? "Une erreur est survenue, réessayez." : "Something went wrong, try again."); $("ia-log-err").hidden = false; }
+    $("ia-log-env").addEventListener("click", function () {
+      var b = this; emailLog = $("ia-email").value.trim(); $("ia-log-err").hidden = true; b.disabled = true;
+      post({ action: "connexion", email: emailLog, lang: L }).then(function (j) {
+        b.disabled = false; if (!j.ok) return errLog(j);
+        $("ia-log1").hidden = true; $("ia-log2").hidden = false; $("ia-log-txt").textContent = (F ? "Code envoyé à " : "Code sent to ") + emailLog + (F ? ". Regardez aussi dans les spams." : ". Check your spam folder too."); $("ia-code").focus();
+        try { window.qrHit && window.qrHit("etape", "ia:code_envoye"); } catch (e) {}
+      });
+    });
+    $("ia-log-ok").addEventListener("click", function () {
+      var b = this; $("ia-log-err").hidden = true; b.disabled = true;
+      post({ action: "verifier", email: emailLog, code: $("ia-code").value }).then(function (j) {
+        b.disabled = false; if (!j.ok || !j.t) return errLog(j);
+        try { localStorage.setItem("qrd_t", j.t); } catch (e) {}
+        majMode(); try { window.qrHit && window.qrHit("etape", "ia:connecte"); } catch (e) {}
+        if ($("ia-desc").value.trim().length >= 2 && contenuIA()) lancer(false); else $("ia-desc").focus();
+      });
+    });
+    [["ia-email", "ia-log-env"], ["ia-code", "ia-log-ok"]].forEach(function (p) { $(p[0]).addEventListener("keydown", function (e) { if (e.key === "Enter") $(p[1]).click(); }); });
+    // Le lien de destination saisi dans le bloc IA (le champ du générateur peut contenir le lien court dynamique)
+    function contenuIA() { var u = ($("ia-lien").value || "").trim(); if (!u) return contenu(); if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u; }
+    // Obtient le QR code dynamique (créé dans le compte si besoin) pour ce lien
+    function codeDyn(dest, cb) {
+      var m = RX.exec(dest) || RX.exec(contenu()); if (m) return cb(null, m[1]);
+      var cache = {}; try { cache = JSON.parse(sessionStorage.getItem("ia_dyn") || "{}"); } catch (e) {}
+      if (cache[dest]) return cb(null, cache[dest]);
+      post({ action: "creer", t: jeton(), dest: dest, nom: ($("ia-desc").value.trim() || "QR code IA").slice(0, 60) }).then(function (j) {
+        if (!j.ok || !j.id) { if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); } return cb(j); }
+        cache[dest] = j.id; try { sessionStorage.setItem("ia_dyn", JSON.stringify(cache)); } catch (e) {}
+        try { window.qrHit && window.qrHit("etape", "ia:dyn_cree"); } catch (e) {}
+        cb(null, j.id);
+      });
+    }
     function lancer(bonus) {
-      var d = $("ia-desc").value.trim(), c = contenu(); $("ia-err").hidden = true;
-      if (!c) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); $("ia-lien").focus(); return; }
-      if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); return; }
+      var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = val("ia-mode") === "dyn", sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
+      if (!dest) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); $("ia-lien").focus(); return; }
+      if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); $("ia-desc").focus(); return; }
+      if (dyn && !jeton() && !RX.test(dest) && !RX.test(contenu())) { majMode(); err(F ? "Pour un lien modifiable, connectez-vous juste au-dessus (gratuit), ou choisissez « Lien fixe »." : "For an editable link, log in just above (free), or choose “Fixed link”."); $("ia-email").focus(); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
       function fin() { bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false); }
-      function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
-      function suivre(id, t0) {
-        post({ action: "art_etat", id: id }).then(function (j) {
-          if (j.ok && j.etat === "ok" && j.image) {
-            if (j.lisible) {
-              fin(); art = j.image; artData = c; $("ia-pub").hidden = true; maj(); resultat(); try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: c, desc: d })); } catch (e) {}
-              try { window.qrHit && window.qrHit("etape", "art_ia:" + (bonus ? "bonus" : "gratuit")); } catch (e) {}
-              $("ia-info").textContent = F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le juste en dessous. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it right below. Not convinced? Change the description and try again.";
-              return;
-            }
-            // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
-            return post({ action: "art_start", parent: id, desc: d, data: c, lang: L }).then(function (r) {
-              if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
-              fin(); err(F ? "L'IA n'a pas réussi une image qui se scanne. Essayez une scène plus large, par exemple vue du ciel (jardin, terrasse, village, plage)." : "The AI couldn't make an image that scans. Try a wider scene, for example an aerial view (garden, terrace, village, beach).");
-            });
-          }
-          if (j.ok && j.etat === "echec") { fin(); return err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again."); }
-          if (Date.now() - t0 > 180000) { fin(); return err(F ? "C'est plus long que prévu. Réessayez dans un instant." : "This is taking longer than expected. Try again in a moment."); }
-          setTimeout(function () { suivre(id, t0); }, 4000);
-        });
-      }
-      post({ action: "art_start", desc: d, data: c, bonus: !!bonus, lang: L }).then(function (j) {
-        if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }
+      function refus(j) {
         fin();
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
         if (j.raison === "max") return err(F ? "Vous avez créé 4 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 4 AI QR codes today, that's the maximum. Come back tomorrow!");
         if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
-        err(F ? "L'IA n'a pas pu démarrer. Réessayez." : "The AI couldn't start. Try again.");
+        if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
+        err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
+      }
+      function reussi(image, data, code) {
+        fin(); art = image; artData = data; $("ia-pub").hidden = true;
+        if (code) { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); $("f-url").value = data; if ($("u-on")) $("u-on").checked = false; artData = contenu(); }
+        maj(); resultat();
+        try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: data, desc: d })); } catch (e) {}
+        try { window.qrHit && window.qrHit("etape", (sty === "photo" ? "photo_ia:" : "art_ia:") + (bonus ? "bonus" : "gratuit") + (code ? ":dyn" : "")); } catch (e) {}
+        $("ia-info").innerHTML = code
+          ? (F ? "Votre QR code IA est prêt et vérifié : il se scanne. Il est gardé dans " : "Your AI QR code is ready and checked: it scans. It is kept in ") + '<a href="' + (F ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/") + '">' + (F ? "Mes QR codes" : "My QR codes") + "</a>" + (F ? ", où vous pourrez changer le lien quand vous voulez." : ", where you can change the link anytime.")
+          : (F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le juste en dessous. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it right below. Not convinced? Change the description and try again.");
+      }
+      function generer(data, code) {
+        if (sty === "photo") {
+          return post({ action: "photo_ia", desc: d, data: data, bonus: !!bonus, lang: L, t: code ? jeton() : undefined, code: code || undefined }).then(function (j) {
+            if (!j.ok || !j.image) return refus(j);
+            if (bonus) setCredit(false);
+            if (!j.lisible) { fin(); return err(F ? "Cette image ne laissait pas le QR code assez lisible. Essayez une autre description." : "This image didn't leave the QR code readable enough. Try another description."); }
+            reussi(j.image, j.data || data, j.code);
+          });
+        }
+        function suivre(id, t0) {
+          post({ action: "art_etat", id: id }).then(function (j) {
+            if (j.ok && j.etat === "ok" && j.image) {
+              if (j.lisible) return reussi(j.image, data, code);
+              // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
+              return post({ action: "art_start", parent: id, desc: d, data: data, lang: L }).then(function (r) {
+                if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
+                fin(); err(F ? "L'IA n'a pas réussi une image qui se scanne. Essayez le style « Image + QR code », ou une scène plus large vue du ciel." : "The AI couldn't make an image that scans. Try the “Image + QR code” style, or a wider aerial scene.");
+              });
+            }
+            if (j.ok && j.etat === "echec") { fin(); return err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again."); }
+            if (Date.now() - t0 > 180000) { fin(); return err(F ? "C'est plus long que prévu. Réessayez dans un instant." : "This is taking longer than expected. Try again in a moment."); }
+            setTimeout(function () { suivre(id, t0); }, 4000);
+          });
+        }
+        post({ action: "art_start", desc: d, data: data, bonus: !!bonus, lang: L }).then(function (j) {
+          if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }
+          refus(j);
+        });
+      }
+      if (!dyn) return generer(RX.test(dest) ? contenu() : dest, null);
+      codeDyn(dest, function (e, id) {
+        if (e) { fin(); return err(MSGD[e.raison] || (F ? "Impossible de créer le QR code dynamique. Réessayez." : "Couldn't create the dynamic QR code. Try again.")); }
+        generer(SITE + "/r/" + id, id);
       });
     }
     function pub() {
