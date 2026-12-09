@@ -846,6 +846,10 @@ def w(rel, s):
           'var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>')
         k = s.find('<div class="cta-guide">', s.find('<section class="texte guide">')) if gd else -1
         s = (s[:k] + bar.replace('class="partage wrap"', 'class="partage partage-guide"') + "\n" + s[k:]) if k > 0 else s.replace("<footer>", bar + "\n<footer>", 1)
+    # Icônes PNG et ICO en plus du SVG (iPhone, Google dans les résultats de recherche)
+    if rel.endswith(".html") and 'favicon.svg" type="image/svg+xml">' in s and "apple-touch-icon" not in s:
+        k = s.find('favicon.svg" type="image/svg+xml">') + len('favicon.svg" type="image/svg+xml">')
+        s = s[:k] + '<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">' + s[k:]
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 
