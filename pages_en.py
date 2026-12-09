@@ -286,4 +286,36 @@ body="""<h2>What it is for</h2>
 faq=[("Is the text sent automatically?","No. The person still taps Send, so nothing goes out without their agreement."),
 ("Does it work on iPhone and Android?","Yes, both open the messaging app with the number and message filled in."),
 ("Is it free?","Yes, with no account and no expiry.")]),
+
+dict(slug="qr-code-scanner", fr="scanner-qr-code", outil="verif", type="url", cap="", nav="Scan a QR code online",
+verif=dict(titre="Scan a QR code online", intro="With your phone or computer camera, or from an image or screenshot. You see what the code contains before you open it.", scan="Scan with the camera", photo="Read an image or screenshot", ou="or paste a link to check it"),
+title="Scan a QR code online for free, no app needed",
+desc="Free online QR code reader: scan with your camera or read an image or screenshot, no app. Nothing is uploaded.",
+h1="Scan a QR code online, no app needed",
+lead="A free QR code reader that works in your browser, on phone and computer. Use the camera, or upload an image: handy for a code you got by email, on a screenshot or in a PDF.",
+body="""<h2>How it works</h2>
+<p>Two ways to read a QR code with this tool:</p>
+<ul><li><b>With the camera</b>: tap "Scan with the camera", allow camera access when your browser asks, then point at the code. On a computer, the webcam works.</li>
+<li><b>With an image</b>: tap "Read an image" and pick a photo, a screenshot or a saved image. This is the answer when the QR code is shown on the very screen you are using.</li></ul>
+<p>The content appears right away: a link, a Wi-Fi network, a contact card, an email, a phone number or plain text. For a link, you see the full address and any warning signs <b>before</b> you open anything.</p>
+<h2>Nothing is uploaded</h2>
+<p>Reading happens in your browser. The camera feed and the images you choose never leave your device: they are not sent to us and not stored. You can safely read the QR code on a ticket, an invoice or a personal document.</p>
+<h2>When an online reader helps</h2>
+<ul><li><b>The QR code is on your own screen</b>: in an email, a text message, a website or a PDF. Take a screenshot and upload it here.</li>
+<li><b>You are on a computer</b>: most computers have no built-in QR reader. With the webcam or an image, this tool fills the gap.</li>
+<li><b>Your phone can't read it</b>: an older model, a camera app that doesn't detect codes, or a code on a flickering screen.</li>
+<li><b>You want to check before opening</b>: a code stuck on a parking meter, a poster, or sent by a stranger. Our <a href="/en/qr-code-scam/">QR code scam</a> page explains the most common traps.</li></ul>
+<h2>The code won't read?</h2>
+<ul><li><b>With the camera</b>: step back so the whole code is visible with a margin around it, avoid glare, and hold still for a second or two.</li>
+<li><b>With an image</b>: crop around the code if the image is large or shows several codes. A sharp screenshot works better than a photo of a screen.</li>
+<li><b>The camera won't open</b>: your browser may have blocked access. Allow the camera for this site in your browser settings, or upload an image instead.</li>
+<li><b>The code is damaged</b>: a QR code can survive part of it being hidden or worn, but only up to a point. If nothing works, ask whoever shared it for the link.</li></ul>
+<h2>On a phone, the camera is often enough</h2>
+<p>On iPhone and most recent Android phones, the camera reads QR codes without an app. We cover the settings and shortcuts in our guide <a href="/en/guides/how-to-scan-a-qr-code/">How to scan a QR code</a>. This online reader is for everything your camera can't point at.</p>
+<h2>Need to make a QR code?</h2>
+<p>Our <a href="/en/">free QR code generator</a> makes static codes that never expire, with no account: link, Wi-Fi, contact, PDF, with your colors, logo and a caption. Always test your code with this reader and two phones before printing.</p>""",
+faq=[("How do I scan a QR code without an app?","Use your phone's camera, or this online reader: it works in the browser with your camera or from an image."),
+("How do I read a QR code from a screenshot?",'Upload the screenshot with "Read an image". The content of the code appears right away.'),
+("Can I scan a QR code on a computer?","Yes: with the webcam, or by uploading an image of the code. It all happens in the browser, nothing to install."),
+("Are my images uploaded to a server?","No. Reading happens in your browser: the image never leaves your device and is not stored.")]),
 ]

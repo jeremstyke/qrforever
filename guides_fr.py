@@ -2,7 +2,7 @@
 # Champs : slug, date (AAAA-MM-JJ), nav (titre court), title, desc, h1, lead, body (HTML), faq [(q, r)]
 
 GUIDES = [
-dict(slug="qr-code-ne-marche-plus", og="Les causes, et comment le réparer sans repayer.", date="2026-12-08", nav="QR code qui ne marche plus",
+dict(slug="qr-code-ne-marche-plus", amz=("Pour coller un nouveau QR code sur vos supports", [("Papier autocollant imprimable A4", "Imprimez le nouveau code chez vous et collez-le par-dessus l'ancien.", "papier autocollant imprimable A4"), ("Étiquettes rondes autocollantes", "Un format propre pour recouvrir un code sur un menu ou un flyer.", "etiquettes rondes autocollantes imprimables"), ("Plastifieuse A4", "Pour protéger un code affiché en vitrine ou à l'extérieur.", "plastifieuse A4")]), og="Les causes, et comment le réparer sans repayer.", date="2026-12-08", nav="QR code qui ne marche plus",
 title="QR code qui ne marche plus : pourquoi et que faire",
 desc="Votre QR code ne marche plus ou affiche « code désactivé » ? Les causes (essai terminé, abonnement, lien mort) et les solutions, sans repayer.",
 h1="Mon QR code ne marche plus : pourquoi, et comment réparer",
@@ -115,7 +115,7 @@ faq=[("Faut-il une application pour scanner un QR code ?","Non, sur la plupart d
 ("Comment scanner un QR code reçu par e-mail sur le même téléphone ?","Faites une capture d'écran et ouvrez-la dans Google Lens, ou utilisez Entourer pour chercher sur un Android compatible."),
 ("Scanner un QR code est-il dangereux ?","Le scan lui-même non, mais le lien peut mener vers un faux site. Lisez toujours l'adresse affichée avant de l'ouvrir et ne donnez pas d'informations bancaires sur une page arrivée par un QR code douteux.")]),
 
-dict(slug="plus-d-avis-google-qr-code", og="Le lien officiel, où l'afficher, et les règles de Google.", date="2026-12-09", nav="Plus d'avis Google avec un QR code",
+dict(slug="plus-d-avis-google-qr-code", amz=("Pour afficher votre QR code d'avis", [("Chevalet en plexiglas A6", "Près de la caisse, là où le client attend.", "chevalet plexiglas A6"), ("Plaque avis Google avec puce NFC", "Le client approche son téléphone ou scanne le code.", "plaque avis google NFC"), ("Papier autocollant imprimable A4", "Pour l'ajouter sur les tickets, sacs ou factures.", "papier autocollant imprimable A4")]), og="Le lien officiel, où l'afficher, et les règles de Google.", date="2026-12-09", nav="Plus d'avis Google avec un QR code",
 title="Avoir plus d'avis Google avec un QR code : la méthode et les règles",
 desc="Comment obtenir le lien ou le QR code d'avis Google de votre fiche, où l'afficher, et ce que Google interdit (cadeaux contre avis, tri des clients).",
 h1="Plus d'avis Google avec un QR code : la méthode et les règles à respecter",

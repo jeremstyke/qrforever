@@ -319,4 +319,36 @@ body="""<h2>À quoi ça sert</h2>
 faq=[("Le SMS part-il tout seul ?","Non, la personne doit appuyer sur Envoyer."),
 ("Est-ce gratuit ?","Oui. Seul le SMS lui-même dépend du forfait de la personne qui l'envoie."),
 ("Le QR code SMS marche-t-il sur iPhone ?","Oui, sur iPhone comme sur Android.")]),
+
+dict(slug="scanner-qr-code", outil="verif", type="url", cap="", nav="Scanner un QR code en ligne",
+verif=dict(titre="Scanner un QR code en ligne", intro="Avec la caméra de votre téléphone ou de votre ordinateur, ou à partir d'une image ou d'une capture d'écran. Vous voyez ce que contient le code avant de l'ouvrir.", scan="Scanner avec la caméra", photo="Lire une image ou une capture d'écran", ou="ou collez un lien pour l'analyser"),
+title="Scanner un QR code en ligne gratuitement, sans application",
+desc="Lecteur de QR code en ligne et gratuit : scannez avec la caméra ou lisez une image ou une capture d'écran, sans appli. Rien n'est envoyé.",
+h1="Scanner un QR code en ligne, sans application",
+lead="Un lecteur de QR code gratuit qui marche dans le navigateur, sur téléphone comme sur ordinateur. Utilisez la caméra, ou importez une image : pratique pour un code reçu par e-mail, sur une capture d'écran ou dans un PDF.",
+body="""<h2>Comment ça marche</h2>
+<p>Deux façons de lire un QR code avec cet outil :</p>
+<ul><li><b>Avec la caméra</b> : touchez « Scanner avec la caméra », autorisez l'accès à la caméra quand le navigateur le demande, puis visez le code. Sur ordinateur, la webcam fait l'affaire.</li>
+<li><b>Avec une image</b> : touchez « Lire une image » et choisissez une photo, une capture d'écran ou une image enregistrée. C'est la solution quand le QR code est affiché sur l'écran même que vous utilisez.</li></ul>
+<p>Le contenu du code s'affiche aussitôt : un lien, un réseau Wi-Fi, une fiche contact, un e-mail, un numéro ou un simple texte. Pour un lien, vous voyez l'adresse complète et les signes qui doivent alerter, <b>avant</b> d'ouvrir quoi que ce soit.</p>
+<h2>Rien n'est envoyé</h2>
+<p>La lecture se fait dans votre navigateur. L'image de la caméra et les photos que vous importez ne quittent pas votre appareil : elles ne nous sont jamais envoyées et ne sont pas enregistrées. Vous pouvez donc lire sans crainte un QR code de billet, de facture ou de document personnel.</p>
+<h2>Quand un lecteur en ligne est utile</h2>
+<ul><li><b>Le QR code est sur votre propre écran</b> : reçu par e-mail, dans un SMS, sur un site ou dans un PDF. Faites une capture d'écran et importez-la ici.</li>
+<li><b>Vous êtes sur ordinateur</b> : la plupart des ordinateurs n'ont pas de lecteur de QR code intégré. Avec la webcam ou une image, cet outil le remplace.</li>
+<li><b>Votre téléphone n'y arrive pas</b> : un vieux modèle, une appli photo qui ne reconnaît pas les codes, ou un code affiché sur un écran qui scintille.</li>
+<li><b>Vous voulez vérifier avant d'ouvrir</b> : un QR code collé sur un parcmètre, une affiche ou reçu d'un inconnu. Notre page <a href="/qr-code-arnaque/">QR code arnaque</a> explique les pièges les plus courants.</li></ul>
+<h2>Le code ne se lit pas ?</h2>
+<ul><li><b>Avec la caméra</b> : reculez un peu pour que le code entier soit visible avec une marge autour, évitez les reflets, et attendez une à deux secondes sans bouger.</li>
+<li><b>Avec une image</b> : recadrez autour du code si l'image est très grande ou si plusieurs codes y figurent. Une capture d'écran nette marche mieux qu'une photo d'écran.</li>
+<li><b>La caméra ne s'ouvre pas</b> : le navigateur a peut-être refusé l'accès. Autorisez la caméra pour ce site dans les réglages du navigateur, ou passez par l'import d'image.</li>
+<li><b>Le code est abîmé</b> : un QR code supporte qu'une partie soit cachée ou effacée, mais pas trop. Si rien ne marche, demandez le lien à la personne qui l'a partagé.</li></ul>
+<h2>Sur téléphone, l'appareil photo suffit souvent</h2>
+<p>Sur iPhone et sur la plupart des téléphones Android récents, l'appareil photo lit les QR codes sans application. Nous expliquons les réglages et les raccourcis dans le guide <a href="/guides/comment-scanner-un-qr-code/">Comment scanner un QR code</a>. Ce lecteur en ligne reste utile pour tout ce que l'appareil photo ne peut pas viser.</p>
+<h2>Et pour créer un QR code ?</h2>
+<p>Notre <a href="/">générateur de QR code gratuit</a> crée des codes statiques qui n'expirent jamais, sans compte : lien, Wi-Fi, contact, PDF, avec vos couleurs, votre logo et une légende. Testez toujours votre code avec ce lecteur et avec deux téléphones avant de l'imprimer.</p>""",
+faq=[("Comment scanner un QR code sans application ?","Utilisez l'appareil photo de votre téléphone, ou ce lecteur en ligne : il marche dans le navigateur avec la caméra ou à partir d'une image."),
+("Comment lire un QR code sur une capture d'écran ?","Importez la capture d'écran dans le lecteur avec « Lire une image ». Le contenu du code s'affiche aussitôt."),
+("Peut-on scanner un QR code sur ordinateur ?","Oui : avec la webcam, ou en important une image du code. La lecture se fait dans le navigateur, sans logiciel à installer."),
+("Mes images sont-elles envoyées sur un serveur ?","Non. La lecture se fait dans votre navigateur : l'image ne quitte pas votre appareil et n'est pas enregistrée.")]),
 ]

@@ -193,6 +193,28 @@ def amz_bloc(ou):
     return (f'<aside class="promo promo-amz" data-partenaire="amz" hidden><p class="amz-t">✓ Téléchargé. {titre} : <span>(liens Amazon)</span></p>'
             f'<ul class="amz-liste">{li}</ul></aside>')
 
+def photo_guide(slug_fr, alt):
+    # Photo libre de droits du guide (assets/photos/<slug FR>.jpg, téléchargée par GitHub Actions), convertie en webp 1200 px
+    src = os.path.join(ROOT, "assets", "photos", slug_fr + ".jpg")
+    if not os.path.exists(src): return ""
+    dest = os.path.join(ROOT, "img", slug_fr + ".webp")
+    if not os.path.exists(dest) or os.path.getmtime(dest) < os.path.getmtime(src):
+        from PIL import Image
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        im = Image.open(src).convert("RGB")
+        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)))
+        im.save(dest, "WEBP", quality=78)
+    import html as _h
+    return f'<figure class="g-photo"><img src="/img/{slug_fr}.webp" alt="{_h.escape(alt, quote=True)}" width="1200" height="675" loading="eager" decoding="async"></figure>'
+
+def amz_guide(g):
+    # Encart Amazon dans un guide, seulement si le guide a un champ amz (produits vraiment utiles au sujet), FR uniquement
+    if not g.get("amz"): return ""
+    titre, items = g["amz"]
+    li = "".join(f'<li><a href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank"><b>{n}</b><small>{d}</small></a></li>' for n, d, k in items[:3])
+    return (f'<aside class="promo promo-amz amz-guide" data-partenaire="amz"><p class="amz-t">{titre} <span>(liens Amazon : nous touchons une petite commission, sans surcoût pour vous)</span></p>'
+            f'<ul class="amz-liste">{li}</ul></aside>')
+
 def promos_dans(h):
     h = re.sub(r'\[\[AMZ:(\w+)\]\]', lambda m: amz_bloc(m.group(1)), h)
     return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
@@ -458,9 +480,10 @@ def guide_page(g):
 {g_tete(g, "fr", "Mis à jour le " + date_fr(g['date']))}
 <h1>{g['h1']}</h1>
 <p class="lead">{g['lead']}</p></div>
+{photo_guide(g['slug'], g['h1'])}
 {g_sommaire(g['body'])[1]}
 {CTA}
-<section class="texte guide">{g_sommaire(g['body'])[0]}{faq_html(g['faq'])}</section>
+<section class="texte guide">{g_sommaire(g['body'])[0]}{amz_guide(g)}{faq_html(g['faq'])}</section>
 {CTA}
 {autres(g['slug'], '/')}
 </main>
@@ -475,7 +498,7 @@ def guides_index():
 <h1>Guides QR code</h1><p class="lead">Conseils pratiques, comparatifs honnêtes et solutions aux problèmes courants.</p></div>
 {g_cartes(GUIDES)}
 <h2 class="g-outils-t">Nos outils gratuits</h2>
-<ul class="g-outils"><li class="o1"><a href="/qr-code-arnaque/"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li class="o2"><a href="/qr-code-dynamique/"><span><b>QR code dynamique</b><span>Changer le lien après impression, voir les scans</span></span></a></li><li class="o3"><a href="/"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
+<ul class="g-outils"><li class="o1"><a href="/scanner-qr-code/"><span><b>Scanner un QR code en ligne</b><span>Avec la caméra ou une image, sans appli</span></span></a></li><li class="o1"><a href="/qr-code-arnaque/"><span><b>Vérifier un QR code</b><span>Voir où mène un code avant de l'ouvrir</span></span></a></li><li class="o2"><a href="/qr-code-dynamique/"><span><b>QR code dynamique</b><span>Changer le lien après impression, voir les scans</span></span></a></li><li class="o3"><a href="/"><span><b>Générateur de QR code</b><span>Couleurs, formes, logo, sans inscription</span></span></a></li></ul>
 {CTA}
 </main>
 """ + pied()
@@ -494,6 +517,7 @@ def guide_page_en(g):
 {g_tete(g, "en", "Updated " + date_en(g['date']))}
 <h1>{g['h1']}</h1>
 <p class="lead">{g['lead']}</p></div>
+{photo_guide(g['fr'], g['h1'])}
 {g_sommaire(g['body'], 'en')[1]}
 {CTA_EN}
 <section class="texte guide">{g_sommaire(g['body'], 'en')[0]}{faq_html(g['faq'], 'en')}</section>
@@ -511,7 +535,7 @@ def guides_index_en():
 <h1>QR code guides</h1><p class="lead">Practical tips, honest comparisons and fixes for common problems.</p></div>
 {g_cartes(GUIDES_EN, "en")}
 <h2 class="g-outils-t">Our free tools</h2>
-<ul class="g-outils"><li class="o1"><a href="/en/qr-code-scam/"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li class="o2"><a href="/en/dynamic-qr-code/"><span><b>Dynamic QR code</b><span>Change the link after printing, see scans</span></span></a></li><li class="o3"><a href="/en/"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
+<ul class="g-outils"><li class="o1"><a href="/en/qr-code-scanner/"><span><b>Scan a QR code online</b><span>With your camera or an image, no app</span></span></a></li><li class="o1"><a href="/en/qr-code-scam/"><span><b>Check a QR code</b><span>See where a code leads before opening it</span></span></a></li><li class="o2"><a href="/en/dynamic-qr-code/"><span><b>Dynamic QR code</b><span>Change the link after printing, see scans</span></span></a></li><li class="o3"><a href="/en/"><span><b>QR code generator</b><span>Colors, shapes, logo, no sign-up</span></span></a></li></ul>
 {CTA_EN}
 </main>
 """ + pied("en")
@@ -575,7 +599,7 @@ def dyn_page():
  <div id="n-form" class="esp-new"><p class="esp-h">Créer un QR code dynamique</p>
   <div class="deux"><div><label for="n-nom">Nom (pour vous)</label><input id="n-nom" type="text" maxlength="60" placeholder="Menu d'hiver"></div><div><label for="n-dest">Lien de destination</label><input id="n-dest" type="url" inputmode="url" placeholder="monresto.fr/menu"></div></div>
   <button type="button" class="btn esp-large" id="n-creer">Créer et personnaliser</button><p class="erreur" id="n-err" hidden></p></div>
- <p class="info-pub" id="n-max" hidden>Vous avez atteint votre nombre maximum de QR codes. Supprimez-en un, ou <a href="mailto:contact@pdfdemarches.fr?subject=Plus%20de%20QR%20codes%20dynamiques">écrivez-nous</a> pour en avoir plus.</p>
+ <p class="info-pub" id="n-max" hidden>Vous avez atteint votre nombre maximum de QR codes. Supprimez-en un, ou <a href="mailto:contact@qrcodegratuit.org?subject=Plus%20de%20QR%20codes%20dynamiques">écrivez-nous</a> pour en avoir plus.</p>
  <p class="esp-h esp-titre-liste">Mes QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Votre premier QR code apparaîtra ici.</p></div>
  <div id="c-liste" class="esp-grille"></div>
@@ -671,7 +695,7 @@ def dyn_page_en():
  <div id="n-form" class="esp-new"><p class="esp-h">Create a dynamic QR code</p>
   <div class="deux"><div><label for="n-nom">Name (just for you)</label><input id="n-nom" type="text" maxlength="60" placeholder="Winter menu"></div><div><label for="n-dest">Destination link</label><input id="n-dest" type="url" inputmode="url" placeholder="myrestaurant.com/menu"></div></div>
   <button type="button" class="btn esp-large" id="n-creer">Create and customize</button><p class="erreur" id="n-err" hidden></p></div>
- <p class="info-pub" id="n-max" hidden>You have reached your maximum number of QR codes. Delete one, or <a href="mailto:contact@pdfdemarches.fr?subject=More%20dynamic%20QR%20codes">email us</a> to get more.</p>
+ <p class="info-pub" id="n-max" hidden>You have reached your maximum number of QR codes. Delete one, or <a href="mailto:contact@qrcodegratuit.org?subject=More%20dynamic%20QR%20codes">email us</a> to get more.</p>
  <p class="esp-h esp-titre-liste">My QR codes</p>
  <div id="c-vide" class="esp-vide"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p>Your first QR code will appear here.</p></div>
  <div id="c-liste" class="esp-grille"></div>
@@ -713,19 +737,19 @@ def dyn_stats_en():
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
-<h2>Publisher</h2><p>Jérémy Dacier-Jury, private individual (non-professional website), 9 passage des Tisserands, 38790 Charantonnay, France. Contact: contact@pdfdemarches.fr. Publication director: Jérémy Dacier-Jury.</p>
+<h2>Publisher</h2><p>Jérémy Dacier-Jury, private individual (non-professional website), 9 passage des Tisserands, 38790 Charantonnay, France. Contact: contact@qrcodegratuit.org. Publication director: Jérémy Dacier-Jury.</p>
 <h2>Hosting</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 <h2>Your data</h2><p>Static QR codes are created entirely in your browser. The text, links, Wi-Fi passwords and logos you enter are not sent to us and are not stored anywhere.</p>
-<h2>Dynamic QR codes</h2><p>If you create an account for dynamic QR codes, we store your email address, the name and destination of your codes, and scan counts (per day, phone type, time zone, hour, phone language and browser). To count unique scans, a simple marker with no identifier is kept on the scanning phone (browser local storage); it is used only for that count. No personal data about the people who scan is stored (no IP address, no identifier). This data is used only to run the service. You can delete your account and all its data at any time from your account page, or by emailing contact@pdfdemarches.fr. Login emails are sent with Resend; data is hosted by Supabase (European Union).</p>
+<h2>Dynamic QR codes</h2><p>If you create an account for dynamic QR codes, we store your email address, the name and destination of your codes, and scan counts (per day, phone type, time zone, hour, phone language and browser). To count unique scans, a simple marker with no identifier is kept on the scanning phone (browser local storage); it is used only for that count. No personal data about the people who scan is stored (no IP address, no identifier). This data is used only to run the service. You can delete your account and all its data at any time from your account page, or by emailing contact@qrcodegratuit.org. Login emails are sent with Resend; data is hosted by Supabase (European Union).</p>
 <h2>Audience measurement</h2><p>We anonymously count page views, time spent and the number of QR codes downloaded (with their type and the options used). The content of your QR codes is never transmitted. No cookie is used: a random identifier is kept on your device so the same visit is not counted twice.</p>
 <h2>Advertising and partners</h2><p>The site shows ads (Google AdSense) and partner offers (NordVPN, Systeme.io). Partner links are marked: if you buy through them, we may earn a commission at no extra cost to you.</p>
 <h2>Liability</h2><p>QR codes are provided as is. Test each code before printing or sharing it. The library that draws the codes is qr-code-styling (MIT license).</p>"""
 
 LEGAL = {
  "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@pdfdemarches.fr. Directeur de la publication : Jérémy Dacier-Jury.</p>
+<h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@qrcodegratuit.org. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire, heure, langue du téléphone et navigateur). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@pdfdemarches.fr. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne). Pour compter les scans uniques, un simple repère sans identifiant est gardé sur le téléphone qui scanne (stockage local du navigateur) ; il ne sert qu'à ce comptage.</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
+<h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire, heure, langue du téléphone et navigateur). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@qrcodegratuit.org. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne). Pour compter les scans uniques, un simple repère sans identifiant est gardé sur le téléphone qui scanne (stockage local du navigateur) ; il ne sert qu'à ce comptage.</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires (Amazon, NordVPN, Systeme.io), signalés comme tels. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. Ces liens ne changent pas le prix pour vous et aucun clic n'est nécessaire pour utiliser le site.</p>
 <h2>Responsabilité</h2><p>Les QR codes sont fournis tels quels. Testez chaque code avant de l'imprimer ou de le diffuser. La bibliothèque qui dessine les codes est qr-code-styling (licence MIT).</p>""", ""),
 }
@@ -752,8 +776,8 @@ VERIF = {"fr": dict(prom=["Gratuit", "Rien n'est envoyé", "Analyse sur votre t�
   gen='Want to create a safe QR code instead? <a href="/en/">Free generator</a>',
   pubt="Extra protection against malicious sites", pubb="NordVPN blocks known malicious sites",
   pubn="Affiliate link: if you subscribe, we earn a commission at no extra cost to you.")}
-def outil_verif(h, lg):
-    v = VERIF[lg]
+def outil_verif(h, lg, c=None):
+    v = dict(VERIF[lg], **((c or {}).get("verif") or {}))
     a = h.index('<ul class="promesse">'); b = h.index('<div class="outil">')
     e = h.index('</aside>\n</div>', b) + len('</aside>\n</div>')
     bloc = ('<ul class="promesse">' + "".join(f"<li>{x}</li>" for x in v["prom"]) + '</ul></div>'
@@ -831,7 +855,7 @@ _lg = sorted(f for f in os.listdir(os.path.join(ROOT, "logos")) if f.lower().end
 _lg = [f for f in _lg if not f.startswith("ic-")] + [f for f in _lg if f.startswith("ic-")]
 w("logos/index.json", json.dumps([f for f in _lg], ensure_ascii=False))
 for lg in LANGS: w(L[lg]["file"], page(lg))
-for c in PAGES: w(c["slug"] + "/index.html", outil_verif(page("fr", c), "fr") if c.get("outil") == "verif" else page("fr", c))
+for c in PAGES: w(c["slug"] + "/index.html", outil_verif(page("fr", c), "fr", c) if c.get("outil") == "verif" else page("fr", c))
 for g in GUIDES: w(f"guides/{g['slug']}/index.html", guide_page(g))
 w("guides/index.html", guides_index())
 w("qr-code-dynamique/index.html", dyn_page())
@@ -839,7 +863,7 @@ w("qr-code-dynamique/stats/index.html", dyn_stats())
 for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t, pre, body, other))
 # --- Version anglaise (/en/) ---
 w("en/index.html", page("en"))
-for c in PAGES_EN: w(f"en/{c['slug']}/index.html", outil_verif(page("en", c), "en") if c.get("outil") == "verif" else page("en", c))
+for c in PAGES_EN: w(f"en/{c['slug']}/index.html", outil_verif(page("en", c), "en", c) if c.get("outil") == "verif" else page("en", c))
 for g in GUIDES_EN: w(f"en/guides/{g['slug']}/index.html", guide_page_en(g))
 w("en/guides/index.html", guides_index_en())
 w("en/dynamic-qr-code/index.html", dyn_page_en())
