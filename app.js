@@ -350,20 +350,12 @@
     }
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
-    // Jauge : image IA offerte du jour + 1 bonus après 10 s de carte partenaire (9 déc 17h40) + images du pack
-    var iaN = null, iaC = 0;
+    // Jauge : images IA du jour (9 déc 17h57 : tout gratuit, 20 par jour et par personne)
+    var IA_MAX = 20, iaN = null, iaC = 0;
     function jauge(n, c) {
-      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(2, n)); if (c != null) iaC = c;
-      var pk = iaC ? (F ? " · " + iaC + " image" + (iaC > 1 ? "s" : "") + " de votre pack" : " · " + iaC + " from your pack") : "";
-      var tx = iaN === 0 ? (F ? "Image IA offerte aujourd'hui : disponible" : "Free AI image today: available")
-        : iaN === 1 ? (F ? "Image offerte utilisée · 1 image bonus possible après 10 s d'offre partenaire" : "Free image used · 1 bonus image after a 10 s partner offer")
-        : (F ? (iaC ? "Images du jour utilisées" : "Images du jour utilisées, revenez demain") : "Today's images used");
-      $("ia-jauge-txt").textContent = tx + pk;
-      $("ia-jauge-i").style.width = (iaC ? 100 : (2 - iaN) * 50) + "%"; $("ia-jauge").classList.toggle("vide", iaN >= 2 && !iaC); $("ia-jauge").hidden = false;
-      // Images du jour (offerte + bonus) utilisées et pas de pack : proposer le pack tout de suite
-      var zo = $("ia-jauge-offre");
-      if (!zo) { zo = document.createElement("div"); zo.id = "ia-jauge-offre"; $("ia-jauge").parentNode.insertBefore(zo, $("ia-jauge").nextSibling); }
-      if (iaN >= 2 && !iaC) { if (!zo.querySelector(".ia-offre")) { offreIA(zo); try { window.qrHit && window.qrHit("etape", "pack:vu_jauge"); } catch (e) {} } zo.hidden = false; } else { zo.innerHTML = ""; zo.hidden = true; }
+      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(IA_MAX, n)); if (c != null) iaC = c; var r = IA_MAX - iaN;
+      $("ia-jauge-txt").textContent = F ? (r ? "Images IA gratuites aujourd'hui : il vous en reste " + r + " sur " + IA_MAX : "Images IA du jour utilisées, revenez demain") : (r ? "Free AI images today: " + r + " of " + IA_MAX + " left" : "Today's AI images used, come back tomorrow");
+      $("ia-jauge-i").style.width = (r / IA_MAX * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r); $("ia-jauge").hidden = false;
     }
     function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) jauge(j.n, j.credits || 0); }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
@@ -432,11 +424,11 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") jauge(2, 0);
+        if (j.raison === "max") jauge(IA_MAX, 0);
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
-        if (j.raison === "max") { err(F ? "Vous avez utilisé votre image IA offerte et votre image bonus d'aujourd'hui. Chaque image nous coûte cher : c'est la limite par jour et par personne. Revenez demain, ou prenez un pack de 20 images juste en dessous : il paie vos images et soutient le site." : "You used today's free AI image. Each image costs us real money: we give one a day per person. Come back tomorrow, or get a pack of 20 images below."); chrono(); if (!document.querySelector("#ia-jauge-offre .ia-offre")) offreIA($("ia-err")); return; }
+        if (j.raison === "max") { err(F ? "Vous avez créé vos 20 QR codes IA gratuits d'aujourd'hui. Chaque image nous coûte de l'argent : pour limiter les coûts, c'est 20 par jour et par personne. Revenez demain !" : "You created your 20 free AI QR codes for today. Each image costs us money: to limit costs, it's 20 a day per person. Come back tomorrow!"); chrono(); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
-        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour limiter les coûts et garder le service gratuit, l'IA est limitée pour l'instant à 150 images par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To limit costs and keep the service free, AI is capped for now at 150 images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); if (!document.querySelector("#ia-jauge-offre .ia-offre")) offreIA($("ia-err")); return; }
+        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour limiter les coûts et garder le service gratuit, l'IA est limitée pour l'instant à 150 images par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To limit costs and keep the service free, AI is capped for now at 150 images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); return; }
         if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
@@ -499,8 +491,9 @@
     // Offres payantes (pack d'images IA, Pro) : liens Gumroad avec l'e-mail du compte s'il est connecté
     function emailCompte() { try { var p = String(jeton() || "").split(".")[0]; if (!p) return ""; return decodeURIComponent(escape(atob(p.replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { return ""; } }
     var OFFRES = false; // 9 déc 2026 : Jeremy garde tout gratuit, offres payantes désactivées
+    var PACK_ON = false; // 9 déc 17h57 : pack retiré, tout gratuit
     function offreIA(cible) {
-      if (!cible || cible.querySelector(".ia-offre")) return;
+      if (!PACK_ON || !cible || cible.querySelector(".ia-offre")) return;
       var em = emailCompte(), q = "?wanted=true" + (em ? "&compte=" + encodeURIComponent(em) : ""), G = "https://jeremstyke.gumroad.com/l/";
       var d = document.createElement("div"); d.className = "ia-offre";
       if (!OFFRES) { // 9 déc 2026 : seul le pack de 20 images est en vente
@@ -526,7 +519,7 @@
         var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
         var r = 86400 - ((p[0] % 24) * 3600 + p[1] * 60 + p[2]);
         var h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sec = r % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
-        c.innerHTML = (F ? "Nouvelle image IA offerte dans " : "Next free AI image in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
+        c.innerHTML = (F ? "Nouvelles images IA dans " : "New AI images in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
         if (r <= 1) { clearInterval(chronoIt); c.textContent = F ? "C'est reparti ! Vous pouvez créer votre image." : "We're back! You can create your image."; }
       }
       if (chronoIt) clearInterval(chronoIt);

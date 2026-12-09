@@ -50,7 +50,8 @@
   var PACK = "wbliap"; // 9 déc 2026 : pack de 20 images IA à 2,99 € TTC (paiement unique), le reste reste gratuit
   function offre(j) {
     var o = $("c-offre"); if (!o) return;
-    if (!OFFRES && !j.pro) {
+    if (!OFFRES && !j.pro) { o.innerHTML = ""; return; } // 9 déc 17h57 : pack retiré, tout gratuit
+    if (false) {
       o.innerHTML = '<div class="of-carte of-pack-seul"><p class="esp-h">' + t("Images IA", "AI images") + "</p>" +
         '<p>' + t("1 image IA offerte par jour, pour tout le monde.", "1 free AI image a day, for everyone.") + (j.credits ? " " + t("Images de votre pack : ", "Images from your pack: ") + "<b>" + j.credits + "</b>." : "") + "</p>" +
         '<p class="of-btns"><a class="btn s" data-o="pack" href="' + gum(PACK, j.email) + '">' + t("20 images IA de plus : 2,99 € TTC", "20 more AI images: €2.99") + "</a></p>" +
