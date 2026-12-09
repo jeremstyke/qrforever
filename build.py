@@ -132,7 +132,7 @@ def lien_langue(lg, chemin):
         en = FR2EN.get(chemin); return f'<a class="lang" href="{en}" hreflang="en" lang="en" aria-label="English"><span class="lg-l">English</span><span class="lg-s">EN</span></a>' if en else ""
     fr = EN2FR.get(chemin); return f'<a class="lang" href="{fr}" hreflang="fr" lang="fr" aria-label="Français"><span class="lg-l">Français</span><span class="lg-s">FR</span></a>' if fr else ""
 MARQUE = {"fr": "QR Code Gratuit", "en": "QR Code Gratuit"}
-SOUS_MARQUE = {"fr": "QR code gratuit", "en": "Free QR code"}
+SOUS_MARQUE = {"fr": "qrcodegratuit.org", "en": "qrcodegratuit.org"}
 
 # Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
 USAGES = [
