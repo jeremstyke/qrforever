@@ -404,7 +404,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796809068"></script>
+<script src="{p}track.js" defer></script><script src="{p}i18n.js?v=1"></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796809068"></script>
 </body></html>
 """
 

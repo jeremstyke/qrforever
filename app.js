@@ -1,7 +1,7 @@
 /* QR Forever : tout se passe dans le navigateur. Rien n'est envoyé à un serveur. */
 (function () {
   "use strict";
-  var L = document.documentElement.lang === "fr" ? "fr" : "en";
+  var L = window.QR_UI ? "en" : (document.documentElement.lang === "fr" ? "fr" : "en"); // interface traduite (i18n.js) : messages en anglais
   var T = {
     fr: { scan: "Scannez-moi", low: "Contraste faible : certains téléphones risquent de ne pas lire ce code. Gardez des points foncés sur fond clair.",
       empty: "Écrivez quelque chose pour créer votre QR code.", copied: "Image copiée", logoBig: "Image trop lourde (5 Mo maximum).", file: "qr-code" },
