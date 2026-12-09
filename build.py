@@ -864,6 +864,8 @@ def outil_masse(h):
     h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', '<script src="/qr-code-styling.js"></script><script src="/vendor/jszip.min.js"></script><script src="/vendor/jspdf.umd.min.js"></script><script src="/masse.js?v=1796855038"></script>', h)
     return h
 
+PUB_MINI = False  # 10 déc 2026 : petite bannière prête, à activer quand AdSense aura validé le site (décision de Jeremy)
+
 def w(rel, s):
     # Encart Amazon sous les boutons de téléchargement : seulement si la page n'a pas déjà son propre encart Amazon
     if "[[AMZ:accueil]]" in s:
@@ -917,7 +919,7 @@ def w(rel, s):
         elif '<section class="texte' in s: k = s.index('<section class="texte')
         if k > 0: s = s[:k] + bloc + "\n" + s[k:]
         # 10 déc 2026 : petite bannière en plus, bien visible sous le titre (468x60 sur ordinateur, 320x50 sur téléphone)
-        for m in ('<div class="outil">', '<section class="masse"', '<section class="verif"', '<div id="dyn-app"', '<section class="texte guide">'):
+        for m in (('<div class="outil">', '<section class="masse"', '<section class="verif"', '<div id="dyn-app"', '<section class="texte guide">') if PUB_MINI else ()):
             k2 = s.find(m)
             if k2 > 0:
                 mini = ('<div class="pub-mini"><small>Publicité</small><div id="pub-mini-z"></div></div>'
