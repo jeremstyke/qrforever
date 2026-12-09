@@ -230,7 +230,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
     const dr = await droits(b.t);
-    const pt = await porte(n, !!b.bonus, dr, 4, 8);
+    const pt = await porte(n, false, dr, 4, 4); // 9 déc : 4 images IA par jour et par personne, plus de bonus après pub
     if (pt.refus) return J(pt.refus);
     if (!(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
