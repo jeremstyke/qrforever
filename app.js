@@ -351,8 +351,9 @@
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
     // Jauge : images IA du jour (9 déc 17h57 : tout gratuit, 20 par jour et par personne)
-    var IA_MAX = 20, iaN = null, iaC = 0;
+    var IA_MAX = 0, iaN = null, iaC = 0; // 0 = pas de limite par personne
     function jauge(n, c) {
+      if (!IA_MAX) { iaN = n || 0; if ($("ia-jauge")) $("ia-jauge").hidden = true; return; } // 9 déc 18h03 : plus de limite par personne
       if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(IA_MAX, n)); if (c != null) iaC = c; var r = IA_MAX - iaN;
       $("ia-jauge-txt").textContent = F ? (r ? "Images IA gratuites aujourd'hui : il vous en reste " + r + " sur " + IA_MAX : "Images IA du jour utilisées, revenez demain") : (r ? "Free AI images today: " + r + " of " + IA_MAX + " left" : "Today's AI images used, come back tomorrow");
       $("ia-jauge-i").style.width = (r / IA_MAX * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r); $("ia-jauge").hidden = false;

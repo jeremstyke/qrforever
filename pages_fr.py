@@ -123,7 +123,7 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 
 dict(slug="qr-code-ia", type="url", cap="", nav="QR code IA",
 title="QR code IA gratuit : votre QR code fondu dans une image créée par l'IA",
-desc="Créez un QR code IA gratuit : décrivez une image, l'IA y fond votre QR code et on vérifie qu'il se scanne. 20 images par jour, sans inscription.",
+desc="Créez un QR code IA gratuit : décrivez une image, l'IA y fond votre QR code et on vérifie qu'il se scanne. Gratuit, sans inscription.",
 h1="QR code IA : votre QR code fondu dans une image",
 lead="Entrez votre lien, décrivez une image (une pizza sur une table en bois, un coucher de soleil sur la mer), et l'IA crée une vraie image dans laquelle votre QR code est intégré. Chaque image est vérifiée : on ne vous la donne que si elle se scanne.",
 body="""<h2>Comment ça marche</h2>
@@ -140,16 +140,16 @@ body="""<h2>Comment ça marche</h2>
 <li><b>Une ambiance ou une couleur</b> : coucher de soleil, tons pastel, lumière douce.</li>
 <li><b>Votre activité</b> : pizzeria, fleuriste, salle de sport, mariage champêtre.</li></ul>
 <p>Les images très sombres ou très chargées se scannent moins bien. Si le résultat ne vous plaît pas, changez un ou deux mots et recommencez.</p>
-<h2>Gratuit : 20 images IA par jour</h2>
-<p>Chaque personne peut créer <b>jusqu'à 20 images IA par jour, gratuitement</b>, sans inscription. Une image qui ne se scanne pas ne compte pas. Une jauge dans le bloc IA vous montre combien il vous en reste, et un compte à rebours indique quand elles reviennent (à minuit, heure de Paris).</p>
-<p>Pourquoi une limite ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Le site est financé par la publicité : pour garder le service gratuit pour tout le monde, nous limitons à 20 images par jour et par personne, avec un <b>compteur commun de 3 000 images IA par mois</b> pour tout le site. Le bloc IA affiche ce compteur en pourcentage : vous voyez en direct combien il en reste pour tout le monde. S'il arrive à 100 %, les images IA reviennent le 1er du mois suivant.</p>
+<h2>Gratuit, avec un compteur commun</h2>
+<p>Les images IA sont <b>gratuites et sans limite par personne</b>, sans inscription. Une image qui ne se scanne pas ne vous est pas donnée, et vous pouvez simplement réessayer.</p>
+<p>Pourquoi un compteur ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Le site est financé par la publicité : pour garder l'IA gratuite, nous offrons <b>3 000 images IA par mois à tout le monde</b>. Le bloc IA affiche ce compteur commun en pourcentage, pour que chacun voie en direct combien il en reste. S'il arrive à 100 %, les images IA reviennent le 1er du mois suivant. Merci de ne pas en abuser : ce sont les images de tout le monde.</p>
 <h2>Ce qui reste gratuit, sans limite</h2>
 <p>L'IA est une option. Tout le reste du site est gratuit, sans inscription et sans date de fin : QR codes classiques (lien, Wi-Fi, contact, PDF...), couleurs, formes, logo au centre, téléchargement en HD et en SVG, et les <a href="/qr-code-dynamique/">QR codes dynamiques</a>. Pour un QR code sobre à imprimer en grand nombre, un QR code classique avec votre logo reste souvent le choix le plus sûr.</p>
 <h2>Garder son QR code IA modifiable</h2>
 <p>Si le lien risque de changer un jour, créez d'abord un QR code dynamique gratuit dans « Mes QR codes », puis faites sa version IA : l'image est gardée dans votre compte, et vous pourrez changer le lien plus tard sans réimprimer.</p>""",
-faq=[("Le QR code IA est-il gratuit ?","Oui : jusqu'à 20 images IA par jour et par personne, sans inscription et sans rien payer."),
-("Pourquoi l'IA est-elle limitée alors que le reste est illimité ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. La limite de 20 par jour permet de garder le service gratuit pour tout le monde."),
-("Et si l'image ne me plaît pas ?","Changez un ou deux mots de la description et recommencez. Une image qui ne se scanne pas ne compte pas dans vos 20 images du jour."),
+faq=[("Le QR code IA est-il gratuit ?","Oui, sans inscription et sans limite par personne. Un compteur commun offre 3 000 images IA par mois à tout le monde."),
+("Pourquoi un compteur commun alors que le reste est illimité ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. Le compteur de 3 000 images par mois permet de garder l'IA gratuite pour tout le monde."),
+("Et si l'image ne me plaît pas ?","Changez un ou deux mots de la description et recommencez."),
 ("Le QR code IA se scanne-t-il vraiment ?","Chaque image est vérifiée avant de vous être donnée. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format.")]),
 
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
