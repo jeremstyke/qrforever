@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
+<!-- InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.3) -->
+<script type="text/javascript" async=true>
+(function() {
+  var host = "www.themoneytizer.com";
+  var element = document.createElement('script');
+  var firstScript = document.getElementsByTagName('script')[0];
+  var url = 'https://cmp.inmobi.com'
+    .concat('/choice/', '6Fv0cGNfc_bw8', '/', host, '/choice.js?tag_version=V3');
+  var uspTries = 0;
+  var uspTriesLimit = 3;
+  element.async = true;
+  element.type = 'text/javascript';
+  element.src = url;
+
+  firstScript.parentNode.insertBefore(element, firstScript);
+
+  function makeStub() {
+    var TCF_LOCATOR_NAME = '__tcfapiLocator';
+    var queue = [];
+    var win = window;
+    var cmpFrame;
+
+    function addFrame() {
+      var doc = win.document;
+      var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+      if (!otherCMP) {
+        if (doc.body) {
+          var iframe = doc.createElement('iframe');
+
+          iframe.style.cssText = 'display:none';
+          iframe.name = TCF_LOCATOR_NAME;
+          doc.body.appendChild(iframe);
+        } else {
+          setTimeout(addFrame, 5);
+        }
+      }
+      return !otherCMP;
+    }
+
+    function tcfAPIHandler() {
+      var gdprApplies;
+      var args = arguments;
+
+      if (!args.length) {
+        return queue;
+      } else if (args[0] === 'setGdprApplies') {
+        if (
+          args.length > 3 &&
+          args[2] === 2 &&
+          typeof args[3] === 'boolean'
+        ) {
+          gdprApplies = args[3];
+          if (typeof args[2] === 'function') {
+            args[2]('set', true);
+          }
+        }
+      } else if (args[0] === 'ping') {
+        var retr = {
+          gdprApplies: gdprApplies,
+          cmpLoaded: false,
+          cmpStatus: 'stub'
+        };
+
+        if (typeof args[2] === 'function') {
+          args[2](retr);
+        }
+      } else {
+        if(args[0] === 'init' && typeof args[3] === 'object') {
+          args[3] = Object.assign(args[3], { tag_version: 'V3' });
+        }
+        queue.push(args);
+      }
+    }
+
+    function postMessageEventHandler(event) {
+      var msgIsString = typeof event.data === 'string';
+      var json = {};
+
+      try {
+        if (msgIsString) {
+          json = JSON.parse(event.data);
+        } else {
+          json = event.data;
+        }
+      } catch (ignore) {}
+
+      var payload = json.__tcfapiCall;
+
+      if (payload) {
+        window.__tcfapi(
+          payload.command,
+          payload.version,
+          function(retValue, success) {
+            var returnMsg = {
+              __tcfapiReturn: {
+                returnValue: retValue,
+                success: success,
+                callId: payload.callId
+              }
+            };
+            if (msgIsString) {
+              returnMsg = JSON.stringify(returnMsg);
+            }
+            if (event && event.source && event.source.postMessage) {
+              event.source.postMessage(returnMsg, '*');
+            }
+          },
+          payload.parameter
+        );
+      }
+    }
+
+    while (win) {
+      try {
+        if (win.frames[TCF_LOCATOR_NAME]) {
+          cmpFrame = win;
+          break;
+        }
+      } catch (ignore) {}
+
+      if (win === window.top) {
+        break;
+      }
+      win = win.parent;
+    }
+    if (!cmpFrame) {
+      addFrame();
+      win.__tcfapi = tcfAPIHandler;
+      win.addEventListener('message', postMessageEventHandler, false);
+    }
+  };
+
+  makeStub();
+
+  var uspStubFunction = function() {
+    var arg = arguments;
+    if (typeof window.__uspapi !== uspStubFunction) {
+      setTimeout(function() {
+        if (typeof window.__uspapi !== 'undefined') {
+          window.__uspapi.apply(window.__uspapi, arg);
+        }
+      }, 500);
+    }
+  };
+
+  var checkIfUspIsReady = function() {
+    uspTries++;
+    if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+      console.warn('USP is not accessible');
+    } else {
+      clearInterval(uspInterval);
+    }
+  };
+
+  if (typeof window.__uspapi === 'undefined') {
+    window.__uspapi = uspStubFunction;
+    var uspInterval = setInterval(checkIfUspIsReady, 6000);
+  }
+})();
+</script>
+<!-- End InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.3) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
+<title>Get more Google reviews with a QR code: the method and the rules</title><meta name="description" content="How to get your Google review link or QR code, where to display it, and what Google forbids (rewards for reviews, picking happy customers)."><link rel="canonical" href="https://qrcodegratuit.org/en/guides/get-more-google-reviews-qr-code/"><link rel="alternate" hreflang="fr" href="https://qrcodegratuit.org/guides/plus-d-avis-google-qr-code/"><link rel="alternate" hreflang="en" href="https://qrcodegratuit.org/en/guides/get-more-google-reviews-qr-code/"><link rel="alternate" hreflang="x-default" href="https://qrcodegratuit.org/guides/plus-d-avis-google-qr-code/"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Get more Google reviews with a QR code: the method and the rules"><meta property="og:description" content="How to get your Google review link or QR code, where to display it, and what Google forbids (rewards for reviews, picking happy customers)."><meta property="og:type" content="article"><meta property="og:url" content="https://qrcodegratuit.org/en/guides/get-more-google-reviews-qr-code/"><meta property="og:image" content="https://qrcodegratuit.org/og/en-accueil.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=1796810685">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Get more Google reviews with a QR code: the method and the rules", "description": "How to get your Google review link or QR code, where to display it, and what Google forbids (rewards for reviews, picking happy customers).", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "mainEntityOfPage": "https://qrcodegratuit.org/en/guides/get-more-google-reviews-qr-code/", "image": "https://qrcodegratuit.org/og/en-accueil.jpg", "author": {"@type": "Person", "name": "Jérémy Dacier-Jury"}, "publisher": {"@type": "Organization", "name": "Free QR Code", "url": "https://qrcodegratuit.org/en/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I find the link to ask for Google reviews?", "acceptedAnswer": {"@type": "Answer", "text": "In your profile on business.google.com: open your reviews, then the share icon next to the option to get more reviews. You can copy the link or download the QR code."}}, {"@type": "Question", "name": "Can I offer a discount for a Google review?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google forbids any reward (money, discount, free product or service) in exchange for a review, and reviews obtained that way can be removed."}}, {"@type": "Question", "name": "Can a review QR code expire?", "acceptedAnswer": {"@type": "Answer", "text": "A static QR code holding Google's official link does not stop working. It works as long as your profile exists."}}, {"@type": "Question", "name": "Can I only ask happy customers for reviews?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google forbids selectively asking for positive reviews. Offer the QR code to all your customers."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Free QR Code", "item": "https://qrcodegratuit.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrcodegratuit.org/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "More Google reviews with a QR code", "item": "https://qrcodegratuit.org/en/guides/get-more-google-reviews-qr-code/"}]}]</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/en/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="nom">Free QR Code<small>qrcodegratuit.org</small></span></a><span class="top-d"><a class="mes-qr" href="/en/dynamic-qr-code/">My QR codes</a><a class="lang" href="/guides/plus-d-avis-google-qr-code/" hreflang="fr" lang="fr" aria-label="Français"><span class="lg-l">Français</span><span class="lg-s">FR</span></a></span></div></header>
+<main class="wrap article">
+<div class="g-bande"><nav class="ariane"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></nav>
+<p class="g-meta"><span class="g-cat">Troubleshooting</span><span>3 min read</span><span>Updated December 9, 2026</span></p>
+<h1>More Google reviews with a QR code: the method and the rules</h1>
+<p class="lead">Most happy customers never leave a review, simply because nobody asks and finding the listing takes effort. A QR code that opens the review window directly fixes that. Here is how to get it, where to put it, and the Google rules you must not break.</p></div>
+<nav class="sommaire" aria-label="Contents"><p class="som-t">Contents</p><ol><li><a href="#why-a-qr-code-works-well-for-reviews">Why a QR code works well for reviews</a></li><li><a href="#step-1-get-the-official-link-for-your-profile">Step 1: get the official link for your profile</a></li><li><a href="#step-2-make-a-qr-code-that-looks-like-your-business">Step 2: make a QR code that looks like your business</a></li><li><a href="#step-3-show-it-in-the-right-places">Step 3: show it in the right places</a></li><li><a href="#what-google-forbids">What Google forbids</a></li><li><a href="#get-your-team-involved">Get your team involved</a></li><li><a href="#reply-to-reviews">Reply to reviews</a></li></ol></nav>
+<div class="cta-guide"><p><b>Create your free QR code</b>: link, PDF, Wi-Fi, contact, with your colors and logo. No account, it never expires.</p><a class="btn" href="/en/">Create my QR code</a></div>
+<section class="texte guide"><h2 id="why-a-qr-code-works-well-for-reviews">Why a QR code works well for reviews</h2>
+<p>To leave a review, a customer has to find your listing on Google, open the reviews tab, then tap the button to write one. Each step loses people. A QR code opens the review window directly: the customer scans, picks the stars, writes two lines, done. And they do it at the right moment, while the experience is still fresh.</p>
+<h2 id="step-1-get-the-official-link-for-your-profile">Step 1: get the official link for your profile</h2>
+<p>Google itself provides a review link and QR code. According to Google Business Profile's official help, on a computer:</p>
+<ul><li>open your Business Profile on business.google.com;</li>
+<li>select the option to read reviews, then the share icon next to the option to get more reviews;</li>
+<li>copy the link, or download the QR code with a right-click and save the image.</li></ul>
+<p>Google notes that review QR codes can only be generated from a desktop browser. From a phone, you can still send the review request by email, WhatsApp or Facebook.</p>
+<h2 id="step-2-make-a-qr-code-that-looks-like-your-business">Step 2: make a QR code that looks like your business</h2>
+<p>Google's QR code is basic: black and white, no caption. If you want a code in your brand colors, with your logo in the middle and a clear sentence underneath, copy the review link and paste it into our <a href="/en/google-review-qr-code/">Google review QR code generator</a>. The code is static: it holds Google's link directly and never expires.</p>
+<p>Always add a short caption, such as "Your review helps us, thank you!". A bare QR code with no explanation gets far fewer scans.</p>
+<h2 id="step-3-show-it-in-the-right-places">Step 3: show it in the right places</h2>
+<p>Google itself suggests several spots: on receipts, in thank-you emails, at the end of a conversation with a customer, and printed in your store. In practice:</p>
+<ul><li><b>near the till</b> or card terminal, on a small table stand;</li>
+<li><b>on tables</b> in a restaurant or café, next to the menu;</li>
+<li><b>on the receipt</b> or invoice;</li>
+<li><b>in the bag</b> or parcel, on a small thank-you card;</li>
+<li><b>on the business card</b> a tradesperson leaves after a job.</li></ul>
+<p>What works best is saying it out loud: "If you're happy, a quick review would really help us, the QR code is right here." Asking in person makes all the difference.</p>
+<h2 id="what-google-forbids">What Google forbids</h2>
+<p>Google Maps content rules are strict, and a listing can be penalized. According to the official policy, a business must not:</p>
+<ul><li><b>offer anything in return</b> for a review: money, discounts, free products or services. This also applies to getting a negative review changed or removed;</li>
+<li><b>discourage negative reviews</b>, or only ask customers you expect to be positive;</li>
+<li><b>post or arrange fake reviews</b>, including from relatives or staff with a conflict of interest.</li></ul>
+<p>In practice: no "free coffee for a 5-star review", no prize draw only for reviewers, and no QR code shown only to smiling customers. Google also says people can report businesses that offer rewards for reviews, including through posters or QR codes. Ask everyone, promise nothing, and accept average reviews: a mix of positive and negative feedback looks more trustworthy.</p>
+<h2 id="get-your-team-involved">Get your team involved</h2>
+<p>If several people serve customers, make sure everyone knows the code exists and asks the same simple way, at the same moment: after paying, at the end of a meal, when handing over a finished job. Avoid scripts that hint at a rating, such as "a 5-star review would help". Just ask for an honest opinion. Keep a few spare printed codes, and check from time to time that the code on display still scans and still opens your review window, especially after reprinting.</p>
+<h2 id="reply-to-reviews">Reply to reviews</h2>
+<p>The QR code brings reviews; your replies make the next customers want to leave one. Thank people for positive reviews in a few personal words. For a negative one, stay calm, acknowledge the problem if it is real and offer a fix. Future customers mostly read how you respond.</p><h2>Frequently asked questions</h2><div class="faq"><details><summary>Where do I find the link to ask for Google reviews?</summary><p>In your profile on business.google.com: open your reviews, then the share icon next to the option to get more reviews. You can copy the link or download the QR code.</p></details><details><summary>Can I offer a discount for a Google review?</summary><p>No. Google forbids any reward (money, discount, free product or service) in exchange for a review, and reviews obtained that way can be removed.</p></details><details><summary>Can a review QR code expire?</summary><p>A static QR code holding Google's official link does not stop working. It works as long as your profile exists.</p></details><details><summary>Can I only ask happy customers for reviews?</summary><p>No. Google forbids selectively asking for positive reviews. Offer the QR code to all your customers.</p></details></div></section>
+<div class="cta-guide"><p><b>Create your free QR code</b>: link, PDF, Wi-Fi, contact, with your colors and logo. No account, it never expires.</p><a class="btn" href="/en/">Create my QR code</a></div>
+<nav class="plan" aria-label="Site map"><div><p class="plan-t">Free QR codes</p><ul><li><a href="/en/">Generator</a></li><li class="o2"><a href="/en/dynamic-qr-code/">Dynamic QR code</a></li><li><a href="/en/wifi-qr-code/">Wi-Fi</a></li><li><a href="/en/restaurant-menu-qr-code/">Restaurant menu</a></li><li><a href="/en/google-review-qr-code/">Google review</a></li><li><a href="/en/business-card-qr-code/">Business card</a></li><li><a href="/en/free-qr-code-no-sign-up/">No sign-up</a></li><li><a href="/en/qr-code-with-logo/">With logo</a></li><li><a href="/en/ai-qr-code/">AI</a></li><li><a href="/en/instagram-qr-code/">Instagram</a></li><li><a href="/en/facebook-qr-code/">Facebook</a></li><li><a href="/en/whatsapp-qr-code/">WhatsApp</a></li><li><a href="/en/youtube-qr-code/">YouTube</a></li><li><a href="/en/pdf-qr-code/">PDF</a></li><li><a href="/en/wedding-qr-code/">Wedding</a></li><li><a href="/en/google-maps-qr-code/">Google Maps</a></li><li><a href="/en/qr-code-scam/">Scams</a></li><li><a href="/en/sms-qr-code/">SMS</a></li></ul></div><div><p class="plan-t">Guides</p><ul><li><a href="/en/guides/qr-code-not-working/">QR code not working</a></li><li><a href="/en/guides/qr-code-generator-alternative/">QR Code Generator alternative</a></li><li><a href="/en/guides/how-to-scan-a-qr-code/">How to scan a QR code</a></li><li><a href="/en/guides/">All guides</a></li></ul></div></nav>
+</main>
+<section class="partage wrap" aria-label="Share"><span class="pa-t">Share</span><span class="pa-btns"><button type="button" class="pa-i pa-nat" hidden title="Share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="pa-i pa-l" data-r="wa" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="/logos/whatsapp.svg" alt=""></a><a class="pa-i pa-l" data-r="fb" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><img src="/logos/facebook.svg" alt=""></a><a class="pa-i pa-l" data-r="x" target="_blank" rel="noopener" title="X" aria-label="X"><img src="/logos/x.svg" alt=""></a><a class="pa-i pa-l" data-r="mail" title="E-mail" aria-label="E-mail"><img src="/logos/ic-mail.svg" alt=""></a><button type="button" class="pa-i pa-cp" data-ok="Link copied" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></section><script>(function(){var b=document.querySelector(".partage");if(!b)return;var u=location.origin+location.pathname,t=document.title,e=encodeURIComponent;var L={wa:"https://wa.me/?text="+e(t+" "+u),fb:"https://www.facebook.com/sharer/sharer.php?u="+e(u),x:"https://x.com/intent/post?url="+e(u)+"&text="+e(t),mail:"mailto:?subject="+e(t)+"&body="+e(u)};[].forEach.call(b.querySelectorAll(".pa-l"),function(a){a.href=L[a.dataset.r];a.addEventListener("click",function(){try{window.qrHit&&window.qrHit("partage","site:"+a.dataset.r)}catch(x){}})});var n=b.querySelector(".pa-nat");if(navigator.share){n.hidden=false;n.onclick=function(){navigator.share({title:t,url:u}).then(function(){try{window.qrHit&&window.qrHit("partage","site:natif")}catch(x){}}).catch(function(){})}}var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>
+<footer><div class="wrap">Free QR code generator. Made in France. <a href="/en/guides/">Guides</a> · <a href="/en/legal/">Legal notice</a></div></footer>
+<script src="/track.js" defer></script>
+</body></html>

@@ -76,4 +76,79 @@ faq=[("QR Code Generator est-il gratuit ?","Il propose un essai gratuit de 14 jo
 ("Mon compte passe-t-il automatiquement en payant ?","Non, d'après l'aide officielle : l'essai s'arrête simplement si vous ne faites rien. En revanche, vos codes dynamiques cessent de marcher."),
 ("Existe-t-il un générateur de QR code vraiment gratuit ?","Oui. Un QR code statique ne coûte rien à créer ni à garder. Sur QR Code Gratuit, les QR codes statiques sont gratuits et sans compte, et les QR codes dynamiques sont gratuits aussi, sans limite."),
 ("Que perd-on avec un QR code statique ?","La possibilité de changer la destination après l'impression et le comptage des scans. Si vous en avez besoin, le QR code dynamique gratuit de QR Code Gratuit les offre sans abonnement.")]),
+
+dict(slug="comment-scanner-un-qr-code", date="2026-12-09", nav="Comment scanner un QR code",
+title="Comment scanner un QR code avec son téléphone (iPhone et Android)",
+desc="Scanner un QR code sans application : avec l'appareil photo de l'iPhone ou d'Android, le scanner rapide, Google Lens. Et que faire si ça ne marche pas.",
+h1="Comment scanner un QR code avec son téléphone",
+lead="Pas besoin de télécharger une application : sur un iPhone comme sur un téléphone Android récent, l'appareil photo lit les QR codes tout seul. Voici comment faire, les raccourcis utiles, et quoi vérifier quand le code ne se lit pas.",
+body="""<h2>Sur iPhone : l'appareil photo suffit</h2>
+<p>L'application Appareil photo de l'iPhone et de l'iPad reconnaît les QR codes automatiquement. D'après l'aide officielle d'Apple :</p>
+<ul><li>ouvrez l'Appareil photo depuis l'écran d'accueil, l'écran verrouillé ou le centre de contrôle ;</li>
+<li>tenez le téléphone pour que le QR code apparaisse dans le viseur, sans prendre de photo ;</li>
+<li>touchez le lien qui s'affiche pour ouvrir le contenu.</li></ul>
+<p>Apple propose aussi un <b>scanner de code</b> dédié, accessible depuis le centre de contrôle. S'il n'y est pas encore, ouvrez le centre de contrôle, touchez longuement le fond de l'écran, choisissez d'ajouter une commande, puis sélectionnez la commande de scan de code. Ce scanner est pratique quand l'appareil photo est réglé sur un autre mode, ou pour scanner d'une seule main.</p>
+<p>Le QR code peut contenir autre chose qu'un lien : un réseau Wi-Fi, une carte de visite, un numéro de téléphone. Dans ce cas, l'iPhone propose l'action correspondante, par exemple rejoindre le réseau ou ajouter le contact.</p>
+<h2>Sur Android : l'appareil photo, le raccourci ou Google Lens</h2>
+<p>Sur la plupart des téléphones Android récents, l'appareil photo lit aussi les QR codes. Pointez-le vers le code, attendez une seconde, puis touchez la bulle ou le lien qui apparaît. Il n'est pas nécessaire de prendre une photo.</p>
+<p>Sur les téléphones Pixel, l'aide officielle de Google précise deux choses utiles :</p>
+<ul><li>dans les réglages de l'appareil photo, l'option de suggestions de scan doit être activée pour que les codes soient reconnus ;</li>
+<li>un bouton de scan de QR code existe dans les réglages rapides : faites glisser l'écran vers le bas depuis le haut, puis touchez ce bouton.</li></ul>
+<p>Sur les autres marques (Samsung, Xiaomi, Oppo...), les menus changent un peu, mais le principe est le même : l'appareil photo ou un raccourci dans les réglages rapides. Si rien ne s'affiche, utilisez <b>Google Lens</b>, disponible dans l'application Google : il reconnaît les QR codes en plus des objets et du texte.</p>
+<h2>Scanner un QR code affiché sur votre propre écran</h2>
+<p>Quand le QR code est dans un e-mail, sur une page web ou dans une capture d'écran, vous ne pouvez pas le filmer avec le téléphone qui l'affiche. Deux solutions :</p>
+<ul><li>sur Android, Google explique qu'on peut utiliser <b>Entourer pour chercher</b> (Circle to Search) pour lire un code directement à l'écran, sur les téléphones compatibles ;</li>
+<li>sur iPhone comme sur Android, ouvrez la capture d'écran dans Google Lens ou dans Photos : le code est souvent reconnu dans l'image.</li></ul>
+<p>Sinon, le plus simple reste d'afficher le code sur un ordinateur et de le scanner avec le téléphone.</p>
+<h2>Le QR code ne se lit pas : quoi vérifier</h2>
+<ul><li><b>La distance</b> : reculez un peu. Le code entier doit tenir dans l'écran, avec un peu de marge autour.</li>
+<li><b>La lumière et les reflets</b> : un code plastifié ou derrière une vitre renvoie souvent la lumière. Inclinez légèrement le téléphone.</li>
+<li><b>La netteté</b> : touchez l'écran sur le code pour faire la mise au point, et nettoyez l'objectif.</li>
+<li><b>Le code lui-même</b> : s'il est très petit, abîmé, ou en couleurs pâles sur fond foncé, certains téléphones n'y arrivent pas. Ce n'est pas votre téléphone qui est en cause.</li>
+<li><b>Le lien derrière</b> : si le scan marche mais que la page affiche une erreur ou « code désactivé », le problème vient du lien ou du générateur. Voyez notre guide <a href="../qr-code-ne-marche-plus/">QR code qui ne marche plus</a>.</li></ul>
+<h2>Avant d'ouvrir : regardez l'adresse</h2>
+<p>Un QR code n'est qu'un lien caché dans une image. Avant de toucher le lien, lisez l'adresse qui s'affiche. Méfiez-vous des codes collés par-dessus un autre (parcmètres, bornes de recharge, affiches), des adresses qui ressemblent à un site connu avec une faute, et des pages qui demandent tout de suite un paiement ou vos identifiants. En cas de doute, notre outil <a href="/qr-code-arnaque/">Vérifier un QR code</a> montre où mène un code avant de l'ouvrir.</p>
+<h2>Créer votre propre QR code</h2>
+<p>Pour que vos clients scannent sans difficulté, gardez des points foncés sur un fond clair, une taille d'au moins 2 à 3 cm, et testez avec deux téléphones différents avant d'imprimer. Sur <a href="/">QR Code Gratuit</a>, vous créez un QR code statique gratuit, sans compte, avec vos couleurs, votre logo et une légende. Il n'expire jamais.</p>""",
+faq=[("Faut-il une application pour scanner un QR code ?","Non, sur la plupart des téléphones récents. L'appareil photo de l'iPhone et celui des Android récents lisent les QR codes. Google Lens peut servir de solution de secours sur Android."),
+("Faut-il prendre une photo du QR code ?","Non. Il suffit de cadrer le code dans le viseur : un lien ou une bulle apparaît, qu'on touche pour l'ouvrir."),
+("Comment scanner un QR code reçu par e-mail sur le même téléphone ?","Faites une capture d'écran et ouvrez-la dans Google Lens, ou utilisez Entourer pour chercher sur un Android compatible."),
+("Scanner un QR code est-il dangereux ?","Le scan lui-même non, mais le lien peut mener vers un faux site. Lisez toujours l'adresse affichée avant de l'ouvrir et ne donnez pas d'informations bancaires sur une page arrivée par un QR code douteux.")]),
+
+dict(slug="plus-d-avis-google-qr-code", date="2026-12-09", nav="Plus d'avis Google avec un QR code",
+title="Avoir plus d'avis Google avec un QR code : la méthode et les règles",
+desc="Comment obtenir le lien ou le QR code d'avis Google de votre fiche, où l'afficher, et ce que Google interdit (cadeaux contre avis, tri des clients).",
+h1="Plus d'avis Google avec un QR code : la méthode et les règles à respecter",
+lead="La plupart des clients contents ne laissent pas d'avis, simplement parce que personne ne leur demande et que chercher la fiche prend du temps. Un QR code qui mène directement à la fenêtre d'avis règle ce problème. Voici comment l'obtenir, où le mettre, et les règles de Google à ne pas franchir.",
+body="""<h2>Pourquoi un QR code marche bien pour les avis</h2>
+<p>Pour laisser un avis, un client doit trouver votre fiche sur Google, ouvrir l'onglet des avis, puis toucher le bouton pour écrire. Chaque étape en perd une partie. Un QR code ouvre directement la fenêtre d'avis : le client scanne, met ses étoiles, écrit deux lignes, c'est fini. Et il le fait au bon moment, quand l'expérience est encore fraîche.</p>
+<h2>Étape 1 : récupérer le lien officiel de votre fiche</h2>
+<p>Google fournit lui-même un lien et un QR code de demande d'avis. D'après l'aide officielle de Google Business Profile, la marche à suivre sur ordinateur est :</p>
+<ul><li>ouvrez votre fiche d'établissement sur business.google.com ;</li>
+<li>sélectionnez « Voir les avis », puis l'icône de partage à côté de « Recevoir plus d'avis » ;</li>
+<li>copiez le lien avec « Copier », ou téléchargez le QR code par un clic droit puis « Enregistrer l'image sous ».</li></ul>
+<p>Google précise que les QR codes d'avis ne peuvent être générés que depuis un navigateur sur ordinateur. Depuis un téléphone, vous pouvez en revanche envoyer la demande d'avis par e-mail, WhatsApp ou Facebook.</p>
+<h2>Étape 2 : faire un QR code à votre image</h2>
+<p>Le QR code fourni par Google est basique, en noir et blanc, sans légende. Si vous voulez un code aux couleurs de votre commerce, avec votre logo au centre et une phrase claire en dessous, copiez le lien d'avis et collez-le dans notre <a href="/qr-code-avis-google/">générateur de QR code avis Google</a>. Le code est statique : il contient directement le lien de Google et n'expire jamais.</p>
+<p>Ajoutez toujours une légende courte, par exemple « Votre avis nous aide, merci ! ». Un QR code seul, sans explication, est beaucoup moins scanné.</p>
+<h2>Étape 3 : l'afficher au bon endroit</h2>
+<p>Google recommande lui-même plusieurs emplacements : sur vos reçus, dans vos e-mails de remerciement, à la fin d'une conversation avec un client, et imprimé en magasin. Concrètement :</p>
+<ul><li><b>près de la caisse</b> ou du terminal de paiement, sur un petit chevalet ;</li>
+<li><b>sur les tables</b> d'un restaurant ou d'un café, à côté du menu ;</li>
+<li><b>sur le ticket</b> ou la facture ;</li>
+<li><b>dans le sac</b> ou le colis, sur une petite carte de remerciement ;</li>
+<li><b>sur la carte de visite</b> d'un artisan, à laisser après l'intervention.</li></ul>
+<p>Le plus efficace reste de le dire à voix haute : « Si vous êtes content, un petit avis nous aiderait beaucoup, le QR code est là. » Une demande en personne fait toute la différence.</p>
+<h2>Ce que Google interdit</h2>
+<p>Les règles de Google Maps sur le contenu sont strictes, et une fiche peut être sanctionnée. D'après la politique officielle, un commerçant ne doit pas :</p>
+<ul><li><b>offrir une contrepartie</b> contre un avis : argent, réduction, produit ou service gratuit. C'est aussi interdit pour faire modifier ou retirer un avis négatif ;</li>
+<li><b>décourager les avis négatifs</b>, ou ne demander des avis qu'aux clients dont on pense qu'ils seront positifs ;</li>
+<li><b>publier ou faire publier de faux avis</b>, y compris par des proches ou des employés en conflit d'intérêts.</li></ul>
+<p>En pratique : pas de « un café offert contre un avis 5 étoiles », pas de tirage au sort réservé à ceux qui laissent un avis, et pas de QR code montré seulement aux clients souriants. Google indique d'ailleurs qu'on peut lui signaler les commerces qui offrent des avantages contre des avis, y compris par des affiches ou des QR codes. Demandez à tout le monde, sans rien promettre, et acceptez les avis moyens : un mélange d'avis positifs et négatifs paraît plus crédible.</p>
+<h2>Répondre aux avis</h2>
+<p>Un QR code apporte des avis, vos réponses donnent envie aux suivants. Remerciez pour les avis positifs en quelques mots personnalisés. Pour un avis négatif, restez calme, reconnaissez le problème s'il est réel et proposez une solution. Les futurs clients lisent surtout la façon dont vous répondez.</p>""",
+faq=[("Où trouver le lien pour demander un avis Google ?","Dans votre fiche sur business.google.com : « Voir les avis », puis l'icône de partage à côté de « Recevoir plus d'avis ». Vous pouvez copier le lien ou télécharger le QR code."),
+("Peut-on offrir une réduction contre un avis Google ?","Non. Google interdit toute contrepartie (argent, réduction, produit ou service gratuit) en échange d'un avis, et les avis obtenus ainsi peuvent être supprimés."),
+("Le QR code d'avis peut-il expirer ?","Un QR code statique qui contient le lien officiel de Google ne s'arrête pas. Il marche tant que votre fiche existe."),
+("Peut-on demander des avis seulement aux clients satisfaits ?","Non. Google interdit de solliciter sélectivement les avis positifs. Proposez le QR code à tous vos clients.")]),
 ]

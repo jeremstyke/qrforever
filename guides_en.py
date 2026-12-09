@@ -72,4 +72,82 @@ faq=[("Is QR Code Generator free?","It offers a 14-day free trial. When the tria
 ("Does my account switch to a paid plan automatically?","No, according to its official help: the trial simply ends if you do nothing. But your dynamic codes stop working."),
 ("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On Free QR Code, static codes are free with no account, and dynamic codes are free too, with no limit."),
 ("What do I lose with a static QR code?","The ability to change the destination after printing and scan counts. If you need them, our free dynamic QR code offers both without a subscription.")]),
+
+dict(slug="how-to-scan-a-qr-code", fr="comment-scanner-un-qr-code", date="2026-12-09", nav="How to scan a QR code",
+title="How to scan a QR code with your phone (iPhone and Android)",
+desc="Scan a QR code without an app: with the iPhone or Android camera, the quick scanner or Google Lens. Plus what to check when it won't scan.",
+h1="How to scan a QR code with your phone",
+lead="You don't need to download an app: on an iPhone and on recent Android phones, the camera reads QR codes on its own. Here is how, the shortcuts worth knowing, and what to check when a code won't scan.",
+body="""<h2>On iPhone: the camera is enough</h2>
+<p>The Camera app on iPhone and iPad recognizes QR codes automatically. According to Apple's official support page:</p>
+<ul><li>open Camera from the Home Screen, the Lock Screen or Control Center;</li>
+<li>hold the phone so the QR code appears in the viewfinder, without taking a photo;</li>
+<li>tap the link that appears to open the content.</li></ul>
+<p>Apple also offers a dedicated <b>Code Scanner</b> in Control Center. If it isn't there yet, open Control Center, touch and hold the background, tap Add a Control, then choose Scan Code. It is handy when the camera is in another mode, or for scanning with one hand.</p>
+<p>A QR code can hold more than a link: a Wi-Fi network, a business card, a phone number. The iPhone then offers the matching action, such as joining the network or adding the contact.</p>
+<h2>On Android: the camera, the shortcut or Google Lens</h2>
+<p>On most recent Android phones, the camera reads QR codes too. Point it at the code, wait a second, then tap the bubble or link that appears. You don't need to take a picture.</p>
+<p>On Pixel phones, Google's official help gives two useful details:</p>
+<ul><li>in the camera settings, camera scan suggestions must be turned on for codes to be recognized;</li>
+<li>Quick Settings has a Scan QR code button: swipe down from the top of the screen and tap it.</li></ul>
+<p>On other brands (Samsung, Xiaomi, Oppo...), menus vary a little, but the idea is the same: the camera or a Quick Settings shortcut. If nothing shows up, use <b>Google Lens</b>, available in the Google app: it reads QR codes as well as objects and text.</p>
+<h2>Scanning a QR code shown on your own screen</h2>
+<p>When the code is in an email, on a web page or in a screenshot, you can't point the same phone at it. Two options:</p>
+<ul><li>on Android, Google explains that <b>Circle to Search</b> can read a code directly on screen, on supported phones;</li>
+<li>on iPhone and Android, open the screenshot in Google Lens or Photos: the code is often recognized in the image.</li></ul>
+<p>Otherwise, the simplest fix is to show the code on a computer and scan it with your phone.</p>
+<h2>The QR code won't scan: what to check</h2>
+<ul><li><b>Distance</b>: step back a little. The whole code should fit on screen with some margin around it.</li>
+<li><b>Light and glare</b>: laminated codes or codes behind glass often reflect light. Tilt the phone slightly.</li>
+<li><b>Focus</b>: tap the code on screen to focus, and wipe the lens.</li>
+<li><b>The code itself</b>: if it is tiny, damaged, or pale on a dark background, some phones can't read it. Your phone is not the problem.</li>
+<li><b>The link behind it</b>: if the scan works but the page shows an error or "deactivated code", the problem is the link or the generator. See our guide <a href="../qr-code-not-working/">QR code not working</a>.</li></ul>
+<p>Still stuck? Restart the camera app, check that it is allowed to use the camera in your phone's settings, and try again in better light. Most scanning failures come from glare, distance or a damaged print.</p>
+<h2>Before you open it: read the address</h2>
+<p>A QR code is just a link hidden in a picture. Before tapping, read the address that appears. Be wary of codes stuck on top of another one (parking meters, chargers, posters), addresses that look like a known site with a typo, and pages that immediately ask for payment or your login. If in doubt, our <a href="/en/qr-code-scam/">QR code checker</a> shows where a code leads before you open it.</p>
+<h2>Make your own QR code</h2>
+<p>To make your codes easy to scan, keep dark dots on a light background, a size of at least 2 to 3 cm (about an inch), and test with two different phones before printing. On <a href="/en/">Free QR Code</a>, you create a free static QR code with no account, with your colors, logo and caption. It never expires.</p>""",
+faq=[("Do I need an app to scan a QR code?","Not on most recent phones. The iPhone camera and recent Android cameras read QR codes. Google Lens is a good fallback on Android."),
+("Do I have to take a photo of the QR code?","No. Just frame the code in the viewfinder: a link or bubble appears, and you tap it to open."),
+("How do I scan a QR code I received by email on the same phone?","Take a screenshot and open it in Google Lens, or use Circle to Search on a supported Android phone."),
+("Is scanning a QR code dangerous?","Scanning itself is not, but the link can lead to a fake site. Always read the address before opening it, and never enter payment details on a page reached from a suspicious code.")]),
+
+dict(slug="get-more-google-reviews-qr-code", fr="plus-d-avis-google-qr-code", date="2026-12-09", nav="More Google reviews with a QR code",
+title="Get more Google reviews with a QR code: the method and the rules",
+desc="How to get your Google review link or QR code, where to display it, and what Google forbids (rewards for reviews, picking happy customers).",
+h1="More Google reviews with a QR code: the method and the rules",
+lead="Most happy customers never leave a review, simply because nobody asks and finding the listing takes effort. A QR code that opens the review window directly fixes that. Here is how to get it, where to put it, and the Google rules you must not break.",
+body="""<h2>Why a QR code works well for reviews</h2>
+<p>To leave a review, a customer has to find your listing on Google, open the reviews tab, then tap the button to write one. Each step loses people. A QR code opens the review window directly: the customer scans, picks the stars, writes two lines, done. And they do it at the right moment, while the experience is still fresh.</p>
+<h2>Step 1: get the official link for your profile</h2>
+<p>Google itself provides a review link and QR code. According to Google Business Profile's official help, on a computer:</p>
+<ul><li>open your Business Profile on business.google.com;</li>
+<li>select the option to read reviews, then the share icon next to the option to get more reviews;</li>
+<li>copy the link, or download the QR code with a right-click and save the image.</li></ul>
+<p>Google notes that review QR codes can only be generated from a desktop browser. From a phone, you can still send the review request by email, WhatsApp or Facebook.</p>
+<h2>Step 2: make a QR code that looks like your business</h2>
+<p>Google's QR code is basic: black and white, no caption. If you want a code in your brand colors, with your logo in the middle and a clear sentence underneath, copy the review link and paste it into our <a href="/en/google-review-qr-code/">Google review QR code generator</a>. The code is static: it holds Google's link directly and never expires.</p>
+<p>Always add a short caption, such as "Your review helps us, thank you!". A bare QR code with no explanation gets far fewer scans.</p>
+<h2>Step 3: show it in the right places</h2>
+<p>Google itself suggests several spots: on receipts, in thank-you emails, at the end of a conversation with a customer, and printed in your store. In practice:</p>
+<ul><li><b>near the till</b> or card terminal, on a small table stand;</li>
+<li><b>on tables</b> in a restaurant or café, next to the menu;</li>
+<li><b>on the receipt</b> or invoice;</li>
+<li><b>in the bag</b> or parcel, on a small thank-you card;</li>
+<li><b>on the business card</b> a tradesperson leaves after a job.</li></ul>
+<p>What works best is saying it out loud: "If you're happy, a quick review would really help us, the QR code is right here." Asking in person makes all the difference.</p>
+<h2>What Google forbids</h2>
+<p>Google Maps content rules are strict, and a listing can be penalized. According to the official policy, a business must not:</p>
+<ul><li><b>offer anything in return</b> for a review: money, discounts, free products or services. This also applies to getting a negative review changed or removed;</li>
+<li><b>discourage negative reviews</b>, or only ask customers you expect to be positive;</li>
+<li><b>post or arrange fake reviews</b>, including from relatives or staff with a conflict of interest.</li></ul>
+<p>In practice: no "free coffee for a 5-star review", no prize draw only for reviewers, and no QR code shown only to smiling customers. Google also says people can report businesses that offer rewards for reviews, including through posters or QR codes. Ask everyone, promise nothing, and accept average reviews: a mix of positive and negative feedback looks more trustworthy.</p>
+<h2>Get your team involved</h2>
+<p>If several people serve customers, make sure everyone knows the code exists and asks the same simple way, at the same moment: after paying, at the end of a meal, when handing over a finished job. Avoid scripts that hint at a rating, such as "a 5-star review would help". Just ask for an honest opinion. Keep a few spare printed codes, and check from time to time that the code on display still scans and still opens your review window, especially after reprinting.</p>
+<h2>Reply to reviews</h2>
+<p>The QR code brings reviews; your replies make the next customers want to leave one. Thank people for positive reviews in a few personal words. For a negative one, stay calm, acknowledge the problem if it is real and offer a fix. Future customers mostly read how you respond.</p>""",
+faq=[("Where do I find the link to ask for Google reviews?","In your profile on business.google.com: open your reviews, then the share icon next to the option to get more reviews. You can copy the link or download the QR code."),
+("Can I offer a discount for a Google review?","No. Google forbids any reward (money, discount, free product or service) in exchange for a review, and reviews obtained that way can be removed."),
+("Can a review QR code expire?","A static QR code holding Google's official link does not stop working. It works as long as your profile exists."),
+("Can I only ask happy customers for reviews?","No. Google forbids selectively asking for positive reviews. Offer the QR code to all your customers.")]),
 ]
