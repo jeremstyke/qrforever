@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
   const ipH = await sha("qrd|" + ip);
 
-  // QR code « photo » IA : belle image IA + QR fondu (synchrone). Même quota que l'art (4 gratuites par jour, puis 4 de plus après une pub de 10 s chacune).
+  // QR code « photo » IA : belle image IA + QR fondu (synchrone). Quota partagé : 4 images IA par jour et par personne (décision de Jeremy, 9 déc).
   // Si l'utilisateur est connecté et donne l'un de ses QR codes dynamiques (code), l'image est gardée dans son compte.
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
@@ -127,8 +127,7 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
-    if (n >= 8 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
-    if (n >= 4 && !b.bonus) return J({ ok: false, raison: "quota", n });
+    if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n }); // 4 images IA par jour et par personne, sans pub
     const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
