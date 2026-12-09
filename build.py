@@ -373,7 +373,6 @@ def page(lg, cfg=None):
 <p class="test">{d['test']}</p></div></aside>
 </div>
 <section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg" data-src="/demo/demo-{lg}.mp4" aria-label="{'Demo: create a QR code, change its color, download it, then make an AI version' if en else 'Démo : créer un QR code, changer sa couleur, le télécharger, puis en faire une version IA'}"></video></div><div class="demo-txt"><h2>{'See how it works in 20 seconds' if en else 'Comment ça marche, en 20 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Describe an image and the AI blends your QR code into it.' if en else 'Envie d&#39;un QR code unique ? Décrivez une image et l&#39;IA y fond votre QR code.'}</li></ol></div></section>
-{pub(lg)}
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
@@ -462,7 +461,6 @@ def guide_page(g):
 {g_sommaire(g['body'])[1]}
 {CTA}
 <section class="texte guide">{g_sommaire(g['body'])[0]}{faq_html(g['faq'])}</section>
-{pub()}
 {CTA}
 {autres(g['slug'], '/')}
 </main>
@@ -499,7 +497,6 @@ def guide_page_en(g):
 {g_sommaire(g['body'], 'en')[1]}
 {CTA_EN}
 <section class="texte guide">{g_sommaire(g['body'], 'en')[0]}{faq_html(g['faq'], 'en')}</section>
-{pub('en')}
 {CTA_EN}
 {autres(g['slug'], '/', 'en')}
 </main>
