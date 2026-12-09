@@ -181,6 +181,41 @@ async function consommer(dr: Droits, mode?: string) {
   if (mode === "credit") await sb.from("qrd_comptes").update({ credits: Math.max(0, dr.credits - 1) }).eq("email", dr.em);
 }
 
+// ---------- Budget IA global (décision de Jeremy, 9 déc : 10 € par mois, tm_cfg qr_ia_budget_mois en centimes) ----------
+// Coûts estimés par génération, en centimes : photo (Flux schnell + Haiku), art caché (Replicate illusion, chaque essai), logo (Claude Sonnet)
+const COUT = { photo: 0.6, art: 4, logo: 6 };
+let BUD: { t: number; mois: number; jour: number; plafond: number } = { t: 0, mois: 0, jour: 0, plafond: 1000 };
+async function budget() {
+  if (Date.now() - BUD.t < 20000) return BUD;
+  const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }), debut = auj.slice(0, 8) + "01";
+  const { data: rows } = await sb.from("qrd_ia_cout").select("day,centimes").gte("day", debut);
+  const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "qr_ia_budget_mois").maybeSingle();
+  let mois = 0, jour = 0;
+  (rows || []).forEach((r: any) => { mois += Number(r.centimes); if (r.day === auj) jour += Number(r.centimes); });
+  BUD = { t: Date.now(), mois, jour, plafond: Number(k?.v) || 1000 };
+  return BUD;
+}
+// Le budget du mois est étalé : chaque jour peut dépenser (reste du mois) / (jours restants), donc ce qui n'a pas servi se reporte
+async function budgetOk(type: keyof typeof COUT) {
+  const b = await budget();
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+  const finMois = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), restants = finMois - d.getDate() + 1;
+  const parJour = Math.max(0, b.plafond - (b.mois - b.jour)) / restants;
+  return b.mois + COUT[type] <= b.plafond && b.jour + COUT[type] <= parJour;
+}
+async function depense(type: keyof typeof COUT) {
+  await sb.rpc("qrd_ia_depense", { c: COUT[type] });
+  const avant = BUD.mois; BUD.t = 0; const b = await budget();
+  if (avant < b.plafond * 0.8 && b.mois >= b.plafond * 0.8) {
+    const cle = "qr_ia_alerte_" + new Date().toISOString().slice(0, 7);
+    const { data: deja } = await sb.from("tm_cfg").select("v").eq("k", cle).maybeSingle();
+    if (!deja) {
+      await sb.from("tm_cfg").insert({ k: cle, v: "1" });
+      await alerteJeremy("⚠️ QR Code Panda : 80 % du budget IA du mois utilisé", [`Dépensé ce mois : environ ${(b.mois / 100).toFixed(2)} € sur ${(b.plafond / 100).toFixed(2)} €`, "Au-delà du budget, l'IA affiche « revenez demain » jusqu'au mois suivant. Le reste du site marche normalement."]);
+    }
+  }
+}
+
 Deno.serve(async (req) => {
   const H = cors(req);
   const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...H, "Content-Type": "application/json" } });
@@ -217,8 +252,7 @@ Deno.serve(async (req) => {
     const dr = await droits(b.t);
     const pt = await porte(n, !!b.bonus, dr, 4, 8);
     if (pt.refus) return J(pt.refus);
-    const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
-    if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
+    if (!(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
     let j: any = null;
     for (let t = 0; t < 4; t++) {
@@ -231,6 +265,7 @@ Deno.serve(async (req) => {
       await new Promise((ok) => setTimeout(ok, 4000 + t * 3000));
     }
     const ok = !!(j?.image && j?.lisible);
+    if (j?.image || j?.error !== "occupe") await depense("photo");
     await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
     await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
@@ -251,6 +286,7 @@ Deno.serve(async (req) => {
     if (!data) return J({ ok: false, raison: "contenu" }, 400);
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
+    if (!(await budgetOk("art"))) return J({ ok: false, raison: "plein" });
     let essai = 1, parent: string | null = null, prompt: string | undefined, force = 2.4;
     const pid = String(b.parent || "");
     if (pid) {
@@ -265,8 +301,7 @@ Deno.serve(async (req) => {
       const pt = await porte(n, !!b.bonus, dr, 0, 4);
       if (pt.refus) return J(pt.refus);
       await consommer(dr, pt.mode);
-      const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
-      if ((tot || 0) >= 150) return J({ ok: false, raison: "plein" });
+
       await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
     }
     let j: any = null;
@@ -282,6 +317,7 @@ Deno.serve(async (req) => {
     }
     await sb.from("qrd_ia_log").insert({ prompt: "art: " + desc, ok: !!j?.id, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.id) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
+    await depense("art");
     await sb.from("qrd_art").insert({ id: j.id, ip_h: ipH, parent, essai, descr: desc, prompt: j.prompt || null, force: j.force || force });
     return J({ ok: true, id: j.id, essai });
   }
@@ -310,8 +346,7 @@ Deno.serve(async (req) => {
     const dr = await droits(b.t);
     const pt = await porte(n, !!b.bonus, dr, 1, 4);
     if (pt.refus) return J(pt.refus);
-    const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
-    if ((tot || 0) >= 250) return J({ ok: false, raison: "plein" });
+    if (!(await budgetOk("logo"))) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
     let svg = ""; let couleurs: any = null; let design: any = null;
     try {
@@ -319,6 +354,7 @@ Deno.serve(async (req) => {
         headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, couleur: coul, lang: b.lang === "en" ? "en" : "fr" }) });
       const j = await r.json(); svg = String(j?.svg || ""); couleurs = j?.couleurs || null; design = j?.design || null;
     } catch { svg = ""; }
+    await depense("logo");
     const sale = /<script|<style|foreignObject|<image|\bon[a-z]+\s*=|javascript:|href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i;
     const ok = !!svg && svg.length <= 30000 && !sale.test(svg);
     await sb.from("qrd_ia_log").insert({ prompt: desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });

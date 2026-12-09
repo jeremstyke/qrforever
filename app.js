@@ -400,7 +400,8 @@
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
         if (j.raison === "max") return err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!");
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
-        if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
+        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} return err(F ? "L'IA a beaucoup servi aujourd'hui : revenez demain pour créer votre image ! Vous pouvez toujours créer un QR code classique juste au-dessus." : "The AI has been very busy today: come back tomorrow to create your image! You can still make a classic QR code just above."); }
+        if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
       }
