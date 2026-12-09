@@ -183,13 +183,14 @@ AMZ = {
  "menu": ("Pour poser le QR code sur les tables", [("Chevalets de table en plexiglas A6", "Le format le plus courant en salle, vendus par lots.", "chevalet plexiglas A6 lot"), ("Porte-étiquettes de table", "Plus discret, idéal sur une petite table ou un bar.", "porte etiquette de table"), ("Papier autocollant imprimable A4", "Pour coller le code sur une vitrine ou une ardoise.", "papier autocollant imprimable A4")]),
  "avis": ("Pour présenter le QR code d'avis", [("Chevalet en plexiglas A6", "Près de la caisse, là où le client attend.", "chevalet plexiglas A6"), ("Plaque avis Google avec puce NFC", "Le client approche son téléphone ou scanne le code.", "plaque avis google NFC"), ("Papier autocollant imprimable A4", "Pour l'ajouter sur les tickets, sacs ou factures.", "papier autocollant imprimable A4")]),
  "carte": ("Pour imprimer vos cartes de visite", [("Papier cartes de visite prédécoupé", "S'imprime chez vous sur une imprimante classique.", "papier carte de visite predecoupe imprimante"), ("Porte-cartes de visite de bureau", "Pour laisser vos cartes à disposition sur le comptoir.", "porte carte de visite bureau")]),
+ "accueil": ("Pour imprimer et afficher votre QR code", [("Chevalets de table en plexiglas A6", "Le plus vendu : sur un comptoir, une table ou un bureau. La feuille se change en 10 secondes.", "chevalet plexiglas A6"), ("Papier autocollant imprimable A4", "Imprimez le code chez vous et collez-le sur une vitrine, un colis ou une porte.", "papier autocollant imprimable A4"), ("Plaque avis Google avec puce NFC", "Pour les commerces : le client scanne le code ou approche son téléphone.", "plaque avis google NFC")]),
  "mariage": ("Pour afficher le QR code le jour J", [("Chevalets de table en plexiglas", "Un par table pour partager les photos.", "chevalet plexiglas mariage"), ("Grand cadre ou panneau d'accueil", "À l'entrée de la salle, visible par tous les invités.", "panneau bienvenue mariage chevalet"), ("Petites ardoises de table", "Un style champêtre, le code collé dessus.", "ardoise de table mariage")]),
 }
 def amz_bloc(ou):
     titre, items = AMZ[ou]
-    li = "".join(f'<li><a href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank"><b>{n}</b><span class="amz-v">Amazon ›</span></a></li>' for n, d, k in items[:2])
-    return (f'<aside class="promo promo-amz" data-partenaire="amz"><div class="promo-txt"><p class="promo-titre">{titre}</p>'
-            f'<ul class="amz-liste">{li}</ul><p class="promo-note">Lien partenaire Amazon : nous touchons une petite commission sur les achats, sans surcoût pour vous.</p></div></aside>')
+    li = "".join(f'<li><a href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank"><span class="amz-txt"><b>{n}</b><small>{d}</small></span><span class="amz-v">Voir les prix</span></a></li>' for n, d, k in items[:3])
+    return (f'<aside class="promo promo-amz" data-partenaire="amz"><p class="promo-titre"><span class="amz-pict" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 7h12l-1 13H7z" fill="#ff9900"/><path d="M9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="#7a4a00" stroke-width="1.8"/></svg></span>{titre}</p>'
+            f'<ul class="amz-liste">{li}</ul><p class="promo-note">Liens partenaires Amazon : nous touchons une petite commission sur les achats, sans surcoût pour vous. Elle aide à garder le site gratuit.</p></aside>')
 def promos_dans(h):
     h = re.sub(r'\[\[AMZ:(\w+)\]\]', lambda m: amz_bloc(m.group(1)), h)
     return re.sub(r'\[\[PROMO:(\w+):([\w-]+)\]\]', lambda m: promo(m.group(1), m.group(2)), h)
@@ -355,7 +356,7 @@ def page(lg, cfg=None):
 <aside class="apercu"><div class="sticker">
 <div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
 <p id="vide">{d['empty']}</p><p id="alerte" hidden></p>
-<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div>
+<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div>{'' if en else '[[AMZ:accueil]]'}
 <div id="emb-box" class="emb" hidden><p class="petit" style="margin:0 0 6px">{'Paste this code into your website: the QR code shows up, can be scanned, and opens the link when clicked.' if en else 'Collez ce code dans votre site : le QR code s&#39;affiche, se scanne, et ouvre le lien quand on clique dessus.'}</p>
 <textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
 <label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "Free QR Code" link under the code' if en else 'Ajouter un petit lien « QR Code Gratuit » sous le code'}</label>
@@ -761,6 +762,14 @@ def outil_verif(h, lg):
     return h
 
 def w(rel, s):
+    # Encart Amazon sous les boutons de téléchargement : seulement si la page n'a pas déjà son propre encart Amazon
+    if "[[AMZ:accueil]]" in s:
+        m = re.search(r'<aside class="promo promo-amz".*?</aside>', s, re.S)
+        if m:  # la page a son encart adapté (Wi-Fi, menu...) : on le remonte sous les boutons, bien visible
+            bloc = m.group(0); s = s[:m.start()] + s[m.end():]
+            s = s.replace("[[AMZ:accueil]]", bloc)
+        else:
+            s = s.replace("[[AMZ:accueil]]", amz_bloc("accueil"))
     # Gestionnaire de consentement (The Moneytizer / InMobi Choice) en tete de chaque page, avant les scripts pub
     if rel.endswith(".html") and rel != "404.html" and "cmp.inmobi.com" not in s and "<head>" in s:
         i = s.find("<script", s.find("<head>"))
