@@ -91,6 +91,15 @@ async function mesCodes(em: string) {
   return { codes: cs || [], mois: m?.n || 0, max_codes: 0 };
 }
 
+// Limite par personne levée temporairement (tm_cfg qr_ia_sans_limite = date de fin ISO), décidée par Jeremy
+let SL: { t: number; v: boolean } = { t: 0, v: false };
+async function sansLimite() {
+  if (Date.now() - SL.t < 60000) return SL.v;
+  const { data } = await sb.from("tm_cfg").select("v").eq("k", "qr_ia_sans_limite").maybeSingle();
+  SL = { t: Date.now(), v: !!data?.v && Date.parse(data.v) > Date.now() };
+  return SL.v;
+}
+
 Deno.serve(async (req) => {
   const H = cors(req);
   const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...H, "Content-Type": "application/json" } });
@@ -118,7 +127,7 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
-    if (n >= 4) return J({ ok: false, raison: "max", n });
+    if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
     if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
     const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
@@ -162,7 +171,7 @@ Deno.serve(async (req) => {
     } else {
       const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
       const n = q?.n || 0;
-      if (n >= 4) return J({ ok: false, raison: "max", n });
+      if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
       // L'art caché coûte 10 à 30 fois plus cher que le style photo : toujours après la courte pub
       if (!b.bonus) return J({ ok: false, raison: "quota", n });
       const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
@@ -207,7 +216,7 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
-    if (n >= 4) return J({ ok: false, raison: "max", n });
+    if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
     if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
     const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 250) return J({ ok: false, raison: "plein" });
