@@ -47,13 +47,13 @@
   var GUM = "https://jeremstyke.gumroad.com/l/";
   function gum(perm, email) { return GUM + perm + "?wanted=true" + (email ? "&compte=" + encodeURIComponent(email) : ""); }
   var OFFRES = false; // Pro désactivé (code gardé pour plus tard)
-  var PACK = "wbliap"; // 9 déc 2026 : pack de 20 images IA à 2,99 € (paiement unique), le reste reste gratuit
+  var PACK = "wbliap"; // 9 déc 2026 : pack de 20 images IA à 2,99 € TTC (paiement unique), le reste reste gratuit
   function offre(j) {
     var o = $("c-offre"); if (!o) return;
     if (!OFFRES && !j.pro) {
       o.innerHTML = '<div class="of-carte of-pack-seul"><p class="esp-h">' + t("Images IA", "AI images") + "</p>" +
         '<p>' + t("1 image IA offerte par jour, pour tout le monde.", "1 free AI image a day, for everyone.") + (j.credits ? " " + t("Images de votre pack : ", "Images from your pack: ") + "<b>" + j.credits + "</b>." : "") + "</p>" +
-        '<p class="of-btns"><a class="btn s" data-o="pack" href="' + gum(PACK, j.email) + '">' + t("20 images IA de plus : 2,99 €", "20 more AI images: €2.99") + "</a></p>" +
+        '<p class="of-btns"><a class="btn s" data-o="pack" href="' + gum(PACK, j.email) + '">' + t("20 images IA de plus : 2,99 € TTC", "20 more AI images: €2.99") + "</a></p>" +
         '<p class="petit">' + t("Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite. Payez avec l'e-mail de ce compte : les images s'ajoutent toutes seules. Une image qui ne se scanne pas ne vous coûte rien, et vous pouvez refaire 5 images ratées par pack.", "One-time payment, no subscription, no expiry. Pay with this account's email: the images are added automatically. An image that doesn't scan costs you nothing.") + "</p></div>";
       o.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { hit("etape", "offre:" + a.getAttribute("data-o")); }); });
       return;
@@ -68,7 +68,7 @@
     o.innerHTML = '<div class="of-carte"><p class="esp-h">' + t("Passer Pro", "Go Pro") + "</p>" +
       '<ul class="of-liste"><li>' + t("100 images IA par mois", "100 AI images a month") + "</li><li>" + t("Aucune pub ni attente de 10 secondes", "No ads and no 10-second wait") + "</li><li>" + t("Historique complet des stats (au-delà de 90 jours)", "Full stats history (beyond 90 days)") + "</li></ul>" +
       '<div class="of-btns"><a class="btn" data-o="pro-mois" href="' + gum("kxpxqe", j.email) + '">' + t("4,99 € par mois", "€4.99 a month") + '</a><a class="btn s" data-o="pro-an" href="' + gum("ugbowk", j.email) + '">' + t("39 € par an (2 mois offerts)", "€39 a year (2 months free)") + "</a></div>" +
-      '<p class="petit of-pack">' + (j.credits ? t("Crédits d'images IA : ", "AI image credits: ") + "<b>" + j.credits + "</b>. " : "") + t("Juste quelques images ? ", "Just a few images? ") + '<a data-o="pack" href="' + gum("jilebj", j.email) + '">' + t("20 images IA pour 2,99 €, sans abonnement", "20 AI images for €2.99, no subscription") + "</a></p>" +
+      '<p class="petit of-pack">' + (j.credits ? t("Crédits d'images IA : ", "AI image credits: ") + "<b>" + j.credits + "</b>. " : "") + t("Juste quelques images ? ", "Just a few images? ") + '<a data-o="pack" href="' + gum("jilebj", j.email) + '">' + t("20 images IA pour 2,99 € TTC, sans abonnement", "20 AI images for €2.99, no subscription") + "</a></p>" +
       '<p class="petit">' + t("Tout le reste reste gratuit pour toujours. Payez avec l'e-mail de ce compte : c'est activé tout seul.", "Everything else stays free forever. Pay with this account's email: it turns on by itself.") + "</p></div>";
     o.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { hit("etape", "offre:" + a.getAttribute("data-o")); }); });
   }
