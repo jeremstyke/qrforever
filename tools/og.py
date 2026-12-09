@@ -57,7 +57,7 @@ h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1
 .pills{{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}}.pills span{{background:#fff;border-radius:999px;padding:8px 15px;font-size:19px;font-weight:700;color:{acc}}}
 .dom{{margin-top:26px;font-size:26px;font-weight:800;color:{acc};letter-spacing:-.3px}}
 .carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
-<div class="t"><div class="marque"><img src="{PANDA}" alt="">{"Free QR Code" if en else "QR Code Gratuit"}</div>
+<div class="t"><div class="marque"><img src="{PANDA}" alt="">{"QR Code Panda" if en else "QR Code Panda"}</div>
 <h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills">{("<span>Guide</span><span>Free QR codes, never expire</span>" if en else "<span>Guide pratique</span><span>QR codes gratuits à vie</span>") if guide else ("<span>Free</span><span>No sign-up</span><span>Never expires</span>" if en else "<span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span>")}</div><div class="dom">qrcodegratuit.org</div></div>
 <div class="carte"><div id="qr"></div></div>
 <script>{LIB}</script><script>

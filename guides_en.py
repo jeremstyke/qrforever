@@ -26,7 +26,7 @@ body="""<h2>The most common cause: a "dynamic" QR code that was switched off</h2
 <p>If you do want to change the destination later, point the code to a page on <b>your own</b> website, such as yoursite.com/menu, and update that page whenever you want. Or use a dynamic QR code from a service that does not switch codes off when you stop paying.</p>
 <p>Finally, always test the code with two different phones before printing, and keep the original file (SVG or HD PNG) so you can reprint it.</p>
 <h2>QR codes that never get switched off</h2>
-<p>On Free QR Code, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. If you need to change the link after printing, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too: unlimited codes and scans, and we never switch a code off to make you pay.</p>""",
+<p>On QR Code Panda, the generator makes static QR codes: your link is written inside the code. No trial, no subscription, no account, and the code is created in your browser. If you need to change the link after printing, our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too: unlimited codes and scans, and we never switch a code off to make you pay.</p>""",
 faq=[("Can a QR code expire on its own?","No. A static QR code contains the information itself and works as long as the link exists. Only dynamic QR codes, which go through a generator's server, can be switched off."),
 ("I never paid, so why was my QR code deactivated?","You probably created a dynamic QR code during a free trial. When the trial ends, the generator stops the redirect until you subscribe."),
 ("Can I fix a printed QR code for free?","Not if it is a deactivated dynamic code: the redirect belongs to the generator. The free fix is a new static code stuck over the old one."),
@@ -54,8 +54,8 @@ body="""<h2>How QR Code Generator PRO works</h2>
 <li>a restaurant menu hosted on your website;</li>
 <li>a PDF, a Google Maps address, a WhatsApp number.</li></ul>
 <p>In all these cases the destination does not change, or you can update the page itself without touching the QR code.</p>
-<h2>Free QR Code: the no-subscription alternative</h2>
-<table class="compare"><thead><tr><th></th><th>Free QR Code</th><th>QR Code Generator PRO</th></tr></thead><tbody>
+<h2>QR Code Panda: the no-subscription alternative</h2>
+<table class="compare"><thead><tr><th></th><th>QR Code Panda</th><th>QR Code Generator PRO</th></tr></thead><tbody>
 <tr><td>Price</td><td>Free, with no time limit</td><td>14-day trial, then subscription</td></tr>
 <tr><td>Account</td><td>None for static codes, free for dynamic</td><td>Required</td></tr>
 <tr><td>QR code type</td><td>Static, and free dynamic</td><td>Dynamic (and static)</td></tr>
@@ -70,7 +70,7 @@ body="""<h2>How QR Code Generator PRO works</h2>
 <p>Other sites offer free static QR codes, and tools such as Canva can also create a static code. Before choosing one, check three things: that the code is really static (the address shown when scanning must be yours), that downloading does not require an account, and that the logo or colors are not reserved for a paid plan.</p>""",
 faq=[("Is QR Code Generator free?","It offers a 14-day free trial. When the trial ends, dynamic QR codes are deactivated unless you subscribe; static QR codes keep working."),
 ("Does my account switch to a paid plan automatically?","No, according to its official help: the trial simply ends if you do nothing. But your dynamic codes stop working."),
-("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On Free QR Code, static codes are free with no account, and dynamic codes are free too, with no limit."),
+("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On QR Code Panda, static codes are free with no account, and dynamic codes are free too, with no limit."),
 ("What do I lose with a static QR code?","The ability to change the destination after printing and scan counts. If you need them, our free dynamic QR code offers both without a subscription.")]),
 
 dict(slug="how-to-scan-a-qr-code", og="On iPhone and Android, no app needed.", fr="comment-scanner-un-qr-code", date="2026-12-09", nav="How to scan a QR code",
@@ -106,7 +106,7 @@ body="""<h2>On iPhone: the camera is enough</h2>
 <h2>Before you open it: read the address</h2>
 <p>A QR code is just a link hidden in a picture. Before tapping, read the address that appears. Be wary of codes stuck on top of another one (parking meters, chargers, posters), addresses that look like a known site with a typo, and pages that immediately ask for payment or your login. If in doubt, our <a href="/en/qr-code-scam/">QR code checker</a> shows where a code leads before you open it.</p>
 <h2>Make your own QR code</h2>
-<p>To make your codes easy to scan, keep dark dots on a light background, a size of at least 2 to 3 cm (about an inch), and test with two different phones before printing. On <a href="/en/">Free QR Code</a>, you create a free static QR code with no account, with your colors, logo and caption. It never expires.</p>""",
+<p>To make your codes easy to scan, keep dark dots on a light background, a size of at least 2 to 3 cm (about an inch), and test with two different phones before printing. On <a href="/en/">QR Code Panda</a>, you create a free static QR code with no account, with your colors, logo and caption. It never expires.</p>""",
 faq=[("Do I need an app to scan a QR code?","Not on most recent phones. The iPhone camera and recent Android cameras read QR codes. Google Lens is a good fallback on Android."),
 ("Do I have to take a photo of the QR code?","No. Just frame the code in the viewfinder: a link or bubble appears, and you tap it to open."),
 ("How do I scan a QR code I received by email on the same phone?","Take a screenshot and open it in Google Lens, or use Circle to Search on a supported Android phone."),

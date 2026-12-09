@@ -267,7 +267,7 @@
         var e = function (x) { return x.replace(/[&<>"]/g, function (k) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[k]; }); };
         var img = '<img src="' + rd.result + '" alt="QR code' + (type === "url" ? " : " + e(c) : "") + '" width="200" style="display:block;max-width:100%;height:auto;border:0">';
         var h = type === "url" ? '<a href="' + e(c) + '" target="_blank" rel="noopener">' + img + "</a>" : img;
-        if ($("emb-credit").checked) h += L === "fr" ? '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code créé avec <a href="https://qrcodegratuit.org/">QR Code Gratuit</a></p>' : '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code made with <a href="https://qrcodegratuit.org/en/">Free QR Code</a></p>';
+        if ($("emb-credit").checked) h += L === "fr" ? '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code créé avec <a href="https://qrcodegratuit.org/">QR Code Panda</a></p>' : '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code made with <a href="https://qrcodegratuit.org/en/">QR Code Panda</a></p>';
         $("emb-code").value = '<div class="qr-code" style="display:inline-block;text-align:center">' + h + "</div>";
       }; rd.readAsDataURL(blob);
     }, 400);
