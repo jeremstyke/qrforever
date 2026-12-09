@@ -12,6 +12,8 @@
   var ref = document.referrer ? (document.referrer.indexOf(location.host) > -1 ? 'interne' : document.referrer.split('/')[2] || '') : '';
   // Source marquée dans le lien (?src=yt, fb, pin...) : gardée pour toute la visite et ajoutée à la provenance
   var sm = location.search.match(/[?&]src=([a-z0-9-]{1,30})/i); if (sm) { try { sessionStorage.setItem('qrc_s', sm[1]); } catch(e){} }
+  // Clic sur une pub Google Ads (gclid, gbraid, wbraid) : marqué src:gads même sans ?src=
+  if (!sm && /[?&](gclid|gbraid|wbraid)=/.test(location.search)) { try { sessionStorage.setItem('qrc_s', 'gads'); } catch(e){} }
   var srcv = sm ? sm[1] : (function(){ try { return sessionStorage.getItem('qrc_s'); } catch(e){ return null; } })();
   if (srcv && ref !== 'interne') ref = 'src:' + srcv + (ref ? ' ' + ref : '');
   else if (srcv) ref = 'interne src:' + srcv;
