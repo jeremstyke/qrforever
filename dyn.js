@@ -1,5 +1,12 @@
 // QR codes dynamiques : connexion par code e-mail, liste des codes, création, modification, stats (avec pub Systeme.io 10 s par jour)
 (function () {
+  var IC = {
+    dl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>',
+    stats: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
+    ia: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'
+  };
   var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
   var SITE = "https://qrcodegratuit.org";
   var PUB_SEC = 10; // durée de la pub avant les stats détaillées (une fois par jour)
@@ -80,9 +87,10 @@
         d.innerHTML = '<div class="qc-haut"><div class="qc-qr"></div><div class="qc-info"><p class="qc-nom">' + esc(c.nom || t("Sans nom", "Untitled")) + '</p>' +
           '<a class="qc-dest" href="' + esc(c.dest) + '" target="_blank" rel="noopener nofollow" title="' + esc(c.dest) + '">' + esc(court(c.dest)) + '</a>' +
           '<p class="qc-scans"><b>' + n.toLocaleString(LOC) + '</b> scan' + (n > 1 ? "s" : "") + '</p></div></div>' +
-          '<div class="qc-actions"><a class="qa qa-pri" data-a="perso" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '">' + t('Personnaliser', 'Customize') + '</a><button type="button" class="qa" data-a="png">' + t('Télécharger', 'Download') + '</button><a class="qa" href="stats/#' + c.id + '">' + t('Statistiques', 'Statistics') + '</a><button type="button" class="qa" data-a="edit">' + t('Modifier', 'Edit') + '</button>' +
-          '<a class="qa qa-ia" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '&ia=1" data-a="perso">' + (c.style && c.style.art ? t('Nouvelle image IA', 'New AI image') : t('✦ Version IA', '✦ AI version')) + '</a>' +
-          '<details class="qa-plus"><summary class="qa" aria-label="' + t('Plus d\'actions', 'More actions') + '">•••</summary><div class="qa-menu"><button type="button" data-a="svg">' + t('Télécharger en SVG (impression)', 'Download SVG (print)') + '</button><button type="button" data-a="copie">' + t('Copier l\'adresse du code', 'Copy the code address') + '</button><button type="button" class="esp-danger" data-a="del">' + t('Supprimer', 'Delete') + '</button></div></details></div>' +
+          '<div class="qc-actions"><a class="qa qa-pri" data-a="perso" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '">' + t('Personnaliser', 'Customize') + '</a><button type="button" class="qa qa-dl" data-a="png">' + IC.dl + t('Télécharger', 'Download') + '</button></div>' +
+          '<div class="qc-mini"><a class="qm" href="stats/#' + c.id + '">' + IC.stats + '<span>' + t('Stats', 'Stats') + '</span></a><button type="button" class="qm" data-a="edit">' + IC.edit + '<span>' + t('Modifier', 'Edit') + '</span></button>' +
+          '<a class="qm qm-ia" href="' + t('/', '/en/') + '?u=' + encodeURIComponent(lien(c.id)) + '&ia=1" data-a="perso">' + IC.ia + '<span>' + t('Image IA', 'AI image') + '</span></a>' +
+          '<details class="qa-plus"><summary class="qm" aria-label="' + t('Plus d\'actions', 'More actions') + '">' + IC.plus + '<span>' + t('Plus', 'More') + '</span></summary><div class="qa-menu"><button type="button" data-a="svg">' + t('Télécharger en SVG (impression)', 'Download SVG (print)') + '</button><button type="button" data-a="copie">' + t('Copier l\'adresse du code', 'Copy the code address') + '</button><button type="button" class="esp-danger" data-a="del">' + t('Supprimer', 'Delete') + '</button></div></details></div>' +
           '<div class="dedit" hidden><label>' + t('Nom', 'Name') + '<input type="text" maxlength="60" value="' + esc(c.nom) + '"></label><label>' + t('Nouveau lien', 'New link') + '<input type="url" inputmode="url" value="' + esc(c.dest) + '"></label><p class="petit">' + t('Le QR code déjà imprimé mènera aussitôt vers le nouveau lien.', 'The printed QR code will lead to the new link right away.') + '</p><button type="button" class="btn" data-a="save">' + t('Enregistrer', 'Save') + '</button> <button type="button" class="lienbtn" data-a="edit">' + t('Annuler', 'Cancel') + '</button> <span class="erreur" hidden></span></div>';
         L.appendChild(d);
         var artImg = null;
