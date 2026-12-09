@@ -3,6 +3,8 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var MAX = 1000, lignes = [], fichierRows = null;
+  var compteListe = "";
+  function compter() { var sig = lignes.length + "|" + lignes.map(function (l) { return l.c; }).join("\n"); if (sig === compteListe) return; compteListe = sig; try { window.qrCompter && window.qrCompter(lignes.length); } catch (e) {} }
   function hit(t) { try { window.qrHit && window.qrHit("etape", "masse:" + t); } catch (e) {} }
 
   /* ---------- Lecture des données ---------- */
@@ -126,7 +128,7 @@
     (function suite() {
       if (i >= n) {
         $("m-prog-txt").textContent = "Compression…";
-        return z.generateAsync({ type: "blob" }).then(function (b) { telecharger(b, "qr-codes.zip"); fin(n + " QR codes prêts dans qr-codes.zip"); hit("zip:" + fmt + ":" + n); });
+        return z.generateAsync({ type: "blob" }).then(function (b) { telecharger(b, "qr-codes.zip"); fin(n + " QR codes prêts dans qr-codes.zip"); hit("zip:" + fmt + ":" + n); compter(); });
       }
       var l = lignes[i], nom = nomFichier(l, i, vus);
       (fmt === "svg" ? svg(l).then(function (s) { z.file(nom + ".svg", s); }) : png(l, size).then(function (b) { z.file(nom + ".png", b); }))
@@ -143,7 +145,7 @@
     var cote = Math.min(cw - 8, ch - (cap ? 14 : 8)), coupe = $("m-coupe").checked, i = 0, n = lignes.length;
     doc.setFont("helvetica", "bold");
     (function suite() {
-      if (i >= n) { telecharger(doc.output("blob"), "qr-codes.pdf"); fin(n + " QR codes sur " + Math.ceil(n / parPage) + " page" + (n > parPage ? "s" : "") + " : qr-codes.pdf"); hit("pdf:" + $("m-grille").value + ":" + n); return; }
+      if (i >= n) { telecharger(doc.output("blob"), "qr-codes.pdf"); fin(n + " QR codes sur " + Math.ceil(n / parPage) + " page" + (n > parPage ? "s" : "") + " : qr-codes.pdf"); hit("pdf:" + $("m-grille").value + ":" + n); compter(); return; }
       var l = lignes[i], k = i % parPage;
       if (k === 0 && i > 0) doc.addPage();
       if (k === 0 && coupe) { doc.setDrawColor(200); doc.setLineDashPattern([1, 1.5], 0); for (var c = 1; c < cols; c++) doc.line(marge + c * cw, marge, marge + c * cw, H - marge); for (var r = 1; r < rangs; r++) doc.line(marge, marge + r * ch, W - marge, marge + r * ch); doc.setLineDashPattern([], 0); }

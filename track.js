@@ -25,6 +25,17 @@
   var EMB = /[?&]e=1/.test(location.search);
   if (!EMB) hit('view');
   window.qrHit = hit;
+  // 9 déc 2026 : compteur public des QR codes créés (tous, y compris ceux de Jeremy ; seuls les robots sont ignorés)
+  var RPC = 'https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/';
+  function afficherTotal(n){ var el = document.getElementById('qr-total'); if (!el || !n) return; var de = +el.dataset.n || 0; el.dataset.n = n;
+    if (!de || de >= n) { el.textContent = Number(n).toLocaleString('fr-FR'); return; }
+    var t0 = performance.now(); (function pas(t){ var p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(de + (n - de) * p).toLocaleString('fr-FR'); if (p < 1) requestAnimationFrame(pas); })(t0);
+    el.parentNode.classList.remove('pulse'); void el.parentNode.offsetWidth; el.parentNode.classList.add('pulse'); }
+  window.qrCompter = function(k){ if (bot) return; try { fetch(RPC + 'rpc/qr_compter', {method: 'POST', headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'}, body: JSON.stringify({k: k || 1})}).then(function(r){ return r.json(); }).then(afficherTotal).catch(function(){}); } catch(e){} };
+  if (document.getElementById('qr-total')) {
+    var lireTotal = function(){ if (document.visibilityState !== 'visible') return; fetch(RPC + 'qrd_total?select=n&id=eq.1', {headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY}}).then(function(r){ return r.json(); }).then(function(j){ if (j && j[0]) afficherTotal(j[0].n); }).catch(function(){}); };
+    lireTotal(); setInterval(lireTotal, 5000); document.addEventListener('visibilitychange', lireTotal);
+  }
   // Temps passé : on envoie les secondes visibles à chaque fois que la page passe en arrière-plan ou se ferme
   var vu = document.visibilityState === 'visible' ? Date.now() : 0, cumul = 0;
   function envoyerDuree(){ if (vu) { cumul += (Date.now() - vu) / 1000; vu = 0; } var s = Math.round(cumul); if (s >= 2) { hit('duree', String(Math.min(s, 1800))); } cumul = 0; }

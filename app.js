@@ -201,7 +201,9 @@
     if (type === "url" && $("u-on").checked) o.push("utm");
     if (detecte) o.push("reseau:" + detecte[1]);
     try { window.qrHit && window.qrHit("qr", action + "|" + o.join("|")); } catch (e) {}
+    try { var cle = type + "|" + (contenu() || ""); if (!dejaCompte[cle]) { dejaCompte[cle] = 1; window.qrCompter && window.qrCompter(1); } } catch (e) {}
   }
+  var dejaCompte = {};
   function nom() { return T.file + "-" + type; }
   function legende() { return $("t-on").checked ? (v("t-cap") || T.scan) : ""; }
   function png(cb, taille) {
@@ -445,6 +447,7 @@
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
       }
       function reussi(image, data, code) {
+        try { window.qrCompter && window.qrCompter(1); } catch (e) {}
         fin(); art = image; artData = data; $("ia-pub").hidden = true;
         if (code) { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); $("f-url").value = data; if ($("u-on")) $("u-on").checked = false; artData = contenu(); }
         maj(); resultat(); chargeJauge(true);

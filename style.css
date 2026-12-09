@@ -537,3 +537,10 @@ ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-s
 .m-barre{height:8px;background:#e8ebf0;border-radius:6px;overflow:hidden;margin-top:14px}
 .m-barre span{display:block;height:100%;width:0;background:var(--blue);transition:width .15s}
 @media(max-width:700px){.m-dl{grid-template-columns:1fr}}
+.compteur{display:inline-flex;align-items:center;gap:8px;margin:12px 0 10px;padding:6px 14px;border-radius:999px;background:#eef6f1;color:#1d5b3e;font-size:15px}
+.compteur b{font-variant-numeric:tabular-nums;font-size:17px}
+.compteur .pt{width:8px;height:8px;border-radius:50%;background:#22a05b;box-shadow:0 0 0 0 rgba(34,160,91,.5);animation:qrpt 2s infinite}
+@keyframes qrpt{0%{box-shadow:0 0 0 0 rgba(34,160,91,.5)}70%{box-shadow:0 0 0 8px rgba(34,160,91,0)}100%{box-shadow:0 0 0 0 rgba(34,160,91,0)}}
+.compteur.pulse b{animation:qrpulse .9s}
+@keyframes qrpulse{30%{color:#22a05b;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.compteur .pt,.compteur.pulse b{animation:none}}

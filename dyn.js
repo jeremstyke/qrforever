@@ -165,7 +165,7 @@
       api({ action: "creer", nom: $("n-nom").value, dest: $("n-dest").value }).then(function (j) {
         b.disabled = false;
         if (!j.ok) return err($("n-err"), j);
-        hit("qr", "dyn:cree");
+        hit("qr", "dyn:cree"); try { window.qrCompter && window.qrCompter(1); } catch (x) {}
         if (j.id) { try { sessionStorage.setItem("qrd_edit", JSON.stringify({ id: j.id, nom: $("n-nom").value || "", style: null, neuf: true })); } catch (x) {} location.href = t("/", "/en/") + "?u=" + encodeURIComponent(lien(j.id)); return; }
         $("n-nom").value = ""; $("n-dest").value = ""; lsSet("qrd_dest", null); afficher(j);
       });
