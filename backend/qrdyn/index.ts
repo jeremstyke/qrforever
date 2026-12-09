@@ -159,7 +159,8 @@ Deno.serve(async (req) => {
       const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
       const n = q?.n || 0;
       if (n >= 4) return J({ ok: false, raison: "max", n });
-      if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
+      // L'art caché coûte 10 à 30 fois plus cher que le style photo : toujours après la courte pub
+      if (!b.bonus) return J({ ok: false, raison: "quota", n });
       const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
       if ((tot || 0) >= 150) return J({ ok: false, raison: "plein" });
       await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
