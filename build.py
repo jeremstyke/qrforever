@@ -187,6 +187,7 @@ AMZ = {
  "mariage": ("Pour afficher le QR code le jour J", [("Chevalets de table en plexiglas", "Un par table pour partager les photos.", "chevalet plexiglas mariage"), ("Grand cadre ou panneau d'accueil", "À l'entrée de la salle, visible par tous les invités.", "panneau bienvenue mariage chevalet"), ("Petites ardoises de table", "Un style champêtre, le code collé dessus.", "ardoise de table mariage")]),
 }
 def amz_bloc(ou):
+    return ""  # Amazon retiré du site (décision de Jeremy du 9 déc 2026)
     titre, items = AMZ[ou]
     li = "".join(f'<li><a href="{amz_url(k)}" rel="sponsored nofollow noopener" target="_blank" title="{d}">{n}</a></li>' for n, d, k in items[:3])
     return (f'<aside class="promo promo-amz" data-partenaire="amz"><p class="amz-t">{titre} <span>(liens Amazon)</span></p>'
