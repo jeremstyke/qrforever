@@ -937,7 +937,13 @@ def w(rel, s):
     open(p, "w", encoding="utf-8").write(s)
 
 _lg = sorted(f for f in os.listdir(os.path.join(ROOT, "logos")) if f.lower().endswith((".svg", ".png", ".jpg", ".jpeg", ".webp")))
-_lg = [f for f in _lg if not f.startswith("ic-")] + [f for f in _lg if f.startswith("ic-")]
+# 10 déc 2026 : icônes rangées par thème (Fluent Emoji, licence MIT)
+_ORDRE = ["web", "lien", "wifi", "mail", "tel", "sms", "mobile", "message", "contact", "carte-visite", "lieu", "carte",
+  "paiement", "carte-bancaire", "euro", "piece", "shopping", "panier", "cadeau", "avis", "pouce",
+  "menu", "cafe", "pizza", "vin", "fete", "mariage", "calendrier", "billet", "horloge", "musique", "video", "photo",
+  "document", "note", "formulaire", "livre", "ecole", "maison", "voiture", "cadenas", "coeur"]
+_ic = sorted([f for f in _lg if f.startswith("ic-")], key=lambda f: (_ORDRE.index(f[3:-4]) if f[3:-4] in _ORDRE else 999, f))
+_lg = [f for f in _lg if not f.startswith("ic-")] + _ic
 w("logos/index.json", json.dumps([f for f in _lg], ensure_ascii=False))
 for lg in LANGS:
     if lg == "fr" or ANGLAIS: w(L[lg]["file"], page(lg))
