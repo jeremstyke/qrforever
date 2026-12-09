@@ -404,7 +404,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796849403"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796852738"></script>
 </body></html>
 """
 
@@ -618,7 +618,7 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796849403"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796852738"></script>
 """ + pied()
 
 def dyn_stats():
@@ -644,7 +644,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796849403"></script>
+<script src="/dyn.js?v=1796852738"></script>
 """ + pied()
 
 
@@ -715,7 +715,7 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796849403"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796852738"></script>
 """ + pied("en")
 
 def dyn_stats_en():
@@ -741,7 +741,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796849403"></script>
+<script src="/dyn.js?v=1796852738"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -802,7 +802,7 @@ def outil_verif(h, lg, c=None):
         h = h[:m.start()] + h[m.end():]
         k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
         h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796849403"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796852738"></script>', h)
     return h
 
 def w(rel, s):

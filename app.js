@@ -623,7 +623,8 @@ try{if(matchMedia('(min-width:861px)').matches)document.querySelectorAll('detail
 (function () {
   var v = document.querySelector(".demo video"); if (!v) return;
   var reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function go() { if (!v.src) v.src = v.getAttribute("data-src"); if (!reduit) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.controls = true; }
+  function go() { if (!v.src) { v.src = v.getAttribute("data-src"); v.load(); } if (!reduit) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); } else v.controls = true; }
+  v.addEventListener("error", function () { v.controls = true; }, true);
   if (!("IntersectionObserver" in window)) return go();
   new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (v.src) v.pause(); }); }, { rootMargin: "100px" }).observe(v);
 })();
