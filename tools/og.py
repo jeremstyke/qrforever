@@ -45,17 +45,19 @@ SOUS = {
  "scanner-qr-code": "Avec la caméra ou une image, sans appli, rien n'est envoyé.",
  "qr-code-ia": "Décrivez votre activité, l'IA crée tout le design.",
 }
+import base64 as _b64
+PANDA = "data:image/webp;base64," + _b64.b64encode(open(os.path.join(ROOT, "img", "panda-tete.webp"), "rb").read()).decode()
 def tpl(titre, sous, url, c, en=False, guide=False):
     fg, eye, bg, acc = c
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:{bg};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#12151c;display:flex;align-items:center;padding:0 70px;gap:60px}}
 .t{{flex:1}}.marque{{display:flex;align-items:center;gap:12px;font-weight:800;font-size:30px;margin-bottom:34px}}
-.marque i{{display:inline-grid;grid-template-columns:repeat(3,10px);gap:3px}}.marque b{{width:10px;height:10px;background:#12151c;border-radius:2px}}.marque b:nth-child(2),.marque b:nth-child(4),.marque b:nth-child(9){{background:{acc}}}
+.marque img{{width:84px;height:48px;object-fit:contain}}
 h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1.5px;margin-bottom:22px}}p{{font-size:28px;color:#4a5160;line-height:1.35}}
 .pills{{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}}.pills span{{background:#fff;border-radius:999px;padding:8px 15px;font-size:19px;font-weight:700;color:{acc}}}
 .dom{{margin-top:26px;font-size:26px;font-weight:800;color:{acc};letter-spacing:-.3px}}
 .carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
-<div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>{"Free QR Code" if en else "QR Code Gratuit"}</div>
+<div class="t"><div class="marque"><img src="{PANDA}" alt="">{"Free QR Code" if en else "QR Code Gratuit"}</div>
 <h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills">{("<span>Guide</span><span>Free QR codes, never expire</span>" if en else "<span>Guide pratique</span><span>QR codes gratuits à vie</span>") if guide else ("<span>Free</span><span>No sign-up</span><span>Never expires</span>" if en else "<span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span>")}</div><div class="dom">qrcodegratuit.org</div></div>
 <div class="carte"><div id="qr"></div></div>
 <script>{LIB}</script><script>

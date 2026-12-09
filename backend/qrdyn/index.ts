@@ -278,7 +278,7 @@ Deno.serve(async (req) => {
       const html = `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${TX.titre}</title></head><body style="margin:0;padding:0;background:#eef1f7">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f7"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;font-family:Arial,Helvetica,sans-serif;color:#12151c">
-<tr><td style="padding:22px 28px;border-bottom:1px solid #eceff5"><div style="font-size:17px;font-weight:bold">${TX.marque}</div><div style="font-size:12px;color:#2f45e0;font-weight:bold">qrcodegratuit.org</div></td></tr>
+<tr><td style="padding:22px 28px;border-bottom:1px solid #eceff5"><img src="${SITE}/img/panda-tete.png" width="56" height="32" alt="" style="display:block;border:0;margin-bottom:6px"><div style="font-size:17px;font-weight:bold">${TX.marque}</div><div style="font-size:12px;color:#2f45e0;font-weight:bold">qrcodegratuit.org</div></td></tr>
 <tr><td style="padding:28px 28px 6px"><h1 style="margin:0 0 8px;font-size:23px;line-height:1.25">${TX.titre}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#4a5263">${TX.intro}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:12px;color:#9097a6;padding-bottom:4px">QR code</td><td style="font-size:12px;color:#9097a6;text-align:right;padding-bottom:4px">${TX.col}</td></tr>${tab}</table>
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0 8px"><tr><td align="center"><a href="${compte}" style="display:inline-block;background:#2f45e0;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:12px">${TX.btn}</a></td></tr></table></td></tr>
@@ -321,7 +321,7 @@ Deno.serve(async (req) => {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#12151c">
 <tr><td style="padding:22px 28px;border-bottom:1px solid #eceff5">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:10px"><table role="presentation" cellpadding="0" cellspacing="2"><tr><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td></tr><tr><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td></tr><tr><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#12151c;border-radius:1px"></td><td style="width:7px;height:7px;background:#2f45e0;border-radius:1px"></td></tr></table></td>
+<td style="padding-right:10px"><img src="${SITE}/img/panda-tete.png" width="56" height="32" alt="" style="display:block;border:0"></td>
 <td><div style="font-size:17px;font-weight:bold;line-height:1.1">${TX.marque}</div><div style="font-size:12px;color:#2f45e0;font-weight:bold">qrcodegratuit.org</div></td>
 </tr></table></td></tr>
 <tr><td style="padding:30px 28px 8px">
