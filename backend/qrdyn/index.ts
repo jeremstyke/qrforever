@@ -100,11 +100,97 @@ async function sansLimite() {
   return SL.v;
 }
 
+// ---------- Offres payantes (Gumroad) : Pro mensuel kxpxqe, Pro annuel ugbowk, pack 20 images IA jilebj ----------
+const PRODUITS: Record<string, "mois" | "an" | "pack"> = { kxpxqe: "mois", ugbowk: "an", jilebj: "pack" };
+const PRO_IA_MOIS = 100;
+async function alerteJeremy(sujet: string, lignes: string[]) {
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5"><b>${sujet}</b><br>${lignes.join("<br>")}</div>`;
+  try { await envoyer("juryjeremy@gmail.com", sujet, html, sujet + "\n" + lignes.join("\n"), "QR Code Panda"); } catch { /* rien */ }
+}
+async function paiement(f: URLSearchParams) {
+  const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""}`;
+  const cle = Object.keys(PRODUITS).find((k) => perm.includes(k));
+  if (!cle) return { ok: true, skip: true };
+  const type = PRODUITS[cle];
+  const res = String(f.get("resource_name") || "sale");
+  const mailA = String(f.get("email") || "").toLowerCase().trim().slice(0, 254);
+  const compte = String(f.get("url_params[compte]") || "").toLowerCase().trim().slice(0, 254);
+  let em = "";
+  for (const e of [compte, mailA]) { if (!e || em) continue; const { data } = await sb.from("qrd_comptes").select("email").eq("email", e).maybeSingle(); if (data) em = data.email; }
+  // Pas encore de compte : on le crée avec l'e-mail de l'achat (la personne se connecte ensuite avec cet e-mail)
+  if (!em && EMAIL.test(mailA)) { await sb.from("qrd_comptes").upsert({ email: mailA }, { onConflict: "email" }); em = mailA; }
+  if (!em) { await alerteJeremy("⚠️ QR Code Panda : paiement sans e-mail valide", [`Produit : ${cle}`, `Type : ${res}`]); return { ok: false }; }
+  const sale = String(f.get("sale_id") || "").slice(0, 80);
+  const prix = `${(Number(f.get("price") || 0) / 100).toFixed(2)} ${f.get("currency") || ""}`;
+  const rembourse = f.get("refunded") === "true" || f.get("disputed") === "true" || f.get("chargebacked") === "true";
+  const { data: c } = await sb.from("qrd_comptes").select("credits,pro_jusqu").eq("email", em).maybeSingle();
+  if (type === "pack") {
+    if (rembourse) {
+      if (sale) await sb.from("qrd_achats").update({ rembourse: true }).eq("sale_id", sale);
+      await sb.from("qrd_comptes").update({ credits: Math.max(0, (c?.credits || 0) - 20) }).eq("email", em);
+      await alerteJeremy("↩️ QR Code Panda : pack remboursé", [`Compte : ${em}`]);
+      return { ok: true };
+    }
+    if (sale) { const { data: deja } = await sb.from("qrd_achats").select("sale_id").eq("sale_id", sale).maybeSingle(); if (deja) return { ok: true, deja: true }; }
+    await sb.from("qrd_achats").insert({ sale_id: sale || crypto.randomUUID(), email: em, produit: cle, ressource: res, prix });
+    await sb.from("qrd_comptes").update({ credits: (c?.credits || 0) + 20 }).eq("email", em);
+    await alerteJeremy("💶 QR Code Panda : pack de 20 images vendu", [`Compte : ${em}`, `Prix : ${prix}`, "Crédits ajoutés automatiquement."]);
+    return { ok: true };
+  }
+  const sub = String(f.get("subscription_id") || "").slice(0, 80);
+  if (rembourse || res === "subscription_ended") {
+    await sb.from("qrd_comptes").update({ pro_jusqu: new Date().toISOString() }).eq("email", em);
+    if (sale && rembourse) await sb.from("qrd_achats").update({ rembourse: true }).eq("sale_id", sale);
+    await alerteJeremy(rembourse ? "↩️ QR Code Panda Pro remboursé" : "QR Code Panda Pro terminé", [`Compte : ${em}`, "Le compte est repassé en gratuit."]);
+    return { ok: true };
+  }
+  if (res === "cancellation") {
+    await alerteJeremy("QR Code Panda Pro : résiliation (actif jusqu'à la fin de la période)", [`Compte : ${em}`]);
+    return { ok: true };
+  }
+  if (sale) { const { data: deja } = await sb.from("qrd_achats").select("sale_id").eq("sale_id", sale).maybeSingle(); if (deja) return { ok: true, deja: true }; }
+  const base = Math.max(Date.now(), c?.pro_jusqu ? Date.parse(c.pro_jusqu) : 0);
+  const fin = new Date(base + (type === "an" ? 368 : 32) * 864e5).toISOString();
+  await sb.from("qrd_comptes").update({ pro_jusqu: fin, ...(sub ? { pro_sub: sub } : {}) }).eq("email", em);
+  await sb.from("qrd_achats").insert({ sale_id: sale || crypto.randomUUID(), email: em, produit: cle, ressource: res, prix });
+  await alerteJeremy(`💶 QR Code Panda Pro ${type === "an" ? "annuel" : "mensuel"} payé`, [`Compte : ${em}`, `Prix : ${prix}`, `Actif jusqu'au : ${fin.slice(0, 10)}`, "Activation automatique."]);
+  return { ok: true };
+}
+// Droits payants d'un utilisateur connecté (jeton facultatif)
+async function droits(t: unknown) {
+  const em = t ? await lireJeton(String(t)) : null;
+  if (!em) return null;
+  const { data: c } = await sb.from("qrd_comptes").select("pro_jusqu,credits,pro_ia_mois,pro_ia_n,pro_sub").eq("email", em).maybeSingle();
+  const mois = moisCourant();
+  return { em, pro: !!c?.pro_jusqu && Date.parse(c.pro_jusqu) > Date.now(), jusqu: c?.pro_jusqu || null, sub: c?.pro_sub || null, credits: c?.credits || 0, proN: c?.pro_ia_mois === mois ? c?.pro_ia_n || 0 : 0, mois };
+}
+type Droits = Awaited<ReturnType<typeof droits>>;
+// Décide si une image IA peut être faite : Pro (100/mois), gratuit (quota du jour), crédit du pack, ou pub
+async function porte(n: number, bonus: boolean, dr: Droits, gratuits: number, plafond: number): Promise<{ mode?: string; refus?: Record<string, unknown> }> {
+  if (dr?.pro) return dr.proN >= PRO_IA_MOIS ? { refus: { ok: false, raison: "max_pro", n } } : { mode: "pro" };
+  if (n < gratuits) return { mode: "gratuit" };
+  if (dr && dr.credits > 0) return { mode: "credit" };
+  if (n >= plafond && !(await sansLimite())) return { refus: { ok: false, raison: "max", n } };
+  if (!bonus) return { refus: { ok: false, raison: "quota", n } };
+  return { mode: "pub" };
+}
+async function consommer(dr: Droits, mode?: string) {
+  if (!dr) return;
+  if (mode === "pro") await sb.from("qrd_comptes").update({ pro_ia_mois: dr.mois, pro_ia_n: dr.proN + 1 }).eq("email", dr.em);
+  if (mode === "credit") await sb.from("qrd_comptes").update({ credits: Math.max(0, dr.credits - 1) }).eq("email", dr.em);
+}
+
 Deno.serve(async (req) => {
   const H = cors(req);
   const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...H, "Content-Type": "application/json" } });
   if (req.method === "OPTIONS") return new Response("ok", { headers: H });
   if (req.method !== "POST") return J({ ok: false }, 405);
+  const pk = new URL(req.url).searchParams.get("gumroad");
+  if (pk) {
+    const { data: kc } = await sb.from("tm_cfg").select("v").eq("k", "qrd_ping_key").maybeSingle();
+    if (!kc?.v || pk !== kc.v) return J({ ok: false }, 403);
+    return J(await paiement(new URLSearchParams(await req.text())));
+  }
   let b: any;
   try { b = await req.json(); } catch { return J({ ok: false, raison: "format" }, 400); }
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
@@ -127,8 +213,9 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
-    if (n >= 8 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
-    if (n >= 4 && !b.bonus) return J({ ok: false, raison: "quota", n });
+    const dr = await droits(b.t);
+    const pt = await porte(n, !!b.bonus, dr, 4, 8);
+    if (pt.refus) return J(pt.refus);
     const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
@@ -146,6 +233,7 @@ Deno.serve(async (req) => {
     await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
     await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    await consommer(dr, pt.mode);
     await sb.from("qrd_art").insert({ id: "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });
     if (cid && ok && j.image.length <= 900000) {
       const { data: cs } = await sb.from("qrd_codes").select("style").eq("id", cid).maybeSingle();
@@ -171,9 +259,11 @@ Deno.serve(async (req) => {
     } else {
       const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
       const n = q?.n || 0;
-      if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
-      // L'art caché coûte 10 à 30 fois plus cher que le style photo : toujours après la courte pub
-      if (!b.bonus) return J({ ok: false, raison: "quota", n });
+      // L'art caché coûte 10 à 30 fois plus cher que le style photo : toujours après la courte pub (sauf Pro ou crédit)
+      const dr = await droits(b.t);
+      const pt = await porte(n, !!b.bonus, dr, 0, 4);
+      if (pt.refus) return J(pt.refus);
+      await consommer(dr, pt.mode);
       const { count: tot } = await sb.from("qrd_art").select("id", { count: "exact", head: true }).eq("day", jr);
       if ((tot || 0) >= 150) return J({ ok: false, raison: "plein" });
       await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
@@ -216,8 +306,9 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
-    if (n >= 4 && !(await sansLimite())) return J({ ok: false, raison: "max", n });
-    if (n >= 1 && !b.bonus) return J({ ok: false, raison: "quota", n });
+    const dr = await droits(b.t);
+    const pt = await porte(n, !!b.bonus, dr, 1, 4);
+    if (pt.refus) return J(pt.refus);
     const { count: tot } = await sb.from("qrd_ia_log").select("id", { count: "exact", head: true }).eq("day", jr);
     if ((tot || 0) >= 250) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = data?.v || ""; }
@@ -232,6 +323,7 @@ Deno.serve(async (req) => {
     await sb.from("qrd_ia_log").insert({ prompt: desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!ok) return J({ ok: false, raison: "ia" });
     await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    await consommer(dr, pt.mode);
     if (!/xmlns=/.test(svg)) svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
     const hx = /^#[0-9a-f]{6}$/i;
     const cl = couleurs && hx.test(String(couleurs.points)) && hx.test(String(couleurs.coins)) ? { points: String(couleurs.points), coins: String(couleurs.coins) } : null;
@@ -366,7 +458,8 @@ Deno.serve(async (req) => {
 
   if (b.action === "moi") {
     const { data: cp } = await sb.from("qrd_comptes").select("rapport").eq("email", em).maybeSingle();
-    return J({ ok: true, email: em, rapport: cp ? cp.rapport !== false : true, ...(await mesCodes(em)) });
+    const dr = await droits(b.t);
+    return J({ ok: true, email: em, rapport: cp ? cp.rapport !== false : true, pro: !!dr?.pro, pro_jusqu: dr?.jusqu || null, pro_sub: dr?.sub || null, credits: dr?.credits || 0, pro_ia_reste: dr?.pro ? Math.max(0, PRO_IA_MOIS - dr.proN) : 0, ...(await mesCodes(em)) });
   }
   if (b.action === "rapport_pref") {
     await sb.from("qrd_comptes").update({ rapport: !!b.on }).eq("email", em);
@@ -434,13 +527,14 @@ Deno.serve(async (req) => {
     if (!ID.test(String(b.id))) return J({ ok: false, raison: "id" }, 400);
     const { data: c } = await sb.from("qrd_codes").select("id,nom,dest,scans,dernier_scan,created_at").eq("id", b.id).eq("email", em).maybeSingle();
     if (!c) return J({ ok: false, raison: "inconnu" }, 404);
-    const depuis = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+    const drs = await droits(b.t);
+    const depuis = new Date(Date.now() - (drs?.pro ? 3650 : 90) * 864e5).toISOString().slice(0, 10);
     const { data: jours } = await sb.from("qrd_jour").select("day,n,u").eq("id", b.id).gte("day", depuis).order("day");
     const { data: det } = await sb.from("qrd_det").select("k,v,n").eq("id", b.id).gte("day", depuis);
     const agg: Record<string, Record<string, number>> = {};
     (det || []).forEach((x: any) => { (agg[x.k] ||= {})[x.v] = (agg[x.k][x.v] || 0) + x.n; });
     const { data: m } = await sb.from("qrd_mois").select("n").eq("email", em).eq("mois", moisCourant()).maybeSingle();
-    return J({ ok: true, code: c, jours: jours || [], det: agg, mois: m?.n || 0 });
+    return J({ ok: true, code: c, jours: jours || [], det: agg, mois: m?.n || 0, pro: !!drs?.pro });
   }
 
   if (b.action === "supprimer_compte") {

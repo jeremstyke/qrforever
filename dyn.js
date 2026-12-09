@@ -42,6 +42,27 @@
       backgroundOptions: { color: S.transp ? "transparent" : (S.bg || "#ffffff") } };
   }
 
+
+  // ---------- Offres payantes (Gumroad) ----------
+  var GUM = "https://jeremstyke.gumroad.com/l/";
+  function gum(perm, email) { return GUM + perm + "?wanted=true" + (email ? "&compte=" + encodeURIComponent(email) : ""); }
+  function offre(j) {
+    var o = $("c-offre"); if (!o) return;
+    var dt = j.pro_jusqu ? new Date(j.pro_jusqu).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
+    if (j.pro) {
+      o.innerHTML = '<div class="of-pro"><p class="of-badge">Pro</p><p><b>' + t("Vous êtes Pro", "You are Pro") + "</b> " + t("jusqu'au ", "until ") + esc(dt) + "</p>" +
+        '<p class="petit">' + t("Images IA restantes ce mois-ci : ", "AI images left this month: ") + "<b>" + (j.pro_ia_reste || 0) + "</b>. " + t("Pas de pub, historique complet des stats.", "No ads, full stats history.") + "</p>" +
+        (j.pro_sub ? '<p class="petit"><a href="https://app.gumroad.com/subscriptions/' + encodeURIComponent(j.pro_sub) + '/manage" target="_blank" rel="noopener">' + t("Gérer ou résilier mon abonnement", "Manage or cancel my subscription") + "</a></p>" : "") + "</div>";
+      return;
+    }
+    o.innerHTML = '<div class="of-carte"><p class="esp-h">' + t("Passer Pro", "Go Pro") + "</p>" +
+      '<ul class="of-liste"><li>' + t("100 images IA par mois", "100 AI images a month") + "</li><li>" + t("Aucune pub ni attente de 10 secondes", "No ads and no 10-second wait") + "</li><li>" + t("Historique complet des stats (au-delà de 90 jours)", "Full stats history (beyond 90 days)") + "</li></ul>" +
+      '<div class="of-btns"><a class="btn" data-o="pro-mois" href="' + gum("kxpxqe", j.email) + '">' + t("4,99 € par mois", "€4.99 a month") + '</a><a class="btn s" data-o="pro-an" href="' + gum("ugbowk", j.email) + '">' + t("39 € par an (2 mois offerts)", "€39 a year (2 months free)") + "</a></div>" +
+      '<p class="petit of-pack">' + (j.credits ? t("Crédits d'images IA : ", "AI image credits: ") + "<b>" + j.credits + "</b>. " : "") + t("Juste quelques images ? ", "Just a few images? ") + '<a data-o="pack" href="' + gum("jilebj", j.email) + '">' + t("20 images IA pour 2,99 €, sans abonnement", "20 AI images for €2.99, no subscription") + "</a></p>" +
+      '<p class="petit">' + t("Tout le reste reste gratuit pour toujours. Payez avec l'e-mail de ce compte : c'est activé tout seul.", "Everything else stays free forever. Pay with this account's email: it turns on by itself.") + "</p></div>";
+    o.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { hit("etape", "offre:" + a.getAttribute("data-o")); }); });
+  }
+  if (lsGet("qrd_pro") === "1") document.documentElement.classList.add("pro");
   // ---------- Page compte ----------
   var app = $("dyn-app");
   if (app) {
@@ -75,6 +96,8 @@
       $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
       if (j.email) { $("c-email").textContent = j.email; $("c-init").textContent = j.email.charAt(0).toUpperCase(); }
       if (typeof j.rapport === "boolean" && $("c-rapport")) $("c-rapport").checked = j.rapport;
+      lsSet("qrd_pro", j.pro ? "1" : null); document.documentElement.classList.toggle("pro", !!j.pro);
+      offre(j);
       var tot = j.codes.reduce(function (a, c) { return a + (c.scans || 0); }, 0);
       $("c-nb").textContent = j.codes.length.toLocaleString(LOC);
       $("c-mois").textContent = (j.mois || 0).toLocaleString(LOC);
@@ -147,7 +170,7 @@
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
       });
     })();
-    $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); vueConnexion(); });
+    $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); lsSet("qrd_pro", null); document.documentElement.classList.remove("pro"); vueConnexion(); });
     $("c-suppr").addEventListener("click", function () {
       if (!window.confirm(t("Supprimer votre compte et tous vos QR codes dynamiques ? Les codes déjà imprimés ne marcheront plus. Cette action est définitive.", "Delete your account and all your dynamic QR codes? Printed codes will stop working. This cannot be undone."))) return;
       api({ action: "supprimer_compte" }).then(function (j) { if (j.ok) { T = null; lsSet("qrd_t", null); vueConnexion(); window.alert(t("Votre compte a été supprimé.", "Your account has been deleted.")); } });
@@ -214,7 +237,7 @@
         };
       });
     }
-    if (lsGet("qrd_pub") === jour && !/[?&]voirpub=1/.test(location.search)) montrer();
+    if ((lsGet("qrd_pub") === jour || lsGet("qrd_pro") === "1") && !/[?&]voirpub=1/.test(location.search)) montrer();
     else {
       $("s-pub").hidden = false;
       // Interstitiel plein écran

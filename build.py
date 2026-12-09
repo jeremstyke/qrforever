@@ -349,7 +349,7 @@ def page(lg, cfg=None):
 <label for="ia-desc">{'Describe your image' if en else 'Décrivez votre image'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. pizza margherita on a wooden table, cat in a field of flowers' if en else 'ex : pizza margherita sur une table en bois, chat dans un champ de fleurs'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
 </div><p class="petit" id="ia-info">{'4 free AI images per day, then 4 more after a short ad. We check that each one scans.' if en else '4 images IA gratuites par jour, puis 4 de plus après une courte pub. On vérifie que chacune se scanne.'}</p>
 <p class="erreur" id="ia-err" hidden role="alert"></p><div id="ia-res" class="ia-res" hidden><img id="ia-res-img" alt=""><div class="ia-res-btns"><button type="button" class="btn" id="ia-res-dl">{'Download my QR code' if en else 'Télécharger mon QR code'}</button><button type="button" class="btn s" id="ia-res-cp">{'Copy the image' if en else 'Copier l&#39;image'}</button></div><p class="petit" style="margin:6px 0 0">{'Checked: it scans. Test it with your phone camera too before printing.' if en else 'Vérifié : il se scanne. Testez-le aussi avec l&#39;appareil photo de votre téléphone avant d&#39;imprimer.'}</p></div>
-<div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0"><span id="ia-pub-txt">{'Each AI image costs us real money (image AI, server, checking the scan). This short ad pays for it, so you never pay.' if en else 'Chaque image IA nous coûte de l&#39;argent (IA d&#39;image, serveur, vérification du scan). Cette courte pub la paie : vous ne payez jamais.'}</span></p></div>
+<div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0"><span id="ia-pub-txt">{'Each AI image costs us real money (image AI, server, checking the scan). This short ad pays for it, so it stays free for you.' if en else 'Chaque image IA nous coûte de l&#39;argent (IA d&#39;image, serveur, vérification du scan). Cette courte pub la paie, pour que ça reste gratuit pour vous.'}</span></p></div>
 {promo('sio_en' if en else 'sio', 'logo-ia')}
 <button type="button" class="btn" id="ia-bonus" disabled>{'Create my QR code' if en else 'Créer mon QR code'}</button></div></div></div>
 </div></details>
@@ -598,6 +598,7 @@ def dyn_page():
   <div><span>Scans ce mois</span><b id="c-mois"></b></div>
   <div><span>Scans au total</span><b id="c-total"></b></div>
  </div>
+ <div id="c-offre" class="esp-offre"></div>
  <div id="n-form" class="esp-new"><p class="esp-h">Créer un QR code dynamique</p>
   <div class="deux"><div><label for="n-nom">Nom (pour vous)</label><input id="n-nom" type="text" maxlength="60" placeholder="Menu d'hiver"></div><div><label for="n-dest">Lien de destination</label><input id="n-dest" type="url" inputmode="url" placeholder="monresto.fr/menu"></div></div>
   <button type="button" class="btn esp-large" id="n-creer">Créer et personnaliser</button><p class="erreur" id="n-err" hidden></p></div>
@@ -694,6 +695,7 @@ def dyn_page_en():
   <div><span>Scans this month</span><b id="c-mois"></b></div>
   <div><span>Total scans</span><b id="c-total"></b></div>
  </div>
+ <div id="c-offre" class="esp-offre"></div>
  <div id="n-form" class="esp-new"><p class="esp-h">Create a dynamic QR code</p>
   <div class="deux"><div><label for="n-nom">Name (just for you)</label><input id="n-nom" type="text" maxlength="60" placeholder="Winter menu"></div><div><label for="n-dest">Destination link</label><input id="n-dest" type="url" inputmode="url" placeholder="myrestaurant.com/menu"></div></div>
   <button type="button" class="btn esp-large" id="n-creer">Create and customize</button><p class="erreur" id="n-err" hidden></p></div>

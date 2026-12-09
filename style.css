@@ -504,3 +504,9 @@ body.mode-art #dl-svg{display:none}
 .hero-panda{position:relative;padding-right:200px;min-height:150px}
 .panda-hero{position:absolute;right:0;top:8px;width:180px;height:180px}
 @media(max-width:640px){.hero-panda{padding-right:92px;min-height:0}.panda-hero{width:84px;height:84px;top:6px}}
+.ia-offre{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ia-offre .btn{text-decoration:none;font-size:14px}.ia-offre p{flex-basis:100%;margin:4px 0 0}
+.esp-offre{margin:0 0 18px}.of-carte,.of-pro{border:1.5px solid #c9d1fb;background:#f3f5ff;border-radius:18px;padding:16px 18px}
+.of-liste{margin:6px 0 12px;padding-left:20px;line-height:1.6}.of-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.of-btns .btn{text-decoration:none}
+.of-badge{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:#2f45e0;color:#fff;font-weight:800;font-size:13px}
+.of-pro p{margin:0 0 6px}
+.pro .promo,.pro .esp-rappel,.pro .promo-amz{display:none!important}

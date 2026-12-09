@@ -352,6 +352,7 @@
     // Type de lien (modifiable = QR dynamique dans le compte, fixe = classique) et style (photo ou art caché)
     var SITE = "https://qrcodegratuit.org", RX = /^https:\/\/qrcodegratuit\.org\/r\/([a-z0-9]{6})$/;
     function jeton() { try { return localStorage.getItem("qrd_t"); } catch (e) { return null; } }
+    try { if (localStorage.getItem("qrd_pro") === "1") document.documentElement.classList.add("pro"); } catch (e) {}
     function val(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; }
     function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
     var dejaDyn = RX.test(contenu());
@@ -396,7 +397,8 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") return err(F ? "Vous avez créé 8 QR codes IA aujourd'hui, c'est le maximum. Revenez demain !" : "You created 8 AI QR codes today, that's the maximum. Come back tomorrow!");
+        if (j.raison === "max") { err(F ? "Vous avez atteint le maximum de QR codes IA gratuits pour aujourd'hui. Revenez demain, ou continuez sans attendre :" : "You reached today's maximum of free AI QR codes. Come back tomorrow, or keep going right away:"); return offreIA($("ia-err")); }
+        if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
         if (j.raison === "plein" || j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
         if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
         err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
@@ -413,7 +415,7 @@
       }
       function generer(data, code) {
         if (sty === "photo") {
-          return post({ action: "photo_ia", desc: d, data: data, bonus: !!bonus, lang: L, t: code ? jeton() : undefined, code: code || undefined }).then(function (j) {
+          return post({ action: "photo_ia", desc: d, data: data, bonus: !!bonus, lang: L, t: jeton() || undefined, code: code || undefined }).then(function (j) {
             if (!j.ok || !j.image) return refus(j);
             if (bonus) setCredit(false);
             if (!j.lisible) { fin(); return err(F ? "Cette image ne laissait pas le QR code assez lisible. Essayez une autre description." : "This image didn't leave the QR code readable enough. Try another description."); }
@@ -425,7 +427,7 @@
             if (j.ok && j.etat === "ok" && j.image) {
               if (j.lisible) return reussi(j.image, data, code);
               // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
-              return post({ action: "art_start", parent: id, desc: d, data: data, lang: L }).then(function (r) {
+              return post({ action: "art_start", parent: id, desc: d, data: data, lang: L, t: jeton() || undefined }).then(function (r) {
                 if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
                 return versPhoto();
               });
@@ -441,7 +443,7 @@
           try { $("ia-att-txt").textContent = F ? "L'art caché ne se scannait pas bien : on crée la version « Image + QR code »..." : "The hidden art didn't scan well: making the \u201cImage + QR code\u201d version..."; } catch (e) {}
           bonus = true; generer(data, code);
         }
-        post({ action: "art_start", desc: d, data: data, bonus: !!bonus, lang: L }).then(function (j) {
+        post({ action: "art_start", desc: d, data: data, bonus: !!bonus, lang: L, t: jeton() || undefined }).then(function (j) {
           if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }
           refus(j);
         });
@@ -455,8 +457,20 @@
         generer(SITE + "/r/" + id, id);
       });
     }
+
+    // Offres payantes (pack d'images IA, Pro) : liens Gumroad avec l'e-mail du compte s'il est connecté
+    function emailCompte() { try { var p = String(jeton() || "").split(".")[0]; if (!p) return ""; return decodeURIComponent(escape(atob(p.replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { return ""; } }
+    function offreIA(cible) {
+      if (!cible || cible.querySelector(".ia-offre")) return;
+      var em = emailCompte(), q = "?wanted=true" + (em ? "&compte=" + encodeURIComponent(em) : ""), G = "https://jeremstyke.gumroad.com/l/";
+      var d = document.createElement("div"); d.className = "ia-offre";
+      d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "jilebj" + q + '">' + (F ? "20 images IA : 2,99 €" : "20 AI images: €2.99") + '</a> <a class="btn s" data-o="pro" href="' + G + "kxpxqe" + q + '">' + (F ? "Pro : 100 images par mois, sans pub (4,99 €)" : "Pro: 100 images a month, no ads (€4.99)") + "</a>" +
+        '<p class="petit">' + (F ? "Paiement unique pour le pack, résiliable à tout moment pour le Pro. Payez avec l'e-mail de votre compte QR Code Panda, puis connectez-vous dans « Mes QR codes » avec ce même e-mail." : "One-time payment for the pack, cancel anytime for Pro. Pay with your QR Code Panda account email, then log in to \"My QR codes\" with that same email.") + "</p>";
+      d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
+      cible.appendChild(d); cible.hidden = false;
+    }
     function pub() {
-      $("ia-pub").hidden = false; $("ia-bonus").disabled = true; if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
+      $("ia-pub").hidden = false; $("ia-bonus").disabled = true; offreIA($("ia-pub").querySelector(".ia-carte") || $("ia-pub")); if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
       try { window.qrHit && window.qrHit("etape", "art_ia:pub_vue"); } catch (e) {}
       var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
       var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
