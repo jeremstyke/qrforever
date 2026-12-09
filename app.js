@@ -350,17 +350,20 @@
     }
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
-    // Jauge : image IA offerte du jour (1 par jour et par personne, 9 déc 17h) + images du pack
+    // Jauge : image IA offerte du jour + 1 bonus après 10 s de carte partenaire (9 déc 17h40) + images du pack
     var iaN = null, iaC = 0;
     function jauge(n, c) {
-      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(1, n)); if (c != null) iaC = c; var r = 1 - iaN;
+      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(2, n)); if (c != null) iaC = c;
       var pk = iaC ? (F ? " · " + iaC + " image" + (iaC > 1 ? "s" : "") + " de votre pack" : " · " + iaC + " from your pack") : "";
-      $("ia-jauge-txt").textContent = (F ? (r ? "Image IA offerte aujourd'hui : disponible" : (iaC ? "Image offerte du jour utilisée" : "Image IA offerte du jour utilisée, revenez demain")) : (r ? "Free AI image today: available" : "Today's free image used")) + pk;
-      $("ia-jauge-i").style.width = (iaC ? 100 : r * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r && !iaC); $("ia-jauge").hidden = false;
-      // Image du jour déjà utilisée et pas de pack : proposer le pack tout de suite, sans attendre un clic sur « Créer »
+      var tx = iaN === 0 ? (F ? "Image IA offerte aujourd'hui : disponible" : "Free AI image today: available")
+        : iaN === 1 ? (F ? "Image offerte utilisée · 1 image bonus possible après 10 s d'offre partenaire" : "Free image used · 1 bonus image after a 10 s partner offer")
+        : (F ? (iaC ? "Images du jour utilisées" : "Images du jour utilisées, revenez demain") : "Today's images used");
+      $("ia-jauge-txt").textContent = tx + pk;
+      $("ia-jauge-i").style.width = (iaC ? 100 : (2 - iaN) * 50) + "%"; $("ia-jauge").classList.toggle("vide", iaN >= 2 && !iaC); $("ia-jauge").hidden = false;
+      // Images du jour (offerte + bonus) utilisées et pas de pack : proposer le pack tout de suite
       var zo = $("ia-jauge-offre");
       if (!zo) { zo = document.createElement("div"); zo.id = "ia-jauge-offre"; $("ia-jauge").parentNode.insertBefore(zo, $("ia-jauge").nextSibling); }
-      if (!r && !iaC) { if (!zo.querySelector(".ia-offre")) { offreIA(zo); try { window.qrHit && window.qrHit("etape", "pack:vu_jauge"); } catch (e) {} } zo.hidden = false; } else { zo.innerHTML = ""; zo.hidden = true; }
+      if (iaN >= 2 && !iaC) { if (!zo.querySelector(".ia-offre")) { offreIA(zo); try { window.qrHit && window.qrHit("etape", "pack:vu_jauge"); } catch (e) {} } zo.hidden = false; } else { zo.innerHTML = ""; zo.hidden = true; }
     }
     function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) jauge(j.n, j.credits || 0); }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
@@ -429,9 +432,9 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") jauge(1, 0);
+        if (j.raison === "max") jauge(2, 0);
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
-        if (j.raison === "max") { err(F ? "Vous avez utilisé votre image IA offerte d'aujourd'hui. Chaque image nous coûte cher : on en offre une par jour et par personne. Revenez demain, ou prenez un pack de 20 images juste en dessous : il paie vos images et soutient le site." : "You used today's free AI image. Each image costs us real money: we give one a day per person. Come back tomorrow, or get a pack of 20 images below."); chrono(); if (!document.querySelector("#ia-jauge-offre .ia-offre")) offreIA($("ia-err")); return; }
+        if (j.raison === "max") { err(F ? "Vous avez utilisé votre image IA offerte et votre image bonus d'aujourd'hui. Chaque image nous coûte cher : c'est la limite par jour et par personne. Revenez demain, ou prenez un pack de 20 images juste en dessous : il paie vos images et soutient le site." : "You used today's free AI image. Each image costs us real money: we give one a day per person. Come back tomorrow, or get a pack of 20 images below."); chrono(); if (!document.querySelector("#ia-jauge-offre .ia-offre")) offreIA($("ia-err")); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
         if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour limiter les coûts et garder le service gratuit, l'IA est limitée pour l'instant à 150 images par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To limit costs and keep the service free, AI is capped for now at 150 images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); if (!document.querySelector("#ia-jauge-offre .ia-offre")) offreIA($("ia-err")); return; }
         if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
@@ -531,7 +534,7 @@
     }
     function pub() {
       $("ia-pub").hidden = false; $("ia-bonus").disabled = true; offreIA($("ia-pub").querySelector(".ia-carte") || $("ia-pub")); if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
-      try { window.qrHit && window.qrHit("etape", "art_ia:pub_vue"); } catch (e) {}
+      try { window.qrHit && window.qrHit("etape", "ia:bonus_vu"); } catch (e) {}
       var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
       var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
       var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; setCredit(true); } }, 1000);

@@ -222,7 +222,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const qs = await quotaJour();
     const dr = await droits(b.t);
-    return J({ ok: true, n: Math.min(q?.n || 0, 1), max: 1, credits: dr?.credits || 0, plein: qs.n >= qs.max });
+    return J({ ok: true, n: Math.min(q?.n || 0, 2), max: 1, bonus: 1, credits: dr?.credits || 0, plein: qs.n >= qs.max });
   }
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
@@ -240,7 +240,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
     const dr = await droits(b.t);
-    const pt = await porte(n, false, dr, 1, 1); // 9 déc (17h) : 1 image IA offerte par jour et par personne, puis le pack
+    const pt = await porte(n, !!b.bonus, dr, 1, 2); // 9 déc (17h40) : 1 image IA offerte par jour et par personne, +1 bonus après 10 s de carte partenaire (Systeme.io, sans clic obligatoire), puis le pack
     if (pt.refus) return J(pt.refus);
     // 9 déc : le plafond du site (150/jour) ne bloque pas les images payées avec le pack
     if (pt.mode !== "credit" && !(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });

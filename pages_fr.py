@@ -140,8 +140,8 @@ body="""<h2>Comment ça marche</h2>
 <li><b>Une ambiance ou une couleur</b> : coucher de soleil, tons pastel, lumière douce.</li>
 <li><b>Votre activité</b> : pizzeria, fleuriste, salle de sport, mariage champêtre.</li></ul>
 <p>Les images très sombres ou très chargées se scannent moins bien. Si le résultat ne vous plaît pas, changez un ou deux mots et recommencez.</p>
-<h2>Gratuit : 1 image IA offerte par jour</h2>
-<p>Chaque personne a droit à <b>une image IA offerte par jour</b>, sans inscription. Une jauge dans le bloc IA vous montre si elle est encore disponible, et un compte à rebours indique quand la suivante arrive (à minuit, heure de Paris).</p>
+<h2>Gratuit : 1 image IA offerte par jour, plus 1 image bonus</h2>
+<p>Chaque personne a droit à <b>une image IA offerte par jour</b>, sans inscription. Ensuite, vous pouvez obtenir <b>une image bonus</b> : une offre de notre partenaire s'affiche pendant 10 secondes, c'est ce qui finance cette image. Vous n'êtes pas obligé de cliquer dessus. Une jauge dans le bloc IA vous montre ce qu'il vous reste, et un compte à rebours indique quand les images reviennent (à minuit, heure de Paris).</p>
 <p>Pourquoi une limite ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Pour garder le service gratuit pour tout le monde, le site est aussi limité à un certain nombre d'images IA par jour au total.</p>
 <h2>Besoin de plus ? Le pack de 20 images</h2>
 <p>Si vous voulez tester plusieurs idées, ou créer des QR codes IA pour plusieurs supports, vous pouvez prendre un <b>pack de 20 images IA pour 2,99 € TTC</b> :</p>
@@ -157,7 +157,7 @@ body="""<h2>Comment ça marche</h2>
 <p>L'IA est une option. Tout le reste du site est gratuit, sans inscription et sans date de fin : QR codes classiques (lien, Wi-Fi, contact, PDF...), couleurs, formes, logo au centre, téléchargement en HD et en SVG, et les <a href="/qr-code-dynamique/">QR codes dynamiques</a>. Pour un QR code sobre à imprimer en grand nombre, un QR code classique avec votre logo reste souvent le choix le plus sûr.</p>
 <h2>Garder son QR code IA modifiable</h2>
 <p>Si le lien risque de changer un jour, créez d'abord un QR code dynamique gratuit dans « Mes QR codes », puis faites sa version IA : l'image est gardée dans votre compte, et vous pourrez changer le lien plus tard sans réimprimer.</p>""",
-faq=[("Le QR code IA est-il gratuit ?","Oui, une image IA par jour et par personne, sans inscription. Au-delà, un pack de 20 images coûte 2,99 € TTC en paiement unique."),
+faq=[("Le QR code IA est-il gratuit ?","Oui : une image IA offerte par jour et par personne, sans inscription, plus une image bonus après 10 secondes d'offre partenaire. Au-delà, un pack de 20 images coûte 2,99 € TTC en paiement unique."),
 ("Pourquoi l'IA est-elle limitée alors que le reste est gratuit ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. La limite et le pack servent à couvrir ces frais et à soutenir le site."),
 ("Le pack est-il un abonnement ?","Non. C'est un paiement unique de 2,99 € TTC, et vos 20 images n'expirent pas."),
 ("Et si l'image ne me plaît pas ?","Une image qui ne se scanne pas ne compte pas. Avec le pack, vous pouvez en plus refaire 5 images ratées par pack sans perdre d'image."),
