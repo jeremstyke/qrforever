@@ -881,6 +881,14 @@ def w(rel, s):
           'var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>')
         k = s.find('<div class="cta-guide">', s.find('<section class="texte guide">')) if gd else -1
         s = (s[:k] + bar.replace('class="partage wrap"', 'class="partage partage-guide"') + "\n" + s[k:]) if k > 0 else s.replace("<footer>", bar + "\n<footer>", 1)
+    # 9 déc 2026 : un seul bloc AdSense par page, bien visible (sous l'outil, ou dans le haut d'un guide)
+    if rel.endswith("index.html") and "<footer>" in s and 'class="adsbygoogle"' not in s and not rel.startswith(("en/", "mentions-legales", "qr-code-dynamique/stats", "guides/index")) and rel.count("/") <= 2:
+        bloc = pub("fr"); k = -1
+        if '<section class="texte guide">' in s:
+            g0 = s.index('<section class="texte guide">'); h1 = s.find('<h2', g0); k = s.find('<h2', h1 + 3) if h1 > 0 else -1
+        elif '<section class="demo">' in s: k = s.index('<section class="demo">')
+        elif '<section class="texte' in s: k = s.index('<section class="texte')
+        if k > 0: s = s[:k] + bloc + "\n" + s[k:]
     # Icônes PNG et ICO en plus du SVG (iPhone, Google dans les résultats de recherche)
     if rel.endswith(".html") and 'favicon.svg" type="image/svg+xml">' in s and "apple-touch-icon" not in s:
         k = s.find('favicon.svg" type="image/svg+xml">') + len('favicon.svg" type="image/svg+xml">')
