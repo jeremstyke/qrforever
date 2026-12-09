@@ -453,7 +453,7 @@ def guide_page(g):
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Gratuit","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
     autres_g = "".join(f'<li><a href="/guides/{x["slug"]}/">{x["nav"]}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
-    return entete(g["title"], g["desc"], canon, "accueil", ld) + f"""<main class="wrap article">
+    return entete(g["title"], g["desc"], canon, "guide-" + g["slug"] if os.path.exists(f"og/guide-{g['slug']}.jpg") else "accueil", ld) + f"""<main class="wrap article">
 <div class="g-bande"><nav class="ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a></nav>
 {g_tete(g, "fr", "Mis à jour le " + date_fr(g['date']))}
 <h1>{g['h1']}</h1>
@@ -489,7 +489,7 @@ def guide_page_en(g):
     ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"en","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/en-accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"Free QR Code","url":DOMAIN+"/en/"}},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Free QR Code","item":DOMAIN+"/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/en/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
-    return entete(g["title"], g["desc"], canon, "en-accueil", ld, lg="en") + f"""<main class="wrap article">
+    return entete(g["title"], g["desc"], canon, "en-guide-" + g["slug"] if os.path.exists(f"og/en-guide-{g['slug']}.jpg") else "en-accueil", ld, lg="en") + f"""<main class="wrap article">
 <div class="g-bande"><nav class="ariane"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></nav>
 {g_tete(g, "en", "Updated " + date_en(g['date']))}
 <h1>{g['h1']}</h1>
@@ -805,7 +805,8 @@ def w(rel, s):
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
-        tt = ("Share" if en else "Partager") 
+        gd = '<section class="texte guide">' in s
+        tt = (("Found this guide useful? Share it" if en else "Ce guide vous a aidé ? Partagez-le") if gd else ("Share" if en else "Partager"))
         bt = ("Share" if en else "Partager")
         cp = ("Copy link" if en else "Copier le lien")
         ok = ("Link copied" if en else "Lien copié")
@@ -821,7 +822,8 @@ def w(rel, s):
           '[].forEach.call(b.querySelectorAll(".pa-l"),function(a){a.href=L[a.dataset.r];a.addEventListener("click",function(){try{window.qrHit&&window.qrHit("partage","site:"+a.dataset.r)}catch(x){}})});'
           'var n=b.querySelector(".pa-nat");if(navigator.share){n.hidden=false;n.onclick=function(){navigator.share({title:t,url:u}).then(function(){try{window.qrHit&&window.qrHit("partage","site:natif")}catch(x){}}).catch(function(){})}}'
           'var c=b.querySelector(".pa-cp");c.onclick=function(){try{navigator.clipboard.writeText(u);c.classList.add("ok");c.title=c.dataset.ok;window.qrHit&&window.qrHit("partage","site:copie")}catch(x){}};})();</script>')
-        s = s.replace("<footer>", bar + "\n<footer>", 1)
+        k = s.find('<div class="cta-guide">', s.find('<section class="texte guide">')) if gd else -1
+        s = (s[:k] + bar.replace('class="partage wrap"', 'class="partage partage-guide"') + "\n" + s[k:]) if k > 0 else s.replace("<footer>", bar + "\n<footer>", 1)
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p) or ROOT, exist_ok=True)
     open(p, "w", encoding="utf-8").write(s)
 

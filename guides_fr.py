@@ -2,7 +2,7 @@
 # Champs : slug, date (AAAA-MM-JJ), nav (titre court), title, desc, h1, lead, body (HTML), faq [(q, r)]
 
 GUIDES = [
-dict(slug="qr-code-ne-marche-plus", date="2026-12-08", nav="QR code qui ne marche plus",
+dict(slug="qr-code-ne-marche-plus", og="Les causes, et comment le réparer sans repayer.", date="2026-12-08", nav="QR code qui ne marche plus",
 title="QR code qui ne marche plus : pourquoi et que faire",
 desc="Votre QR code ne marche plus ou affiche « code désactivé » ? Les causes (essai terminé, abonnement, lien mort) et les solutions, sans repayer.",
 h1="Mon QR code ne marche plus : pourquoi, et comment réparer",
@@ -35,7 +35,7 @@ faq=[("Un QR code peut-il expirer tout seul ?","Non. Un QR code statique contien
 ("Puis-je réparer un QR code déjà imprimé sans payer ?","Pas s'il est dynamique et désactivé : la redirection dépend du générateur. La solution gratuite est de créer un QR code statique et de le coller par-dessus l'ancien."),
 ("Comment savoir si mon QR code est statique ou dynamique ?","Scannez-le et regardez l'adresse affichée. Si c'est directement l'adresse de votre site, il est statique. Si c'est une adresse courte du générateur, il est dynamique.")]),
 
-dict(slug="alternative-qr-code-generator", date="2026-12-08", nav="Alternative à QR Code Generator",
+dict(slug="alternative-qr-code-generator", og="Sans essai de 14 jours, sans abonnement, sans code coupé.", date="2026-12-08", nav="Alternative à QR Code Generator",
 title="Alternative gratuite à QR Code Generator, sans abonnement",
 desc="QR Code Generator PRO coupe les QR codes dynamiques après l'essai de 14 jours. Comparatif honnête et alternative gratuite qui n'expire jamais.",
 h1="Alternative gratuite à QR Code Generator, sans essai de 14 jours",
@@ -77,7 +77,7 @@ faq=[("QR Code Generator est-il gratuit ?","Il propose un essai gratuit de 14 jo
 ("Existe-t-il un générateur de QR code vraiment gratuit ?","Oui. Un QR code statique ne coûte rien à créer ni à garder. Sur QR Code Gratuit, les QR codes statiques sont gratuits et sans compte, et les QR codes dynamiques sont gratuits aussi, sans limite."),
 ("Que perd-on avec un QR code statique ?","La possibilité de changer la destination après l'impression et le comptage des scans. Si vous en avez besoin, le QR code dynamique gratuit de QR Code Gratuit les offre sans abonnement.")]),
 
-dict(slug="comment-scanner-un-qr-code", date="2026-12-09", nav="Comment scanner un QR code",
+dict(slug="comment-scanner-un-qr-code", og="Sur iPhone et Android, sans application.", date="2026-12-09", nav="Comment scanner un QR code",
 title="Comment scanner un QR code avec son téléphone (iPhone et Android)",
 desc="Scanner un QR code sans application : avec l'appareil photo de l'iPhone ou d'Android, le scanner rapide, Google Lens. Et que faire si ça ne marche pas.",
 h1="Comment scanner un QR code avec son téléphone",
@@ -115,7 +115,7 @@ faq=[("Faut-il une application pour scanner un QR code ?","Non, sur la plupart d
 ("Comment scanner un QR code reçu par e-mail sur le même téléphone ?","Faites une capture d'écran et ouvrez-la dans Google Lens, ou utilisez Entourer pour chercher sur un Android compatible."),
 ("Scanner un QR code est-il dangereux ?","Le scan lui-même non, mais le lien peut mener vers un faux site. Lisez toujours l'adresse affichée avant de l'ouvrir et ne donnez pas d'informations bancaires sur une page arrivée par un QR code douteux.")]),
 
-dict(slug="plus-d-avis-google-qr-code", date="2026-12-09", nav="Plus d'avis Google avec un QR code",
+dict(slug="plus-d-avis-google-qr-code", og="Le lien officiel, où l'afficher, et les règles de Google.", date="2026-12-09", nav="Plus d'avis Google avec un QR code",
 title="Avoir plus d'avis Google avec un QR code : la méthode et les règles",
 desc="Comment obtenir le lien ou le QR code d'avis Google de votre fiche, où l'afficher, et ce que Google interdit (cadeaux contre avis, tri des clients).",
 h1="Plus d'avis Google avec un QR code : la méthode et les règles à respecter",

@@ -1,6 +1,6 @@
 # English guides (/en/guides/...). Facts checked on 8 Dec 2026 on QR Code Generator PRO's official help pages.
 GUIDES_EN = [
-dict(slug="qr-code-not-working", fr="qr-code-ne-marche-plus", date="2026-12-08", nav="QR code not working",
+dict(slug="qr-code-not-working", og="Why it stopped, and how to fix it without paying again.", fr="qr-code-ne-marche-plus", date="2026-12-08", nav="QR code not working",
 title="QR code not working anymore? Why it expired and how to fix it",
 desc="Your QR code stopped working or shows a \"deactivated\" page? The causes (trial ended, subscription, dead link) and how to fix it without paying again.",
 h1="My QR code stopped working: why, and how to fix it",
@@ -32,7 +32,7 @@ faq=[("Can a QR code expire on its own?","No. A static QR code contains the info
 ("Can I fix a printed QR code for free?","Not if it is a deactivated dynamic code: the redirect belongs to the generator. The free fix is a new static code stuck over the old one."),
 ("How do I know if my QR code is static or dynamic?","Scan it and read the address shown. If it is your own website, it is static. If it is a short address from a generator, it is dynamic.")]),
 
-dict(slug="qr-code-generator-alternative", fr="alternative-qr-code-generator", date="2026-12-08", nav="QR Code Generator alternative",
+dict(slug="qr-code-generator-alternative", og="No 14-day trial, no subscription, no switched-off codes.", fr="alternative-qr-code-generator", date="2026-12-08", nav="QR Code Generator alternative",
 title="Free QR Code Generator alternative with no subscription",
 desc="QR Code Generator PRO deactivates dynamic QR codes after its 14-day trial. An honest comparison and a free alternative whose codes never expire.",
 h1="Free QR Code Generator alternative, with no 14-day trial",
@@ -73,7 +73,7 @@ faq=[("Is QR Code Generator free?","It offers a 14-day free trial. When the tria
 ("Is there a truly free QR code generator?","Yes. A static QR code costs nothing to create or keep. On Free QR Code, static codes are free with no account, and dynamic codes are free too, with no limit."),
 ("What do I lose with a static QR code?","The ability to change the destination after printing and scan counts. If you need them, our free dynamic QR code offers both without a subscription.")]),
 
-dict(slug="how-to-scan-a-qr-code", fr="comment-scanner-un-qr-code", date="2026-12-09", nav="How to scan a QR code",
+dict(slug="how-to-scan-a-qr-code", og="On iPhone and Android, no app needed.", fr="comment-scanner-un-qr-code", date="2026-12-09", nav="How to scan a QR code",
 title="How to scan a QR code with your phone (iPhone and Android)",
 desc="Scan a QR code without an app: with the iPhone or Android camera, the quick scanner or Google Lens. Plus what to check when it won't scan.",
 h1="How to scan a QR code with your phone",
@@ -112,7 +112,7 @@ faq=[("Do I need an app to scan a QR code?","Not on most recent phones. The iPho
 ("How do I scan a QR code I received by email on the same phone?","Take a screenshot and open it in Google Lens, or use Circle to Search on a supported Android phone."),
 ("Is scanning a QR code dangerous?","Scanning itself is not, but the link can lead to a fake site. Always read the address before opening it, and never enter payment details on a page reached from a suspicious code.")]),
 
-dict(slug="get-more-google-reviews-qr-code", fr="plus-d-avis-google-qr-code", date="2026-12-09", nav="More Google reviews with a QR code",
+dict(slug="get-more-google-reviews-qr-code", og="The official link, where to show it, and Google's rules.", fr="plus-d-avis-google-qr-code", date="2026-12-09", nav="More Google reviews with a QR code",
 title="Get more Google reviews with a QR code: the method and the rules",
 desc="How to get your Google review link or QR code, where to display it, and what Google forbids (rewards for reviews, picking happy customers).",
 h1="More Google reviews with a QR code: the method and the rules",

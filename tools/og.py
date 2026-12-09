@@ -1,5 +1,5 @@
 # Images de partage 1200x630 (une par page). Le QR code de l'image ouvre vraiment la page.
-import sys, asyncio, os, sys, json, html
+import sys, asyncio, os, json, html, re
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pages_fr import PAGES
 from playwright.async_api import async_playwright
@@ -43,7 +43,7 @@ SOUS = {
  "qr-code-sms": "Un message prêt à envoyer en un scan.",
  "qr-code-ia": "Décrivez votre activité, l'IA crée tout le design.",
 }
-def tpl(titre, sous, url, c, en=False):
+def tpl(titre, sous, url, c, en=False, guide=False):
     fg, eye, bg, acc = c
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;background:{bg};font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#12151c;display:flex;align-items:center;padding:0 70px;gap:60px}}
@@ -54,7 +54,7 @@ h1{{font-size:{62 if len(titre)<34 else 52}px;line-height:1.08;letter-spacing:-1
 .dom{{margin-top:26px;font-size:26px;font-weight:800;color:{acc};letter-spacing:-.3px}}
 .carte{{background:#fff;border-radius:34px;padding:34px;box-shadow:0 18px 50px rgba(18,21,28,.12)}}</style></head><body>
 <div class="t"><div class="marque"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>{"Free QR Code" if en else "QR Code Gratuit"}</div>
-<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills">{"<span>Free</span><span>No sign-up</span><span>Never expires</span>" if en else "<span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span>"}</div><div class="dom">qrcodegratuit.org</div></div>
+<h1>{html.escape(titre)}</h1><p>{html.escape(sous)}</p><div class="pills">{("<span>Guide</span><span>Free QR codes, never expire</span>" if en else "<span>Guide pratique</span><span>QR codes gratuits à vie</span>") if guide else ("<span>Free</span><span>No sign-up</span><span>Never expires</span>" if en else "<span>Gratuit</span><span>Sans inscription</span><span>N'expire jamais</span>")}</div><div class="dom">qrcodegratuit.org</div></div>
 <div class="carte"><div id="qr"></div></div>
 <script>{LIB}</script><script>
 new QRCodeStyling({{width:400,height:400,type:"canvas",margin:0,data:{json.dumps(url)},qrOptions:{{errorCorrectionLevel:"M"}},
@@ -71,6 +71,14 @@ async def main():
     items_en = [("", "Free QR code generator", "Custom colors and logo. No sign-up, never expires.", "")]
     for p in PAGES_EN:
         items_en.append((p["slug"], p["nav"], SOUS_EN.get(p["slug"], "Your colors, your logo."), p["fr"]))
+    # Guides : une image par guide (FR et EN), sous-titre = champ "og" du guide, sinon début de la description
+    from guides_fr import GUIDES
+    from guides_en import GUIDES_EN
+    def court(g):
+        t = g.get("og") or re.split(r"[:?.!]", g["desc"])[0].strip()
+        return t if len(t) <= 90 else t[:87].rsplit(" ", 1)[0] + "..."
+    guides = [("guide-" + g["slug"], g["nav"], court(g), DOMAIN + "/guides/" + g["slug"] + "/", False) for g in GUIDES]
+    guides += [("en-guide-" + g["slug"], g["nav"], court(g), DOMAIN + "/en/guides/" + g["slug"] + "/", True) for g in GUIDES_EN]
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 630})
         for slug, titre, sous in items:
@@ -83,6 +91,10 @@ async def main():
             await pg.set_content(tpl(titre, sous, url, COUL.get(fr, COUL[""]), en=True))
             await pg.wait_for_timeout(250)
             await pg.screenshot(path=os.path.join(ROOT, "og", "en-" + (slug or "accueil") + ".jpg"), type="jpeg", quality=88)
+        for nom, titre, sous, url, en in guides:
+            await pg.set_content(tpl(titre, sous, url, COUL[""], en=en, guide=True))
+            await pg.wait_for_timeout(250)
+            await pg.screenshot(path=os.path.join(ROOT, "og", nom + ".jpg"), type="jpeg", quality=88)
         await b.close()
     print(len(items) + len(items_en), "images")
 asyncio.run(main())
