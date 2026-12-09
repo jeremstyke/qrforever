@@ -122,28 +122,46 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
 dict(slug="qr-code-ia", type="url", cap="", nav="QR code IA",
-title="QR code IA gratuit : décrivez votre activité, l'IA crée le design",
-desc="Créez gratuitement un QR code avec l'IA : décrivez votre activité, elle dessine le logo et choisit les couleurs, les formes et la légende. Sans inscription.",
-h1="QR code IA gratuit : l'IA crée le design pour vous",
-lead="Touchez « Créer mon QR code avec l'IA » et décrivez votre activité ou le style voulu : pizzeria napolitaine, coiffeur chic noir et or, mariage champêtre. L'IA dessine un logo original pour le centre et choisit les couleurs, les formes des points et une légende assorties.",
+title="QR code IA gratuit : votre QR code fondu dans une image créée par l'IA",
+desc="Créez un QR code IA : décrivez une image, l'IA y fond votre QR code et on vérifie qu'il se scanne. 1 image offerte par jour, sans inscription.",
+h1="QR code IA : votre QR code fondu dans une image",
+lead="Entrez votre lien, décrivez une image (une pizza sur une table en bois, un coucher de soleil sur la mer), et l'IA crée une vraie image dans laquelle votre QR code est intégré. Chaque image est vérifiée : on ne vous la donne que si elle se scanne.",
 body="""<h2>Comment ça marche</h2>
-<p>Vous écrivez une courte description, par exemple « une part de pizza » ou « initiales JD en doré ». L'IA dessine une petite icône au format SVG, pensée pour rester lisible au centre d'un QR code, même imprimée en petit. Elle choisit aussi tout le reste dans le même thème : la couleur des points (parfois en dégradé), celle des coins, un fond légèrement teinté, la forme des points et une légende comme « Scannez notre carte » : du rouge tomate et du brun pour une pizzeria, des tons café pour un salon de thé, du vert pour un fleuriste. Les couleurs restent foncées sur fond clair pour que tous les téléphones lisent le code.</p>
-<h2>Gratuit, avec une limite par jour</h2>
-<p>Vous avez droit à un logo IA gratuit par jour. Si le résultat ne vous plaît pas, une courte pub de 10 secondes permet d'en créer un autre, jusqu'à 3 de plus dans la journée. C'est ce qui paie le service. Le QR code lui-même reste gratuit, sans inscription et sans date de fin.</p>
-<h2>Bien décrire son logo</h2>
-<ul><li><b>Un seul objet</b> : « une tasse de café fumante » donne un meilleur résultat que « un café avec des croissants, une vitrine et un chat ».</li>
-<li><b>Le métier ou le produit</b> : boulangerie, plombier, salon de coiffure, food truck, gîte à la montagne.</li>
-<li><b>Une couleur si vous y tenez</b> : « un ciseau doré », « une feuille vert pomme ».</li>
-<li><b>Des initiales</b> : jusqu'à 3 lettres, par exemple « initiales MB, style élégant ».</li></ul>
-<p>Pas convaincu ? Changez un mot de la description et recommencez. Vous pouvez aussi retoucher les couleurs à la main ensuite.</p>
-<h2>Un logo original, jamais une marque</h2>
-<p>L'IA dessine toujours une icône nouvelle. Elle ne copie pas le logo d'une marque, d'une enseigne ou d'un personnage connu, même si on le lui demande : elle propose à la place une icône générique pour la même activité. Si vous avez déjà votre propre logo, importez-le simplement dans « Logo au centre ».</p>
-<h2>Avant d'imprimer</h2>
-<p>Testez le code avec deux ou trois téléphones. Téléchargez-le en SVG pour l'impression : le logo et le code restent nets à toutes les tailles. Si vous voulez changer le lien plus tard sans réimprimer, créez plutôt un QR code dynamique gratuit : le logo et les couleurs y sont enregistrés aussi.</p>""",
-faq=[("Le logo IA est-il gratuit ?","Oui, un par jour gratuitement. Ensuite, une courte pub de 10 secondes permet d'en créer jusqu'à 3 de plus."),
-("Puis-je utiliser le logo ailleurs ?","Le logo est dessiné pour le centre du QR code. Il est original, mais pour un vrai logo d'entreprise, mieux vaut le faire créer par un graphiste."),
-("L'IA peut-elle reproduire le logo de ma franchise ?","Non, elle ne copie aucune marque. Si vous avez le droit d'utiliser ce logo, importez le fichier dans « Logo au centre »."),
-("Le code reste-t-il lisible ?","Oui : nous passons à la correction d'erreurs la plus élevée et les couleurs choisies restent foncées sur fond clair. Testez quand même avant d'imprimer.")]),
+<p>Le bloc « QR code avec l'IA » est déjà ouvert sur cette page. Trois étapes :</p>
+<ol><li><b>Votre lien</b> : le site, la page ou le document vers lequel le QR code doit mener.</li>
+<li><b>Votre image</b> : décrivez en quelques mots ce que vous voulez voir.</li>
+<li><b>Créer</b> : en quelques secondes, l'IA dessine l'image et y fond les carrés du QR code.</li></ol>
+<p>Le résultat s'affiche juste en dessous, prêt à télécharger ou à copier. La page remonte aussi toute seule sur l'aperçu du QR code.</p>
+<h2>On vérifie que chaque image se scanne</h2>
+<p>Une belle image qui ne se lit pas ne sert à rien. Avant de vous montrer le résultat, notre serveur essaie de lire le QR code dans l'image, comme le ferait un téléphone. S'il n'y arrive pas, vous ne la recevez pas, et elle ne compte pas : vous pouvez réessayer avec une autre description. Testez quand même avec l'appareil photo de votre téléphone avant d'imprimer, surtout en petit format.</p>
+<h2>Bien décrire son image</h2>
+<ul><li><b>Un sujet simple</b> : « une tasse de café fumante » marche mieux que « un café avec des croissants, une vitrine et un chat ».</li>
+<li><b>Un décor</b> : sur une table en bois, au bord de la mer, dans une forêt.</li>
+<li><b>Une ambiance ou une couleur</b> : coucher de soleil, tons pastel, lumière douce.</li>
+<li><b>Votre activité</b> : pizzeria, fleuriste, salle de sport, mariage champêtre.</li></ul>
+<p>Les images très sombres ou très chargées se scannent moins bien. Si le résultat ne vous plaît pas, changez un ou deux mots et recommencez.</p>
+<h2>Gratuit : 1 image IA offerte par jour</h2>
+<p>Chaque personne a droit à <b>une image IA offerte par jour</b>, sans inscription. Une jauge dans le bloc IA vous montre si elle est encore disponible, et un compte à rebours indique quand la suivante arrive (à minuit, heure de Paris).</p>
+<p>Pourquoi une limite ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Pour garder le service gratuit pour tout le monde, le site est aussi limité à un certain nombre d'images IA par jour au total.</p>
+<h2>Besoin de plus ? Le pack de 20 images</h2>
+<p>Si vous voulez tester plusieurs idées, ou créer des QR codes IA pour plusieurs supports, vous pouvez prendre un <b>pack de 20 images IA pour 2,99 € TTC</b> :</p>
+<ul><li><b>Paiement unique</b>, sans abonnement : rien ne se renouvelle tout seul.</li>
+<li><b>Sans date limite</b> : vos 20 images restent sur votre compte jusqu'à ce que vous les utilisiez.</li>
+<li><b>Une image qui ne se scanne pas ne vous coûte rien.</b></li>
+<li><b>5 images ratées à refaire par pack</b> : si une image ne vous plaît pas, un bouton vous permet de la refaire sans perdre d'image, dans l'heure qui suit.</li>
+<li>Les images du pack passent même quand la limite du site est atteinte pour la journée.</li></ul>
+<p>Pourquoi payant ? Parce que ces images coûtent cher à produire. Le pack paie vos images et soutient le site : c'est ce qui permet de laisser tout le reste gratuit, pour tout le monde.</p>
+<h2>Comment utiliser le pack</h2>
+<p>Le pack est lié à une adresse e-mail. Payez avec votre e-mail : les 20 images sont ajoutées automatiquement au compte QR Code Panda de cette adresse, qui est créé s'il n'existe pas. Connectez-vous ensuite dans <a href="/qr-code-dynamique/">Mes QR codes</a> avec ce même e-mail : vous recevez un code par e-mail, pas besoin de mot de passe. Une fois connecté, la jauge du bloc IA affiche le nombre d'images restantes dans votre pack.</p>
+<h2>Ce qui reste gratuit, sans limite</h2>
+<p>L'IA est une option. Tout le reste du site est gratuit, sans inscription et sans date de fin : QR codes classiques (lien, Wi-Fi, contact, PDF...), couleurs, formes, logo au centre, téléchargement en HD et en SVG, et les <a href="/qr-code-dynamique/">QR codes dynamiques</a>. Pour un QR code sobre à imprimer en grand nombre, un QR code classique avec votre logo reste souvent le choix le plus sûr.</p>
+<h2>Garder son QR code IA modifiable</h2>
+<p>Si le lien risque de changer un jour, créez d'abord un QR code dynamique gratuit dans « Mes QR codes », puis faites sa version IA : l'image est gardée dans votre compte, et vous pourrez changer le lien plus tard sans réimprimer.</p>""",
+faq=[("Le QR code IA est-il gratuit ?","Oui, une image IA par jour et par personne, sans inscription. Au-delà, un pack de 20 images coûte 2,99 € en paiement unique."),
+("Pourquoi l'IA est-elle limitée alors que le reste est gratuit ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. La limite et le pack servent à couvrir ces frais et à soutenir le site."),
+("Le pack est-il un abonnement ?","Non. C'est un paiement unique de 2,99 €, et vos 20 images n'expirent pas."),
+("Et si l'image ne me plaît pas ?","Une image qui ne se scanne pas ne compte pas. Avec le pack, vous pouvez en plus refaire 5 images ratées par pack sans perdre d'image."),
+("Le QR code IA se scanne-t-il vraiment ?","Chaque image est vérifiée avant de vous être donnée. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format.")]),
 
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
 title="QR code Instagram gratuit pour votre profil",
