@@ -222,7 +222,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const qs = await quotaJour();
     const dr = await droits(b.t);
-    return J({ ok: true, n: Math.min(q?.n || 0, 4), max: 4, credits: dr?.credits || 0, plein: qs.n >= qs.max });
+    return J({ ok: true, n: Math.min(q?.n || 0, 1), max: 1, credits: dr?.credits || 0, plein: qs.n >= qs.max });
   }
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
@@ -240,7 +240,7 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const n = q?.n || 0;
     const dr = await droits(b.t);
-    const pt = await porte(n, false, dr, 4, 4); // 9 déc : 4 images IA par jour et par personne, plus de bonus après pub
+    const pt = await porte(n, false, dr, 1, 1); // 9 déc (17h) : 1 image IA offerte par jour et par personne, puis le pack
     if (pt.refus) return J(pt.refus);
     // 9 déc : le plafond du site (150/jour) ne bloque pas les images payées avec le pack
     if (pt.mode !== "credit" && !(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });
@@ -260,7 +260,7 @@ Deno.serve(async (req) => {
     await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
     // Une image du pack qui ne se scanne pas ne coûte pas de crédit ; les images payées ne comptent pas dans les 4 gratuites
-    if (pt.mode !== "credit") await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    if (pt.mode !== "credit" && ok) await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
     if (ok || pt.mode !== "credit") await consommer(dr, pt.mode);
     const artId = "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
     await sb.from("qrd_art").insert({ id: artId, ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });

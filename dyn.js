@@ -52,7 +52,7 @@
     var o = $("c-offre"); if (!o) return;
     if (!OFFRES && !j.pro) {
       o.innerHTML = '<div class="of-carte of-pack-seul"><p class="esp-h">' + t("Images IA", "AI images") + "</p>" +
-        '<p>' + t("4 images IA gratuites par jour, pour tout le monde.", "4 free AI images a day, for everyone.") + (j.credits ? " " + t("Images de votre pack : ", "Images from your pack: ") + "<b>" + j.credits + "</b>." : "") + "</p>" +
+        '<p>' + t("1 image IA offerte par jour, pour tout le monde.", "1 free AI image a day, for everyone.") + (j.credits ? " " + t("Images de votre pack : ", "Images from your pack: ") + "<b>" + j.credits + "</b>." : "") + "</p>" +
         '<p class="of-btns"><a class="btn s" data-o="pack" href="' + gum(PACK, j.email) + '">' + t("20 images IA de plus : 2,99 €", "20 more AI images: €2.99") + "</a></p>" +
         '<p class="petit">' + t("Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite. Payez avec l'e-mail de ce compte : les images s'ajoutent toutes seules. Une image qui ne se scanne pas ne vous coûte rien, et vous pouvez refaire 5 images ratées par pack.", "One-time payment, no subscription, no expiry. Pay with this account's email: the images are added automatically. An image that doesn't scan costs you nothing.") + "</p></div>";
       o.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { hit("etape", "offre:" + a.getAttribute("data-o")); }); });

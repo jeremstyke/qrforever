@@ -350,13 +350,13 @@
     }
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
-    // Jauge : images IA restantes aujourd'hui (4 par jour et par personne)
+    // Jauge : image IA offerte du jour (1 par jour et par personne, 9 déc 17h) + images du pack
     var iaN = null, iaC = 0;
     function jauge(n, c) {
-      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(4, n)); if (c != null) iaC = c; var r = 4 - iaN;
+      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(1, n)); if (c != null) iaC = c; var r = 1 - iaN;
       var pk = iaC ? (F ? " · " + iaC + " image" + (iaC > 1 ? "s" : "") + " de votre pack" : " · " + iaC + " from your pack") : "";
-      $("ia-jauge-txt").textContent = (F ? (r ? "Images IA gratuites aujourd'hui : il vous en reste " + r + " sur 4" : (iaC ? "Images gratuites du jour utilisées" : "Images IA gratuites aujourd'hui : 0 sur 4, revenez demain")) : (r ? "Free AI images today: " + r + " of 4 left" : (iaC ? "Today's free images used" : "Free AI images today: 0 of 4 left, come back tomorrow"))) + pk;
-      $("ia-jauge-i").style.width = (r / 4 * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r && !iaC); $("ia-jauge").hidden = false;
+      $("ia-jauge-txt").textContent = (F ? (r ? "Image IA offerte aujourd'hui : disponible" : (iaC ? "Image offerte du jour utilisée" : "Image IA offerte du jour utilisée, revenez demain")) : (r ? "Free AI image today: available" : "Today's free image used")) + pk;
+      $("ia-jauge-i").style.width = (iaC ? 100 : r * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r && !iaC); $("ia-jauge").hidden = false;
     }
     function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) jauge(j.n, j.credits || 0); }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
@@ -425,9 +425,9 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") jauge(4, 0);
+        if (j.raison === "max") jauge(1, 0);
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
-        if (j.raison === "max") { err(F ? "Vous avez créé vos 4 QR codes IA gratuits d'aujourd'hui. Chaque image nous coûte de l'argent : pour limiter les coûts, c'est 4 par jour et par personne pour l'instant. Revenez demain, ou prenez un pack de 20 images juste en dessous." : "You created your 4 free AI QR codes for today. Each image costs us money: to limit costs, it's 4 a day per person for now. Come back tomorrow, or get a pack of 20 images just below."); chrono(); offreIA($("ia-err")); return; }
+        if (j.raison === "max") { err(F ? "Vous avez utilisé votre image IA offerte d'aujourd'hui. Chaque image nous coûte cher : on en offre une par jour et par personne. Revenez demain, ou prenez un pack de 20 images juste en dessous : il paie vos images et soutient le site." : "You used today's free AI image. Each image costs us real money: we give one a day per person. Come back tomorrow, or get a pack of 20 images below."); chrono(); offreIA($("ia-err")); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
         if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} err(F ? "Chaque image IA nous coûte de l'argent. Pour limiter les coûts et garder le service gratuit, l'IA est limitée pour l'instant à 150 images par jour pour tout le site, et elles sont toutes parties aujourd'hui. Revenez demain ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "Every AI image costs us real money. To limit costs and keep the service free, AI is capped for now at 150 images a day for the whole site, and today's are all gone. Come back tomorrow! Meanwhile, you can make a classic QR code just above, free and unlimited."); chrono(); offreIA($("ia-err")); return; }
         if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
@@ -519,7 +519,7 @@
         var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
         var r = 86400 - ((p[0] % 24) * 3600 + p[1] * 60 + p[2]);
         var h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sec = r % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
-        c.innerHTML = (F ? "Nouvelles images IA dans " : "New AI images in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
+        c.innerHTML = (F ? "Nouvelle image IA offerte dans " : "Next free AI image in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
         if (r <= 1) { clearInterval(chronoIt); c.textContent = F ? "C'est reparti ! Vous pouvez créer votre image." : "We're back! You can create your image."; }
       }
       if (chronoIt) clearInterval(chronoIt);
