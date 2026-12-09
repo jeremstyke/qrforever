@@ -340,6 +340,7 @@ def page(lg, cfg=None):
 <label class="chk"><input id="c-transp" type="checkbox"> {d['transp']}</label>
 </div></details>
 <details class="sec" id="sec-logo"><summary>{'Logo' if en else 'Logo'}</summary><div class="sec-in">
+<p class="logo-ia-note">{"The logo only works on classic QR codes, not on an AI image: it would hide part of the picture and the code might stop scanning." if en else "Le logo marche seulement sur les QR codes classiques, pas sur une image IA : il cacherait une partie de l'image et le code risquerait de ne plus se scanner."}</p>
 <label for="logo">{d['logo']}</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
 <div class="galerie" id="galerie" role="group" aria-label="{'Ready-made icons' if en else 'Icônes prêtes'}"></div>
 <button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">{d['logo_x']}</button>

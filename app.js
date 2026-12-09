@@ -82,6 +82,7 @@
   function maj() {
     var c = contenu();
     if (art && c !== artData) { art = null; artData = null; if ($("ia-res")) $("ia-res").hidden = true; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau lien." : "The content changed: the AI image no longer matched, create it again for this new link."; }
+    var sl = $("sec-logo"); if (sl) { sl.classList.toggle("logo-off", !!art); var li = $("logo"); if (li) li.disabled = !!art; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
     qr.update(options(300));
