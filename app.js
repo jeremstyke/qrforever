@@ -217,6 +217,12 @@
     });
   }
   function save(blob, ext) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom() + "." + ext; document.body.appendChild(a); a.click(); a.remove(); }
+  // Après un téléchargement : idées pour imprimer et afficher le code (liens Amazon), jamais avant
+  function apresDl() {
+    var a = document.querySelector(".promo-amz"); if (!a || !a.hidden) return;
+    setTimeout(function () { a.hidden = false; a.classList.add("amz-in"); try { window.qrHit && window.qrHit("etape", "amz:vu"); } catch (e) {} }, 700);
+  }
+  ["dl-png", "dl-svg", "cp-png"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", function () { if (contenu()) apresDl(); }); });
   $("dl-png").addEventListener("click", function () { if (contenu()) { mesure("png"); png(function (b) { save(b, "png"); }); } });
   $("dl-svg").addEventListener("click", function () {
     if (!contenu()) return;
