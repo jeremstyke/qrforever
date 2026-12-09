@@ -14,3 +14,18 @@ Rythme (décision de Jeremy du 9 déc 2026) : du lundi au samedi, 1 guide par jo
 
 Comptage des mots :
 python3 -c "import re;from guides_fr import GUIDES as G;g=G[-1];print(g['slug'],len(re.sub('<[^>]+>',' ',g['lead']+g['body']+' '.join(q+r for q,r in g['faq'])).split()))"
+
+# Pages d'usage (décision de Jeremy du 9 déc 2026)
+En plus du guide, au passage de 9h30 du lundi au samedi : 1 page d'usage par jour, en français ET en anglais, jusqu'à ce que la liste ci-dessous soit vide.
+Ordre (volume France / difficulté) :
+- [ ] qr-code-linkedin / en linkedin-qr-code (1 900 / 31) : profil ou page entreprise, CV, carte de visite
+- [ ] qr-code-snapchat / en snapchat-qr-code (480 / 25)
+- [ ] qr-code-spotify / en spotify-qr-code (320 / 26) : morceau, playlist, podcast
+- [ ] qr-code-google-forms / en google-forms-qr-code (210 / 19) : sondage, inscription
+- [ ] qr-code-telephone / en phone-qr-code (170 / 41) : appel en un scan (type Téléphone du générateur)
+- [ ] qr-code-tiktok / en tiktok-qr-code (140 / 18)
+- [ ] qr-code-texte / en text-qr-code (140 / 28) : type Texte du générateur
+Procédure :
+1. Copie la structure d'une page existante proche dans pages_fr.py (ex. qr-code-instagram) et pages_en.py (ex. instagram-qr-code, avec fr="<slug FR>") : slug, type (url, text, tel...), cap (légende), nav, title, desc, h1, lead, body, faq. 600 à 900 mots, faits vérifiés sur les pages d'aide officielles de la plateforme (où trouver le lien du profil, QR code intégré à l'appli s'il existe), plan propre, liens vers 1 ou 2 pages ou guides du site. Aucun logo de marque dessiné ou téléchargé.
+2. tools/og.py : ajoute la couleur (COUL), le sous-titre FR (SOUS) et EN (SOUS_EN), puis `python3 tools/og.py`, regarde l'image.
+3. python3 build.py, bump ?v=, commit, push, vérif 200 des 2 pages, IndexNow (host qrcodegratuit.org), coche la ligne ci-dessus avec la date.
