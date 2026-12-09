@@ -350,6 +350,15 @@
     }
     $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
     $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
+    // Jauge : images IA restantes aujourd'hui (4 par jour et par personne)
+    var iaN = null;
+    function jauge(n) {
+      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(4, n)); var r = 4 - iaN;
+      $("ia-jauge-txt").textContent = F ? (r ? "Images IA aujourd'hui : il vous en reste " + r + " sur 4" : "Images IA aujourd'hui : 0 sur 4, revenez demain") : (r ? "AI images today: " + r + " of 4 left" : "AI images today: 0 of 4 left, come back tomorrow");
+      $("ia-jauge-i").style.width = (r / 4 * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r); $("ia-jauge").hidden = false;
+    }
+    function chargeJauge() { if (iaN != null) return; post({ action: "quota_ia" }).then(function (j) { if (j && j.ok) jauge(j.n); }); }
+    if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     // Type de lien (modifiable = QR dynamique dans le compte, fixe = classique) et style (photo ou art caché)
     var SITE = "https://qrcodegratuit.org", RX = /^https:\/\/qrcodegratuit\.org\/r\/([a-z0-9]{6})$/;
@@ -399,6 +408,7 @@
         fin();
         // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
         if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
+        if (j.raison === "max") jauge(4);
         if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
         if (j.raison === "max") { err(F ? "Vous avez créé vos 4 QR codes IA gratuits d'aujourd'hui. Chaque image nous coûte de l'argent : pour limiter les coûts, c'est 4 par jour et par personne pour l'instant. Revenez demain !" : "You created your 4 free AI QR codes for today. Each image costs us money: to limit costs, it's 4 a day per person for now. Come back tomorrow!"); chrono(); return; }
         if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
@@ -410,7 +420,7 @@
       function reussi(image, data, code) {
         fin(); art = image; artData = data; $("ia-pub").hidden = true;
         if (code) { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); $("f-url").value = data; if ($("u-on")) $("u-on").checked = false; artData = contenu(); }
-        maj(); resultat();
+        maj(); resultat(); if (iaN != null) jauge(iaN + 1); else { iaN = null; chargeJauge(); }
         try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: data, desc: d })); } catch (e) {}
         try { window.qrHit && window.qrHit("etape", (sty === "photo" ? "photo_ia:" : "art_ia:") + (bonus ? "bonus" : "gratuit") + (code ? ":dyn" : "")); } catch (e) {}
         $("ia-info").innerHTML = code

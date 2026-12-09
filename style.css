@@ -511,3 +511,5 @@ body.mode-art #dl-svg{display:none}
 .of-pro p{margin:0 0 6px}
 .pro .promo,.pro .esp-rappel,.pro .promo-amz{display:none!important}
 .ia-chrono{margin:8px 0 0;font-size:15px}.ia-chrono b{font-variant-numeric:tabular-nums;font-size:18px;color:#2f45e0}
+
+.ia-jauge{margin:10px 0 2px;font-size:.92rem;font-weight:600}.ia-jauge .jauge{height:8px}.ia-jauge.vide .jauge i{background:#d64545}

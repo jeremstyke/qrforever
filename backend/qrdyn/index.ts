@@ -214,6 +214,13 @@ Deno.serve(async (req) => {
 
   // QR code « photo » IA : belle image IA + QR fondu (synchrone). Même quota que l'art (4 gratuites par jour, puis 4 de plus après une pub de 10 s chacune).
   // Si l'utilisateur est connecté et donne l'un de ses QR codes dynamiques (code), l'image est gardée dans son compte.
+  // Jauge du bloc IA : nombre d'images IA déjà faites aujourd'hui par cette personne (4 par jour)
+  if (b.action === "quota_ia") {
+    const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
+    const qs = await quotaJour();
+    return J({ ok: true, n: Math.min(q?.n || 0, 4), max: 4, plein: qs.n >= qs.max });
+  }
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
     if (desc.length < 2) return J({ ok: false, raison: "vide" }, 400);
