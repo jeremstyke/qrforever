@@ -360,6 +360,22 @@
     }
     function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) jauge(j.n, j.credits || 0); }); }
     if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
+    // Pack : l'acheteur peut dire qu'une image est ratée et la refaire sans perdre d'image (5 fois par pack)
+    function rateeBtn(j) {
+      var old = document.querySelector(".ia-ratee"); if (old) old.remove();
+      if (!j || !j.pack || !j.id || !(j.rates > 0) || !$("ia-res")) return;
+      var w = document.createElement("p"); w.className = "petit ia-ratee";
+      var b = document.createElement("button"); b.type = "button"; b.className = "lienbtn";
+      b.textContent = F ? "Image ratée ? La refaire sans perdre d'image (encore " + j.rates + " fois)" : "Bad image? Redo it without losing one (" + j.rates + " left)";
+      b.addEventListener("click", function () {
+        b.disabled = true;
+        post({ action: "ia_ratee", id: j.id, t: jeton() || undefined }).then(function (r) {
+          if (r && r.ok) { w.textContent = F ? "C'est rendu : votre image est recréditée. Changez un peu la description et recommencez." : "Done: your image is credited back. Tweak the description and try again."; chargeJauge(true); try { window.qrHit && window.qrHit("etape", "pack:ratee"); } catch (e) {} try { $("ia-desc").focus(); } catch (e) {} }
+          else { w.textContent = F ? (r && r.raison === "plus_de_ratees" ? "Vous avez déjà utilisé vos 5 images à refaire de ce pack." : "Ce n'est plus possible pour cette image (au-delà d'une heure ou déjà refaite).") : "Not possible anymore for this image."; }
+        });
+      });
+      w.appendChild(b); $("ia-res").appendChild(w);
+    }
     function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
     // Type de lien (modifiable = QR dynamique dans le compte, fixe = classique) et style (photo ou art caché)
     var SITE = "https://qrcodegratuit.org", RX = /^https:\/\/qrcodegratuit\.org\/r\/([a-z0-9]{6})$/;
@@ -434,7 +450,7 @@
             if (!j.ok || !j.image) return refus(j);
             if (bonus) setCredit(false);
             if (!j.lisible) { fin(); return err(F ? "Cette image ne laissait pas le QR code assez lisible. Essayez une autre description." : "This image didn't leave the QR code readable enough. Try another description."); }
-            reussi(j.image, j.data || data, j.code);
+            reussi(j.image, j.data || data, j.code); rateeBtn(j);
           });
         }
         function suivre(id, t0) {
@@ -483,8 +499,8 @@
       if (!OFFRES) { // 9 déc 2026 : seul le pack de 20 images est en vente
         d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "wbliap" + q + '">' + (F ? "20 images IA de plus : 2,99 €" : "20 more AI images: €2.99") + "</a>" +
           '<p class="petit">' + (em
-            ? (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite. Payez avec l'e-mail de votre compte (" + em + ") : les images s'ajoutent toutes seules, revenez ici et c'est prêt." : "One-time payment, no subscription, no expiry. Pay with your account email (" + em + "): the images are added automatically, come back here and you're set.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")
-            : (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite. Après le paiement, connectez-vous dans <a href=\"/qr-code-dynamique/\">Mes QR codes</a> avec l'e-mail utilisé pour payer (un code, pas de mot de passe) : vos 20 images y sont." : "One-time payment, no subscription, no expiry. After paying, log in to <a href=\"/qr-code-dynamique/\">My QR codes</a> with the email you paid with: your 20 images are there.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")) + "</p>";
+            ? (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite, et 5 images ratées à refaire. Payez avec l'e-mail de votre compte (" + em + ") : les images s'ajoutent toutes seules, revenez ici et c'est prêt." : "One-time payment, no subscription, no expiry. Pay with your account email (" + em + "): the images are added automatically, come back here and you're set.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")
+            : (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite, et 5 images ratées à refaire. Après le paiement, connectez-vous dans <a href=\"/qr-code-dynamique/\">Mes QR codes</a> avec l'e-mail utilisé pour payer (un code, pas de mot de passe) : vos 20 images y sont." : "One-time payment, no subscription, no expiry. After paying, log in to <a href=\"/qr-code-dynamique/\">My QR codes</a> with the email you paid with: your 20 images are there.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")) + "</p>";
         d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
         cible.appendChild(d); cible.hidden = false; return;
       }

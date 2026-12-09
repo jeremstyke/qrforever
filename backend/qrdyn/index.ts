@@ -128,13 +128,15 @@ async function paiement(f: URLSearchParams) {
   if (type === "pack") {
     if (rembourse) {
       if (sale) await sb.from("qrd_achats").update({ rembourse: true }).eq("sale_id", sale);
-      await sb.from("qrd_comptes").update({ credits: Math.max(0, (c?.credits || 0) - 20) }).eq("email", em);
+      const { data: rr } = await sb.from("qrd_comptes").select("rates").eq("email", em).maybeSingle();
+      await sb.from("qrd_comptes").update({ credits: Math.max(0, (c?.credits || 0) - 20), rates: Math.max(0, (rr?.rates || 0) - 5) }).eq("email", em);
       await alerteJeremy("↩️ QR Code Panda : pack remboursé", [`Compte : ${em}`]);
       return { ok: true };
     }
     if (sale) { const { data: deja } = await sb.from("qrd_achats").select("sale_id").eq("sale_id", sale).maybeSingle(); if (deja) return { ok: true, deja: true }; }
     await sb.from("qrd_achats").insert({ sale_id: sale || crypto.randomUUID(), email: em, produit: cle, ressource: res, prix });
-    await sb.from("qrd_comptes").update({ credits: (c?.credits || 0) + 20 }).eq("email", em);
+    const { data: rr } = await sb.from("qrd_comptes").select("rates").eq("email", em).maybeSingle();
+    await sb.from("qrd_comptes").update({ credits: (c?.credits || 0) + 20, rates: (rr?.rates || 0) + 5 }).eq("email", em); // 9 déc : 5 images « ratées » à refaire par pack
     await alerteJeremy("💶 QR Code Panda : pack de 20 images vendu", [`Compte : ${em}`, `Prix : ${prix}`, "Crédits ajoutés automatiquement."]);
     return { ok: true };
   }
@@ -161,9 +163,9 @@ async function paiement(f: URLSearchParams) {
 async function droits(t: unknown) {
   const em = t ? await lireJeton(String(t)) : null;
   if (!em) return null;
-  const { data: c } = await sb.from("qrd_comptes").select("pro_jusqu,credits,pro_ia_mois,pro_ia_n,pro_sub").eq("email", em).maybeSingle();
+  const { data: c } = await sb.from("qrd_comptes").select("pro_jusqu,credits,pro_ia_mois,pro_ia_n,pro_sub,rates").eq("email", em).maybeSingle();
   const mois = moisCourant();
-  return { em, pro: !!c?.pro_jusqu && Date.parse(c.pro_jusqu) > Date.now(), jusqu: c?.pro_jusqu || null, sub: c?.pro_sub || null, credits: c?.credits || 0, proN: c?.pro_ia_mois === mois ? c?.pro_ia_n || 0 : 0, mois };
+  return { rates: c?.rates || 0, em, pro: !!c?.pro_jusqu && Date.parse(c.pro_jusqu) > Date.now(), jusqu: c?.pro_jusqu || null, sub: c?.pro_sub || null, credits: c?.credits || 0, proN: c?.pro_ia_mois === mois ? c?.pro_ia_n || 0 : 0, mois };
 }
 type Droits = Awaited<ReturnType<typeof droits>>;
 // Décide si une image IA peut être faite : Pro (100/mois), gratuit (quota du jour), crédit du pack, ou pub
@@ -260,12 +262,26 @@ Deno.serve(async (req) => {
     // Une image du pack qui ne se scanne pas ne coûte pas de crédit ; les images payées ne comptent pas dans les 4 gratuites
     if (pt.mode !== "credit") await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
     if (ok || pt.mode !== "credit") await consommer(dr, pt.mode);
-    await sb.from("qrd_art").insert({ id: "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });
+    const artId = "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
+    await sb.from("qrd_art").insert({ id: artId, ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });
+    const payee = pt.mode === "credit" && ok && !!dr;
+    if (payee) await sb.from("qrd_comptes").update({ derniere_ia: artId, derniere_ia_at: new Date().toISOString() }).eq("email", dr!.em);
     if (cid && ok && j.image.length <= 900000) {
       const { data: cs } = await sb.from("qrd_codes").select("style").eq("id", cid).maybeSingle();
       await sb.from("qrd_codes").update({ art: j.image, style: { ...(cs?.style || {}), art: true } }).eq("id", cid).eq("email", emc!);
     }
-    return J({ ok: true, image: j.image, lisible: ok, data, code: cid || null });
+    return J({ ok: true, image: j.image, lisible: ok, data, code: cid || null, ...(payee ? { pack: true, id: artId, rates: dr!.rates } : {}) });
+  }
+
+  // Pack : l'acheteur juge l'image ratée → on lui rend l'image (5 fois par pack, sur sa dernière image payée, dans l'heure)
+  if (b.action === "ia_ratee") {
+    const dr = await droits(b.t);
+    if (!dr) return J({ ok: false, raison: "jeton" }, 401);
+    const { data: c } = await sb.from("qrd_comptes").select("derniere_ia,derniere_ia_at,rates,credits").eq("email", dr.em).maybeSingle();
+    if (!c?.derniere_ia || c.derniere_ia !== String(b.id || "") || !c.derniere_ia_at || Date.now() - Date.parse(c.derniere_ia_at) > 3600000) return J({ ok: false, raison: "trop_tard" });
+    if ((c.rates || 0) <= 0) return J({ ok: false, raison: "plus_de_ratees" });
+    await sb.from("qrd_comptes").update({ credits: (c.credits || 0) + 1, rates: c.rates - 1, derniere_ia: null }).eq("email", dr.em).eq("derniere_ia", c.derniere_ia);
+    return J({ ok: true, credits: (c.credits || 0) + 1, rates: c.rates - 1 });
   }
 
   // QR code art IA (sans compte) : 1 par jour, puis jusqu'à 3 de plus après une courte pub.
