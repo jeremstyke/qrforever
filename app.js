@@ -223,7 +223,16 @@
     var a = document.querySelector(".promo-amz"); if (!a || !a.hidden) return;
     setTimeout(function () { a.hidden = false; a.classList.add("amz-in"); try { window.qrHit && window.qrHit("etape", "amz:vu"); } catch (e) {} }, 700);
   }
-  ["dl-png", "dl-svg", "cp-png"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", function () { if (contenu()) apresDl(); }); });
+  // Après un téléchargement d'un QR code classique vers un lien : proposer la version modifiable (compte gratuit), une fois par session
+  function pousseDyn() {
+    var a = $("dyn-pousse"); if (!a || !a.hidden || type !== "url") return;
+    var u = v("f-url"); if (!u || /\/r\/[a-z0-9]{6}$/.test(u)) return;
+    try { if (sessionStorage.getItem("qrc_pd")) return; sessionStorage.setItem("qrc_pd", "1"); } catch (e) {}
+    var l = $("dyn-pousse-a"); l.href = l.getAttribute("href").split("?")[0] + "?dest=" + encodeURIComponent(u) + "#creer";
+    l.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "dyn:pousse-clic"); } catch (e) {} });
+    setTimeout(function () { a.hidden = false; try { window.qrHit && window.qrHit("etape", "dyn:pousse-vu"); } catch (e) {} }, 400);
+  }
+  ["dl-png", "dl-svg", "cp-png"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", function () { if (contenu()) { apresDl(); if (!art) pousseDyn(); } }); });
   $("dl-png").addEventListener("click", function () { if (contenu()) { mesure("png"); png(function (b) { save(b, "png"); }); } });
   $("dl-svg").addEventListener("click", function () {
     if (!contenu()) return;

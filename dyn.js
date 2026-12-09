@@ -61,7 +61,7 @@
     });
     $("l-valider").addEventListener("click", function () {
       var b = this; $("l-err2").hidden = true; b.disabled = true;
-      api({ action: "verifier", email: em, code: $("l-code").value }).then(function (j) {
+      api({ action: "verifier", email: em, code: $("l-code").value, lang: EN ? "en" : "fr" }).then(function (j) {
         b.disabled = false;
         if (!j.ok) return err($("l-err2"), j);
         T = j.t; lsSet("qrd_t", T); hit("etape", "dyn:connecte"); charger();
@@ -74,6 +74,7 @@
     function afficher(j) {
       $("dyn-login").hidden = true; $("dyn-compte").hidden = false;
       if (j.email) { $("c-email").textContent = j.email; $("c-init").textContent = j.email.charAt(0).toUpperCase(); }
+      if (typeof j.rapport === "boolean" && $("c-rapport")) $("c-rapport").checked = j.rapport;
       var tot = j.codes.reduce(function (a, c) { return a + (c.scans || 0); }, 0);
       $("c-nb").textContent = j.codes.length.toLocaleString(LOC);
       $("c-mois").textContent = (j.mois || 0).toLocaleString(LOC);
@@ -135,6 +136,17 @@
         $("n-nom").value = ""; $("n-dest").value = ""; lsSet("qrd_dest", null); afficher(j);
       });
     });
+    if ($("c-rapport")) $("c-rapport").addEventListener("change", function () { var c = this; api({ action: "rapport_pref", on: c.checked }).then(function (r) { if (!r.ok) c.checked = !c.checked; }); });
+    // Lien « Ne plus recevoir ces e-mails » du bilan mensuel
+    (function () {
+      var m = /[?&]desabo=([A-Za-z0-9_-]+\.[a-f0-9]{32})/.exec(location.search); if (!m) return;
+      api({ action: "desabo", j: m[1] }).then(function (r) {
+        var p = document.createElement("p"); p.className = "rap-ok"; p.setAttribute("role", "status");
+        p.textContent = r.ok ? t("C'est fait : vous ne recevrez plus le bilan mensuel. Vos QR codes continuent de marcher.", "Done: you won't get the monthly report anymore. Your QR codes keep working.") : t("Ce lien ne marche pas. Connectez-vous et décochez la case du bilan mensuel.", "This link doesn't work. Log in and untick the monthly report box.");
+        app.insertBefore(p, app.firstChild);
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      });
+    })();
     $("c-sortir").addEventListener("click", function () { T = null; lsSet("qrd_t", null); vueConnexion(); });
     $("c-suppr").addEventListener("click", function () {
       if (!window.confirm(t("Supprimer votre compte et tous vos QR codes dynamiques ? Les codes déjà imprimés ne marcheront plus. Cette action est définitive.", "Delete your account and all your dynamic QR codes? Printed codes will stop working. This cannot be undone."))) return;

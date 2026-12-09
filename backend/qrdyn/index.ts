@@ -70,14 +70,14 @@ async function lireJeton(t: string) {
   if (sup && (+m[2] - 180 * 86400) * 1000 <= new Date(sup.at).getTime()) return null;
   return e;
 }
-async function envoyer(to: string, sujet: string, html: string, text: string, marque = "QR Code Gratuit") {
+async function envoyer(to: string, sujet: string, html: string, text: string, marque = "QR Code Gratuit", desabo = "") {
   const { data } = await sb.from("tm_cfg").select("k,v").in("k", ["resend_cvlibre", "resend_qoaq"]);
   const cles: Record<string, string> = {}; (data || []).forEach((x: any) => { cles[x.k] = x.v; });
   const essais: [string, string][] = [["resend_cvlibre", `${marque} <nepasrepondre@cvlibre.com>`], ["resend_qoaq", `${marque} <nepasrepondre@qui-offre-a-qui.fr>`]];
   for (const [k, from] of essais) {
     if (!cles[k]) continue;
     try {
-      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${cles[k]}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject: sujet, html, text }) });
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${cles[k]}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], subject: sujet, html, text, ...(desabo ? { headers: { "List-Unsubscribe": `<${desabo}>` } } : {}) }) });
       if (r.ok) return true;
       console.log("resend", from, (await r.text()).slice(0, 200));
     } catch (e) { console.log("resend", String(e).slice(0, 200)); }
@@ -247,6 +247,58 @@ Deno.serve(async (req) => {
     return J({ ok: true, svg, couleurs: cl, design: ds, n: n + 1 });
   }
 
+  // Bilan mensuel par e-mail (appelé par pg_cron le 1er du mois, clé tm_cfg.qrd_rapport_key)
+  if (b.action === "rapport") {
+    const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "qrd_rapport_key").maybeSingle();
+    if (!k?.v || b.k !== k.v) return J({ ok: false }, 403);
+    const paris = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const [an, mo] = paris.split("-").map(Number);
+    const deb = new Date(Date.UTC(mo === 1 ? an - 1 : an, mo === 1 ? 11 : mo - 2, 1)).toISOString().slice(0, 10);
+    const fin = `${an}-${String(mo).padStart(2, "0")}-01`, cle = deb.slice(0, 7);
+    const { data: cps } = await sb.from("qrd_comptes").select("email,lang,rapport_mois").eq("rapport", true).neq("email", "test@qrcodegratuit.org").or(`rapport_mois.is.null,rapport_mois.neq.${cle}`).limit(60);
+    let env = 0, saut = 0;
+    for (const cp of cps || []) {
+      await sb.from("qrd_comptes").update({ rapport_mois: cle }).eq("email", cp.email);
+      const { data: cs } = await sb.from("qrd_codes").select("id,nom,scans").eq("email", cp.email);
+      if (!cs?.length) { saut++; continue; }
+      const { data: js } = await sb.from("qrd_jour").select("id,n").in("id", cs.map((c: any) => c.id)).gte("day", deb).lt("day", fin);
+      const par: Record<string, number> = {}; (js || []).forEach((x: any) => { par[x.id] = (par[x.id] || 0) + x.n; });
+      const tot = Object.values(par).reduce((a, n) => a + n, 0);
+      if (tot < 1) { saut++; continue; }
+      const en = cp.lang === "en", loc = en ? "en-US" : "fr-FR";
+      const nomMois = new Date(deb + "T12:00:00Z").toLocaleDateString(loc, { month: "long", year: "numeric", timeZone: "UTC" });
+      const jet = btoa(cp.email).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "." + (await sha(`qrdu|${cp.email}|${SECRET}`)).slice(0, 32);
+      const compte = en ? `${SITE}/en/dynamic-qr-code/?src=bilan` : `${SITE}/qr-code-dynamique/?src=bilan`;
+      const desabo = (en ? `${SITE}/en/dynamic-qr-code/` : `${SITE}/qr-code-dynamique/`) + `?desabo=${jet}`;
+      const esc = (x: string) => String(x || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" } as any)[c]);
+      const lignes = cs.map((c: any) => ({ nom: c.nom || (en ? "Untitled" : "Sans nom"), n: par[c.id] || 0, t: c.scans || 0 })).sort((a: any, b: any) => b.n - a.n).slice(0, 10);
+      const tab = lignes.map((l: any) => `<tr><td style="padding:10px 0;border-bottom:1px solid #eceff5;font-size:15px">${esc(l.nom)}<div style="font-size:12px;color:#9097a6">${l.t.toLocaleString(loc)} ${en ? "scans in total" : "scans au total"}</div></td><td style="padding:10px 0;border-bottom:1px solid #eceff5;text-align:right;font-size:18px;font-weight:bold;color:#2f45e0">${l.n.toLocaleString(loc)}</td></tr>`).join("");
+      const TX = en ? { sujet: `Your QR codes were scanned ${tot.toLocaleString(loc)} times in ${nomMois}`, titre: `Your ${nomMois} report`, intro: `Your QR codes were scanned <b>${tot.toLocaleString(loc)} time${tot > 1 ? "s" : ""}</b> last month.`, col: "Scans this month", btn: "See detailed stats", astuce: "Tip: you can change where a printed QR code leads at any time, from your account.", pied: `Free QR Code, free forever.<br>You get this email once a month because you have dynamic QR codes. <a href="${desabo}" style="color:#9097a6">Stop these emails</a>`, marque: "Free QR Code" }
+        : { sujet: `Vos QR codes ont été scannés ${tot.toLocaleString(loc)} fois en ${nomMois}`, titre: `Votre bilan de ${nomMois}`, intro: `Vos QR codes ont été scannés <b>${tot.toLocaleString(loc)} fois</b> le mois dernier.`, col: "Scans du mois", btn: "Voir les stats détaillées", astuce: "Astuce : vous pouvez changer à tout moment le lien d'un QR code déjà imprimé, depuis votre espace.", pied: `QR Code Gratuit, gratuit pour toujours.<br>Vous recevez cet e-mail une fois par mois car vous avez des QR codes dynamiques. <a href="${desabo}" style="color:#9097a6">Ne plus recevoir ces e-mails</a>`, marque: "QR Code Gratuit" };
+      const html = `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${TX.titre}</title></head><body style="margin:0;padding:0;background:#eef1f7">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f7"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;font-family:Arial,Helvetica,sans-serif;color:#12151c">
+<tr><td style="padding:22px 28px;border-bottom:1px solid #eceff5"><div style="font-size:17px;font-weight:bold">${TX.marque}</div><div style="font-size:12px;color:#2f45e0;font-weight:bold">qrcodegratuit.org</div></td></tr>
+<tr><td style="padding:28px 28px 6px"><h1 style="margin:0 0 8px;font-size:23px;line-height:1.25">${TX.titre}</h1><p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#4a5263">${TX.intro}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:12px;color:#9097a6;padding-bottom:4px">QR code</td><td style="font-size:12px;color:#9097a6;text-align:right;padding-bottom:4px">${TX.col}</td></tr>${tab}</table>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0 8px"><tr><td align="center"><a href="${compte}" style="display:inline-block;background:#2f45e0;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:12px">${TX.btn}</a></td></tr></table></td></tr>
+<tr><td style="padding:18px 28px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7fb;border-radius:14px"><tr><td style="padding:14px 16px;font-size:13px;line-height:1.5;color:#5b6372">${TX.astuce}</td></tr></table></td></tr>
+<tr><td style="padding:16px 28px 22px;border-top:1px solid #eceff5;font-size:12px;line-height:1.5;color:#9097a6;text-align:center">${TX.pied}</td></tr>
+</table></td></tr></table></body></html>`;
+      const texte = `${TX.titre}\n\n${TX.intro.replace(/<[^>]+>/g, "")}\n\n` + lignes.map((l: any) => `${l.nom} : ${l.n}`).join("\n") + `\n\n${compte}\n\n${en ? "Stop these emails" : "Ne plus recevoir ces e-mails"} : ${desabo}`;
+      if (await envoyer(cp.email, TX.sujet, html, texte, TX.marque, desabo)) env++;
+    }
+    return J({ ok: true, mois: cle, comptes: (cps || []).length, envoyes: env, sans_scan: saut });
+  }
+  // Désinscription du bilan mensuel (lien de l'e-mail, sans connexion)
+  if (b.action === "desabo") {
+    const [a, h] = String(b.j || "").split(".");
+    let em = ""; try { em = atob(String(a).replace(/-/g, "+").replace(/_/g, "/")); } catch { return J({ ok: false }, 400); }
+    if (!h || (await sha(`qrdu|${em}|${SECRET}`)).slice(0, 32) !== h) return J({ ok: false }, 400);
+    await sb.from("qrd_comptes").update({ rapport: false }).eq("email", em);
+    return J({ ok: true });
+  }
+
   if (b.action === "connexion") {
     const em = String(b.email || "").trim().toLowerCase().slice(0, 254);
     if (!EMAIL.test(em)) return J({ ok: false, raison: "email" }, 400);
@@ -304,7 +356,7 @@ Deno.serve(async (req) => {
       return J({ ok: false, raison: "code", reste: 4 - c.essais }, 400);
     }
     await sb.from("qrd_login").delete().eq("email", em);
-    await sb.from("qrd_comptes").upsert({ email: em, last_login: new Date().toISOString() }, { onConflict: "email" });
+    await sb.from("qrd_comptes").upsert({ email: em, last_login: new Date().toISOString(), lang: b.lang === "en" ? "en" : "fr" }, { onConflict: "email" });
     return J({ ok: true, t: await jeton(em) });
   }
 
@@ -312,7 +364,14 @@ Deno.serve(async (req) => {
   const em = await lireJeton(b.t);
   if (!em) return J({ ok: false, raison: "jeton" }, 401);
 
-  if (b.action === "moi") return J({ ok: true, email: em, ...(await mesCodes(em)) });
+  if (b.action === "moi") {
+    const { data: cp } = await sb.from("qrd_comptes").select("rapport").eq("email", em).maybeSingle();
+    return J({ ok: true, email: em, rapport: cp ? cp.rapport !== false : true, ...(await mesCodes(em)) });
+  }
+  if (b.action === "rapport_pref") {
+    await sb.from("qrd_comptes").update({ rapport: !!b.on }).eq("email", em);
+    return J({ ok: true, rapport: !!b.on });
+  }
 
   if (b.action === "creer" || b.action === "modifier") {
     const c = nettoyer(b.dest);

@@ -387,7 +387,7 @@ def page(lg, cfg=None):
 <aside class="apercu"><div class="sticker">
 <div id="qr" aria-label="QR code"></div><p id="legende" hidden></p>
 <p id="vide">{d['empty']}</p><p id="alerte" hidden></p>
-<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div>{'' if en else '[[AMZ:accueil]]'}
+<div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div><aside class="dyn-pousse" id="dyn-pousse" hidden><p><b>{'Will your link change one day?' if en else 'Votre lien changera un jour ?'}</b> {'This QR code is fixed: you would have to print it again. Make it editable instead: change the link whenever you want and see how many times it is scanned. Free, with just your email.' if en else 'Ce QR code est fixe : il faudrait le réimprimer. Créez-le plutôt en modifiable : vous changez le lien quand vous voulez et vous voyez combien de fois il est scanné. Gratuit, avec juste votre e-mail.'}</p><a class="btn" id="dyn-pousse-a" href="{'/en/dynamic-qr-code/' if en else '/qr-code-dynamique/'}">{'Make this QR code editable' if en else 'Rendre ce QR code modifiable'}</a></aside>{'' if en else '[[AMZ:accueil]]'}
 <div id="emb-box" class="emb" hidden><p class="petit" style="margin:0 0 6px">{'Paste this code into your website: the QR code shows up, can be scanned, and opens the link when clicked.' if en else 'Collez ce code dans votre site : le QR code s&#39;affiche, se scanne, et ouvre le lien quand on clique dessus.'}</p>
 <textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
 <label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "Free QR Code" link under the code' if en else 'Ajouter un petit lien « QR Code Gratuit » sous le code'}</label>
@@ -604,6 +604,7 @@ def dyn_page():
  <div id="c-liste" class="esp-grille"></div>
  <p class="esp-rappel">Les statistiques détaillées s'affichent après une courte pub de 10 secondes, une fois par jour. C'est ce qui finance le service.</p>
  {promo('sio', 'compte')}
+ <p class="dpied"><label class="rap-pref"><input type="checkbox" id="c-rapport" checked> Recevoir chaque mois un e-mail avec les scans de mes QR codes</label></p>
  <p class="dpied"><button type="button" class="lienbtn esp-danger" id="c-suppr">Supprimer mon compte</button></p>
 </div>
 </div>
@@ -699,6 +700,7 @@ def dyn_page_en():
  <div id="c-liste" class="esp-grille"></div>
  <p class="esp-rappel">Detailed statistics show after a short 10-second ad, once a day. That is what funds the service.</p>
  {promo('sio_en', 'en-compte')}
+ <p class="dpied"><label class="rap-pref"><input type="checkbox" id="c-rapport" checked> Get a monthly email with my QR code scans</label></p>
  <p class="dpied"><button type="button" class="lienbtn esp-danger" id="c-suppr">Delete my account</button></p>
 </div>
 </div>
@@ -759,7 +761,6 @@ def legal(path, lg, title, pre, body, other):
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
 
-CMP = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cmp.html"), encoding="utf-8").read().strip()
 VERIF = {"fr": dict(prom=["Gratuit", "Rien n'est envoyé", "Analyse sur votre téléphone"], titre="Vérifier un QR code avant de l'ouvrir",
   intro="Scannez le code ou importez une photo : vous voyez où il mène vraiment, avec les signes d'arnaque repérés, sans ouvrir le site.",
   scan="Scanner avec l'appareil photo", photo="Importer une photo ou une capture", ou="ou collez un lien reçu", ph="https://...", ok="Analyser", stop="Arrêter",
@@ -805,12 +806,6 @@ def w(rel, s):
             s = s.replace("[[AMZ:accueil]]", bloc)
         else:
             s = s.replace("[[AMZ:accueil]]", amz_bloc("accueil"))
-    # Gestionnaire de consentement (The Moneytizer / InMobi Choice) en tete de chaque page, avant les scripts pub
-    if rel.endswith(".html") and rel != "404.html" and "cmp.inmobi.com" not in s and "<head>" in s:
-        i = s.find("<script", s.find("<head>"))
-        j = s.find("</head>")
-        k = i if 0 <= i < j else j
-        s = s[:k] + CMP + "\n" + s[k:]
     # Lien « Mes QR codes » dans l'en-tête de chaque page (accès direct au compte et aux stats)
     if rel.endswith(".html") and '<header class="top">' in s and 'class="mes-qr"' not in s:
         en = rel.startswith("en/")
@@ -881,7 +876,6 @@ fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POS
 w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
 w(".nojekyll", "")
 _ads = ["google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0"]
-if os.path.exists("ads_tm.txt"): _ads += open("ads_tm.txt").read().split("\n")
 _vus, _out = set(), []
 for _l in _ads:
     _l = _l.strip(); _k = _l.replace(" ", "").lower()
