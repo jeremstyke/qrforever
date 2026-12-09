@@ -288,7 +288,7 @@
     var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
     // Page dédiée au logo IA : options et formulaire déjà ouverts
     if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname) || /[?&]ia=1/.test(location.search)) { $("sec-ia").open = true; }
-    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-ia").open = true; $("sec-ia").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { $("ia-desc").focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
+    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-ia").open = true; $("sec-ia").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { try { ((iaL && !iaL.value) ? iaL : $("ia-desc")).focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
     // Attente visible pendant que l'IA travaille (20 à 40 secondes)
     var chT = null;
     function charge(on) {
@@ -299,7 +299,7 @@
       var msgs = F ? ["L'IA imagine votre scène...", "Elle peint l'image autour de votre QR code...", "Elle ajoute les détails et la lumière...", "On vérifie que le code se scanne bien...", "Presque fini, encore quelques secondes..."] : ["The AI is imagining your scene...", "Painting the image around your QR code...", "Adding details and light...", "Checking that the code scans well...", "Almost done, a few more seconds..."];
       var i = 0; $("ia-att-txt").textContent = msgs[0];
       chT = setInterval(function () { i = Math.min(i + 1, msgs.length - 1); $("ia-att-txt").textContent = msgs[i]; }, 12000);
-      z.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      z.scrollIntoView({ block: "center", behavior: "smooth" });
     }
     var JOUR = new Date().toISOString().slice(0, 10);
     function credit() { try { return localStorage.getItem("qr_ia_credit") === JOUR; } catch (e) { return false; } }
@@ -348,7 +348,17 @@
     function majMode() {}
     var MSGD = {};
     // Le lien de destination saisi dans le bloc IA (le champ du générateur peut contenir le lien court dynamique)
-    function contenuIA() { return contenu(); }
+    // Champ « Votre lien » dans le bloc IA : tout se fait au même endroit, relié au champ du haut
+    var iaL = $("ia-lien");
+    if (iaL) {
+      iaL.value = $("f-url").value || "";
+      iaL.addEventListener("input", function () { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); if (!$("f-url").readOnly) { $("f-url").value = iaL.value; maj(); } });
+      $("f-url").addEventListener("input", function () { if (document.activeElement !== iaL) iaL.value = $("f-url").value; });
+    }
+    function contenuIA() {
+      var u = iaL ? (iaL.value || "").trim() : ""; if (!u || $("f-url").readOnly) return contenu();
+      if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
+    }
     // Obtient le QR code dynamique (créé dans le compte si besoin) pour ce lien
     function codeDyn(dest, cb) {
       var m = RX.exec(dest) || RX.exec(contenu()); if (m) return cb(null, m[1]);
@@ -363,7 +373,7 @@
     }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = false, sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
-      if (!dest) { err(F ? "Entrez d'abord votre lien tout en haut (le site où mène le QR code)." : "First enter your link at the top (where the QR code leads)."); try { $("f-url").focus(); } catch (e) {} return; }
+      if (!dest) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); try { (iaL || $("f-url")).focus(); } catch (e) {} return; }
       if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); $("ia-desc").focus(); return; }
       if (dyn && !jeton() && !RX.test(dest) && !RX.test(contenu())) { majMode(); err(F ? "Pour un lien modifiable, connectez-vous juste au-dessus (gratuit), ou choisissez « Lien fixe »." : "For an editable link, log in just above (free), or choose “Fixed link”."); $("ia-email").focus(); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
@@ -403,13 +413,19 @@
               // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
               return post({ action: "art_start", parent: id, desc: d, data: data, lang: L }).then(function (r) {
                 if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
-                fin(); err(F ? "L'IA n'a pas réussi une image qui se scanne. Essayez le style « Image + QR code », ou une scène plus large vue du ciel." : "The AI couldn't make an image that scans. Try the “Image + QR code” style, or a wider aerial scene.");
+                return versPhoto();
               });
             }
-            if (j.ok && j.etat === "echec") { fin(); return err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again."); }
+            if (j.ok && j.etat === "echec") return versPhoto();
             if (Date.now() - t0 > 180000) { fin(); return err(F ? "C'est plus long que prévu. Réessayez dans un instant." : "This is taking longer than expected. Try again in a moment."); }
             setTimeout(function () { suivre(id, t0); }, 4000);
           });
+        }
+        // L'Art caché n'a pas donné d'image qui se scanne : on fait automatiquement la version « Image + QR code »
+        function versPhoto() {
+          sty = "photo";
+          try { $("ia-att-txt").textContent = F ? "L'art caché ne se scannait pas bien : on crée la version « Image + QR code »..." : "The hidden art didn't scan well: making the \u201cImage + QR code\u201d version..."; } catch (e) {}
+          bonus = true; generer(data, code);
         }
         post({ action: "art_start", desc: d, data: data, bonus: !!bonus, lang: L }).then(function (j) {
           if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }

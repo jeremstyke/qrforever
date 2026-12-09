@@ -124,11 +124,15 @@ Deno.serve(async (req) => {
     if ((tot || 0) >= 300) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
     let j: any = null;
-    try {
-      const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-photo", { method: "POST", signal: AbortSignal.timeout(110000),
-        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data }) });
-      j = await r.json();
-    } catch { j = null; }
+    for (let t = 0; t < 4; t++) {
+      try {
+        const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-photo", { method: "POST", signal: AbortSignal.timeout(110000),
+          headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data }) });
+        j = await r.json();
+      } catch { j = null; }
+      if (j?.image || j?.error !== "occupe") break;
+      await new Promise((ok) => setTimeout(ok, 4000 + t * 3000));
+    }
     const ok = !!(j?.image && j?.lisible);
     await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
@@ -166,11 +170,16 @@ Deno.serve(async (req) => {
       await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
     }
     let j: any = null;
-    try {
-      const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-art-start", { method: "POST", signal: AbortSignal.timeout(30000),
-        headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data, prompt, force }) });
-      j = await r.json();
-    } catch { j = null; }
+    // Replicate limite à 1 lancement à la fois tant que le crédit est sous 5 $ : on réessaie quelques secondes plus tard
+    for (let t = 0; t < 4; t++) {
+      try {
+        const r = await fetch("https://qr-logo-ia-production.up.railway.app/qr-art-start", { method: "POST", signal: AbortSignal.timeout(30000),
+          headers: { "content-type": "application/json" }, body: JSON.stringify({ k: AKEY, desc, data, prompt, force }) });
+        j = await r.json();
+      } catch { j = null; }
+      if (j?.id || j?.error !== "occupe") break;
+      await new Promise((ok) => setTimeout(ok, 4000 + t * 3000));
+    }
     await sb.from("qrd_ia_log").insert({ prompt: "art: " + desc, ok: !!j?.id, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.id) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
     await sb.from("qrd_art").insert({ id: j.id, ip_h: ipH, parent, essai, descr: desc, prompt: j.prompt || null, force: j.force || force });
