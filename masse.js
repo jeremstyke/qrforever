@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var MAX = 1000, lignes = [], fichierRows = null;
   var compteListe = "";
-  function compter() { var sig = lignes.length + "|" + lignes.map(function (l) { return l.c; }).join("\n"); if (sig === compteListe) return; compteListe = sig; try { window.qrCompter && window.qrCompter(lignes.length); } catch (e) {} }
+  function compter() { var sig = lignes.length + "|" + lignes.map(function (l) { return l.c; }).join("\n"); if (sig === compteListe) return; compteListe = sig; try { window.qrCompter && window.qrCompter(actives().length); } catch (e) {} }
   function hit(t) { try { window.qrHit && window.qrHit("etape", "masse:" + t); } catch (e) {} }
 
   /* ---------- Lecture des données ---------- */
@@ -29,7 +29,7 @@
   }
   function lire() {
     var src = $("m-mode-f").classList.contains("on") ? depuisFichier() : depuisTexte();
-    var trop = src.length > MAX; lignes = src.slice(0, MAX);
+    var trop = src.length > MAX; lignes = src.slice(0, MAX); if ($("m-dyn-ok")) $("m-dyn-ok").hidden = true;
     $("m-compte").textContent = lignes.length ? (lignes.length + " QR code" + (lignes.length > 1 ? "s" : "") + " à créer" + (trop ? " (limité aux " + MAX + " premiers)" : "")) : "Aucune ligne pour l'instant.";
     $("m-actions").hidden = !lignes.length;
     apercu();
@@ -78,7 +78,7 @@
   }
   function legende(l) { var m = $("m-leg").value; return m === "nom" ? (l.nom || "") : m === "contenu" ? l.c : ""; }
   function png(l, size) {
-    return new QRCodeStyling(opts(l.c, size)).getRawData("png").then(function (blob) {
+    return new QRCodeStyling(opts(l.d || l.c, size)).getRawData("png").then(function (blob) {
       var cap = legende(l); if (!cap) return blob;
       return new Promise(function (ok) {
         var img = new Image(); img.onload = function () {
@@ -92,7 +92,7 @@
     });
   }
   function svg(l) {
-    var o = opts(l.c, 1024); o.type = "svg";
+    var o = opts(l.d || l.c, 1024); o.type = "svg";
     return new QRCodeStyling(o).getRawData("svg").then(function (b) { return b.text(); }).then(function (s) {
       var cap = legende(l); if (!cap) return s;
       var inner = s.replace(/^[\s\S]*?<svg/, '<svg x="0" y="0"'), t = cap.replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; });
@@ -116,6 +116,47 @@
     $("m-plus").textContent = lignes.length > 8 ? "Aperçu des 8 premiers sur " + lignes.length + "." : "";
   }
 
+
+  /* ---------- QR dynamiques (compte gratuit, statistiques) ---------- */
+  var API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn", SITE = "https://qrcodegratuit.org";
+  function lsG(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  var T = lsG("qrd_t"), dynCache = {}, em = "";
+  function api(o) { if (T && !o.t) o.t = T; return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "serveur" }; }).then(function (j) { if (j && j.raison === "jeton") { T = null; lsS("qrd_t", null); vueDyn(); } return j; }); }
+  var RAISONS = { vide: "ligne vide", long: "lien trop long", invalide: "lien invalide", protocole: "ce n'est pas un lien web", boucle: "lien vers notre propre site", interdit: "site bloqué", dangereux: "site signalé comme dangereux", serveur: "erreur serveur" };
+  function actives() { return lignes.filter(function (l) { return !l.ko; }); }
+  function estDyn() { return $("m-type-d").checked; }
+  function vueDyn() {
+    var d = estDyn(); $("m-dyn").hidden = !d;
+    if (!d) return;
+    if (T) { $("m-log").hidden = true; $("m-conn").hidden = false; api({ action: "moi" }).then(function (j) { if (j.ok) $("m-qui").textContent = j.email; }); }
+    else { $("m-log").hidden = false; $("m-conn").hidden = true; $("m-l1").hidden = false; $("m-l2").hidden = true; }
+  }
+  function prep() {
+    if (!estDyn()) { lignes.forEach(function (l) { l.d = null; l.ko = false; }); return Promise.resolve(true); }
+    if (!T) { erreur("Connectez-vous d'abord (juste au-dessus) pour créer des QR codes dynamiques."); $("m-dyn").scrollIntoView({ behavior: "smooth", block: "center" }); return Promise.resolve(false); }
+    var sig = lignes.map(function (l) { return (l.nom || "") + "\u0001" + l.c; }).join("\n");
+    if (dynCache.sig === sig) { applique(dynCache.res); return Promise.resolve(true); }
+    var st = { fg: $("m-fg").value, bg: $("m-bg").value, eye: $("m-fg").value, dots: $("m-forme").value, eyes: $("m-forme").value === "square" ? "square" : "extra-rounded", eyedot: $("m-forme").value === "square" ? "square" : "dot" };
+    var tous = [], k = 0;
+    $("m-prog").hidden = false; $("m-prog-txt").textContent = "Création des QR codes dynamiques dans votre compte…";
+    function lot() {
+      if (k >= lignes.length) { dynCache = { sig: sig, res: tous }; applique(tous); hit("dyn:" + tous.filter(function (r) { return r.id; }).length); return true; }
+      var part = lignes.slice(k, k + 500);
+      return api({ action: "creer_lot", items: part.map(function (l) { return { nom: l.nom || l.c.slice(0, 60), dest: l.c }; }), style: st }).then(function (j) {
+        if (!j.ok) { erreur(j.raison === "max_lot" ? "Limite atteinte : 2 000 QR dynamiques par jour et par compte (encore " + (j.reste || 0) + " possibles aujourd'hui)." : "La création n'a pas marché, réessayez."); return false; }
+        j.res.forEach(function (r) { r.i += k; tous.push(r); }); k += 500; return lot();
+      });
+    }
+    return Promise.resolve(lot());
+  }
+  function applique(res) {
+    var refus = [];
+    lignes.forEach(function (l) { l.ko = false; l.d = null; });
+    res.forEach(function (r) { var l = lignes[r.i]; if (!l) return; if (r.id) l.d = SITE + "/r/" + r.id; else { l.d = null; l.ko = true; refus.push("ligne " + (r.i + 1) + " : " + (RAISONS[r.raison] || r.raison)); } });
+    $("m-dyn-ok").hidden = false;
+    var nb = actives().length; $("m-dyn-ok").innerHTML = "<b>" + nb + " QR code" + (nb > 1 ? "s" : "") + " dynamique" + (nb > 1 ? "s" : "") + "</b> dans votre compte. Vous pouvez changer leurs liens et voir leurs scans dans <a href=\"/qr-code-dynamique/\">Mes QR codes</a>." + (refus.length ? "<br>" + refus.length + " ligne" + (refus.length > 1 ? "s" : "") + " ignorée" + (refus.length > 1 ? "s" : "") + " (" + refus.slice(0, 5).join(", ") + (refus.length > 5 ? "…" : "") + ")." : "");
+  }
   var occupe = false;
   function prog(i, n) { $("m-prog").hidden = false; $("m-prog-bar").style.width = Math.round(100 * i / n) + "%"; $("m-prog-txt").textContent = i + " / " + n; }
   function fin(msg) { occupe = false; $("m-zip").disabled = $("m-pdf").disabled = false; $("m-prog-txt").textContent = msg; }
@@ -124,13 +165,16 @@
 
   function zip() {
     if (occupe || !lignes.length) return; occupe = true; $("m-zip").disabled = $("m-pdf").disabled = true; erreur("");
-    var z = new JSZip(), vus = {}, fmt = $("m-fmt").value, size = +$("m-taille").value, i = 0, n = lignes.length;
+    prep().then(function (ok) { if (!ok || !actives().length) return fin(""); zip2(); });
+  }
+  function zip2() {
+    var z = new JSZip(), vus = {}, fmt = $("m-fmt").value, size = +$("m-taille").value, i = 0, A = actives(), n = A.length;
     (function suite() {
       if (i >= n) {
         $("m-prog-txt").textContent = "Compression…";
         return z.generateAsync({ type: "blob" }).then(function (b) { telecharger(b, "qr-codes.zip"); fin(n + " QR codes prêts dans qr-codes.zip"); hit("zip:" + fmt + ":" + n); compter(); });
       }
-      var l = lignes[i], nom = nomFichier(l, i, vus);
+      var l = A[i], nom = nomFichier(l, i, vus);
       (fmt === "svg" ? svg(l).then(function (s) { z.file(nom + ".svg", s); }) : png(l, size).then(function (b) { z.file(nom + ".png", b); }))
         .then(function () { i++; prog(i, n); setTimeout(suite, 0); })
         .catch(function () { fin(""); erreur("La ligne " + (i + 1) + " n'a pas pu être transformée en QR code (contenu trop long ?)."); });
@@ -139,18 +183,21 @@
 
   function pdf() {
     if (occupe || !lignes.length) return; occupe = true; $("m-zip").disabled = $("m-pdf").disabled = true; erreur("");
+    prep().then(function (ok) { if (!ok || !actives().length) return fin(""); pdf2(); });
+  }
+  function pdf2() {
     var g = $("m-grille").value.split("x"), cols = +g[0], rangs = +g[1], parPage = cols * rangs;
     var doc = new jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, H = 297, marge = 10;
     var cw = (W - 2 * marge) / cols, ch = (H - 2 * marge) / rangs, cap = $("m-leg").value !== "aucune";
-    var cote = Math.min(cw - 8, ch - (cap ? 14 : 8)), coupe = $("m-coupe").checked, i = 0, n = lignes.length;
+    var cote = Math.min(cw - 8, ch - (cap ? 14 : 8)), coupe = $("m-coupe").checked, i = 0, A = actives(), n = A.length;
     doc.setFont("helvetica", "bold");
     (function suite() {
       if (i >= n) { telecharger(doc.output("blob"), "qr-codes.pdf"); fin(n + " QR codes sur " + Math.ceil(n / parPage) + " page" + (n > parPage ? "s" : "") + " : qr-codes.pdf"); hit("pdf:" + $("m-grille").value + ":" + n); compter(); return; }
-      var l = lignes[i], k = i % parPage;
+      var l = A[i], k = i % parPage;
       if (k === 0 && i > 0) doc.addPage();
       if (k === 0 && coupe) { doc.setDrawColor(200); doc.setLineDashPattern([1, 1.5], 0); for (var c = 1; c < cols; c++) doc.line(marge + c * cw, marge, marge + c * cw, H - marge); for (var r = 1; r < rangs; r++) doc.line(marge, marge + r * ch, W - marge, marge + r * ch); doc.setLineDashPattern([], 0); }
       var x = marge + (k % cols) * cw, y = marge + Math.floor(k / cols) * ch;
-      new QRCodeStyling(opts(l.c, 600)).getRawData("png").then(function (b) {
+      new QRCodeStyling(opts(l.d || l.c, 600)).getRawData("png").then(function (b) {
         return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b); });
       }).then(function (url) {
         doc.addImage(url, "PNG", x + (cw - cote) / 2, y + 4, cote, cote);
@@ -177,6 +224,15 @@
   ["m-fg", "m-bg", "m-forme", "m-leg"].forEach(function (id) { $(id).addEventListener("change", apercu); });
   $("m-fmt").addEventListener("change", function () { $("m-taille-b").hidden = this.value === "svg"; });
   $("m-zip").onclick = zip; $("m-pdf").onclick = pdf;
+  ["m-type-c", "m-type-d"].forEach(function (id) { $(id).addEventListener("change", function () { vueDyn(); hit("type:" + (estDyn() ? "dyn" : "classique")); }); });
+  $("m-l-env").onclick = function () { var b = this; em = $("m-l-email").value.trim(); $("m-l-err").hidden = true; b.disabled = true;
+    api({ action: "connexion", email: em, lang: "fr" }).then(function (j) { b.disabled = false; if (!j.ok) { $("m-l-err").textContent = j.raison === "email" ? "Adresse e-mail invalide." : j.raison === "limite" ? "Trop de demandes. Réessayez dans une heure." : "Une erreur est survenue."; $("m-l-err").hidden = false; return; }
+      $("m-l1").hidden = true; $("m-l2").hidden = false; $("m-l-qui").textContent = em; $("m-l-code").focus(); }); };
+  $("m-l-ok").onclick = function () { var b = this; $("m-l-err").hidden = true; b.disabled = true;
+    api({ action: "verifier", email: em, code: $("m-l-code").value, lang: "fr" }).then(function (j) { b.disabled = false; if (!j.ok) { $("m-l-err").textContent = j.raison === "expire" ? "Code expiré. Demandez-en un nouveau." : j.raison === "essais" ? "Trop d'essais. Demandez un nouveau code." : "Code incorrect."; $("m-l-err").hidden = false; return; }
+      T = j.t; lsS("qrd_t", T); hit("connecte"); vueDyn(); }); };
+  $("m-sortir").onclick = function () { T = null; lsS("qrd_t", null); vueDyn(); };
+  vueDyn();
   $("m-exemple").onclick = function () {
     mode(false);
     $("m-liste").value = "Table 1;https://monresto.fr/menu?table=1\nTable 2;https://monresto.fr/menu?table=2\nTable 3;https://monresto.fr/menu?table=3\nTable 4;https://monresto.fr/menu?table=4";

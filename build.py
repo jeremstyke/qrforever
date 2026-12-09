@@ -322,7 +322,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796854673">
+<link rel="stylesheet" href="{p}style.css?v=1796855038">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{d['other_html']}</div></header>
@@ -418,7 +418,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796854673">
+<link rel="stylesheet" href="/style.css?v=1796855038">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -764,7 +764,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796854673"><script src="{pre}track.js?v=1796854667" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796855038"><script src="{pre}track.js?v=1796854667" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -808,7 +808,7 @@ def outil_verif(h, lg, c=None):
 def outil_masse(h):
     a = h.index('<ul class="promesse">'); b = h.index('<div class="outil">')
     e = h.index('</aside>\n</div>', b) + len('</aside>\n</div>')
-    bloc = ('<ul class="promesse"><li>Jusqu&#39;à 1 000 QR codes</li><li>Excel, CSV ou liste</li><li>ZIP ou planches PDF</li><li>Rien n&#39;est envoyé</li></ul></div>'
+    bloc = ('<ul class="promesse"><li>Jusqu&#39;à 1 000 QR codes</li><li>Excel, CSV ou liste</li><li>ZIP ou planches PDF</li><li>Statistiques possibles</li></ul></div>'
       '<section class="masse" id="masse"><div class="carte">'
       '<div class="m-modes" role="group" aria-label="Source"><button type="button" class="m-mode on" id="m-mode-t" aria-pressed="true">Coller une liste</button><button type="button" class="m-mode" id="m-mode-f" aria-pressed="false">Importer un fichier</button></div>'
       '<div id="m-zone-t"><label for="m-liste">Une ligne par QR code. Pour ajouter un nom : <code>Nom;contenu</code></label>'
@@ -817,6 +817,16 @@ def outil_masse(h):
       '<div id="m-zone-f" hidden><label class="btn s m-fich">Choisir un fichier Excel ou CSV<input type="file" id="m-fichier" accept=".xlsx,.xls,.ods,.csv,.txt" hidden></label> <span class="petit" id="m-fnom"></span>'
       '<label class="chk"><input type="checkbox" id="m-titres" checked> La première ligne contient des titres</label>'
       '<div class="deux" id="m-cols" hidden><div><label for="m-col">Colonne du contenu</label><select id="m-col"></select></div><div><label for="m-colnom">Colonne du nom</label><select id="m-colnom"></select></div></div></div>'
+      '<fieldset class="m-type"><legend>Type de QR codes</legend>'
+      '<label class="m-opt"><input type="radio" name="m-type" id="m-type-c" checked><span><b>Classiques</b><small>Sans compte. Le lien est dans le dessin : ils marchent pour toujours, sans statistiques.</small></span></label>'
+      '<label class="m-opt"><input type="radio" name="m-type" id="m-type-d"><span><b>Dynamiques, avec statistiques</b><small>Compte gratuit. Vous voyez les scans de chaque code et pouvez changer son lien après l&#39;impression.</small></span></label></fieldset>'
+      '<div id="m-dyn" class="m-dynbox" hidden>'
+      '<div id="m-log"><div id="m-l1"><p class="m-t">Connexion ou inscription gratuite, sans mot de passe</p><label for="m-l-email">Votre e-mail</label><div class="m-ligne"><input id="m-l-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr"><button type="button" class="btn" id="m-l-env">Recevoir mon code</button></div></div>'
+      '<div id="m-l2" hidden><p class="m-t">Code envoyé à <span id="m-l-qui"></span></p><label for="m-l-code">Code à 6 chiffres (pensez aux spams)</label><div class="m-ligne"><input id="m-l-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20" placeholder="123456"><button type="button" class="btn" id="m-l-ok">Me connecter</button></div></div>'
+      '<p class="erreur" id="m-l-err" hidden></p></div>'
+      '<p id="m-conn" hidden>Connecté : <b id="m-qui"></b>. Les QR codes seront rangés dans <a href="/qr-code-dynamique/">Mes QR codes</a>. <button type="button" class="lienbtn" id="m-sortir">Changer de compte</button></p>'
+      '<p class="petit" style="margin:6px 0 0">Seuls les liens web (https://...) peuvent être dynamiques. Jusqu&#39;à 2 000 par jour.</p></div>'
+      '<p class="m-ok" id="m-dyn-ok" hidden></p>'
       '<p class="m-compte" id="m-compte" aria-live="polite"></p>'
       '<div class="reglages"><div><label for="m-fg">Couleur des points</label><div class="couleur"><input id="m-fg" type="color" value="#12151c"></div></div>'
       '<div><label for="m-bg">Couleur du fond</label><div class="couleur"><input id="m-bg" type="color" value="#ffffff"></div></div>'
@@ -830,11 +840,11 @@ def outil_masse(h):
       '<label class="chk"><input type="checkbox" id="m-coupe" checked> Traits de coupe</label><button type="button" class="btn s" id="m-pdf">Télécharger le PDF</button></div></div>'
       '<div class="m-prog" id="m-prog" hidden><div class="m-barre"><span id="m-prog-bar"></span></div><p class="petit" id="m-prog-txt" aria-live="polite"></p></div></div>'
       '<p class="erreur" id="m-err" hidden role="alert"></p>'
-      '<p class="petit">Tout est créé dans votre navigateur : votre liste et vos fichiers ne sont jamais envoyés. Besoin d&#39;un seul QR code avec logo ? <a href="/">Utilisez le générateur</a>.</p>'
+      '<p class="petit">QR classiques : tout est créé dans votre navigateur, rien n&#39;est envoyé. QR dynamiques : seuls les noms et les liens sont enregistrés dans votre compte. Besoin d&#39;un seul QR code avec logo ? <a href="/">Utilisez le générateur</a>.</p>'
       '</div></section>')
     h = h[:a] + bloc + h[e:]
     h = re.sub(r'<section class="demo">.*?</section>', '', h, count=1, flags=re.S)
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', '<script src="/qr-code-styling.js"></script><script src="/vendor/jszip.min.js"></script><script src="/vendor/jspdf.umd.min.js"></script><script src="/masse.js?v=1796854667"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', '<script src="/qr-code-styling.js"></script><script src="/vendor/jszip.min.js"></script><script src="/vendor/jspdf.umd.min.js"></script><script src="/masse.js?v=1796855038"></script>', h)
     return h
 
 def w(rel, s):

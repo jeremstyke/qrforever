@@ -57,6 +57,22 @@ async function dangereux(url: string) {
   } catch { return false; }
 }
 
+
+// 9 déc 2026 : vérification Safe Browsing par lots (jusqu'à 500 adresses), pour la création en masse
+async function dangereuxLot(urls: string[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  if (!GSB) { const { data } = await sb.from("tm_cfg").select("v").eq("k", "gsb_key").maybeSingle(); GSB = data?.v || "-"; }
+  if (GSB === "-" || !urls.length) return out;
+  try {
+    const r = await fetch(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${GSB}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      client: { clientId: "qrcodegratuit", clientVersion: "1.0" },
+      threatInfo: { threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"], platformTypes: ["ANY_PLATFORM"], threatEntryTypes: ["URL"], threatEntries: urls.slice(0, 500).map((url) => ({ url })) } }) });
+    if (!r.ok) return out;
+    const j = await r.json();
+    (j.matches || []).forEach((m: any) => { if (m?.threat?.url) out.add(m.threat.url); });
+  } catch { /* rien */ }
+  return out;
+}
 // Jeton de session signé (pas de mot de passe)
 const b64u = (x: string) => btoa(unescape(encodeURIComponent(x))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const deb64u = (x: string) => { try { return decodeURIComponent(escape(atob(x.replace(/-/g, "+").replace(/_/g, "/")))); } catch { return ""; } };
@@ -532,6 +548,38 @@ Deno.serve(async (req) => {
       if (!String(error.code).startsWith("23505")) return J({ ok: false, raison: "serveur" }, 500);
     }
     return J({ ok: false, raison: "serveur" }, 500);
+  }
+
+  // 9 déc 2026 : création en masse de QR codes dynamiques (page /qr-code-en-masse/), 500 par lot, 2 000 par jour et par compte
+  if (b.action === "creer_lot") {
+    const items = Array.isArray(b.items) ? b.items.slice(0, 500) : [];
+    if (!items.length) return J({ ok: false, raison: "vide" }, 400);
+    const jour = new Date(Date.now() - 864e5).toISOString();
+    const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em).gte("created_at", jour);
+    if ((count || 0) + items.length > 2000) return J({ ok: false, raison: "max_lot", reste: Math.max(0, 2000 - (count || 0)) }, 400);
+    const st0 = b.style && typeof b.style === "object" ? b.style : {}, stl: Record<string, string> = {};
+    for (const k of ["fg", "bg", "eye"]) if (/^#[0-9a-fA-F]{6}$/.test(String(st0[k] || ""))) stl[k] = st0[k];
+    for (const k of ["dots", "eyes", "eyedot"]) if (["square", "dots", "rounded", "extra-rounded", "dot"].includes(String(st0[k]))) stl[k] = st0[k];
+    const style = Object.keys(stl).length ? stl : null;
+    const res: { i: number; id?: string; raison?: string }[] = [];
+    const bons: { i: number; nom: string; url: string; hote: string }[] = [];
+    items.forEach((it: any, i: number) => { const c = nettoyer(String(it?.dest ?? "")); if (c.refus) res.push({ i, raison: c.refus }); else bons.push({ i, nom: propre(it?.nom, 60), url: c.url!, hote: c.hote! }); });
+    const hotes = [...new Set(bons.map((x) => x.hote))], bloques = new Set<string>();
+    for (const h of hotes) if (await bloque(h)) bloques.add(h);
+    const danger = await dangereuxLot([...new Set(bons.map((x) => x.url))]);
+    const aCreer = bons.filter((x) => { if (bloques.has(x.hote)) { res.push({ i: x.i, raison: "interdit" }); return false; } if (danger.has(x.url)) { res.push({ i: x.i, raison: "dangereux" }); return false; } return true; });
+    for (let k = 0; k < aCreer.length; k += 100) {
+      const lot = aCreer.slice(k, k + 100).map((x) => ({ x, id: nouvelId() }));
+      const { error } = await sb.from("qrd_codes").insert(lot.map((y) => ({ id: y.id, email: em, nom: y.x.nom, dest: y.x.url, style })));
+      if (!error) { lot.forEach((y) => res.push({ i: y.x.i, id: y.id })); continue; }
+      for (const y of lot) { // collision d'identifiant (rare) : on reprend un par un
+        let ok = false;
+        for (let t = 0; t < 6 && !ok; t++) { const id = t ? nouvelId() : y.id; const r = await sb.from("qrd_codes").insert({ id, email: em, nom: y.x.nom, dest: y.x.url, style }); if (!r.error) { res.push({ i: y.x.i, id }); ok = true; } else if (!String(r.error.code).startsWith("23505")) break; }
+        if (!ok) res.push({ i: y.x.i, raison: "serveur" });
+      }
+    }
+    res.sort((a, c) => a.i - c.i);
+    return J({ ok: true, res, crees: res.filter((r) => r.id).length });
   }
 
   if (b.action === "style") {
