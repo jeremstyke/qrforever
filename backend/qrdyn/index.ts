@@ -101,7 +101,7 @@ async function sansLimite() {
 }
 
 // ---------- Offres payantes (Gumroad) : Pro mensuel kxpxqe, Pro annuel ugbowk, pack 20 images IA jilebj ----------
-const PRODUITS: Record<string, "mois" | "an" | "pack"> = { kxpxqe: "mois", ugbowk: "an", jilebj: "pack" };
+const PRODUITS: Record<string, "mois" | "an" | "pack"> = { kxpxqe: "mois", ugbowk: "an", jilebj: "pack", wbliap: "pack" }; // 9 déc : pack FR publié = wbliap
 const PRO_IA_MOIS = 100;
 async function alerteJeremy(sujet: string, lignes: string[]) {
   if (lignes.some((l) => l.includes("test@qrcodegratuit.org"))) return; // achats de test : pas d'e-mail
@@ -219,7 +219,8 @@ Deno.serve(async (req) => {
     const jr = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const { data: q } = await sb.from("qrd_ia").select("n").eq("ip_h", ipH).eq("day", jr).maybeSingle();
     const qs = await quotaJour();
-    return J({ ok: true, n: Math.min(q?.n || 0, 4), max: 4, plein: qs.n >= qs.max });
+    const dr = await droits(b.t);
+    return J({ ok: true, n: Math.min(q?.n || 0, 4), max: 4, credits: dr?.credits || 0, plein: qs.n >= qs.max });
   }
   if (b.action === "photo_ia") {
     const desc = propre(b.desc, 150); let data = String(b.data ?? "").slice(0, 600);
@@ -239,7 +240,8 @@ Deno.serve(async (req) => {
     const dr = await droits(b.t);
     const pt = await porte(n, false, dr, 4, 4); // 9 déc : 4 images IA par jour et par personne, plus de bonus après pub
     if (pt.refus) return J(pt.refus);
-    if (!(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });
+    // 9 déc : le plafond du site (150/jour) ne bloque pas les images payées avec le pack
+    if (pt.mode !== "credit" && !(await budgetOk("photo"))) return J({ ok: false, raison: "plein" });
     if (!AKEY) { const { data: k } = await sb.from("tm_cfg").select("v").eq("k", "dm_ia_key").maybeSingle(); AKEY = k?.v || ""; }
     let j: any = null;
     for (let t = 0; t < 4; t++) {
@@ -255,8 +257,9 @@ Deno.serve(async (req) => {
     if (j?.image || j?.error !== "occupe") await depense("photo");
     await sb.from("qrd_ia_log").insert({ prompt: "photo: " + desc, ok, bonus: !!b.bonus, lang: b.lang === "en" ? "en" : "fr" });
     if (!j?.image) return J({ ok: false, raison: j?.error === "occupe" ? "occupe" : "ia" });
-    await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
-    await consommer(dr, pt.mode);
+    // Une image du pack qui ne se scanne pas ne coûte pas de crédit ; les images payées ne comptent pas dans les 4 gratuites
+    if (pt.mode !== "credit") await sb.from("qrd_ia").upsert({ ip_h: ipH, day: jr, n: n + 1 }, { onConflict: "ip_h,day" });
+    if (ok || pt.mode !== "credit") await consommer(dr, pt.mode);
     await sb.from("qrd_art").insert({ id: "p" + crypto.randomUUID().replace(/-/g, "").slice(0, 20), ip_h: ipH, essai: 1, descr: desc, prompt: j.prompt || null, force: j.dosage || 0, lisible: ok });
     if (cid && ok && j.image.length <= 900000) {
       const { data: cs } = await sb.from("qrd_codes").select("style").eq("id", cid).maybeSingle();

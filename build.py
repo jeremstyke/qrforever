@@ -95,7 +95,7 @@ L = {
 <li>Un logo, c'est possible : nous augmentons automatiquement la correction d'erreurs du code pour qu'il reste lisible. Testez-le quand même.</li>
 <li>Un lien court donne un code plus simple, qui se lit plus vite.</li></ul>
 <h2>Questions fréquentes</h2><div class="faq">
-<details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Il n'y a pas d'offre payante ni de limite cachée. Le site se finance par la publicité.</p></details>
+<details><summary>C'est vraiment gratuit ?</summary><p>Oui. Toutes les fonctions sont gratuites, y compris le logo, les couleurs et les téléchargements en haute définition. Pas d'abonnement ni de limite cachée. Le site se finance par la publicité. Seule option payante : si vous voulez plus de 4 images IA par jour, un pack de 20 images à 2,99 €, en paiement unique.</p></details>
 <details><summary>Mon QR code va-t-il expirer ?</summary><p>Non. C'est un QR code statique : le contenu est enregistré dans le code lui-même, il marche tant que le lien ou le texte qu'il contient est valable.</p></details>
 <details><summary>Puis-je changer le lien après l'impression ?</summary><p>Pas avec un QR code statique : son lien est écrit dans le code. Si vous voulez pouvoir le changer, créez un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> (codes et scans illimités, sans abonnement).</p></details>
 <details><summary>Gardez-vous mes données ou mon logo ?</summary><p>Non. Le QR code est créé dans votre navigateur. Votre texte, votre mot de passe Wi-Fi et votre logo ne quittent jamais votre appareil.</p></details>
@@ -350,7 +350,7 @@ def page(lg, cfg=None):
 <details class="sec" id="sec-ia"><summary><span class="sec-ia">✦ {'QR code with AI' if en else 'QR code avec l&#39;IA'}</span> <i class="sec-new">{'New' if en else 'Nouveau'}</i></summary><div class="sec-in">
 <div class="ia" id="ia"><div id="ia-form"><label for="ia-lien">{'Your link' if en else 'Votre lien'}</label><input id="ia-lien" type="url" inputmode="url" autocomplete="off" placeholder="{'yoursite.com' if en else 'votresite.fr'}" style="margin-bottom:6px"><p class="petit ia-lien-aide">{'Enter your link first: the rest unlocks right after.' if en else 'Entrez d&#39;abord votre lien : la suite se débloque juste après.'}</p><div class="ia-suite"><input type="radio" name="ia-style" value="photo" checked hidden>
 <label for="ia-desc">{'Describe your image' if en else 'Décrivez votre image'}</label><div class="ia-ligne"><input id="ia-desc" type="text" maxlength="120" autocomplete="off" placeholder="{'e.g. pizza margherita on a wooden table, cat in a field of flowers' if en else 'ex : pizza margherita sur une table en bois, chat dans un champ de fleurs'}"><button type="button" class="btn" id="ia-go">{'Create' if en else 'Créer'}</button></div>
-</div><div class="ia-jauge" id="ia-jauge" hidden><span id="ia-jauge-txt"></span><span class="jauge"><i id="ia-jauge-i"></i></span></div><p class="petit" id="ia-info">{'4 free AI images per day. We check that each one scans. Each image costs us money, so for now the whole site is limited to 150 AI images a day.' if en else '4 images IA gratuites par jour. On vérifie que chacune se scanne. Chaque image nous coûte de l&#39;argent : pour limiter les coûts, le site est limité pour l&#39;instant à 150 images IA par jour.'}</p>
+</div><div class="ia-jauge" id="ia-jauge" hidden><span id="ia-jauge-txt"></span><span class="jauge"><i id="ia-jauge-i"></i></span></div><p class="petit" id="ia-info">{'4 free AI images per day. We check that each one scans. Each image costs us money, so for now the whole site is limited to 150 AI images a day.' if en else '4 images IA gratuites par jour. On vérifie que chacune se scanne. Chaque image nous coûte de l&#39;argent : pour limiter les coûts, le site est limité pour l&#39;instant à 150 images IA par jour. Besoin de plus ? Un pack de 20 images à 2,99 €, sans abonnement.'}</p>
 <p class="erreur" id="ia-err" hidden role="alert"></p><div id="ia-res" class="ia-res" hidden><img id="ia-res-img" alt=""><div class="ia-res-btns"><button type="button" class="btn" id="ia-res-dl">{'Download my QR code' if en else 'Télécharger mon QR code'}</button><button type="button" class="btn s" id="ia-res-cp">{'Copy the image' if en else 'Copier l&#39;image'}</button></div><p class="petit" style="margin:6px 0 0">{'Checked: it scans. Test it with your phone camera too before printing.' if en else 'Vérifié : il se scanne. Testez-le aussi avec l&#39;appareil photo de votre téléphone avant d&#39;imprimer.'}</p></div>
 <div id="ia-pub" class="ia-gate" hidden><div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="ia-anneau"/></svg><b id="ia-compte"></b></div><p class="petit" style="margin:0"><span id="ia-pub-txt">{'Each AI image costs us real money (image AI, server, checking the scan). This short ad pays for it, so it stays free for you.' if en else 'Chaque image IA nous coûte de l&#39;argent (IA d&#39;image, serveur, vérification du scan). Cette courte pub la paie, pour que ça reste gratuit pour vous.'}</span></p></div>
 {promo('sio_en' if en else 'sio', 'logo-ia')}
@@ -562,7 +562,7 @@ DYN = dict(slug="qr-code-dynamique",
 <h2>Ce qui est gratuit</h2>
 <ul><li><b>QR codes dynamiques illimités</b> dans votre compte.</li>
 <li><b>Scans illimités</b>, tous détaillés dans les statistiques.</li>
-<li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Nous ne vous demanderons jamais de payer, et nous ne coupons jamais un QR code.</li></ul>
+<li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Les QR codes dynamiques ne vous seront jamais facturés, et nous ne coupons jamais un QR code.</li></ul>
 <h2>Comment c'est financé</h2>
 <p>Le service est financé par la publicité. Avant d'afficher les statistiques détaillées, une courte pub s'affiche quelques secondes, une fois par jour. Vos QR codes, eux, marchent toujours, que vous regardiez la pub ou non.</p>
 <h2>Statique ou dynamique : lequel choisir ?</h2>
@@ -589,7 +589,7 @@ def dyn_page():
  <div id="l-etape1"><p class="esp-h">Mes QR codes dynamiques</p><p class="petit">Connexion ou inscription en un instant : pas de mot de passe, nous vous envoyons un code par e-mail.</p>
  <label for="l-email">Votre e-mail</label><input id="l-email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
  <button type="button" class="btn esp-large" id="l-envoyer">Recevoir mon code</button><p class="erreur" id="l-err" hidden></p>
- <p class="info-pub">Gratuit pour toujours, financé par la pub : avant de voir vos statistiques détaillées, une courte pub s'affiche 10 secondes, une fois par jour. Vos QR codes marchent toujours, et nous ne vous demanderons jamais de payer.</p></div>
+ <p class="info-pub">Gratuit pour toujours, financé par la pub : avant de voir vos statistiques détaillées, une courte pub s'affiche 10 secondes, une fois par jour. Vos QR codes marchent toujours et restent gratuits.</p></div>
  <div id="l-etape2" hidden><p class="esp-h">Entrez le code reçu</p><p class="petit">Envoyé à <b id="l-qui"></b>. Pensez à regarder dans les spams.</p>
  <label for="l-code">Code à 6 chiffres</label><input id="l-code" class="esp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20" placeholder="123456">
  <button type="button" class="btn esp-large" id="l-valider">Me connecter</button><p class="esp-centre"><button type="button" class="lienbtn" id="l-retour">Changer d'e-mail</button></p><p class="erreur" id="l-err2" hidden></p></div>
@@ -627,7 +627,7 @@ def dyn_stats():
 <nav class="ariane"><a href="/qr-code-dynamique/">Mes QR codes</a> › Statistiques</nav>
 <div id="s-pub" hidden class="gate">
 <div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="s-anneau"/></svg><b id="s-compte"></b></div>
-<div><p class="gate-titre">Vos statistiques arrivent</p><p class="gate-sous">Le service est gratuit grâce à cette courte pub, une fois par jour. Nous ne vous demanderons jamais de payer.</p></div></div>
+<div><p class="gate-titre">Vos statistiques arrivent</p><p class="gate-sous">Le service est gratuit grâce à cette courte pub, une fois par jour. Vos QR codes restent gratuits.</p></div></div>
 <div class="gate-pubs">{promo('sio', 'stats')}{promo('vpn', 'offerwall')}</div>
 <button type="button" class="btn gate-btn" id="s-voir" disabled>Voir mes statistiques</button>
 </div>

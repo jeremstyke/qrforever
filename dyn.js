@@ -46,10 +46,18 @@
   // ---------- Offres payantes (Gumroad) ----------
   var GUM = "https://jeremstyke.gumroad.com/l/";
   function gum(perm, email) { return GUM + perm + "?wanted=true" + (email ? "&compte=" + encodeURIComponent(email) : ""); }
-  var OFFRES = false; // 9 déc 2026 : Jeremy garde tout gratuit, offres payantes désactivées (code gardé pour plus tard)
+  var OFFRES = false; // Pro désactivé (code gardé pour plus tard)
+  var PACK = "wbliap"; // 9 déc 2026 : pack de 20 images IA à 2,99 € (paiement unique), le reste reste gratuit
   function offre(j) {
     var o = $("c-offre"); if (!o) return;
-    if (!OFFRES && !j.pro) { o.innerHTML = ""; return; }
+    if (!OFFRES && !j.pro) {
+      o.innerHTML = '<div class="of-carte of-pack-seul"><p class="esp-h">' + t("Images IA", "AI images") + "</p>" +
+        '<p>' + t("4 images IA gratuites par jour, pour tout le monde.", "4 free AI images a day, for everyone.") + (j.credits ? " " + t("Images de votre pack : ", "Images from your pack: ") + "<b>" + j.credits + "</b>." : "") + "</p>" +
+        '<p class="of-btns"><a class="btn s" data-o="pack" href="' + gum(PACK, j.email) + '">' + t("20 images IA de plus : 2,99 €", "20 more AI images: €2.99") + "</a></p>" +
+        '<p class="petit">' + t("Paiement unique, sans abonnement, sans date limite. Payez avec l'e-mail de ce compte : les images s'ajoutent toutes seules. Une image qui ne se scanne pas ne vous coûte rien.", "One-time payment, no subscription, no expiry. Pay with this account's email: the images are added automatically. An image that doesn't scan costs you nothing.") + "</p></div>";
+      o.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { hit("etape", "offre:" + a.getAttribute("data-o")); }); });
+      return;
+    }
     var dt = j.pro_jusqu ? new Date(j.pro_jusqu).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
     if (j.pro) {
       o.innerHTML = '<div class="of-pro"><p class="of-badge">Pro</p><p><b>' + t("Vous êtes Pro", "You are Pro") + "</b> " + t("jusqu'au ", "until ") + esc(dt) + "</p>" +
@@ -162,6 +170,12 @@
       });
     });
     if ($("c-rapport")) $("c-rapport").addEventListener("change", function () { var c = this; api({ action: "rapport_pref", on: c.checked }).then(function (r) { if (!r.ok) c.checked = !c.checked; }); });
+    // Retour de Gumroad après l'achat du pack (?pack=1) : expliquer qu'il faut se connecter avec l'e-mail du paiement
+    if (/[?&]pack=1/.test(location.search)) {
+      var pk = document.createElement("p"); pk.className = "rap-ok pack-ok"; pk.setAttribute("role", "status");
+      pk.innerHTML = t("<b>Merci pour votre achat !</b> Vos 20 images IA sont ajoutées au compte de l'e-mail utilisé pour le paiement. Connectez-vous juste en dessous avec cet e-mail (vous recevez un code, pas de mot de passe), puis créez vos images depuis le <a href=\"/#sec-ia\">générateur</a>.", "<b>Thanks for your purchase!</b> Your 20 AI images were added to the account of the email you paid with. Log in below with that email, then create your images from the <a href=\"/#sec-ia\">generator</a>.");
+      app.insertBefore(pk, app.firstChild); hit("etape", "pack:retour");
+    }
     // Lien « Ne plus recevoir ces e-mails » du bilan mensuel
     (function () {
       var m = /[?&]desabo=([A-Za-z0-9_-]+\.[a-f0-9]{32})/.exec(location.search); if (!m) return;
