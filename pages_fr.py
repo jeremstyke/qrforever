@@ -141,13 +141,13 @@ body="""<h2>Comment ça marche</h2>
 <li><b>Votre activité</b> : pizzeria, fleuriste, salle de sport, mariage champêtre.</li></ul>
 <p>Les images très sombres ou très chargées se scannent moins bien. Si le résultat ne vous plaît pas, changez un ou deux mots et recommencez.</p>
 <h2>Gratuit, avec un compteur commun</h2>
-<p>Les images IA sont <b>gratuites et sans limite par personne</b>, sans inscription. Une image qui ne se scanne pas ne vous est pas donnée, et vous pouvez simplement réessayer.</p>
+<p>Les images IA sont <b>gratuites</b>, sans inscription. Chaque personne peut en créer <b>10 par jour</b> : au-delà, on vous demande de revenir le lendemain pour en laisser aux autres, et vous pouvez continuer à créer des QR codes sans IA, sans limite. Une image qui ne se scanne pas ne vous est pas donnée, et vous pouvez simplement réessayer.</p>
 <p>Pourquoi un compteur ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Le site est financé par la publicité : pour garder l'IA gratuite, nous offrons <b>3 000 images IA par mois à tout le monde</b>. Le bloc IA affiche ce compteur commun en pourcentage, pour que chacun voie en direct combien il en reste. S'il arrive à 100 %, les images IA reviennent le 1er du mois suivant. Merci de ne pas en abuser : ce sont les images de tout le monde.</p>
 <h2>Ce qui reste gratuit, sans limite</h2>
 <p>L'IA est une option. Tout le reste du site est gratuit, sans inscription et sans date de fin : QR codes classiques (lien, Wi-Fi, contact, PDF...), couleurs, formes, logo au centre, téléchargement en HD et en SVG, et les <a href="/qr-code-dynamique/">QR codes dynamiques</a>. Pour un QR code sobre à imprimer en grand nombre, un QR code classique avec votre logo reste souvent le choix le plus sûr.</p>
 <h2>Garder son QR code IA modifiable</h2>
 <p>Si le lien risque de changer un jour, créez d'abord un QR code dynamique gratuit dans « Mes QR codes », puis faites sa version IA : l'image est gardée dans votre compte, et vous pourrez changer le lien plus tard sans réimprimer.</p>""",
-faq=[("Le QR code IA est-il gratuit ?","Oui, sans inscription et sans limite par personne. Un compteur commun offre 3 000 images IA par mois à tout le monde."),
+faq=[("Le QR code IA est-il gratuit ?","Oui, sans inscription : 10 images IA par jour et par personne, avec un compteur commun de 3 000 images IA par mois pour tout le monde."),
 ("Pourquoi un compteur commun alors que le reste est illimité ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. Le compteur de 3 000 images par mois permet de garder l'IA gratuite pour tout le monde."),
 ("Et si l'image ne me plaît pas ?","Changez un ou deux mots de la description et recommencez."),
 ("Le QR code IA se scanne-t-il vraiment ?","Chaque image est vérifiée avant de vous être donnée. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format.")]),
