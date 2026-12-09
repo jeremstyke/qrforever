@@ -81,7 +81,8 @@
   }
   function maj() {
     var c = contenu();
-    if (art && c !== artData) { art = null; artData = null; if ($("ia-res")) $("ia-res").hidden = true; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau lien." : "The content changed: the AI image no longer matched, create it again for this new link."; }
+    try { window.iaMaj && window.iaMaj(); } catch (e) {}
+    if (art && c !== artData) { art = null; artData = null; if ($("ia-res")) $("ia-res").hidden = true; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau contenu." : "The content changed: the AI image no longer matched, create it again."; }
     var sl = $("sec-logo"); if (sl) { sl.classList.toggle("logo-off", !!art); var li = $("logo"); if (li) li.disabled = !!art; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
@@ -407,10 +408,26 @@
       $("f-url").addEventListener("input", function () { if (document.activeElement !== iaL) iaL.value = $("f-url").value; });
     }
     // Tant que le lien n'est pas rempli, le reste du bloc IA est grisé
-    function majVerrou() { var vide = !(iaL ? iaL.value.trim() : contenu()); $("ia-form").classList.toggle("ia-sans-lien", !!vide); }
+    // Hors lien (Wi-Fi, contact, texte...) : pas de champ « Votre lien », l'IA prend ce qui est rempli au-dessus
+    var NOMS = { wifi: F ? "votre Wi-Fi" : "your Wi-Fi", vcard: F ? "votre carte de contact" : "your contact card", texte: F ? "votre texte" : "your text", text: F ? "votre texte" : "your text", email: F ? "votre e-mail" : "your email", tel: F ? "votre numéro" : "your number", sms: F ? "votre SMS" : "your SMS", whatsapp: "WhatsApp" };
+    var iaNote = document.createElement("p"); iaNote.className = "petit"; iaNote.style.margin = "0 0 12px"; iaNote.hidden = true;
+    if (iaL) iaL.parentNode.insertBefore(iaNote, iaL);
+    function majVerrou() {
+      var lien = type === "url", lab = document.querySelector('label[for="ia-lien"]');
+      if (iaL) { iaL.hidden = !lien; if (lab) lab.hidden = !lien; }
+      var c = contenu(), nom = NOMS[type] || (F ? "votre contenu" : "your content");
+      iaNote.hidden = lien;
+      iaNote.textContent = c ? (F ? "Le QR code IA contiendra " + nom + ", rempli juste au-dessus." : "The AI QR code will contain " + nom + ", filled in above.") : (F ? "Remplissez d'abord " + nom + " juste au-dessus : la suite se débloque après." : "First fill in " + nom + " above: the rest unlocks right after.");
+      iaNote.style.color = c ? "" : "#5b3df0"; iaNote.style.fontWeight = c ? "" : "600";
+      var vide = lien ? !(iaL ? iaL.value.trim() : c) : !c;
+      $("ia-form").classList.toggle("ia-sans-lien", !!vide);
+      $("ia-form").classList.toggle("ia-hors-lien", !lien);
+    }
+    window.iaMaj = majVerrou;
     if (iaL) { iaL.addEventListener("input", majVerrou); $("f-url").addEventListener("input", function () { setTimeout(majVerrou, 0); }); }
     majVerrou();
     function contenuIA() {
+      if (type !== "url") return contenu();
       var u = iaL ? (iaL.value || "").trim() : ""; if (!u || $("f-url").readOnly) return contenu();
       if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
     }
@@ -428,7 +445,7 @@
     }
     function lancer(bonus) {
       var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = false, sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
-      if (!dest) { err(F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); try { (iaL || $("f-url")).focus(); } catch (e) {} return; }
+      if (!dest) { err(type !== "url" ? (F ? "Remplissez d'abord le contenu juste au-dessus." : "First fill in the content above.") : F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); try { (iaL || $("f-url")).focus(); } catch (e) {} return; }
       if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); $("ia-desc").focus(); return; }
       if (dyn && !jeton() && !RX.test(dest) && !RX.test(contenu())) { majMode(); err(F ? "Pour un lien modifiable, connectez-vous juste au-dessus (gratuit), ou choisissez « Lien fixe »." : "For an editable link, log in just above (free), or choose “Fixed link”."); $("ia-email").focus(); return; }
       var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);

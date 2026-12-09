@@ -557,3 +557,5 @@ ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-s
 .pub-mini{text-align:center;margin:18px auto 22px;min-height:66px}
 .pub-mini small{display:block;font-size:11px;color:#888;margin-bottom:3px}
 .pub-mini:has(ins[data-ad-status="unfilled"]){display:none}
+
+.ia-hors-lien .ia-lien-aide{display:none!important}
