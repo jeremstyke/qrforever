@@ -359,3 +359,8 @@ faq=[("Comment scanner un QR code sans application ?","Utilisez l'appareil photo
 ("Peut-on scanner un QR code sur ordinateur ?","Oui : avec la webcam, ou en important une image du code. La lecture se fait dans le navigateur, sans logiciel à installer."),
 ("Mes images sont-elles envoyées sur un serveur ?","Non. La lecture se fait dans votre navigateur : l'image ne quitte pas votre appareil et n'est pas enregistrée.")]),
 ]
+
+# Lot du 9 déc 2026 : 10 pages par usage
+from pages_usages import PAGES_U
+from pages_usages2 import PAGES_U2
+PAGES += PAGES_U + PAGES_U2
