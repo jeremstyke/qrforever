@@ -10,8 +10,8 @@ EN_HOME_BODY = """
 <section class="texte">
 <h2>A QR code that never stops working</h2>
 <p>Many QR code sites create a "dynamic" code that sends people through their own server. After a free trial, often 14 days, the code stops working until you pay. Flyers, menus and business cards already printed then lead to an error page.</p>
-<p>QR Code Panda creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work. Need to change the link after printing? Our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too.</p>
-<table class="compare"><thead><tr><th></th><th>QR Code Panda</th><th>Many other sites</th></tr></thead><tbody>
+<p>QR Code Gratuit creates <b>static QR codes</b>: your link or text is written inside the code itself. It does not depend on any server, not even ours. If this website disappeared tomorrow, your QR code would still work. Need to change the link after printing? Our <a href="/en/dynamic-qr-code/">dynamic QR code</a> is free too.</p>
+<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>Many other sites</th></tr></thead><tbody>
 <tr><td>Price</td><td>Free, forever</td><td>Free trial, then subscription</td></tr>
 <tr><td>Sign-up</td><td>None</td><td>Account required</td></tr>
 <tr><td>Expiry</td><td>Never</td><td>Code stops after the trial</td></tr>
@@ -77,8 +77,8 @@ L = {
 <section class="texte">
 <h2>Un QR code qui ne s'arrête jamais</h2>
 <p>Beaucoup de sites de QR code créent un code « dynamique » qui fait passer les gens par leur propre serveur. Après un essai gratuit, souvent de 14 jours, le code arrête de marcher tant que vous ne payez pas un abonnement. Les flyers, menus et cartes de visite déjà imprimés deviennent inutiles.</p>
-<p>QR Code Panda crée des <b>QR codes statiques</b> : votre lien ou votre texte est écrit dans le code lui-même. Il ne dépend d'aucun serveur, pas même du nôtre. Si ce site disparaissait demain, votre QR code marcherait toujours.</p>
-<table class="compare"><thead><tr><th></th><th>QR Code Panda</th><th>Beaucoup d'autres sites</th></tr></thead><tbody>
+<p>QR Code Gratuit crée des <b>QR codes statiques</b> : votre lien ou votre texte est écrit dans le code lui-même. Il ne dépend d'aucun serveur, pas même du nôtre. Si ce site disparaissait demain, votre QR code marcherait toujours.</p>
+<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>Beaucoup d'autres sites</th></tr></thead><tbody>
 <tr><td>Prix</td><td>Gratuit, pour toujours</td><td>Essai gratuit, puis abonnement</td></tr>
 <tr><td>Inscription</td><td>Aucune</td><td>Compte obligatoire</td></tr>
 <tr><td>Expiration</td><td>Jamais</td><td>Le code s'arrête après l'essai</td></tr>
@@ -131,7 +131,7 @@ def lien_langue(lg, chemin):
     if lg == "fr":
         en = FR2EN.get(chemin); return f'<a class="lang" href="{en}" hreflang="en" lang="en" aria-label="English"><span class="lg-l">English</span><span class="lg-s">EN</span></a>' if en else ""
     fr = EN2FR.get(chemin); return f'<a class="lang" href="{fr}" hreflang="fr" lang="fr" aria-label="Français"><span class="lg-l">Français</span><span class="lg-s">FR</span></a>' if fr else ""
-MARQUE = {"fr": "QR Code Panda", "en": "QR Code Panda"}
+MARQUE = {"fr": "QR Code Gratuit", "en": "QR Code Gratuit"}
 SOUS_MARQUE = {"fr": "QR code gratuit", "en": "Free QR code"}
 
 # Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
@@ -298,7 +298,7 @@ def page(lg, cfg=None):
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR" if lg=="fr" else "USD"},"description":d["desc"]}
     ld["url"] = canon
     if not cfg:
-        ld = [ld, {"@context":"https://schema.org","@type":"WebSite","name":"QR Code Panda","alternateName":["QR Code Gratuit","qrcodegratuit.org"],"url":DOMAIN+("/en/" if en else "/")}]
+        ld = [ld, {"@context":"https://schema.org","@type":"WebSite","name":"QR Code Gratuit","alternateName":["qrcodegratuit.org"],"url":DOMAIN+("/en/" if en else "/")}]
     if cfg:
         ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in cfg["faq"]]}]
     base = dict(d["tabs"])
@@ -320,7 +320,7 @@ def page(lg, cfg=None):
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
-{alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Panda"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
+{alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}style.css?v=1796809068">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -396,7 +396,7 @@ def page(lg, cfg=None):
 <div id="btns"><button type="button" class="btn" id="dl-png">{d['dl_png']}</button><button type="button" class="btn s" id="dl-svg">{d['dl_svg']}</button><button type="button" class="btn s" id="cp-png" hidden>{d['cp']}</button><button type="button" class="btn s" id="emb" aria-expanded="false" aria-controls="emb-box">{'Embed code' if en else 'Code à intégrer'}</button></div><aside class="dyn-pousse" id="dyn-pousse" hidden><p><b>{'Will your link change one day?' if en else 'Votre lien changera un jour ?'}</b> {'This QR code is fixed: you would have to print it again. Make it editable instead: change the link whenever you want and see how many times it is scanned. Free, with just your email.' if en else 'Ce QR code est fixe : il faudrait le réimprimer. Créez-le plutôt en modifiable : vous changez le lien quand vous voulez et vous voyez combien de fois il est scanné. Gratuit, avec juste votre e-mail.'}</p><a class="btn" id="dyn-pousse-a" href="{'/en/dynamic-qr-code/' if en else '/qr-code-dynamique/'}">{'Make this QR code editable' if en else 'Rendre ce QR code modifiable'}</a></aside>{'' if en else '[[AMZ:accueil]]'}
 <div id="emb-box" class="emb" hidden><p class="petit" style="margin:0 0 6px">{'Paste this code into your website: the QR code shows up, can be scanned, and opens the link when clicked.' if en else 'Collez ce code dans votre site : le QR code s&#39;affiche, se scanne, et ouvre le lien quand on clique dessus.'}</p>
 <textarea id="emb-code" rows="4" readonly spellcheck="false"></textarea>
-<label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "QR Code Panda" link under the code' if en else 'Ajouter un petit lien « QR Code Panda » sous le code'}</label>
+<label class="chk"><input type="checkbox" id="emb-credit" checked> {'Add a small "QR Code Gratuit" link under the code' if en else 'Ajouter un petit lien « QR Code Gratuit » sous le code'}</label>
 <button type="button" class="btn" id="emb-cp">{'Copy the code' if en else 'Copier le code'}</button></div>
 <p class="test">{d['test']}</p></div></aside>
 </div>
@@ -404,7 +404,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796809068"></script>
+<script src="{p}track.js" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796849403"></script>
 </body></html>
 """
 
@@ -416,7 +416,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <meta name="google-site-verification" content="TYVZ0k2MBKutA2FajW3-w9R1F3opPdxbicUhLvXKTuQ">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8638687738606649" crossorigin="anonymous"></script>
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Panda"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=1796809068">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -477,9 +477,9 @@ def g_cartes(gs, lg="fr"):
 
 def guide_page(g):
     canon = f"{DOMAIN}/guides/{g['slug']}/"
-    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"fr","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"QR Code Panda","url":DOMAIN+"/"}},
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"fr","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"QR Code Gratuit","url":DOMAIN+"/"}},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
-          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Panda","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Gratuit","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
     autres_g = "".join(f'<li><a href="/guides/{x["slug"]}/">{x["nav"]}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
     return entete(g["title"], g["desc"], canon, "guide-" + g["slug"] if os.path.exists(f"og/guide-{g['slug']}.jpg") else "accueil", ld) + f"""<main class="wrap article">
 <div class="g-bande"><nav class="ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a></nav>
@@ -515,9 +515,9 @@ def date_en(d):
 
 def guide_page_en(g):
     canon = f"{DOMAIN}/en/guides/{g['slug']}/"
-    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"en","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/en-accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"QR Code Panda","url":DOMAIN+"/en/"}},
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],"inLanguage":"en","mainEntityOfPage":canon,"image":f"{DOMAIN}/og/en-accueil.jpg","author":{"@type":"Person","name":"Jérémy Dacier-Jury"},"publisher":{"@type":"Organization","name":"QR Code Gratuit","url":DOMAIN+"/en/"}},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q, r in g["faq"]]},
-          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Panda","item":DOMAIN+"/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/en/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR Code Gratuit","item":DOMAIN+"/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/en/guides/"},{"@type":"ListItem","position":3,"name":g["nav"],"item":canon}]}]
     return entete(g["title"], g["desc"], canon, "en-guide-" + g["slug"] if os.path.exists(f"og/en-guide-{g['slug']}.jpg") else "en-accueil", ld, lg="en") + f"""<main class="wrap article">
 <div class="g-bande"><nav class="ariane"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></nav>
 {g_tete(g, "en", "Updated " + date_en(g['date']))}
@@ -557,7 +557,7 @@ DYN = dict(slug="qr-code-dynamique",
  h1="QR code dynamique gratuit",
  lead="Changez la destination de votre QR code quand vous voulez, sans le réimprimer, et voyez combien de personnes le scannent. Gratuit, sans abonnement, et vos codes ne sont jamais coupés.",
  body="""<h2>Comment ça marche</h2>
-<p>Un QR code dynamique ne contient pas directement votre lien : il contient une adresse courte de QR Code Panda (qrcodegratuit.org/r/...), qui renvoie vers la destination de votre choix. Vous pouvez changer cette destination à tout moment depuis votre compte, et le QR code imprimé suit automatiquement.</p>
+<p>Un QR code dynamique ne contient pas directement votre lien : il contient une adresse courte de QR Code Gratuit (qrcodegratuit.org/r/...), qui renvoie vers la destination de votre choix. Vous pouvez changer cette destination à tout moment depuis votre compte, et le QR code imprimé suit automatiquement.</p>
 <p>Chaque scan est compté : nombre de scans par jour, type de téléphone, pays approximatif et heures de la journée. Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée.</p>
 <h2>Ce qui est gratuit</h2>
 <ul><li><b>QR codes dynamiques illimités</b> dans votre compte.</li>
@@ -618,12 +618,12 @@ def dyn_page():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'])}</section>
 {autres('qr-code-dynamique', '/')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796809068"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796849403"></script>
 """ + pied()
 
 def dyn_stats():
     canon = f"{DOMAIN}/qr-code-dynamique/stats/"
-    return entete("Statistiques de mon QR code dynamique | QR Code Panda", "Statistiques de scans de votre QR code dynamique.", canon, "accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistiques"}).replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
+    return entete("Statistiques de mon QR code dynamique | QR Code Gratuit", "Statistiques de scans de votre QR code dynamique.", canon, "accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistiques"}).replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
 <nav class="ariane"><a href="/qr-code-dynamique/">Mes QR codes</a> › Statistiques</nav>
 <div id="s-pub" hidden class="gate">
 <div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="s-anneau"/></svg><b id="s-compte"></b></div>
@@ -644,7 +644,7 @@ def dyn_stats():
 <button type="button" class="btn s" id="s-csv">Exporter en CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796809068"></script>
+<script src="/dyn.js?v=1796849403"></script>
 """ + pied()
 
 
@@ -654,7 +654,7 @@ DYN_EN = dict(slug="dynamic-qr-code",
  h1="Free dynamic QR code",
  lead="Change where your QR code leads whenever you want, without reprinting it, and see how many people scan it. Free, no subscription, and your codes are never switched off.",
  body="""<h2>How it works</h2>
-<p>A dynamic QR code does not contain your link directly: it contains a short QR Code Panda address (qrcodegratuit.org/r/...), which redirects to the destination of your choice. You can change that destination at any time from your account, and the printed QR code follows automatically.</p>
+<p>A dynamic QR code does not contain your link directly: it contains a short QR Code Gratuit address (qrcodegratuit.org/r/...), which redirects to the destination of your choice. You can change that destination at any time from your account, and the printed QR code follows automatically.</p>
 <p>Every scan is counted: scans per day, phone type, approximate country and time of day. No personal data about the people who scan is stored.</p>
 <h2>What is free</h2>
 <ul><li><b>Unlimited dynamic QR codes</b> in your account.</li>
@@ -715,12 +715,12 @@ def dyn_page_en():
 <section class="texte">{plier(d['body'])}{faq_html(d['faq'], 'en')}</section>
 {autres('dynamic-qr-code', '/', 'en')}
 </main>
-<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796809068"></script>
+<script src="/qr-code-styling.js"></script><script src="/dyn.js?v=1796849403"></script>
 """ + pied("en")
 
 def dyn_stats_en():
     canon = f"{DOMAIN}/en/dynamic-qr-code/stats/"
-    return entete("My dynamic QR code statistics | QR Code Panda", "Scan statistics for your dynamic QR code.", canon, "en-accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistics"}, lg="en").replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
+    return entete("My dynamic QR code statistics | QR Code Gratuit", "Scan statistics for your dynamic QR code.", canon, "en-accueil", {"@context":"https://schema.org","@type":"WebPage","name":"Statistics"}, lg="en").replace('<title>','<meta name="robots" content="noindex"><title>',1) + f"""<main class="wrap article" id="dyn-stats">
 <nav class="ariane"><a href="/en/dynamic-qr-code/">My QR codes</a> › Statistics</nav>
 <div id="s-pub" hidden class="gate">
 <div class="gate-tete"><div class="anneau"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="anneau-fond"/><circle cx="22" cy="22" r="19" class="anneau-plein" id="s-anneau"/></svg><b id="s-compte"></b></div>
@@ -741,7 +741,7 @@ def dyn_stats_en():
 <button type="button" class="btn s" id="s-csv">Export to CSV (Excel)</button>
 </div>
 </main>
-<script src="/dyn.js?v=1796809068"></script>
+<script src="/dyn.js?v=1796849403"></script>
 """ + pied("en")
 
 LEGAL_EN_BODY = """<h1>Legal notice</h1>
@@ -754,7 +754,7 @@ LEGAL_EN_BODY = """<h1>Legal notice</h1>
 <h2>Liability</h2><p>QR codes are provided as is. Test each code before printing or sharing it. The library that draws the codes is qr-code-styling (MIT license).</p>"""
 
 LEGAL = {
- "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Panda", "../", """<h1>Mentions légales</h1>
+ "mentions-legales/index.html": ("fr", "Mentions légales | QR Code Gratuit", "../", """<h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>Jérémy Dacier-Jury, particulier (site édité à titre non professionnel), 9 passage des Tisserands, 38790 Charantonnay, France. Contact : contact@qrcodegratuit.org. Directeur de la publication : Jérémy Dacier-Jury.</p>
 <h2>Hébergement</h2><p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Vos données</h2><p>Les QR codes sont créés entièrement dans votre navigateur. Les textes, liens, mots de passe Wi-Fi et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p><h2>QR codes dynamiques</h2><p>Si vous créez un compte pour les QR codes dynamiques, nous enregistrons votre adresse e-mail, le nom et la destination de vos codes, et le nombre de scans (par jour, type de téléphone, fuseau horaire, heure, langue du téléphone et navigateur). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée (ni adresse IP, ni identifiant). Ces données servent uniquement à faire fonctionner le service. Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace, ou en écrivant à contact@qrcodegratuit.org. Les e-mails de connexion sont envoyés avec Resend ; les données sont hébergées par Supabase (Union européenne). Pour compter les scans uniques, un simple repère sans identifiant est gardé sur le téléphone qui scanne (stockage local du navigateur) ; il ne sert qu'à ce comptage.</p><h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé et le nombre de QR codes téléchargés (avec leur type, par exemple « lien » ou « Wi-Fi », et les options utilisées). Le contenu de vos QR codes n'est jamais transmis. Aucun cookie n'est utilisé : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite.</p>
@@ -802,7 +802,7 @@ def outil_verif(h, lg, c=None):
         h = h[:m.start()] + h[m.end():]
         k = h.index('</section>', h.index('<section class="verif"')) + len('</section>')
         h = h[:k] + m.group(0).replace('class="promo promo-vpn"', 'class="promo promo-vpn v-promo"', 1) + h[k:]
-    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796809068"></script>', h)
+    h = re.sub(r'<script src="[^"]*qr-code-styling\.js"></script><script src="[^"]*app\.js\?v=\d+"></script>', f'<script src="/jsqr.js"></script><script src="/verif.js?v=1796849403"></script>', h)
     return h
 
 def w(rel, s):
@@ -870,7 +870,7 @@ for path, (lg, t, pre, body, other) in LEGAL.items(): w(path, legal(path, lg, t,
 # --- Version anglaise (/en/) ---
 def redir_en(rel, cible):
     os.makedirs(os.path.dirname(rel), exist_ok=True)
-    open(rel, "w").write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>QR Code Panda</title><link rel="canonical" href="{DOMAIN}{cible}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={cible}"><script>location.replace("{cible}"+location.hash)</script></head><body><a href="{cible}">{DOMAIN}{cible}</a></body></html>\n')
+    open(rel, "w").write(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>QR Code Gratuit</title><link rel="canonical" href="{DOMAIN}{cible}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={cible}"><script>location.replace("{cible}"+location.hash)</script></head><body><a href="{cible}">{DOMAIN}{cible}</a></body></html>\n')
 if not ANGLAIS:
     import shutil; shutil.rmtree("en", ignore_errors=True)
     for _en, _fr in EN2FR.items(): redir_en(_en.lstrip("/") + "index.html", _fr)
@@ -883,7 +883,7 @@ if ANGLAIS:
 if ANGLAIS: w("en/guides/index.html", guides_index_en())
 if ANGLAIS: w("en/dynamic-qr-code/index.html", dyn_page_en())
 if ANGLAIS: w("en/dynamic-qr-code/stats/index.html", dyn_stats_en())
-if ANGLAIS: w("en/legal/index.html", legal("en/legal/index.html", "en", "Legal notice | QR Code Panda", "/", LEGAL_EN_BODY, ""))
+if ANGLAIS: w("en/legal/index.html", legal("en/legal/index.html", "en", "Legal notice | QR Code Gratuit", "/", LEGAL_EN_BODY, ""))
 w("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></svg>')
 REDIR = """<script>(function(){var m=/^\\/r\\/([a-z0-9]{6})\\/?$/.exec(location.pathname);if(!m)return;document.documentElement.className="redir";
 var ua=navigator.userAgent,o=/iPhone|iPad|iPod/.test(ua)?"iphone":/Android/.test(ua)?"android":/Windows/.test(ua)?"windows":/Mac OS/.test(ua)?"mac":/Linux/.test(ua)?"linux":"autre",tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
@@ -891,7 +891,7 @@ var un=false;try{if(!localStorage.getItem("qrv_"+m[1])){un=true;localStorage.set
 fetch("https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/rpc/qrd_go",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_7aA-njoU5fU2ialO0ExwQQ_REHjAEIe"},body:JSON.stringify({c:m[1],o:o,t:tz,h:new Date().getHours(),u:un,l:(navigator.language||"").slice(0,2).toLowerCase(),b:/SamsungBrowser/.test(ua)?"samsung":/Edg/.test(ua)?"edge":/Firefox|FxiOS/.test(ua)?"firefox":/CriOS|Chrome/.test(ua)?"chrome":/Safari/.test(ua)?"safari":"autre"})})
 .then(function(r){return r.json()}).then(function(u){if(typeof u==="string"&&/^https?:\\/\\//.test(u)){location.replace(u)}else{document.documentElement.className="";document.getElementById("t404").textContent="Ce QR code n'existe plus"}})
 .catch(function(){document.documentElement.className="";document.getElementById("t404").textContent="Connexion impossible, réessayez"});})();</script><style>.redir main{visibility:hidden}.redir body:after{content:"Redirection...";display:block;text-align:center;margin-top:30vh;font:16px system-ui;color:#667}</style>"""
-w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Panda", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
+w("404.html", legal("404.html", "fr", "Page introuvable | QR Code Gratuit", "/", '<h1 id="t404">Page introuvable</h1><p><a href="/">Créer un QR code gratuit</a> · <a href="/qr-code-dynamique/">QR code dynamique</a></p>', "").replace("<head>", "<head>" + REDIR, 1))
 w(".nojekyll", "")
 _ads = ["google.com, pub-8638687738606649, DIRECT, f08c47fec0942fa0"]
 _vus, _out = set(), []

@@ -267,7 +267,7 @@
         var e = function (x) { return x.replace(/[&<>"]/g, function (k) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[k]; }); };
         var img = '<img src="' + rd.result + '" alt="QR code' + (type === "url" ? " : " + e(c) : "") + '" width="200" style="display:block;max-width:100%;height:auto;border:0">';
         var h = type === "url" ? '<a href="' + e(c) + '" target="_blank" rel="noopener">' + img + "</a>" : img;
-        if ($("emb-credit").checked) h += L === "fr" ? '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code créé avec <a href="https://qrcodegratuit.org/">QR Code Panda</a></p>' : '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code made with <a href="https://qrcodegratuit.org/en/">QR Code Panda</a></p>';
+        if ($("emb-credit").checked) h += L === "fr" ? '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code créé avec <a href="https://qrcodegratuit.org/">QR Code Gratuit</a></p>' : '\n<p style="margin:4px 0 0;font:12px/1.4 sans-serif">QR code made with <a href="https://qrcodegratuit.org/en/">QR Code Gratuit</a></p>';
         $("emb-code").value = '<div class="qr-code" style="display:inline-block;text-align:center">' + h + "</div>";
       }; rd.readAsDataURL(blob);
     }, 400);
@@ -516,7 +516,7 @@
         cible.appendChild(d); cible.hidden = false; return;
       }
       d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "jilebj" + q + '">' + (F ? "20 images IA : 2,99 € TTC" : "20 AI images: €2.99") + '</a> <a class="btn s" data-o="pro" href="' + G + "kxpxqe" + q + '">' + (F ? "Pro : 100 images par mois, sans pub (4,99 €)" : "Pro: 100 images a month, no ads (€4.99)") + "</a>" +
-        '<p class="petit">' + (F ? "Paiement unique pour le pack, résiliable à tout moment pour le Pro. Payez avec l'e-mail de votre compte QR Code Panda, puis connectez-vous dans « Mes QR codes » avec ce même e-mail." : "One-time payment for the pack, cancel anytime for Pro. Pay with your QR Code Panda account email, then log in to \"My QR codes\" with that same email.") + "</p>";
+        '<p class="petit">' + (F ? "Paiement unique pour le pack, résiliable à tout moment pour le Pro. Payez avec l'e-mail de votre compte QR Code Gratuit, puis connectez-vous dans « Mes QR codes » avec ce même e-mail." : "One-time payment for the pack, cancel anytime for Pro. Pay with your QR Code Gratuit account email, then log in to \"My QR codes\" with that same email.") + "</p>";
       d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
       cible.appendChild(d); cible.hidden = false;
     }

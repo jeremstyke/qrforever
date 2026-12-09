@@ -1,4 +1,4 @@
-// QR Code Panda : QR codes dynamiques (compte par code e-mail, codes illimités, scans illimités).
+// QR Code Gratuit : QR codes dynamiques (compte par code e-mail, codes illimités, scans illimités).
 // La redirection passe par la fonction SQL qrd_go (appelée depuis 404.html du site).
 import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -70,7 +70,7 @@ async function lireJeton(t: string) {
   if (sup && (+m[2] - 180 * 86400) * 1000 <= new Date(sup.at).getTime()) return null;
   return e;
 }
-async function envoyer(to: string, sujet: string, html: string, text: string, marque = "QR Code Panda", desabo = "") {
+async function envoyer(to: string, sujet: string, html: string, text: string, marque = "QR Code Gratuit", desabo = "") {
   const { data } = await sb.from("tm_cfg").select("k,v").in("k", ["resend_cvlibre", "resend_qoaq"]);
   const cles: Record<string, string> = {}; (data || []).forEach((x: any) => { cles[x.k] = x.v; });
   const essais: [string, string][] = [["resend_cvlibre", `${marque} <nepasrepondre@cvlibre.com>`], ["resend_qoaq", `${marque} <nepasrepondre@qui-offre-a-qui.fr>`]];
@@ -106,7 +106,7 @@ const PRO_IA_MOIS = 100;
 async function alerteJeremy(sujet: string, lignes: string[]) {
   if (lignes.some((l) => l.includes("test@qrcodegratuit.org"))) return; // achats de test : pas d'e-mail
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5"><b>${sujet}</b><br>${lignes.join("<br>")}</div>`;
-  try { await envoyer("juryjeremy@gmail.com", sujet, html, sujet + "\n" + lignes.join("\n"), "QR Code Panda"); } catch { /* rien */ }
+  try { await envoyer("juryjeremy@gmail.com", sujet, html, sujet + "\n" + lignes.join("\n"), "QR Code Gratuit"); } catch { /* rien */ }
 }
 async function paiement(f: URLSearchParams) {
   const perm = `${f.get("product_permalink") || ""} ${f.get("permalink") || ""}`;
@@ -120,7 +120,7 @@ async function paiement(f: URLSearchParams) {
   for (const e of [compte, mailA]) { if (!e || em) continue; const { data } = await sb.from("qrd_comptes").select("email").eq("email", e).maybeSingle(); if (data) em = data.email; }
   // Pas encore de compte : on le crée avec l'e-mail de l'achat (la personne se connecte ensuite avec cet e-mail)
   if (!em && EMAIL.test(mailA)) { await sb.from("qrd_comptes").upsert({ email: mailA }, { onConflict: "email" }); em = mailA; }
-  if (!em) { await alerteJeremy("⚠️ QR Code Panda : paiement sans e-mail valide", [`Produit : ${cle}`, `Type : ${res}`]); return { ok: false }; }
+  if (!em) { await alerteJeremy("⚠️ QR Code Gratuit : paiement sans e-mail valide", [`Produit : ${cle}`, `Type : ${res}`]); return { ok: false }; }
   const sale = String(f.get("sale_id") || "").slice(0, 80);
   const prix = `${(Number(f.get("price") || 0) / 100).toFixed(2)} ${f.get("currency") || ""}`;
   const rembourse = f.get("refunded") === "true" || f.get("disputed") === "true" || f.get("chargebacked") === "true";
@@ -130,25 +130,25 @@ async function paiement(f: URLSearchParams) {
       if (sale) await sb.from("qrd_achats").update({ rembourse: true }).eq("sale_id", sale);
       const { data: rr } = await sb.from("qrd_comptes").select("rates").eq("email", em).maybeSingle();
       await sb.from("qrd_comptes").update({ credits: Math.max(0, (c?.credits || 0) - 20), rates: Math.max(0, (rr?.rates || 0) - 5) }).eq("email", em);
-      await alerteJeremy("↩️ QR Code Panda : pack remboursé", [`Compte : ${em}`]);
+      await alerteJeremy("↩️ QR Code Gratuit : pack remboursé", [`Compte : ${em}`]);
       return { ok: true };
     }
     if (sale) { const { data: deja } = await sb.from("qrd_achats").select("sale_id").eq("sale_id", sale).maybeSingle(); if (deja) return { ok: true, deja: true }; }
     await sb.from("qrd_achats").insert({ sale_id: sale || crypto.randomUUID(), email: em, produit: cle, ressource: res, prix });
     const { data: rr } = await sb.from("qrd_comptes").select("rates").eq("email", em).maybeSingle();
     await sb.from("qrd_comptes").update({ credits: (c?.credits || 0) + 20, rates: (rr?.rates || 0) + 5 }).eq("email", em); // 9 déc : 5 images « ratées » à refaire par pack
-    await alerteJeremy("💶 QR Code Panda : pack de 20 images vendu", [`Compte : ${em}`, `Prix : ${prix}`, "Crédits ajoutés automatiquement."]);
+    await alerteJeremy("💶 QR Code Gratuit : pack de 20 images vendu", [`Compte : ${em}`, `Prix : ${prix}`, "Crédits ajoutés automatiquement."]);
     return { ok: true };
   }
   const sub = String(f.get("subscription_id") || "").slice(0, 80);
   if (rembourse || res === "subscription_ended") {
     await sb.from("qrd_comptes").update({ pro_jusqu: new Date().toISOString() }).eq("email", em);
     if (sale && rembourse) await sb.from("qrd_achats").update({ rembourse: true }).eq("sale_id", sale);
-    await alerteJeremy(rembourse ? "↩️ QR Code Panda Pro remboursé" : "QR Code Panda Pro terminé", [`Compte : ${em}`, "Le compte est repassé en gratuit."]);
+    await alerteJeremy(rembourse ? "↩️ QR Code Gratuit Pro remboursé" : "QR Code Gratuit Pro terminé", [`Compte : ${em}`, "Le compte est repassé en gratuit."]);
     return { ok: true };
   }
   if (res === "cancellation") {
-    await alerteJeremy("QR Code Panda Pro : résiliation (actif jusqu'à la fin de la période)", [`Compte : ${em}`]);
+    await alerteJeremy("QR Code Gratuit Pro : résiliation (actif jusqu'à la fin de la période)", [`Compte : ${em}`]);
     return { ok: true };
   }
   if (sale) { const { data: deja } = await sb.from("qrd_achats").select("sale_id").eq("sale_id", sale).maybeSingle(); if (deja) return { ok: true, deja: true }; }
@@ -156,7 +156,7 @@ async function paiement(f: URLSearchParams) {
   const fin = new Date(base + (type === "an" ? 368 : 32) * 864e5).toISOString();
   await sb.from("qrd_comptes").update({ pro_jusqu: fin, ...(sub ? { pro_sub: sub } : {}) }).eq("email", em);
   await sb.from("qrd_achats").insert({ sale_id: sale || crypto.randomUUID(), email: em, produit: cle, ressource: res, prix });
-  await alerteJeremy(`💶 QR Code Panda Pro ${type === "an" ? "annuel" : "mensuel"} payé`, [`Compte : ${em}`, `Prix : ${prix}`, `Actif jusqu'au : ${fin.slice(0, 10)}`, "Activation automatique."]);
+  await alerteJeremy(`💶 QR Code Gratuit Pro ${type === "an" ? "annuel" : "mensuel"} payé`, [`Compte : ${em}`, `Prix : ${prix}`, `Actif jusqu'au : ${fin.slice(0, 10)}`, "Activation automatique."]);
   return { ok: true };
 }
 // Droits payants d'un utilisateur connecté (jeton facultatif)
@@ -409,8 +409,8 @@ Deno.serve(async (req) => {
       const esc = (x: string) => String(x || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" } as any)[c]);
       const lignes = cs.map((c: any) => ({ nom: c.nom || (en ? "Untitled" : "Sans nom"), n: par[c.id] || 0, t: c.scans || 0 })).sort((a: any, b: any) => b.n - a.n).slice(0, 10);
       const tab = lignes.map((l: any) => `<tr><td style="padding:10px 0;border-bottom:1px solid #eceff5;font-size:15px">${esc(l.nom)}<div style="font-size:12px;color:#9097a6">${l.t.toLocaleString(loc)} ${en ? "scans in total" : "scans au total"}</div></td><td style="padding:10px 0;border-bottom:1px solid #eceff5;text-align:right;font-size:18px;font-weight:bold;color:#2f45e0">${l.n.toLocaleString(loc)}</td></tr>`).join("");
-      const TX = en ? { sujet: `Your QR codes were scanned ${tot.toLocaleString(loc)} times in ${nomMois}`, titre: `Your ${nomMois} report`, intro: `Your QR codes were scanned <b>${tot.toLocaleString(loc)} time${tot > 1 ? "s" : ""}</b> last month.`, col: "Scans this month", btn: "See detailed stats", astuce: "Tip: you can change where a printed QR code leads at any time, from your account.", pied: `QR Code Panda, free forever.<br>You get this email once a month because you have dynamic QR codes. <a href="${desabo}" style="color:#9097a6">Stop these emails</a>`, marque: "QR Code Panda" }
-        : { sujet: `Vos QR codes ont été scannés ${tot.toLocaleString(loc)} fois en ${nomMois}`, titre: `Votre bilan de ${nomMois}`, intro: `Vos QR codes ont été scannés <b>${tot.toLocaleString(loc)} fois</b> le mois dernier.`, col: "Scans du mois", btn: "Voir les stats détaillées", astuce: "Astuce : vous pouvez changer à tout moment le lien d'un QR code déjà imprimé, depuis votre espace.", pied: `QR Code Panda, gratuit pour toujours.<br>Vous recevez cet e-mail une fois par mois car vous avez des QR codes dynamiques. <a href="${desabo}" style="color:#9097a6">Ne plus recevoir ces e-mails</a>`, marque: "QR Code Panda" };
+      const TX = en ? { sujet: `Your QR codes were scanned ${tot.toLocaleString(loc)} times in ${nomMois}`, titre: `Your ${nomMois} report`, intro: `Your QR codes were scanned <b>${tot.toLocaleString(loc)} time${tot > 1 ? "s" : ""}</b> last month.`, col: "Scans this month", btn: "See detailed stats", astuce: "Tip: you can change where a printed QR code leads at any time, from your account.", pied: `QR Code Gratuit, free forever.<br>You get this email once a month because you have dynamic QR codes. <a href="${desabo}" style="color:#9097a6">Stop these emails</a>`, marque: "QR Code Gratuit" }
+        : { sujet: `Vos QR codes ont été scannés ${tot.toLocaleString(loc)} fois en ${nomMois}`, titre: `Votre bilan de ${nomMois}`, intro: `Vos QR codes ont été scannés <b>${tot.toLocaleString(loc)} fois</b> le mois dernier.`, col: "Scans du mois", btn: "Voir les stats détaillées", astuce: "Astuce : vous pouvez changer à tout moment le lien d'un QR code déjà imprimé, depuis votre espace.", pied: `QR Code Gratuit, gratuit pour toujours.<br>Vous recevez cet e-mail une fois par mois car vous avez des QR codes dynamiques. <a href="${desabo}" style="color:#9097a6">Ne plus recevoir ces e-mails</a>`, marque: "QR Code Gratuit" };
       const html = `<!doctype html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${TX.titre}</title></head><body style="margin:0;padding:0;background:#eef1f7">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f7"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;font-family:Arial,Helvetica,sans-serif;color:#12151c">
@@ -447,8 +447,8 @@ Deno.serve(async (req) => {
     const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
     await sb.from("qrd_login").upsert({ email: em, code_hash: await sha(`qrdk|${em}|${code}|${SECRET}`), expire: new Date(Date.now() + 15 * 60e3).toISOString(), essais: 0 }, { onConflict: "email" });
     const en = b.lang === "en";
-    const TX = en ? { titre: "Your login code", intro: "Enter this code on the dynamic QR code page to access your QR codes.", valide: "Valid for 15 minutes", btn: "Open my account", lien: `${SITE}/en/dynamic-qr-code/`, rien: "Didn't ask for this? Just ignore this email: nobody can log in without this code.", pied: "Free QR codes, no subscription, never switched off.<br>Automatic email, please do not reply.", marque: "QR Code Panda", lang: "en", pre: `Your code: ${code}. Valid for 15 minutes.`, sujet: `${code}: your QR Code Panda login code`, texte: `Your QR Code Panda login code: ${code}\n\nValid for 15 minutes. Didn't ask for this? Ignore this email.` }
-      : { titre: "Votre code de connexion", intro: "Entrez ce code sur la page QR code dynamique pour accéder à vos QR codes.", valide: "Valable 15 minutes", btn: "Ouvrir mon espace", lien: `${SITE}/qr-code-dynamique/`, rien: "Vous n'avez rien demandé ? Ignorez simplement ce message : personne ne peut se connecter sans ce code.", pied: "QR codes gratuits, sans abonnement, qui ne s'arrêtent jamais.<br>E-mail automatique, merci de ne pas y répondre.", marque: "QR Code Panda", lang: "fr", pre: `Votre code : ${code}. Valable 15 minutes.`, sujet: `${code} : votre code de connexion QR Code Panda`, texte: `Votre code de connexion QR Code Panda : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.` };
+    const TX = en ? { titre: "Your login code", intro: "Enter this code on the dynamic QR code page to access your QR codes.", valide: "Valid for 15 minutes", btn: "Open my account", lien: `${SITE}/en/dynamic-qr-code/`, rien: "Didn't ask for this? Just ignore this email: nobody can log in without this code.", pied: "Free QR codes, no subscription, never switched off.<br>Automatic email, please do not reply.", marque: "QR Code Gratuit", lang: "en", pre: `Your code: ${code}. Valid for 15 minutes.`, sujet: `${code}: your QR Code Gratuit login code`, texte: `Your QR Code Gratuit login code: ${code}\n\nValid for 15 minutes. Didn't ask for this? Ignore this email.` }
+      : { titre: "Votre code de connexion", intro: "Entrez ce code sur la page QR code dynamique pour accéder à vos QR codes.", valide: "Valable 15 minutes", btn: "Ouvrir mon espace", lien: `${SITE}/qr-code-dynamique/`, rien: "Vous n'avez rien demandé ? Ignorez simplement ce message : personne ne peut se connecter sans ce code.", pied: "QR codes gratuits, sans abonnement, qui ne s'arrêtent jamais.<br>E-mail automatique, merci de ne pas y répondre.", marque: "QR Code Gratuit", lang: "fr", pre: `Votre code : ${code}. Valable 15 minutes.`, sujet: `${code} : votre code de connexion QR Code Gratuit`, texte: `Votre code de connexion QR Code Gratuit : ${code}\n\nValable 15 minutes. Vous n'avez rien demandé ? Ignorez ce message.` };
     const chiffres = code.split("").map((c) => `<td style="width:44px;height:56px;background:#f1f4ff;border:1px solid #dfe5fb;border-radius:10px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:bold;color:#2f45e0">${c}</td><td style="width:6px"></td>`).join("");
     const html = `<!doctype html><html lang="${TX.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${TX.titre}</title></head>
 <body style="margin:0;padding:0;background:#eef1f7">
