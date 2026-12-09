@@ -559,7 +559,6 @@ DYN = dict(slug="qr-code-dynamique",
 <li>Pas d'essai qui se termine, pas d'abonnement, pas de carte bancaire. Nous ne vous demanderons jamais de payer, et nous ne coupons jamais un QR code.</li></ul>
 <h2>Comment c'est financé</h2>
 <p>Le service est financé par la publicité. Avant d'afficher les statistiques détaillées, une courte pub s'affiche quelques secondes, une fois par jour. Vos QR codes, eux, marchent toujours, que vous regardiez la pub ou non.</p>
-<p>Si vous préférez ne pas voir de pub, un abonnement annuel facultatif sera proposé. Il servira uniquement à enlever la pub : toutes les fonctions restent gratuites pour tout le monde, et il ne sera jamais obligatoire.</p>
 <h2>Statique ou dynamique : lequel choisir ?</h2>
 <p>Si votre lien ne changera jamais (votre site, votre fiche d'avis Google, votre Wi-Fi), un <a href="/">QR code statique</a> suffit : il ne dépend d'aucun service, même pas du nôtre. Choisissez le dynamique quand la destination va changer (menu de saison, promotion du mois, document mis à jour) ou quand vous voulez compter les scans.</p>
 <p>Un QR code dynamique passe par notre service pour rediriger les visiteurs. Pour un code imprimé à des milliers d'exemplaires dont le lien ne changera jamais, le statique reste le choix le plus sûr.</p>
@@ -568,7 +567,7 @@ DYN = dict(slug="qr-code-dynamique",
  faq=[("Le QR code dynamique est-il vraiment gratuit ?","Oui. Des codes et des scans illimités, sans abonnement ni carte bancaire."),
  ("Puis-je changer le lien après l'impression ?","Oui, depuis votre compte, autant de fois que vous voulez. Le QR code imprimé mène aussitôt vers la nouvelle adresse."),
  ("Que se passe-t-il si je supprime mon compte ?","Vos QR codes dynamiques sont supprimés et les codes déjà imprimés ne marchent plus. Pensez à les remplacer avant."),
- ("Faut-il payer à un moment ?","Non, jamais. Le service est financé par une courte pub avant les statistiques. Un abonnement annuel facultatif permettra seulement d'enlever la pub, pour ceux qui le préfèrent : toutes les fonctions restent gratuites."),
+ ("Faut-il payer à un moment ?","Non, jamais. Le service est financé par une courte pub avant les statistiques."),
  ("Quelles statistiques sont disponibles ?","Le nombre total de scans, les scans par jour sur 30 jours, le type de téléphone, le pays approximatif et les heures de scan.")])
 
 def dyn_page():
@@ -655,7 +654,6 @@ DYN_EN = dict(slug="dynamic-qr-code",
 <li>No trial that ends, no subscription, no credit card. We will never ask you to pay, and we never switch a QR code off.</li></ul>
 <h2>How it is funded</h2>
 <p>The service is funded by ads. Before your detailed statistics appear, a short ad shows for a few seconds, once a day. Your QR codes keep working whether you watch the ad or not.</p>
-<p>If you prefer not to see ads, an optional yearly plan will be offered. It will only remove the ads: every feature stays free for everyone, and it will never be required.</p>
 <h2>Static or dynamic: which one?</h2>
 <p>If your link will never change (your website, your Google review link, your Wi-Fi), a <a href="/en/">static QR code</a> is enough: it depends on no service, not even ours. Choose dynamic when the destination will change (seasonal menu, monthly offer, updated document) or when you want to count scans.</p>
 <p>A dynamic QR code goes through our service to redirect visitors. For a code printed thousands of times whose link will never change, static remains the safest choice.</p>
@@ -664,7 +662,7 @@ DYN_EN = dict(slug="dynamic-qr-code",
  faq=[("Is the dynamic QR code really free?","Yes. Unlimited codes and scans, with no subscription and no credit card."),
  ("Can I change the link after printing?","Yes, from your account, as often as you like. The printed QR code leads to the new address right away."),
  ("What happens if I delete my account?","Your dynamic QR codes are deleted and printed codes stop working. Replace them first."),
- ("Will I have to pay at some point?","No, never. The service is funded by a short ad before the statistics. An optional yearly plan will only remove the ads, for those who prefer: every feature stays free."),
+ ("Will I have to pay at some point?","No, never. The service is funded by a short ad before the statistics."),
  ("Which statistics are available?","Total scans, scans per day over 30 days, phone type, approximate country and scan times.")])
 
 def dyn_page_en():
