@@ -4,3 +4,4 @@ qr-code-ne-marche-plus | woman using smartphone | 0
 alternative-qr-code-generator | laptop desk working | 0
 comment-scanner-un-qr-code | smartphone camera hand | 0
 plus-d-avis-google-qr-code | coffee shop | 0
+qr-code-canva | graphic designer laptop poster | 0
