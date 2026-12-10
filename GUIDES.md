@@ -19,7 +19,7 @@ python3 -c "import re;from guides_fr import GUIDES as G;g=G[-1];print(g['slug'],
 En plus du guide, du lundi au samedi : 1 page d'usage par jour, en français seulement, jusqu'à ce que la liste ci-dessous soit vide. Quand elle est vide, ajoutes-y 10 usages encore non couverts (recherches françaises réelles, Ubersuggest ou suggestions Google), sans doublon avec une page ou un guide existant.
 Ordre (volume France / difficulté) :
 - [x] qr-code-linkedin (déjà en ligne le 9 déc) / en linkedin-qr-code (1 900 / 31) : profil ou page entreprise, CV, carte de visite
-- [ ] qr-code-snapchat / en snapchat-qr-code (480 / 25)
+- [x] (10 déc 2026) qr-code-snapchat / en snapchat-qr-code (480 / 25)
 - [x] qr-code-spotify (déjà en ligne le 9 déc) / en spotify-qr-code (320 / 26) : morceau, playlist, podcast
 - [x] qr-code-google-forms (déjà en ligne le 9 déc) / en google-forms-qr-code (210 / 19) : sondage, inscription
 - [x] qr-code-telephone (déjà en ligne le 9 déc) / en phone-qr-code (170 / 41) : appel en un scan (type Téléphone du générateur)

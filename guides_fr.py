@@ -151,4 +151,46 @@ faq=[("Où trouver le lien pour demander un avis Google ?","Dans votre fiche sur
 ("Peut-on offrir une réduction contre un avis Google ?","Non. Google interdit toute contrepartie (argent, réduction, produit ou service gratuit) en échange d'un avis, et les avis obtenus ainsi peuvent être supprimés."),
 ("Le QR code d'avis peut-il expirer ?","Un QR code statique qui contient le lien officiel de Google ne s'arrête pas. Il marche tant que votre fiche existe."),
 ("Peut-on demander des avis seulement aux clients satisfaits ?","Non. Google interdit de solliciter sélectivement les avis positifs. Proposez le QR code à tous vos clients.")]),
+dict(slug="qr-code-canva", og="Statique ou dynamique, expiration, logo Canva : ce qu'il faut savoir.", date="2026-12-10", nav="QR code Canva",
+title="QR code Canva : est-ce qu'il expire, et comment bien le faire",
+desc="Les deux sortes de QR codes Canva, statique et dynamique, le logo Canva, la date d'expiration, et une alternative gratuite qui ne s'arrête jamais.",
+h1="QR code Canva : expiration, logo et la bonne méthode",
+lead="Vous préparez une affiche ou un flyer sur Canva et vous voulez y mettre un QR code ? Bonne nouvelle : un QR code Canva n'expire pas tout seul. Mais Canva propose deux sortes de QR codes qui ne marchent pas du tout pareil, et le choix compte dès que vous imprimez.",
+body="""<h2>Les deux QR codes de Canva</h2>
+<p>Canva propose aujourd'hui deux outils. Le <b>QR code statique</b> contient directement votre lien : il est fixe, on ne peut plus le modifier une fois créé, et il n'affiche pas de logo Canva. Le <b>QR code dynamique</b> passe par un lien de Canva qui redirige vers votre adresse : vous pouvez changer la destination plus tard, et le changement s'applique à tous vos designs qui contiennent ce code.</p>
+<p>Point important : on ne peut pas transformer un code statique en code dynamique, ni l'inverse. Si vous vous trompez de type, il faut en créer un nouveau, et réimprimer si le premier est déjà sur papier.</p>
+<h2>Est-ce qu'un QR code Canva expire ?</h2>
+<p>Non, pas de lui-même. Un code statique contient votre lien dans son dessin : il marche aussi longtemps que la page de destination existe, Canva n'intervient plus après sa création.</p>
+<p>Pour un code dynamique, Canva indique qu'il n'expire pas tant que vous ne lui fixez pas de date d'expiration. Cette option existe sur les offres Canva Business, Enterprise et pour les associations : après la date choisie, les personnes qui scannent sont envoyées vers une adresse de votre choix, ou vers une page d'erreur de Canva si vous n'en avez pas indiqué.</p>
+<p>La vraie différence, c'est la dépendance. Un code dynamique a besoin du service de Canva pour rediriger chaque scan. Si le code est supprimé de votre compte, les affiches déjà imprimées ne mènent plus nulle part. Canva précise d'ailleurs qu'un code dynamique supprimé ne peut être restauré que si vous contactez le support dans les 60 jours, et seulement pour les codes créés depuis le 1er octobre 2026.</p>
+<h2>Le logo Canva au milieu du code</h2>
+<p>Sur les comptes Canva gratuits, Pro, Éducation et associations, les QR codes dynamiques portent par défaut un logo Canva. Pour le retirer ou mettre le vôtre à la place, il faut une offre Canva Business ou Enterprise. Les codes statiques, eux, n'ont pas ce logo.</p>
+<p>Si vous voulez votre propre logo au centre sans payer d'abonnement, le plus simple est de créer le code ailleurs, puis de l'importer dans Canva comme une image. Voyez notre page <a href="/qr-code-avec-logo/">QR code avec logo</a> : couleurs, formes et logo au centre, gratuitement.</p>
+<h2>Les statistiques de scans</h2>
+<p>Canva affiche le nombre de scans de ses codes dynamiques, mais cette fonction « Insights » est réservée aux offres Business, Enterprise et associations. Les comptes gratuits et Pro voient une invitation à passer à l'offre supérieure.</p>
+<p>Si vous voulez savoir combien de personnes scannent votre affiche sans payer d'offre professionnelle, il existe d'autres solutions. Sur ce site, les <a href="/qr-code-dynamique/">QR codes dynamiques</a> sont gratuits avec un compte gratuit : vous changez le lien quand vous voulez et vous voyez les scans.</p>
+<h2>Faire un QR code dans Canva, pas à pas</h2>
+<ul><li>Ouvrez votre design et allez dans les applications, puis cherchez l'outil QR code.</li>
+<li>Choisissez entre statique et dynamique : statique si le lien ne changera jamais (votre site, une page Instagram), dynamique si vous voulez pouvoir le modifier après l'impression.</li>
+<li>Collez votre lien complet, puis réglez le style : motif, coins, couleurs.</li>
+<li>Ajoutez le code à votre design, puis testez-le avec votre téléphone avant de télécharger ou d'imprimer.</li></ul>
+<p>Attention, Canva rappelle que changer l'apparence d'un code déjà imprimé oblige à réimprimer : décidez du style avant de lancer l'impression.</p>
+<h2>L'autre méthode : créer le code ici, l'importer dans Canva</h2>
+<p>Beaucoup de gens font leur visuel sur Canva et le QR code sur un générateur à part. Les avantages : vous choisissez vos couleurs, la forme des points et votre logo au centre, sans logo Canva, et vous téléchargez le code en PNG ou en SVG.</p>
+<ul><li>Créez votre code sur notre <a href="/">générateur gratuit</a> et réglez couleurs, formes et logo.</li>
+<li>Téléchargez-le en PNG haute définition, ou en SVG pour une impression nette à toutes les tailles.</li>
+<li>Dans Canva, importez le fichier dans vos éléments et placez-le sur votre design.</li>
+<li>Laissez une marge blanche autour du code, et ne le recadrez pas.</li></ul>
+<p>Le code créé ici est statique : il contient votre lien, ne passe par aucun serveur et ne s'arrête jamais. Si vous préférez pouvoir changer le lien plus tard, prenez un QR code dynamique avec un compte gratuit.</p>
+<h2>Les erreurs à éviter sur un design Canva</h2>
+<ul><li><b>Des couleurs trop claires</b> : un code pastel sur fond coloré se lit mal. Gardez des points foncés sur un fond clair.</li>
+<li><b>Un code trop petit</b> : sur un flyer, visez au moins 2 à 3 cm de côté ; sur une affiche lue de loin, beaucoup plus.</li>
+<li><b>Un élément du design posé dessus</b> : un texte, une forme ou une ombre qui chevauche le code peut le rendre illisible.</li>
+<li><b>Un code jamais testé</b> : scannez-le sur l'écran, puis sur une épreuve imprimée, avec deux téléphones différents.</li>
+<li><b>Un dynamique supprimé par erreur</b> : si vous faites le ménage dans votre compte, vérifiez qu'aucun support imprimé n'utilise le code.</li></ul>
+<p>Si un ancien code ne répond plus, notre guide <a href="/guides/qr-code-ne-marche-plus/">QR code qui ne marche plus</a> explique comment trouver la cause et le remplacer.</p>""",
+faq=[("Un QR code Canva expire-t-il ?","Non, pas tout seul. Un code statique marche tant que la page de destination existe. Un code dynamique n'expire que si vous lui fixez une date d'expiration, une option des offres Business et Enterprise."),
+("Comment enlever le logo Canva du QR code ?","Sur les comptes gratuits et Pro, les codes dynamiques ont un logo Canva par défaut. Pour le retirer, il faut une offre Business ou Enterprise, ou bien créer un code statique, ou un code ailleurs à importer dans Canva."),
+("Peut-on modifier le lien d'un QR code Canva ?","Oui pour un code dynamique, et la modification s'applique partout où il est utilisé. Non pour un code statique, qu'il faut remplacer."),
+("Peut-on mettre un QR code fait ailleurs dans Canva ?","Oui. Téléchargez-le en PNG ou en SVG, puis importez-le dans vos éléments Canva comme n'importe quelle image.")]),
 ]

@@ -261,4 +261,42 @@ faq=[("Quelle différence avec un code Spotify ?","Le code Spotify (en forme de 
 ("Peut-on faire un QR code vers une playlist collaborative ?","Oui. Les invités ont besoin d'un compte Spotify pour ajouter des titres."),
 ("Le QR code Spotify est-il gratuit ?","Oui, sans inscription et sans date d'expiration.")]),
 
+dict(slug="qr-code-snapchat", type="url", cap="Ajoutez-nous sur Snapchat", nav="QR code Snapchat",
+title="QR code Snapchat gratuit : faites-vous ajouter en un scan",
+desc="Créez un QR code vers votre profil Snapchat, lisible par l'appareil photo de n'importe quel téléphone. Gratuit, sans inscription, sans date d'expiration.",
+h1="QR code Snapchat : faites-vous ajouter en un scan",
+lead="Collez le lien de votre profil Snapchat : le site reconnaît Snapchat et propose la légende « Ajoutez-nous sur Snapchat ». Un scan, et la personne arrive sur votre profil, prête à vous ajouter.",
+body="""<h2>Pourquoi un QR code vers Snapchat</h2>
+<p>Donner son nom d'utilisateur Snapchat à voix haute, c'est risquer la faute de frappe, surtout avec les points, les tirets bas et les chiffres. Un QR code évite tout ça : la personne scanne, arrive sur votre profil et n'a plus qu'à appuyer sur « Ajouter ».</p>
+<p>C'est utile pour un commerce qui veut une communauté jeune, un créateur de contenu, une association étudiante, un club de sport, ou simplement pour se faire ajouter lors d'une soirée sans épeler son pseudo.</p>
+<h2>Trouver le lien de votre profil</h2>
+<p>Le lien d'un profil Snapchat a toujours la même forme : snapchat.com/add/ suivi de votre nom d'utilisateur. Si votre nom d'utilisateur est « boulangerie.martin », votre lien est snapchat.com/add/boulangerie.martin.</p>
+<p>Pour le récupérer dans l'application, ouvrez votre profil en touchant votre avatar en haut à gauche, touchez votre code Snapchat, puis choisissez de partager ou de copier le lien. Collez-le ensuite dans l'outil en haut de cette page. Attention, c'est bien le nom d'utilisateur qui compte, pas le nom affiché, qui peut contenir des espaces et des émojis.</p>
+<h2>Snapcode ou QR code : quelle différence ?</h2>
+<p>Snapchat a son propre code, le Snapcode, le carré jaune avec le petit fantôme ou votre Bitmoji au milieu. Il est reconnaissable et fait partie de l'identité de l'application, mais il est pensé pour être scanné depuis Snapchat.</p>
+<p>Un QR code classique vers votre lien se lit avec l'appareil photo de n'importe quel téléphone. Si Snapchat est installé, votre profil s'ouvre dans l'application. Sinon, la personne arrive sur une page web qui propose d'ouvrir ou d'installer Snapchat. Pour une affiche, un flyer ou une vitrine vus par tout le monde, le QR code est donc plus universel. Rien ne vous empêche d'afficher les deux.</p>
+<h2>Les usages qui marchent</h2>
+<ul><li><b>Commerces</b> : sur la vitrine, la caisse ou le sac, avec une raison de vous ajouter : nouveautés en avant-première, coulisses, offres de la semaine.</li>
+<li><b>Créateurs de contenu</b> : sur les cartes de visite, le merchandising, la fin des vidéos sur les autres réseaux.</li>
+<li><b>Associations étudiantes et BDE</b> : sur les affiches de soirée ou de rentrée, pour que tout le monde suive les annonces.</li>
+<li><b>Clubs de sport</b> : sur le tableau d'affichage, pour suivre les matchs et les entraînements en coulisses.</li>
+<li><b>Événements</b> : sur un badge ou une table, pour que les participants restent en contact après.</li></ul>
+<h2>Un code à vos couleurs</h2>
+<p>Le jaune de Snapchat est très clair : un QR code jaune sur fond blanc se lit mal. Gardez des points foncés, noirs ou très sombres, sur un fond clair, et utilisez le jaune autour du code, sur votre affiche ou en légende. Vous pouvez ajouter votre logo au centre, voyez notre page <a href="/qr-code-avec-logo/">QR code avec logo</a>. Pour l'impression, téléchargez en SVG : le code reste net à toutes les tailles.</p>
+<h2>Plusieurs réseaux ?</h2>
+<p>Si vous êtes aussi sur Instagram ou TikTok, faites un code par réseau, ou un seul code vers une page qui regroupe tous vos liens. Voyez aussi nos pages <a href="/qr-code-instagram/">QR code Instagram</a> et <a href="/qr-code-tiktok/">QR code TikTok</a>.</p>
+<h2>Vérifier avant d'imprimer</h2>
+<p>Scannez le code avec un téléphone où Snapchat est installé, puis avec un autre où il ne l'est pas. Vérifiez que le profil qui s'ouvre est le bon, et que vos réglages de confidentialité permettent bien aux gens de vous ajouter. Imprimez une épreuve à la taille réelle avant une grande série.</p>
+<h2>Les erreurs à éviter</h2>
+<ul><li><b>Le nom affiché au lieu du nom d'utilisateur</b> : le lien ne marche qu'avec le nom d'utilisateur.</li>
+<li><b>Un changement de nom d'utilisateur</b> : si vous le changez, l'ancien lien ne mène plus à votre profil. Avec un <a href="/qr-code-dynamique/">QR code dynamique</a>, vous gardez le même code imprimé et vous changez seulement la destination.</li>
+<li><b>Un code jaune pâle</b> : trop peu de contraste, beaucoup de téléphones ne le lisent pas.</li>
+<li><b>Aucune raison de scanner</b> : dites ce que la personne va trouver sur votre Snapchat.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Le QR code Snapchat créé ici est gratuit, sans inscription, sans limite de scans et sans date d'expiration. Il contient directement votre lien, sans passer par nos serveurs. Il marche tant que votre profil existe sous ce nom d'utilisateur.</p>""",
+faq=[("Quel lien mettre dans un QR code Snapchat ?","Le lien de votre profil : snapchat.com/add/ suivi de votre nom d'utilisateur. Vous le trouvez aussi en partageant votre code depuis votre profil."),
+("Quelle différence avec le Snapcode ?","Le Snapcode est le code jaune propre à Snapchat, pensé pour l'application. Un QR code classique se lit avec l'appareil photo de n'importe quel téléphone."),
+("Faut-il avoir Snapchat pour scanner le code ?","Non. Sans l'application, le lien s'ouvre dans le navigateur, qui propose d'ouvrir ou d'installer Snapchat."),
+("Le QR code Snapchat est-il gratuit ?","Oui, sans inscription et sans date d'expiration.")]),
+
 ]
