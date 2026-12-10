@@ -201,7 +201,8 @@
   var gal = $("galerie");
   if (gal) fetch("/logos/index.json").then(function (r) { return r.json(); }).then(function (l) {
     GAL = l;
-    gal.innerHTML = l.map(function (f) { var n = f.replace(/^ic-/, "").replace(/\.\w+$/, ""); return '<button type="button" data-f="' + f + '" aria-pressed="false" title="' + n + '"><img src="/logos/' + f + '" alt="' + n + '" loading="lazy" width="40" height="40"></button>'; }).join("");
+    // Galerie : seulement les logos des réseaux sociaux (les icônes ic-* restent utilisables en interne)
+    gal.innerHTML = l.filter(function (f) { return !/^ic-/.test(f); }).map(function (f) { var n = f.replace(/^ic-/, "").replace(/\.\w+$/, ""); return '<button type="button" data-f="' + f + '" aria-pressed="false" title="' + n + '"><img src="/logos/' + f + '" alt="' + n + '" loading="lazy" width="40" height="40"></button>'; }).join("");
     [].forEach.call(gal.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") === "true") { $("logo-x").click(); } else choisirLogo(b.dataset.f); }); });
   }).catch(function () {});
   var LOGO_R = { googlemaps: "ic-lieu.svg", linkedin: "linkedin.png" };
