@@ -81,7 +81,7 @@
   }
   function maj() {
     var c = contenu();
-    if (art && c !== artData) { art = null; artData = null; try { window.photoRefaire && window.photoRefaire(); } catch (e) {} }
+    if (art && c !== artData) { art = null; artData = null; }
     var sl = $("sec-logo"); if (sl) { sl.classList.toggle("logo-off", !!art); var li = $("logo"); if (li) li.disabled = !!art; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
@@ -294,92 +294,6 @@
   try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
-  // QR code sur votre photo (10 déc 2026, remplace l'IA) : tout se fait dans le navigateur, la photo n'est envoyée nulle part.
-  // Les points du QR code sont fondus dans la photo, puis le site vérifie la lecture (jsQR) et renforce si besoin.
-  (function () {
-    if (!$("ph-file")) return;
-    var F = L === "fr", img = null, jsqrP = null, enCours = false;
-    if (/\/(qr-code-sur-photo|qr-code-ia|ai-qr-code)\//.test(location.pathname) || /[?&](photo|ia)=1/.test(location.search)) $("sec-photo").open = true;
-    [].forEach.call(document.querySelectorAll(".photo-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-photo").open = true; $("sec-photo").scrollIntoView({ behavior: "smooth", block: "start" }); try { window.qrHit && window.qrHit("etape", "photo:pousse"); } catch (e) {} }); });
-    function chargerJsQR() {
-      if (window.jsQR) return Promise.resolve();
-      if (!jsqrP) jsqrP = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "/jsqr.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
-      return jsqrP;
-    }
-    function info(t) { $("ph-info").textContent = t || ""; }
-    function err(t) { $("ph-err").textContent = t || ""; $("ph-err").hidden = !t; }
-    function matrice(c) {
-      var q = new QRCodeStyling({ width: 64, height: 64, data: c, qrOptions: { errorCorrectionLevel: "H" } });
-      var m = q._qr; if (!m) return null;
-      var n = m.getModuleCount(), d = [];
-      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) d.push(m.isDark(y, x) ? 1 : 0);
-      return { n: n, d: d };
-    }
-    // Fond la matrice dans la photo (carré de S px) ; f de 0 (plus de photo) à 6 (plus de QR code)
-    function fondre(q, f) {
-      var S = 1024, cv = document.createElement("canvas"); cv.width = cv.height = S;
-      var x0 = cv.getContext("2d"), w = img.naturalWidth, h = img.naturalHeight, k = Math.min(w, h);
-      x0.fillStyle = "#fff"; x0.fillRect(0, 0, S, S);
-      x0.drawImage(img, (w - k) / 2, (h - k) / 2, k, k, 0, 0, S, S);
-      var id = x0.getImageData(0, 0, S, S), p = id.data, n = q.n, M = n + 4, m = S / M;
-      // Chaque module entier est assombri ou éclairci (la photo reste visible dedans) : plus net et plus fiable que des points
-      var a0 = 0.35 + 0.05 * f, fz = 0.75;
-      for (var y = 0; y < S; y++) {
-        var gy = Math.floor(y / m) - 2;
-        for (var x = 0; x < S; x++) {
-          var gx = Math.floor(x / m) - 2, i = (y * S + x) * 4, sombre, a;
-          if (gx < 0 || gy < 0 || gx >= n || gy >= n) { sombre = false; a = fz; }
-          else {
-            sombre = q.d[gy * n + gx] === 1;
-            a = ((gx < 8 && gy < 8) || (gx >= n - 8 && gy < 8) || (gx < 8 && gy >= n - 8)) ? 0.85 : a0;
-          }
-          for (var c = 0; c < 3; c++) { var v0 = p[i + c]; p[i + c] = sombre ? v0 * (1 - a) * 0.55 : v0 + (255 - v0) * a; }
-        }
-      }
-      x0.putImageData(id, 0, 0);
-      return cv;
-    }
-    // flou = 1 : imite une photo de téléphone un peu floue
-    function lit(cv, taille, c, flou) {
-      var t = document.createElement("canvas"); t.width = t.height = taille;
-      var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; if (flou) x.filter = "blur(1px)"; x.drawImage(cv, 0, 0, taille, taille);
-      var r = window.jsQR(x.getImageData(0, 0, taille, taille).data, taille, taille, { inversionAttempts: "dontInvert" });
-      return !!(r && r.data === c);
-    }
-    function faire() {
-      if (!img || enCours) return;
-      var c = contenu(); err("");
-      if (!c) { info(F ? "Entrez d'abord votre lien (ou votre texte) en haut : le QR code se fondra dans la photo." : "Enter your link first."); return; }
-      enCours = true; info(F ? "Mélange de la photo et du QR code..." : "Blending...");
-      chargerJsQR().then(function () {
-        setTimeout(function () {
-          try {
-            var q = matrice(c); if (!q) throw 0;
-            var f0 = +$("ph-force").value, cv = null, f;
-            for (f = f0; f <= 6; f++) { cv = fondre(q, f); if (lit(cv, 640, c) && lit(cv, 300, c) && lit(cv, 180, c, 1)) break; }
-            if (f > 6) { enCours = false; art = null; artData = null; maj(); info(""); return err(F ? "Cette photo est trop sombre ou trop chargée pour que le QR code se lise. Essayez une photo plus claire." : "This photo is too dark or busy for the code to scan. Try a lighter photo."); }
-            if (f !== f0) $("ph-force").value = f;
-            art = cv.toDataURL("image/jpeg", 0.92); artData = c; enCours = false; maj();
-            info(F ? "Vérifié : il se scanne. Testez-le avec votre téléphone avant d'imprimer ; s'il hésite, poussez le curseur vers « plus de QR code »." : "Checked: it scans. Test it with your phone before printing.");
-            try { window.qrHit && window.qrHit("etape", "photo:ok"); } catch (e) {}
-            var ap = document.querySelector(".apercu"); if (ap && window.innerWidth < 900) setTimeout(function () { ap.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
-          } catch (e) { enCours = false; err(F ? "Impossible de traiter cette photo." : "Could not process this photo."); }
-        }, 30);
-      }).catch(function () { enCours = false; err(F ? "Connexion impossible, réessayez." : "Connection error, try again."); });
-    }
-    window.photoRefaire = function () { if (img) { clearTimeout(faire.t); faire.t = setTimeout(faire, 400); } };
-    $("ph-file").addEventListener("change", function () {
-      var fi = this.files && this.files[0]; err("");
-      if (!fi) return;
-      if (fi.type && !/^image\//.test(fi.type)) return err(F ? "Choisissez une photo." : "Choose a photo.");
-      var u = URL.createObjectURL(fi), im = new Image();
-      im.onload = function () { img = im; $("ph-reg").hidden = false; faire(); };
-      im.onerror = function () { err(F ? "Cette image ne s'ouvre pas, essayez-en une autre." : "This image can't be opened."); };
-      im.src = u;
-    });
-    $("ph-force").addEventListener("change", faire);
-    $("ph-x").addEventListener("click", function () { img = null; art = null; artData = null; $("ph-file").value = ""; $("ph-reg").hidden = true; info(""); err(""); maj(); });
-  })();
   // Case « Lien modifiable + statistiques » : bascule vers le QR code dynamique avec le lien déjà rempli
   (function () {
     var c = $("u-dyn"); if (!c) return;

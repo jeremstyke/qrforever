@@ -121,31 +121,6 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
-dict(slug="qr-code-sur-photo", type="url", cap="", nav="QR code sur une photo",
-title="QR code sur une photo : mettez votre QR code dans votre image, gratuit",
-desc="Ajoutez votre propre photo en fond de votre QR code : le code est fondu dans l'image et on vérifie qu'il se scanne. Gratuit, sans inscription, la photo reste sur votre appareil.",
-h1="QR code sur une photo : votre image en fond",
-lead="Entrez votre lien, choisissez une photo (votre vitrine, un plat, votre logo, une photo de mariage) et le QR code se fond dedans. Tout se fait dans votre navigateur : la photo n'est envoyée nulle part.",
-body="""<h2>Comment ça marche</h2>
-<p>Le bloc « QR code sur votre photo » est déjà ouvert sur cette page. Trois étapes :</p>
-<ol><li><b>Votre lien</b> : le site, la page ou le document vers lequel le QR code doit mener.</li>
-<li><b>Votre photo</b> : prenez-la depuis votre téléphone ou votre ordinateur, en JPG, PNG ou WebP.</li>
-<li><b>Le résultat</b> : en une seconde, les points du QR code sont fondus dans la photo, prêts à télécharger.</li></ol>
-<h2>On vérifie qu'il se scanne</h2>
-<p>Une belle image qui ne se lit pas ne sert à rien. Avant de vous montrer le résultat, le site lit lui-même le QR code dans l'image, en grand et en petit, comme le ferait un téléphone. S'il n'y arrive pas, il renforce les points jusqu'à ce que le code se lise. Un curseur vous laisse ensuite choisir entre plus de photo ou plus de QR code. Testez quand même avec l'appareil photo de votre téléphone avant d'imprimer.</p>
-<h2>Quelle photo choisir</h2>
-<ul><li><b>Une photo assez lumineuse</b> : les photos très sombres laissent moins de contraste aux points du code.</li>
-<li><b>Un sujet au centre</b> : la photo est recadrée en carré.</li>
-<li><b>Une photo à vous</b> : la vôtre, celle de votre commerce ou une image libre de droits.</li></ul>
-<h2>Votre photo reste chez vous</h2>
-<p>Contrairement à beaucoup de générateurs, rien n'est envoyé sur un serveur : la photo est lue et mélangée au QR code directement dans votre navigateur. Fermez la page, elle disparaît.</p>
-<h2>Garder un QR code modifiable</h2>
-<p>Si le lien risque de changer un jour, créez plutôt un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> : vous changerez le lien plus tard sans réimprimer.</p>""",
-faq=[("C'est gratuit ?","Oui, sans inscription et sans limite."),
-("Ma photo est-elle envoyée sur internet ?","Non. Elle est traitée dans votre navigateur et n'est enregistrée nulle part."),
-("Le QR code se scanne-t-il vraiment ?","Le site vérifie la lecture avant de vous montrer le résultat. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format."),
-("Puis-je ajouter mon logo en plus ?","Le logo au centre marche sur les QR codes classiques. Sur une photo, mettez plutôt votre logo dans la photo elle-même.")]),
-
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
 title="QR code Instagram gratuit pour votre profil",
 desc="Créez un QR code vers votre profil Instagram, aux couleurs d'Instagram ou aux vôtres, avec une légende. Gratuit, sans inscription, à vie.",

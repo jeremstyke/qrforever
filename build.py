@@ -322,13 +322,13 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796862000">
+<link rel="stylesheet" href="{p}style.css?v=1796863000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{d['other_html']}</div></header>
 <main class="wrap">
 <div class="hero hero-panda"><img class="panda-hero" src="/img/panda.webp" width="520" height="520" alt="{'Our panda holding a QR code' if en else 'Notre panda qui tient un QR code'}" fetchpriority="high"><h1>{d['h1']}</h1><p class="lead">{d['lead']}</p>
-<ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul>{'<p class="compteur" aria-live="polite"><span class="pt" aria-hidden="true"></span><b id="qr-total">...</b> QR codes créés sur le site</p>' if (not cfg and not en) else ''}<a class="photo-pousse ia-pill" href="#photo">{'✦ New: your QR code on your photo' if en else '✦ Nouveau : votre QR code sur votre photo'}</a></div>
+<ul class="promesse">{''.join(f'<li>{x}</li>' for x in d['promise'])}</ul>{'<p class="compteur" aria-live="polite"><span class="pt" aria-hidden="true"></span><b id="qr-total">...</b> QR codes créés sur le site</p>' if (not cfg and not en) else ''}</div>
 <div class="outil">
 <div>
 <div class="carte">
@@ -347,13 +347,6 @@ def page(lg, cfg=None):
 <div data-panel="tel" hidden>{champ('f-telnum', f['telnum'], 'tel')}</div>
 </div>
 <div class="secs">
-<details class="sec" id="sec-photo"><summary><span class="sec-ia">✦ {'QR code on your photo' if en else 'QR code sur votre photo'}</span> <i class="sec-new">{'New' if en else 'Nouveau'}</i></summary><div class="sec-in">
-<div class="ia" id="photo"><label for="ph-file">{'Your photo' if en else 'Votre photo'}</label><input id="ph-file" type="file" accept="image/*">
-<p class="petit">{'Your photo stays on your device: it is sent nowhere.' if en else 'Votre photo reste sur votre appareil : elle n&#39;est envoyée nulle part.'}</p>
-<div id="ph-reg" hidden><label for="ph-force">{'More photo / more QR code' if en else 'Plus de photo / plus de QR code'}</label><input id="ph-force" type="range" min="0" max="6" step="1" value="3" style="width:100%"><button type="button" class="btn s" id="ph-x" style="margin-top:8px;padding:8px 12px;font-size:14px">{'Remove the photo' if en else 'Retirer la photo'}</button></div>
-<p class="petit" id="ph-info" aria-live="polite"></p><p class="erreur" id="ph-err" hidden role="alert"></p>
-</div>
-</div></details>
 <details class="sec" id="plus"><summary>{'Colors' if en else 'Couleurs'}</summary><div class="sec-in">
 <p class="petit" style="margin:2px 0 0">{d['presets']}</p><div class="presets">{pre_html}</div>
 <div class="reglages">
@@ -366,7 +359,6 @@ def page(lg, cfg=None):
 <label class="chk"><input id="c-transp" type="checkbox"> {d['transp']}</label>
 </div></details>
 <details class="sec" id="sec-logo"><summary>{'Logo' if en else 'Logo'}</summary><div class="sec-in">
-<p class="logo-ia-note">{"The logo only works on classic QR codes, not on a photo: put your logo in the photo itself." if en else "Le logo marche seulement sur les QR codes classiques, pas sur une photo : mettez plutôt votre logo dans la photo elle-même."}</p>
 <label for="logo">{d['logo']}</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
 <div class="galerie" id="galerie" role="group" aria-label="{'Ready-made icons' if en else 'Icônes prêtes'}"></div>
 <button type="button" class="btn s" id="logo-x" hidden style="margin-top:8px;padding:8px 12px;font-size:14px">{d['logo_x']}</button>
@@ -398,11 +390,11 @@ def page(lg, cfg=None):
 <button type="button" class="btn" id="emb-cp">{'Copy the code' if en else 'Copier le code'}</button></div>
 <p class="test">{d['test']}</p>{'' if en else '<p class="petit m-lien"><a href="/qr-code-en-masse/">Besoin de dizaines de QR codes ? Créez-les en masse depuis Excel</a></p>'}</div></aside>
 </div>
-<section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=3" data-src="/demo/demo-{lg}.mp4?v=3" aria-label="{'Demo: create a QR code, change its color and download it' if en else 'Démo : créer un QR code, changer sa couleur et le télécharger'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Want something unique? Add your own photo and your QR code blends into it.' if en else 'Envie d&#39;un QR code unique ? Ajoutez votre photo et votre QR code se fond dedans.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
+<section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=3" data-src="/demo/demo-{lg}.mp4?v=3" aria-label="{'Demo: create a QR code, change its color and download it' if en else 'Démo : créer un QR code, changer sa couleur et le télécharger'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js?v=1796862000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796862000"></script>
+<script src="{p}track.js?v=1796863000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796863000"></script>
 </body></html>
 """
 
@@ -416,7 +408,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796862000">
+<link rel="stylesheet" href="/style.css?v=1796863000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -424,7 +416,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 
 def pied(lg="fr"):
     return f"""<footer><div class="wrap">{L[lg]['foot']}</div></footer>
-<script src="/track.js?v=1796862000" defer></script>
+<script src="/track.js?v=1796863000" defer></script>
 </body></html>
 """
 
@@ -763,7 +755,7 @@ LEGAL = {
 <h2>Responsable du traitement</h2><p>Particulier, site édité à titre non professionnel. Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a choisi de rester anonyme : son identité a été communiquée à l'hébergeur. Contact : <a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a>.</p>
 <h2>QR codes classiques : aucune donnée envoyée</h2><p>Les QR codes classiques, y compris ceux créés en masse depuis une liste ou un fichier Excel, sont dessinés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, fichiers et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p>
 <h2>Compte et QR codes dynamiques</h2><p>Si vous créez un compte, nous enregistrons votre adresse e-mail, le nom et la destination de vos QR codes dynamiques, et les statistiques de scans (date, type de téléphone, navigateur, langue, fuseau horaire, heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée : ni adresse IP, ni identifiant. Base légale : l'exécution du service que vous demandez. Durée : jusqu'à la suppression de votre compte, que vous pouvez faire vous-même à tout moment depuis votre espace « Mes QR codes ».</p>
-<h2>QR code sur une photo</h2><p>Quand vous mettez votre QR code sur une photo, la photo est traitée dans votre navigateur : elle n'est envoyée sur aucun serveur et n'est pas enregistrée.</p>
+
 <h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé, la provenance de la visite et le nombre de QR codes créés (avec leur type, jamais leur contenu). Aucun cookie n'est utilisé pour cette mesure : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite. Ces données sont conservées 13 mois au plus.</p>
 <h2>Publicité</h2><p>Le site est financé par la publicité Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour afficher des annonces, selon vos choix. Vous pouvez gérer vos préférences dans la fenêtre de consentement affichée par Google, ou sur la page <a href="https://adssettings.google.com" rel="noopener">Paramètres des annonces</a> de Google. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">comment Google utilise les données des sites partenaires</a>.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires signalés comme tels (Amazon notamment). Si vous cliquez, le site partenaire peut déposer ses propres cookies, selon sa politique de confidentialité.</p>
@@ -779,7 +771,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796862000"><script src="{pre}track.js?v=1796862000" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796863000"><script src="{pre}track.js?v=1796863000" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
@@ -958,7 +950,7 @@ def redir_en(rel, cible):
 if not ANGLAIS:
     import shutil; shutil.rmtree("en", ignore_errors=True)
     for _en, _fr in EN2FR.items(): redir_en(_en.lstrip("/") + "index.html", _fr)
-    redir_en("en/ai-qr-code-logo/index.html", "/qr-code-sur-photo/")
+    redir_en("en/ai-qr-code-logo/index.html", "/")
 if ANGLAIS: w("en/index.html", page("en"))
 if ANGLAIS:
   for c in PAGES_EN: w(f"en/{c['slug']}/index.html", outil_verif(page("en", c), "en", c) if c.get("outil") == "verif" else page("en", c))
@@ -990,7 +982,7 @@ if DOMAIN:
       + "".join(f'<url><loc>{DOMAIN}/en/{c["slug"]}/</loc></url>' for c in PAGES_EN)
       + "".join(f'<url><loc>{DOMAIN}/en/guides/{g["slug"]}/</loc><lastmod>{g["date"]}</lastmod></url>' for g in GUIDES_EN)) + '</urlset>\n')
 # Anciennes adresses renommées : page de redirection (canonical vers la nouvelle)
-ANCIENNES = {"logo-qr-code-ia/index.html": "/qr-code-sur-photo/", "qr-code-ia/index.html": "/qr-code-sur-photo/"}
+ANCIENNES = {"logo-qr-code-ia/index.html": "/", "qr-code-ia/index.html": "/", "qr-code-sur-photo/index.html": "/"}
 for chemin, cible in ANCIENNES.items():
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     open(chemin, "w").write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Redirection</title><link rel="canonical" href="{DOMAIN}{cible}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={cible}"><script>location.replace("{cible}"+location.search+location.hash)</script></head><body><a href="{cible}">{DOMAIN}{cible}</a></body></html>\n')

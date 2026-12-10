@@ -111,30 +111,6 @@ faq=[("Is adding a logo free?","Yes, with no account and no watermark."),
 ("Which file formats are accepted?","PNG, JPG, SVG and WebP."),
 ("Is my logo uploaded to your server?","No. It stays in your browser.")]),
 
-dict(slug="ai-qr-code", fr="qr-code-sur-photo", type="url", cap="", nav="AI QR code",
-title="Free AI QR code generator: describe your business, AI designs it",
-desc="Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up.",
-h1="Free AI QR code: AI designs it for you",
-lead="Tap \"Create my QR code with AI\" and describe your business or the style you want: Neapolitan pizzeria, chic hair salon black and gold, rustic wedding. The AI draws an original logo for the center and picks matching colors, dot shapes and a caption.",
-body="""<h2>How it works</h2>
-<p>Write a short description, for example "a slice of pizza" or "initials JD in gold". The AI draws a small SVG icon designed to stay clear in the center of a QR code, even printed small. It also picks everything else in the same theme: the dot color (sometimes a gradient), the corner color, a lightly tinted background, the dot shape and a caption such as \"Scan for our menu\": tomato red and brown for a pizzeria, coffee tones for a tea room, green for a florist. The colors stay dark on a light background so every phone can read the code.</p>
-<h2>Free, with a daily limit</h2>
-<p>You get one free AI logo per day. If you do not like the result, a short 10-second ad lets you create another one, up to 3 more that day. That is what pays for the service. The QR code itself stays free, with no sign-up and no end date.</p>
-<h2>Describe your logo well</h2>
-<ul><li><b>One object</b>: "a steaming coffee cup" works better than "a coffee with croissants, a shop window and a cat".</li>
-<li><b>Your trade or product</b>: bakery, plumber, hair salon, food truck, mountain cabin.</li>
-<li><b>A color if it matters</b>: "golden scissors", "an apple green leaf".</li>
-<li><b>Initials</b>: up to 3 letters, for example "initials MB, elegant style".</li></ul>
-<p>Not convinced? Change a word and try again. You can also adjust the colors by hand afterwards.</p>
-<h2>An original logo, never a brand</h2>
-<p>The AI always draws a new icon. It does not copy the logo of a brand, a chain or a famous character, even if asked: it suggests a generic icon for the same activity instead. If you already have your own logo, simply upload it in "Logo in the center".</p>
-<h2>Before printing</h2>
-<p>Test the code with two or three phones. Download it as SVG for print: the logo and the code stay sharp at any size. If you may change the link later without reprinting, create a free dynamic QR code instead: the logo and colors are saved with it.</p>""",
-faq=[("Is the AI logo free?","Yes, one per day for free. After that, a short 10-second ad lets you create up to 3 more."),
-("Can I use the logo elsewhere?","The logo is designed for the center of the QR code. It is original, but for a real company logo, a designer is a better choice."),
-("Can the AI recreate my franchise logo?","No, it does not copy any brand. If you have the right to use that logo, upload the file in \"Logo in the center\"."),
-("Will the code still scan?","Yes: we switch to the highest error correction and the chosen colors stay dark on a light background. Still, test before printing.")]),
-
 dict(slug="instagram-qr-code", fr="qr-code-instagram", type="url", cap="Follow us on Instagram", nav="Instagram QR code",
 title="Free Instagram QR code for your profile",
 desc="Create a free Instagram QR code that opens your profile. Add your colors and a caption, download it in HD, and print it anywhere. No sign-up.",
