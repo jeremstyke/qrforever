@@ -322,17 +322,16 @@
       x0.fillStyle = "#fff"; x0.fillRect(0, 0, S, S);
       x0.drawImage(img, (w - k) / 2, (h - k) / 2, k, k, 0, 0, S, S);
       var id = x0.getImageData(0, 0, S, S), p = id.data, n = q.n, M = n + 4, m = S / M;
-      var coeur = (0.3 + 0.06 * f) / 2, c2 = coeur * coeur, fc = 0.85, fb = 0.12 + 0.1 * f, fz = 0.35 + 0.1 * f;
+      // Chaque module entier est assombri ou éclairci (la photo reste visible dedans) : plus net et plus fiable que des points
+      var a0 = 0.35 + 0.05 * f, fz = 0.75;
       for (var y = 0; y < S; y++) {
-        var gy = Math.floor(y / m) - 2, fy = (y / m) % 1 - 0.5;
+        var gy = Math.floor(y / m) - 2;
         for (var x = 0; x < S; x++) {
           var gx = Math.floor(x / m) - 2, i = (y * S + x) * 4, sombre, a;
           if (gx < 0 || gy < 0 || gx >= n || gy >= n) { sombre = false; a = fz; }
           else {
             sombre = q.d[gy * n + gx] === 1;
-            var fx = (x / m) % 1 - 0.5;
-            var finder = (gx < 8 && gy < 8) || (gx >= n - 8 && gy < 8) || (gx < 8 && gy >= n - 8);
-            a = finder ? 0.8 : (fx * fx + fy * fy < c2 ? fc : fb);
+            a = ((gx < 8 && gy < 8) || (gx >= n - 8 && gy < 8) || (gx < 8 && gy >= n - 8)) ? 0.85 : a0;
           }
           for (var c = 0; c < 3; c++) { var v0 = p[i + c]; p[i + c] = sombre ? v0 * (1 - a) * 0.55 : v0 + (255 - v0) * a; }
         }
@@ -340,9 +339,10 @@
       x0.putImageData(id, 0, 0);
       return cv;
     }
-    function lit(cv, taille, c) {
+    // flou = 1 : imite une photo de téléphone un peu floue
+    function lit(cv, taille, c, flou) {
       var t = document.createElement("canvas"); t.width = t.height = taille;
-      var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, taille, taille);
+      var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; if (flou) x.filter = "blur(1px)"; x.drawImage(cv, 0, 0, taille, taille);
       var r = window.jsQR(x.getImageData(0, 0, taille, taille).data, taille, taille, { inversionAttempts: "dontInvert" });
       return !!(r && r.data === c);
     }
@@ -356,11 +356,11 @@
           try {
             var q = matrice(c); if (!q) throw 0;
             var f0 = +$("ph-force").value, cv = null, f;
-            for (f = f0; f <= 6; f++) { cv = fondre(q, f); if (lit(cv, 640, c) && lit(cv, 300, c)) break; }
+            for (f = f0; f <= 6; f++) { cv = fondre(q, f); if (lit(cv, 640, c) && lit(cv, 300, c) && lit(cv, 180, c, 1)) break; }
             if (f > 6) { enCours = false; art = null; artData = null; maj(); info(""); return err(F ? "Cette photo est trop sombre ou trop chargée pour que le QR code se lise. Essayez une photo plus claire." : "This photo is too dark or busy for the code to scan. Try a lighter photo."); }
             if (f !== f0) $("ph-force").value = f;
             art = cv.toDataURL("image/jpeg", 0.92); artData = c; enCours = false; maj();
-            info(F ? "Vérifié : il se scanne. Testez-le aussi avec votre téléphone avant d'imprimer." : "Checked: it scans. Test it with your phone too before printing.");
+            info(F ? "Vérifié : il se scanne. Testez-le avec votre téléphone avant d'imprimer ; s'il hésite, poussez le curseur vers « plus de QR code »." : "Checked: it scans. Test it with your phone before printing.");
             try { window.qrHit && window.qrHit("etape", "photo:ok"); } catch (e) {}
             var ap = document.querySelector(".apercu"); if (ap && window.innerWidth < 900) setTimeout(function () { ap.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
           } catch (e) { enCours = false; err(F ? "Impossible de traiter cette photo." : "Could not process this photo."); }
@@ -371,7 +371,7 @@
     $("ph-file").addEventListener("change", function () {
       var fi = this.files && this.files[0]; err("");
       if (!fi) return;
-      if (!/^image\/(jpeg|png|webp)$/.test(fi.type)) return err(F ? "Choisissez une photo en JPG, PNG ou WebP." : "Choose a JPG, PNG or WebP photo.");
+      if (fi.type && !/^image\//.test(fi.type)) return err(F ? "Choisissez une photo." : "Choose a photo.");
       var u = URL.createObjectURL(fi), im = new Image();
       im.onload = function () { img = im; $("ph-reg").hidden = false; faire(); };
       im.onerror = function () { err(F ? "Cette image ne s'ouvre pas, essayez-en une autre." : "This image can't be opened."); };

@@ -322,7 +322,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796860000">
+<link rel="stylesheet" href="{p}style.css?v=1796862000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{d['other_html']}</div></header>
@@ -348,9 +348,9 @@ def page(lg, cfg=None):
 </div>
 <div class="secs">
 <details class="sec" id="sec-photo"><summary><span class="sec-ia">✦ {'QR code on your photo' if en else 'QR code sur votre photo'}</span> <i class="sec-new">{'New' if en else 'Nouveau'}</i></summary><div class="sec-in">
-<div class="ia" id="photo"><label for="ph-file">{'Your photo' if en else 'Votre photo'}</label><input id="ph-file" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="ia" id="photo"><label for="ph-file">{'Your photo' if en else 'Votre photo'}</label><input id="ph-file" type="file" accept="image/*">
 <p class="petit">{'Your photo stays on your device: it is sent nowhere.' if en else 'Votre photo reste sur votre appareil : elle n&#39;est envoyée nulle part.'}</p>
-<div id="ph-reg" hidden><label for="ph-force">{'More photo / more QR code' if en else 'Plus de photo / plus de QR code'}</label><input id="ph-force" type="range" min="0" max="6" step="1" value="1" style="width:100%"><button type="button" class="btn s" id="ph-x" style="margin-top:8px;padding:8px 12px;font-size:14px">{'Remove the photo' if en else 'Retirer la photo'}</button></div>
+<div id="ph-reg" hidden><label for="ph-force">{'More photo / more QR code' if en else 'Plus de photo / plus de QR code'}</label><input id="ph-force" type="range" min="0" max="6" step="1" value="3" style="width:100%"><button type="button" class="btn s" id="ph-x" style="margin-top:8px;padding:8px 12px;font-size:14px">{'Remove the photo' if en else 'Retirer la photo'}</button></div>
 <p class="petit" id="ph-info" aria-live="polite"></p><p class="erreur" id="ph-err" hidden role="alert"></p>
 </div>
 </div></details>
@@ -402,7 +402,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js?v=1796860000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796860000"></script>
+<script src="{p}track.js?v=1796862000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796862000"></script>
 </body></html>
 """
 
@@ -416,7 +416,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796860000">
+<link rel="stylesheet" href="/style.css?v=1796862000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -424,7 +424,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 
 def pied(lg="fr"):
     return f"""<footer><div class="wrap">{L[lg]['foot']}</div></footer>
-<script src="/track.js?v=1796860000" defer></script>
+<script src="/track.js?v=1796862000" defer></script>
 </body></html>
 """
 
@@ -779,7 +779,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796860000"><script src="{pre}track.js?v=1796860000" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796862000"><script src="{pre}track.js?v=1796862000" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """
