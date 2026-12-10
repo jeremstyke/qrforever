@@ -265,8 +265,8 @@ def plier(h):
         n += 1
     return "".join(out) + encart
 
-RESEAU = {"fr": '<span>Lien <b id="reseau-nom"></b> détecté.</span> <button type="button" class="btn s" id="reseau-ok">Appliquer le style</button><p class="petit" style="margin:6px 0 0">Couleurs de la plateforme et légende adaptée. Pour ajouter son logo, importez-le dans « Logo au centre » (utilisez le logo officiel fourni par la plateforme).</p>',
- "en": '<span><b id="reseau-nom"></b> link detected.</span> <button type="button" class="btn s" id="reseau-ok">Apply the style</button><p class="petit" style="margin:6px 0 0">Platform colors and a matching caption. To add its logo, upload it in "Logo in the center" (use the official logo provided by the platform).</p>'}
+RESEAU = {"fr": '<span>Lien <b id="reseau-nom"></b> détecté : logo, couleurs et légende ajoutés.</span> <button type="button" class="btn s" id="reseau-ok">Retirer ce style</button><p class="petit" style="margin:6px 0 0">Vous pouvez aussi changer chaque réglage plus bas (couleurs, logo, légende).</p>',
+ "en": '<span><b id="reseau-nom"></b> link detected: logo, colors and caption added.</span> <button type="button" class="btn s" id="reseau-ok">Remove this style</button>'}
 CHOIX = {"fr": '''<div class="choix" role="group" aria-label="Choisir le type de QR code">
 <div class="choix-item actif" aria-current="true"><span class="radio"></span><div class="choix-txt"><b>QR code classique</b><span>Le lien est inscrit dans le code. Sans compte, il marche pour toujours.</span></div></div>
 <a class="choix-item" href="/qr-code-dynamique/"><span class="radio"></span><div class="choix-txt"><b>QR code dynamique</b><span>Changez le lien après impression et voyez les scans. Compte gratuit.</span></div><span class="choix-fleche" aria-hidden="true">›</span></a>
@@ -322,7 +322,7 @@ def page(lg, cfg=None):
 <title>{d['title']}</title><meta name="description" content="{d['desc']}">
 {alt}<meta property="og:title" content="{d['title']}"><meta property="og:description" content="{d['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{DOMAIN}/og/{(cfg["slug"] if cfg else "accueil")}.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{p}style.css?v=1796863000">
+<link rel="stylesheet" href="{p}style.css?v=1796864000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body{start}>
 <header class="top"><div class="wrap"><a class="logo" href="{'/en/' if en else (p if p else './')}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{d['other_html']}</div></header>
@@ -394,7 +394,7 @@ def page(lg, cfg=None):
 {d['body']}
 </main>
 <footer><div class="wrap">{d['foot']}</div></footer>
-<script src="{p}track.js?v=1796863000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796863000"></script>
+<script src="{p}track.js?v=1796864000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796864000"></script>
 </body></html>
 """
 
@@ -408,7 +408,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alternates(chemin_fr)}<meta property="og:locale" content="{"en_US" if lg == "en" else "fr_FR"}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}"><meta property="og:image" content="{DOMAIN}/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="QR Code Gratuit"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=1796863000">
+<link rel="stylesheet" href="/style.css?v=1796864000">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{"/en/" if lg == "en" else "/"}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a>{lien_langue(lg, chemin)}</div></header>
@@ -416,7 +416,7 @@ def entete(title, desc, canon, og, ld, pre="/", lg="fr"):
 
 def pied(lg="fr"):
     return f"""<footer><div class="wrap">{L[lg]['foot']}</div></footer>
-<script src="/track.js?v=1796863000" defer></script>
+<script src="/track.js?v=1796864000" defer></script>
 </body></html>
 """
 
@@ -771,7 +771,7 @@ LEGAL = {
 
 def legal(path, lg, title, pre, body, other):
     home = pre
-    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796863000"><script src="{pre}track.js?v=1796863000" defer></script></head><body>
+    return f"""<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="robots" content="noindex"><link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css?v=1796864000"><script src="{pre}track.js?v=1796864000" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}"><img class="logo-panda" src="/img/panda-tete.webp" width="56" height="32" alt=""><span class="nom">{MARQUE[lg]}<small>{SOUS_MARQUE[lg]}</small></span></a></div></header>
 <main class="wrap"><section class="texte" style="margin-top:24px">{body}</section></main></body></html>
 """

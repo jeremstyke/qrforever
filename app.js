@@ -138,21 +138,38 @@
     [/(^|\.)(t\.me|telegram\.me)$/, "Telegram", "#229ed9", "#229ed9", "Rejoignez-nous sur Telegram", "Join us on Telegram"],
     [/(^|\.)snapchat\.com$/, "Snapchat", "#12151c", "#12151c", "Ajoutez-nous sur Snapchat", "Add us on Snapchat", null, "#fffc00"]
   ];
-  var detecte = null;
+  // Lien d'un réseau détecté : logo, couleurs et légende appliqués tout seuls ; un bouton les retire
+  var detecte = null, logoAuto = null, styleAuto = null, styleRetire = null;
+  function styleDefaut() {
+    $("c-fg").value = "#12151c"; $("c-eye").value = "#12151c"; $("c-bg").value = "#ffffff";
+    $("c-grad").checked = false; $("c-fg2").parentNode.parentNode.hidden = true;
+    $("t-on").checked = false; $("t-cap").value = "";
+    if (logoAuto) { logo = null; logoAuto = null; choisirLogo.n = (choisirLogo.n || 0) + 1; marquer(null); $("logo-x").hidden = true; }
+    maj();
+  }
+  function appliquer(r) {
+    $("c-fg").value = r[2]; $("c-eye").value = r[3]; $("c-bg").value = r[9] || "#ffffff";
+    $("c-grad").checked = !!r[6]; if (r[6]) $("c-fg2").value = r[6]; $("c-fg2").parentNode.parentNode.hidden = !r[6];
+    $("t-on").checked = true; $("t-cap").value = L === "fr" ? r[4] : r[5];
+    styleAuto = r[1]; maj();
+    if (!logo || logoAuto) logoReseau(r[1], true);
+    try { window.qrHit && window.qrHit("etape", "style:" + r[1]); } catch (e) {}
+  }
   function detecter() {
     var r = null;
     if (type === "url") { try { var h = new URL(contenu()).hostname.replace(/^www\./, ""); RESEAUX.forEach(function (x) { if (!r && x[0].test(h)) r = x; }); } catch (e) {} }
     detecte = r;
-    $("reseau").hidden = !r;
     if (r) $("reseau-nom").textContent = r[1];
+    if (r && styleAuto !== r[1] && styleRetire !== r[1]) appliquer(r);
+    else if (!r && styleAuto) { styleAuto = null; styleRetire = null; styleDefaut(); }
+    $("reseau").hidden = !r;
+    $("reseau-ok").textContent = styleAuto ? (L === "fr" ? "Retirer ce style" : "Remove this style") : (L === "fr" ? "Remettre le style" : "Apply the style");
   }
   $("reseau-ok").addEventListener("click", function () {
     var r = detecte; if (!r) return;
-    $("c-fg").value = r[2]; $("c-eye").value = r[3]; $("c-bg").value = r[9] || "#ffffff";
-    $("c-grad").checked = !!r[6]; if (r[6]) $("c-fg2").value = r[6]; $("c-fg2").parentNode.parentNode.hidden = !r[6];
-    $("t-on").checked = true; $("t-cap").value = L === "fr" ? r[4] : r[5];
-    $("reseau").hidden = true; maj(); logoReseau(r[1]);
-    try { window.qrHit && window.qrHit("etape", "style:" + r[1]); } catch (e) {}
+    if (styleAuto) { styleRetire = r[1]; styleAuto = null; styleDefaut(); }
+    else { styleRetire = null; appliquer(r); }
+    detecter();
   });
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "f-url") detecter(); });
 
@@ -167,17 +184,18 @@
   $("logo").addEventListener("change", function () {
     var f = this.files && this.files[0]; if (!f) return;
     if (f.size > 5e6) { alert(T.logoBig); this.value = ""; return; }
-    var r = new FileReader(); r.onload = function () { logo = r.result; $("logo-x").hidden = false; maj(); }; r.readAsDataURL(f);
+    var r = new FileReader(); r.onload = function () { logo = r.result; logoAuto = null; $("logo-x").hidden = false; maj(); }; r.readAsDataURL(f);
   });
-  $("logo-x").addEventListener("click", function () { logo = null; $("logo").value = ""; this.hidden = true; marquer(null); maj(); });
+  $("logo-x").addEventListener("click", function () { logo = null; logoAuto = null; $("logo").value = ""; this.hidden = true; marquer(null); maj(); });
 
   // Galerie : toutes les images du dossier /logos/ (liste dans /logos/index.json), un clic les place au centre
   var GAL = [];
   function marquer(f) { [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); }); }
-  function choisirLogo(f) {
-    fetch("/logos/" + f).then(function (r) { return r.blob(); }).then(function (bl) {
-      var rd = new FileReader(); rd.onload = function () { logo = rd.result; $("logo").value = ""; $("logo-x").hidden = false; marquer(f); maj(); }; rd.readAsDataURL(bl);
-    });
+  function choisirLogo(f, auto) {
+    logoAuto = auto || null; var jeton = (choisirLogo.n = (choisirLogo.n || 0) + 1);
+    fetch("/logos/" + f).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
+      var rd = new FileReader(); rd.onload = function () { if (jeton !== choisirLogo.n || (auto && logoAuto !== auto)) return; logo = rd.result; $("logo").value = ""; $("logo-x").hidden = false; marquer(f); maj(); }; rd.readAsDataURL(bl);
+    }).catch(function () {});
     try { window.qrHit && window.qrHit("etape", "logo:" + f); } catch (e) {}
   }
   var gal = $("galerie");
@@ -186,10 +204,11 @@
     gal.innerHTML = l.map(function (f) { var n = f.replace(/^ic-/, "").replace(/\.\w+$/, ""); return '<button type="button" data-f="' + f + '" aria-pressed="false" title="' + n + '"><img src="/logos/' + f + '" alt="' + n + '" loading="lazy" width="40" height="40"></button>'; }).join("");
     [].forEach.call(gal.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") === "true") { $("logo-x").click(); } else choisirLogo(b.dataset.f); }); });
   }).catch(function () {});
-  function logoReseau(nom) {
+  var LOGO_R = { googlemaps: "ic-lieu.svg", linkedin: "linkedin.png" };
+  function logoReseau(nom, auto) {
     var k = nom.toLowerCase().replace(/[^a-z]/g, "");
-    var f = GAL.filter(function (x) { return x.replace(/\.\w+$/, "").toLowerCase().replace(/[^a-z]/g, "") === k; })[0];
-    if (f) choisirLogo(f);
+    var f = LOGO_R[k] || GAL.filter(function (x) { return x.replace(/\.\w+$/, "").toLowerCase().replace(/[^a-z]/g, "") === k; })[0] || (k + ".svg");
+    choisirLogo(f, auto ? nom : null);
   }
 
   // Téléchargements, avec la légende sous le code si elle est activée
