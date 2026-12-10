@@ -74,15 +74,14 @@
   function montrerArt() {
     var im = $("qr").querySelector(".art-img"), cv = $("qr").querySelector("canvas");
     if (art) {
-      if (!im) { im = document.createElement("img"); im.className = "art-img"; im.alt = L === "fr" ? "QR code créé par l'IA" : "AI-made QR code"; $("qr").appendChild(im); }
+      if (!im) { im = document.createElement("img"); im.className = "art-img"; im.alt = L === "fr" ? "QR code sur votre photo" : "QR code on your photo"; $("qr").appendChild(im); }
       im.src = art; if (cv) cv.style.display = "none";
     } else { if (im) im.remove(); if (cv) cv.style.display = ""; }
     document.body.classList.toggle("mode-art", !!art);
   }
   function maj() {
     var c = contenu();
-    try { window.iaMaj && window.iaMaj(); } catch (e) {}
-    if (art && c !== artData) { art = null; artData = null; if ($("ia-res")) $("ia-res").hidden = true; var ai = $("ia-info"); if (ai) ai.textContent = L === "fr" ? "Le contenu a changé : l'image IA ne correspondait plus, recréez-la pour ce nouveau contenu." : "The content changed: the AI image no longer matched, create it again."; }
+    if (art && c !== artData) { art = null; artData = null; try { window.photoRefaire && window.photoRefaire(); } catch (e) {} }
     var sl = $("sec-logo"); if (sl) { sl.classList.toggle("logo-off", !!art); var li = $("logo"); if (li) li.disabled = !!art; }
     $("vide").hidden = !!c;
     $("qr").classList.toggle("flou", !c);
@@ -295,281 +294,91 @@
   try { var pu = new URLSearchParams(location.search).get("u"); if (pu && /^https:\/\/qrcodegratuit\.org\/r\/[a-z0-9]{6}$/.test(pu)) { $("f-url").value = pu; } } catch (e) {}
   var st = document.body.dataset.start;
   if (st) { var us = document.body.dataset.usage; var tb = us ? document.querySelector('[data-u="' + us + '"]') : document.querySelector('[data-type="' + st + '"]'); if (tb && (st !== "url" || us)) tb.click(); if (document.body.dataset.cap) { $("t-cap").placeholder = document.body.dataset.cap; $("t-cap").value = document.body.dataset.cap; $("t-on").checked = true; } }
-  // Logo créé par IA : 1 par jour, puis une courte pub de 10 secondes pour en refaire (max 3 de plus)
+  // QR code sur votre photo (10 déc 2026, remplace l'IA) : tout se fait dans le navigateur, la photo n'est envoyée nulle part.
+  // Les points du QR code sont fondus dans la photo, puis le site vérifie la lecture (jsQR) et renforce si besoin.
   (function () {
-    if (!$("ia-form")) return;
-    var F = L === "fr", API = "https://txvrlvcxfnylnrpdrxtt.supabase.co/functions/v1/qrdyn";
-    // Page dédiée au logo IA : options et formulaire déjà ouverts
-    if (/\/(qr-code-ia|ai-qr-code|logo-qr-code-ia|ai-qr-code-logo)\//.test(location.pathname) || /[?&]ia=1/.test(location.search)) { $("sec-ia").open = true; }
-    [].forEach.call(document.querySelectorAll(".ia-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-ia").open = true; $("sec-ia").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { try { ((iaL && !iaL.value) ? iaL : $("ia-desc")).focus({ preventScroll: true }); } catch (e) {} }, 500); try { window.qrHit && window.qrHit("etape", "ia:pousse"); } catch (e) {} }); });
-    // Attente visible pendant que l'IA travaille (20 à 40 secondes)
-    var chT = null;
-    function charge(on) {
-      var z = $("ia-attente");
-      if (!z) { z = document.createElement("div"); z.id = "ia-attente"; z.className = "ia-attente"; z.innerHTML = '<div class="ia-barre"><i></i></div><p class="petit" id="ia-att-txt"></p>'; $("ia-form").appendChild(z); }
-      var q = document.querySelector(".sticker"); if (q) q.classList.toggle("ia-dessine", on);
-      clearInterval(chT); z.hidden = !on; if (!on) return;
-      var msgs = F ? ["L'IA imagine votre scène...", "Elle peint l'image autour de votre QR code...", "Elle ajoute les détails et la lumière...", "On vérifie que le code se scanne bien...", "Presque fini, encore quelques secondes..."] : ["The AI is imagining your scene...", "Painting the image around your QR code...", "Adding details and light...", "Checking that the code scans well...", "Almost done, a few more seconds..."];
-      var i = 0; $("ia-att-txt").textContent = msgs[0];
-      chT = setInterval(function () { i = Math.min(i + 1, msgs.length - 1); $("ia-att-txt").textContent = msgs[i]; }, 12000);
-      z.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (!$("ph-file")) return;
+    var F = L === "fr", img = null, jsqrP = null, enCours = false;
+    if (/\/(qr-code-sur-photo|qr-code-ia|ai-qr-code)\//.test(location.pathname) || /[?&](photo|ia)=1/.test(location.search)) $("sec-photo").open = true;
+    [].forEach.call(document.querySelectorAll(".photo-pousse"), function (x) { x.addEventListener("click", function (e) { e.preventDefault(); $("sec-photo").open = true; $("sec-photo").scrollIntoView({ behavior: "smooth", block: "start" }); try { window.qrHit && window.qrHit("etape", "photo:pousse"); } catch (e) {} }); });
+    function chargerJsQR() {
+      if (window.jsQR) return Promise.resolve();
+      if (!jsqrP) jsqrP = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "/jsqr.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+      return jsqrP;
     }
-    var JOUR = new Date().toISOString().slice(0, 10);
-    function credit() { try { return localStorage.getItem("qr_ia_credit") === JOUR; } catch (e) { return false; } }
-    function setCredit(on) { try { if (on) localStorage.setItem("qr_ia_credit", JOUR); else localStorage.removeItem("qr_ia_credit"); } catch (e) {} }
-    // Dernier design IA gardé pour le retrouver en revenant sur le site
-    function garder(j) { try { localStorage.setItem("qr_ia_der", JSON.stringify({ svg: j.svg, design: j.design || null, desc: $("ia-desc").value })); } catch (e) {} }
-    function appliquer(j) {
-      logo = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(j.svg)));
-      $("logo").value = ""; $("logo-x").hidden = false;
-      var D = j.design, H = /^#[0-9a-f]{6}$/i;
-      if (D && H.test(D.points) && H.test(D.coins)) {
-        $("c-fg").value = D.points; $("c-eye").value = D.coins; $("c-bg").value = H.test(D.fond) ? D.fond : "#ffffff"; $("c-transp").checked = false;
-        $("c-grad").checked = !!(D.degrade && H.test(D.degrade)); if ($("c-grad").checked) $("c-fg2").value = D.degrade; $("c-fg2").parentNode.parentNode.hidden = !$("c-grad").checked;
-        if (D.formePoints) $("s-dots").value = D.formePoints; if (D.formeCoins) $("s-eye").value = D.formeCoins; if (D.formeCentre) $("s-eyedot").value = D.formeCentre;
-        if (D.legende) { $("t-on").checked = true; $("t-cap").value = D.legende; }
-      } else if (j.couleurs && H.test(j.couleurs.points) && H.test(j.couleurs.coins)) { $("c-fg").value = j.couleurs.points; $("c-eye").value = j.couleurs.coins; $("c-bg").value = "#ffffff"; $("c-grad").checked = false; }
-      [].forEach.call(document.querySelectorAll("#galerie button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    function info(t) { $("ph-info").textContent = t || ""; }
+    function err(t) { $("ph-err").textContent = t || ""; $("ph-err").hidden = !t; }
+    function matrice(c) {
+      var q = new QRCodeStyling({ width: 64, height: 64, data: c, qrOptions: { errorCorrectionLevel: "H" } });
+      var m = q._qr; if (!m) return null;
+      var n = m.getModuleCount(), d = [];
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) d.push(m.isDark(y, x) ? 1 : 0);
+      return { n: n, d: d };
     }
-    // En revenant sur le site : proposer de reprendre le dernier QR code IA (lien simple)
-    (function () { var der = null; try { der = JSON.parse(localStorage.getItem("qr_art_der") || "null"); } catch (e) {}
-      if (!der || !der.art || !der.data) return;
-      var b = document.createElement("button"); b.type = "button"; b.className = "lienbtn ia-reprendre"; b.textContent = F ? "Reprendre mon dernier QR code IA" : "Reuse my last AI QR code";
-      b.addEventListener("click", function () {
-        var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click();
-        if ($("f-url")) { $("f-url").value = der.data; }
-        if ($("u-on")) $("u-on").checked = false;
-        art = der.art; artData = contenu(); if (artData !== der.data) { art = null; artData = null; }
-        if (der.desc) $("ia-desc").value = der.desc; b.hidden = true; maj();
-      });
-      $("ia").insertBefore(b, $("ia-form")); })();
-    // Résultat IA : affiché dans le bloc IA et on remonte à l'aperçu du QR code
-    function resultat() {
-      if (!art) { $("ia-res").hidden = true; return; }
-      $("ia-res-img").src = art; $("ia-res").hidden = false;
-      // Une fois l'IA finie : retour sur la vue du QR code
-      var ap = document.querySelector(".apercu");
-      setTimeout(function () { (ap || $("ia-res")).scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
-    }
-    $("ia-res-dl").addEventListener("click", function () { $("dl-png").click(); });
-    $("ia-res-cp").addEventListener("click", function () { if ($("cp-png") && !$("cp-png").hidden) $("cp-png").click(); else $("dl-png").click(); });
-    // Jauge : images IA du jour (9 déc 17h57 : tout gratuit, 20 par jour et par personne)
-    var IA_MAX = 0, iaN = null, iaC = 0; // 0 = pas de limite par personne
-    function jauge(n, c) {
-      if (!IA_MAX) { iaN = n || 0; if ($("ia-jauge")) $("ia-jauge").hidden = true; return; } // 9 déc 18h03 : plus de limite par personne
-      if (n == null || !$("ia-jauge")) return; iaN = Math.max(0, Math.min(IA_MAX, n)); if (c != null) iaC = c; var r = IA_MAX - iaN;
-      $("ia-jauge-txt").textContent = F ? (r ? "Images IA gratuites aujourd'hui : il vous en reste " + r + " sur " + IA_MAX : "Images IA du jour utilisées, revenez demain") : (r ? "Free AI images today: " + r + " of " + IA_MAX + " left" : "Today's AI images used, come back tomorrow");
-      $("ia-jauge-i").style.width = (r / IA_MAX * 100) + "%"; $("ia-jauge").classList.toggle("vide", !r); $("ia-jauge").hidden = false;
-    }
-    // Compteur commun à tout le site : 3000 images IA par mois (9 déc 18h), affiché en pourcentage
-    function commun(sn, smax) {
-      if (!smax || !$("ia-jauge")) return;
-      var el = $("ia-commun");
-      if (!el) { el = document.createElement("div"); el.id = "ia-commun"; el.className = "ia-jauge ia-commun"; el.innerHTML = '<span class="ia-commun-t"></span><span class="jauge"><i></i></span><small class="ia-commun-s" hidden></small>'; $("ia-jauge").parentNode.insertBefore(el, $("ia-jauge").nextSibling); }
-      var pc = Math.min(100, Math.round(sn / smax * 100)), reste = Math.max(0, smax - sn);
-      el.querySelector(".ia-commun-t").textContent = F ? "Compteur commun du mois : " + pc + " % utilisé" : "Shared counter this month: " + pc + "% used";
-      el.querySelector("i").style.width = pc + "%"; el.classList.toggle("vide", pc >= 100); el.classList.toggle("haut", pc >= 80 && pc < 100);
-      el.querySelector(".ia-commun-s").textContent = ""; // 9 déc 18h05 : n'afficher que le compteur commun
-    }
-    function chargeJauge(force) { if (iaN != null && !force) return; post({ action: "quota_ia", t: jeton() || undefined }).then(function (j) { if (j && j.ok) { jauge(j.n, j.credits || 0); commun(j.site_n, j.site_max); } }); }
-    if ($("sec-ia")) { $("sec-ia").addEventListener("toggle", function () { if ($("sec-ia").open) chargeJauge(); }); if ($("sec-ia").open) chargeJauge(); }
-    // Pack : l'acheteur peut dire qu'une image est ratée et la refaire sans perdre d'image (5 fois par pack)
-    function rateeBtn(j) {
-      var old = document.querySelector(".ia-ratee"); if (old) old.remove();
-      if (!j || !j.pack || !j.id || !(j.rates > 0) || !$("ia-res")) return;
-      var w = document.createElement("p"); w.className = "petit ia-ratee";
-      var b = document.createElement("button"); b.type = "button"; b.className = "lienbtn";
-      b.textContent = F ? "Image ratée ? La refaire sans perdre d'image (encore " + j.rates + " fois)" : "Bad image? Redo it without losing one (" + j.rates + " left)";
-      b.addEventListener("click", function () {
-        b.disabled = true;
-        post({ action: "ia_ratee", id: j.id, t: jeton() || undefined }).then(function (r) {
-          if (r && r.ok) { w.textContent = F ? "C'est rendu : votre image est recréditée. Changez un peu la description et recommencez." : "Done: your image is credited back. Tweak the description and try again."; chargeJauge(true); try { window.qrHit && window.qrHit("etape", "pack:ratee"); } catch (e) {} try { $("ia-desc").focus(); } catch (e) {} }
-          else { w.textContent = F ? (r && r.raison === "plus_de_ratees" ? "Vous avez déjà utilisé vos 5 images à refaire de ce pack." : "Ce n'est plus possible pour cette image (au-delà d'une heure ou déjà refaite).") : "Not possible anymore for this image."; }
-        });
-      });
-      w.appendChild(b); $("ia-res").appendChild(w);
-    }
-    function err(m) { $("ia-err").textContent = m; $("ia-err").hidden = false; }
-    // Type de lien (modifiable = QR dynamique dans le compte, fixe = classique) et style (photo ou art caché)
-    var SITE = "https://qrcodegratuit.org", RX = /^https:\/\/qrcodegratuit\.org\/r\/([a-z0-9]{6})$/;
-    function jeton() { try { return localStorage.getItem("qrd_t"); } catch (e) { return null; } }
-    try { if (localStorage.getItem("qrd_pro") === "1") document.documentElement.classList.add("pro"); } catch (e) {}
-    function val(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; }
-    function post(o) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; }); }
-    var dejaDyn = RX.test(contenu());
-    function majMode() {}
-    var MSGD = {};
-    // Le lien de destination saisi dans le bloc IA (le champ du générateur peut contenir le lien court dynamique)
-    // Champ « Votre lien » dans le bloc IA : tout se fait au même endroit, relié au champ du haut
-    var iaL = $("ia-lien");
-    if (iaL) {
-      iaL.value = $("f-url").value || "";
-      iaL.addEventListener("input", function () { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); if (!$("f-url").readOnly) { $("f-url").value = iaL.value; maj(); } });
-      $("f-url").addEventListener("input", function () { if (document.activeElement !== iaL) iaL.value = $("f-url").value; });
-    }
-    // Tant que le lien n'est pas rempli, le reste du bloc IA est grisé
-    // Hors lien (Wi-Fi, contact, texte...) : pas de champ « Votre lien », l'IA prend ce qui est rempli au-dessus
-    var NOMS = { wifi: F ? "votre Wi-Fi" : "your Wi-Fi", vcard: F ? "votre carte de contact" : "your contact card", texte: F ? "votre texte" : "your text", text: F ? "votre texte" : "your text", email: F ? "votre e-mail" : "your email", tel: F ? "votre numéro" : "your number", sms: F ? "votre SMS" : "your SMS", whatsapp: "WhatsApp" };
-    var iaNote = document.createElement("p"); iaNote.className = "petit"; iaNote.style.margin = "0 0 12px"; iaNote.hidden = true;
-    if (iaL) iaL.parentNode.insertBefore(iaNote, iaL);
-    function majVerrou() {
-      var lien = type === "url", lab = document.querySelector('label[for="ia-lien"]');
-      if (iaL) { iaL.hidden = !lien; if (lab) lab.hidden = !lien; }
-      var c = contenu(), nom = NOMS[type] || (F ? "votre contenu" : "your content");
-      iaNote.hidden = lien;
-      iaNote.textContent = c ? (F ? "Le QR code IA contiendra " + nom + ", rempli juste au-dessus." : "The AI QR code will contain " + nom + ", filled in above.") : (F ? "Remplissez d'abord " + nom + " juste au-dessus : la suite se débloque après." : "First fill in " + nom + " above: the rest unlocks right after.");
-      iaNote.style.color = c ? "" : "#5b3df0"; iaNote.style.fontWeight = c ? "" : "600";
-      var vide = lien ? !(iaL ? iaL.value.trim() : c) : !c;
-      $("ia-form").classList.toggle("ia-sans-lien", !!vide);
-      $("ia-form").classList.toggle("ia-hors-lien", !lien);
-    }
-    window.iaMaj = majVerrou;
-    if (iaL) { iaL.addEventListener("input", majVerrou); $("f-url").addEventListener("input", function () { setTimeout(majVerrou, 0); }); }
-    majVerrou();
-    function contenuIA() {
-      if (type !== "url") return contenu();
-      var u = iaL ? (iaL.value || "").trim() : ""; if (!u || $("f-url").readOnly) return contenu();
-      if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u; return u;
-    }
-    // Obtient le QR code dynamique (créé dans le compte si besoin) pour ce lien
-    function codeDyn(dest, cb) {
-      var m = RX.exec(dest) || RX.exec(contenu()); if (m) return cb(null, m[1]);
-      var cache = {}; try { cache = JSON.parse(sessionStorage.getItem("ia_dyn") || "{}"); } catch (e) {}
-      if (cache[dest]) return cb(null, cache[dest]);
-      post({ action: "creer", t: jeton(), dest: dest, nom: ($("ia-desc").value.trim() || "QR code IA").slice(0, 60) }).then(function (j) {
-        if (!j.ok || !j.id) { if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); } return cb(j); }
-        cache[dest] = j.id; try { sessionStorage.setItem("ia_dyn", JSON.stringify(cache)); } catch (e) {}
-        try { window.qrHit && window.qrHit("etape", "ia:dyn_cree"); } catch (e) {}
-        cb(null, j.id);
-      });
-    }
-    function lancer(bonus) {
-      var d = $("ia-desc").value.trim(), dest = contenuIA(), dyn = false, sty = val("ia-style") || "photo"; $("ia-err").hidden = true;
-      if (!dest) { err(type !== "url" ? (F ? "Remplissez d'abord le contenu juste au-dessus." : "First fill in the content above.") : F ? "Entrez d'abord votre lien (le site où mène le QR code)." : "First enter your link (where the QR code leads)."); try { (iaL || $("f-url")).focus(); } catch (e) {} return; }
-      if (d.length < 2) { err(F ? "Décrivez l'image en quelques mots." : "Describe the image in a few words."); $("ia-desc").focus(); return; }
-      if (dyn && !jeton() && !RX.test(dest) && !RX.test(contenu())) { majMode(); err(F ? "Pour un lien modifiable, connectez-vous juste au-dessus (gratuit), ou choisissez « Lien fixe »." : "For an editable link, log in just above (free), or choose “Fixed link”."); $("ia-email").focus(); return; }
-      var bt = bonus ? $("ia-bonus") : $("ia-go"), txt = bt.textContent; bt.disabled = true; bt.textContent = F ? "Création..." : "Creating..."; $("ia-go").disabled = true; charge(true);
-      function fin() { bt.disabled = false; bt.textContent = txt; $("ia-go").disabled = false; charge(false); }
-      function refus(j) {
-        fin();
-        // Pub de 10 s désactivée pour l'instant (décision de Jeremy du 9 déc) : on relance directement, la limite par jour reste côté serveur
-        if (j.raison === "quota") { if (credit()) return lancer(true); return pub(); }
-        if (j.raison === "max") jauge(IA_MAX, 0);
-        if (j.raison === "max") { try { window.qrHit && window.qrHit("etape", "ia:max"); } catch (e) {} }
-        if (j.raison === "max") { err(F ? "Vous avez créé 10 QR codes IA aujourd'hui, merci ! Pour en laisser aux autres, revenez demain pour de nouvelles images IA. En attendant, vous pouvez créer autant de QR codes que vous voulez sans IA, juste au-dessus : couleurs, formes et logo compris, gratuitement." : "You made 10 AI QR codes today, thanks! Come back tomorrow to leave some for others. Meanwhile, make as many QR codes as you want without AI, just above."); chrono(); return; }
-        if (j.raison === "max_pro") return err(F ? "Vous avez utilisé vos 100 images IA Pro de ce mois. Le compteur repart le 1er du mois." : "You used your 100 Pro AI images this month. The counter resets on the 1st.");
-        if (j.raison === "plein") { try { window.qrHit && window.qrHit("etape", "ia:plein"); } catch (e) {} var mo = new Date(); mo = new Date(mo.getFullYear(), mo.getMonth() + 1, 1).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); err(F ? "Les images IA gratuites du mois sont toutes parties. Chaque image nous coûte de l'argent : pour garder le service gratuit, le site offre un nombre limité d'images IA par mois à tout le monde. Revenez le " + mo + " ! En attendant, vous pouvez créer un QR code classique juste au-dessus, gratuitement et sans limite." : "This month's free AI images are all gone. Come back on the 1st! Meanwhile, classic QR codes are free and unlimited."); chargeJauge(true); return; }
-        if (j.raison === "occupe") return err(F ? "L'IA est très demandée en ce moment. Réessayez un peu plus tard." : "The AI is very busy right now. Try again a little later.");
-        if (j.raison === "jeton") { try { localStorage.removeItem("qrd_t"); } catch (e) {} majMode(); return err(F ? "Session expirée : reconnectez-vous juste au-dessus." : "Session expired: log in again just above."); }
-        err(F ? "L'IA n'a pas réussi cette image. Reformulez et réessayez." : "The AI couldn't make this image. Rephrase and try again.");
-      }
-      function reussi(image, data, code) {
-        try { window.qrCompter && window.qrCompter(1); } catch (e) {}
-        fin(); art = image; artData = data; $("ia-pub").hidden = true;
-        if (code) { var tb = document.querySelector('[data-type="url"]'); if (tb && type !== "url") tb.click(); $("f-url").value = data; if ($("u-on")) $("u-on").checked = false; artData = contenu(); }
-        maj(); resultat(); chargeJauge(true);
-        try { localStorage.setItem("qr_art_der", JSON.stringify({ art: art, data: data, desc: d })); } catch (e) {}
-        try { window.qrHit && window.qrHit("etape", (sty === "photo" ? "photo_ia:" : "art_ia:") + (bonus ? "bonus" : "gratuit") + (code ? ":dyn" : "")); } catch (e) {}
-        $("ia-info").innerHTML = code
-          ? (F ? "Votre QR code IA est prêt et vérifié : il se scanne. Il est gardé dans " : "Your AI QR code is ready and checked: it scans. It is kept in ") + '<a href="' + (F ? "/qr-code-dynamique/" : "/en/dynamic-qr-code/") + '">' + (F ? "Mes QR codes" : "My QR codes") + "</a>" + (F ? ", où vous pourrez changer le lien quand vous voulez." : ", where you can change the link anytime.")
-          : (F ? "Votre QR code IA est prêt et vérifié : il se scanne. Téléchargez-le juste en dessous. Pas convaincu ? Changez la description et recommencez." : "Your AI QR code is ready and checked: it scans. Download it right below. Not convinced? Change the description and try again.");
-      }
-      function generer(data, code) {
-        if (sty === "photo") {
-          return post({ action: "photo_ia", desc: d, data: data, bonus: !!bonus, lang: L, t: jeton() || undefined, code: code || undefined }).then(function (j) {
-            if (!j.ok || !j.image) return refus(j);
-            if (bonus) setCredit(false);
-            if (!j.lisible) { fin(); return err(F ? "Cette image ne laissait pas le QR code assez lisible. Essayez une autre description." : "This image didn't leave the QR code readable enough. Try another description."); }
-            reussi(j.image, j.data || data, j.code); rateeBtn(j);
-          });
+    // Fond la matrice dans la photo (carré de S px) ; f de 0 (plus de photo) à 6 (plus de QR code)
+    function fondre(q, f) {
+      var S = 1024, cv = document.createElement("canvas"); cv.width = cv.height = S;
+      var x0 = cv.getContext("2d"), w = img.naturalWidth, h = img.naturalHeight, k = Math.min(w, h);
+      x0.fillStyle = "#fff"; x0.fillRect(0, 0, S, S);
+      x0.drawImage(img, (w - k) / 2, (h - k) / 2, k, k, 0, 0, S, S);
+      var id = x0.getImageData(0, 0, S, S), p = id.data, n = q.n, M = n + 4, m = S / M;
+      var coeur = (0.3 + 0.06 * f) / 2, c2 = coeur * coeur, fc = 0.85, fb = 0.12 + 0.1 * f, fz = 0.35 + 0.1 * f;
+      for (var y = 0; y < S; y++) {
+        var gy = Math.floor(y / m) - 2, fy = (y / m) % 1 - 0.5;
+        for (var x = 0; x < S; x++) {
+          var gx = Math.floor(x / m) - 2, i = (y * S + x) * 4, sombre, a;
+          if (gx < 0 || gy < 0 || gx >= n || gy >= n) { sombre = false; a = fz; }
+          else {
+            sombre = q.d[gy * n + gx] === 1;
+            var fx = (x / m) % 1 - 0.5;
+            var finder = (gx < 8 && gy < 8) || (gx >= n - 8 && gy < 8) || (gx < 8 && gy >= n - 8);
+            a = finder ? 0.8 : (fx * fx + fy * fy < c2 ? fc : fb);
+          }
+          for (var c = 0; c < 3; c++) { var v0 = p[i + c]; p[i + c] = sombre ? v0 * (1 - a) * 0.55 : v0 + (255 - v0) * a; }
         }
-        function suivre(id, t0) {
-          post({ action: "art_etat", id: id }).then(function (j) {
-            if (j.ok && j.etat === "ok" && j.image) {
-              if (j.lisible) return reussi(j.image, data, code);
-              // Image pas assez lisible : relance automatique avec un motif plus marqué (ne compte pas dans le quota)
-              return post({ action: "art_start", parent: id, desc: d, data: data, lang: L, t: jeton() || undefined }).then(function (r) {
-                if (r.ok && r.id) return setTimeout(function () { suivre(r.id, Date.now()); }, 6000);
-                return versPhoto();
-              });
-            }
-            if (j.ok && j.etat === "echec") return versPhoto();
-            if (Date.now() - t0 > 180000) { fin(); return err(F ? "C'est plus long que prévu. Réessayez dans un instant." : "This is taking longer than expected. Try again in a moment."); }
-            setTimeout(function () { suivre(id, t0); }, 4000);
-          });
-        }
-        // L'Art caché n'a pas donné d'image qui se scanne : on fait automatiquement la version « Image + QR code »
-        function versPhoto() {
-          sty = "photo";
-          try { $("ia-att-txt").textContent = F ? "L'art caché ne se scannait pas bien : on crée la version « Image + QR code »..." : "The hidden art didn't scan well: making the \u201cImage + QR code\u201d version..."; } catch (e) {}
-          bonus = true; generer(data, code);
-        }
-        post({ action: "art_start", desc: d, data: data, bonus: !!bonus, lang: L, t: jeton() || undefined }).then(function (j) {
-          if (j.ok && j.id) { if (bonus) setCredit(false); return setTimeout(function () { suivre(j.id, Date.now()); }, 8000); }
-          refus(j);
-        });
       }
-      // Code dynamique du compte (arrivée par « ✦ Version IA ») : l'image IA est gardée dans le compte
-      var md = RX.exec(contenu());
-      if (md && jeton()) return generer(contenu(), md[1]);
-      if (!dyn) return generer(RX.test(dest) ? contenu() : dest, null);
-      codeDyn(dest, function (e, id) {
-        if (e) { fin(); return err(MSGD[e.raison] || (F ? "Impossible de créer le QR code dynamique. Réessayez." : "Couldn't create the dynamic QR code. Try again.")); }
-        generer(SITE + "/r/" + id, id);
-      });
+      x0.putImageData(id, 0, 0);
+      return cv;
     }
-
-    // Offres payantes (pack d'images IA, Pro) : liens Gumroad avec l'e-mail du compte s'il est connecté
-    function emailCompte() { try { var p = String(jeton() || "").split(".")[0]; if (!p) return ""; return decodeURIComponent(escape(atob(p.replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { return ""; } }
-    var OFFRES = false; // 9 déc 2026 : Jeremy garde tout gratuit, offres payantes désactivées
-    var PACK_ON = false; // 9 déc 17h57 : pack retiré, tout gratuit
-    function offreIA(cible) {
-      if (!PACK_ON || !cible || cible.querySelector(".ia-offre")) return;
-      var em = emailCompte(), q = "?wanted=true" + (em ? "&compte=" + encodeURIComponent(em) : ""), G = "https://jeremstyke.gumroad.com/l/";
-      var d = document.createElement("div"); d.className = "ia-offre";
-      if (!OFFRES) { // 9 déc 2026 : seul le pack de 20 images est en vente
-        d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "wbliap" + q + '">' + (F ? "20 images IA de plus : 2,99 € TTC" : "20 more AI images: €2.99") + "</a>" +
-          '<p class="petit">' + (em
-            ? (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite, et 5 images ratées à refaire. Payez avec l'e-mail de votre compte (" + em + ") : les images s'ajoutent toutes seules, revenez ici et c'est prêt." : "One-time payment, no subscription, no expiry. Pay with your account email (" + em + "): the images are added automatically, come back here and you're set.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")
-            : (F ? "Chaque image IA nous coûte cher à produire. Ce pack paie vos images et soutient le site, pour que le reste reste gratuit pour tout le monde. Paiement unique, sans abonnement, sans date limite, et 5 images ratées à refaire. Après le paiement, connectez-vous dans <a href=\"/qr-code-dynamique/\">Mes QR codes</a> avec l'e-mail utilisé pour payer (un code, pas de mot de passe) : vos 20 images y sont." : "One-time payment, no subscription, no expiry. After paying, log in to <a href=\"/qr-code-dynamique/\">My QR codes</a> with the email you paid with: your 20 images are there.").replace(/^/, F ? "" : "Each AI image costs us real money to make. This pack pays for your images and supports the site, so everything else stays free for everyone. ")) + "</p>";
-        d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
-        cible.appendChild(d); cible.hidden = false; return;
-      }
-      d.innerHTML = '<a class="btn" data-o="pack" href="' + G + "jilebj" + q + '">' + (F ? "20 images IA : 2,99 € TTC" : "20 AI images: €2.99") + '</a> <a class="btn s" data-o="pro" href="' + G + "kxpxqe" + q + '">' + (F ? "Pro : 100 images par mois, sans pub (4,99 €)" : "Pro: 100 images a month, no ads (€4.99)") + "</a>" +
-        '<p class="petit">' + (F ? "Paiement unique pour le pack, résiliable à tout moment pour le Pro. Payez avec l'e-mail de votre compte QR Code Gratuit, puis connectez-vous dans « Mes QR codes » avec ce même e-mail." : "One-time payment for the pack, cancel anytime for Pro. Pay with your QR Code Gratuit account email, then log in to \"My QR codes\" with that same email.") + "</p>";
-      d.querySelectorAll("[data-o]").forEach(function (a) { a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "offre_ia:" + a.getAttribute("data-o")); } catch (e) {} }); });
-      cible.appendChild(d); cible.hidden = false;
+    function lit(cv, taille, c) {
+      var t = document.createElement("canvas"); t.width = t.height = taille;
+      var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, taille, taille);
+      var r = window.jsQR(x.getImageData(0, 0, taille, taille).data, taille, taille, { inversionAttempts: "dontInvert" });
+      return !!(r && r.data === c);
     }
-
-    // Compte à rebours jusqu'à minuit (heure de Paris), quand les quotas IA repartent à zéro
-    var chronoIt = null;
-    function chrono() {
-      var el = $("ia-err"); if (!el) return;
-      var c = document.createElement("p"); c.className = "ia-chrono"; el.appendChild(c);
-      function tic() {
-        var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).split(":").map(Number);
-        var r = 86400 - ((p[0] % 24) * 3600 + p[1] * 60 + p[2]);
-        var h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sec = r % 60, z = function (n) { return (n < 10 ? "0" : "") + n; };
-        c.innerHTML = (F ? "Nouvelles images IA dans " : "New AI images in ") + "<b>" + z(h) + ":" + z(m) + ":" + z(sec) + "</b>";
-        if (r <= 1) { clearInterval(chronoIt); c.textContent = F ? "C'est reparti ! Vous pouvez créer votre image." : "We're back! You can create your image."; }
-      }
-      if (chronoIt) clearInterval(chronoIt);
-      tic(); chronoIt = setInterval(tic, 1000);
+    function faire() {
+      if (!img || enCours) return;
+      var c = contenu(); err("");
+      if (!c) { info(F ? "Entrez d'abord votre lien (ou votre texte) en haut : le QR code se fondra dans la photo." : "Enter your link first."); return; }
+      enCours = true; info(F ? "Mélange de la photo et du QR code..." : "Blending...");
+      chargerJsQR().then(function () {
+        setTimeout(function () {
+          try {
+            var q = matrice(c); if (!q) throw 0;
+            var f0 = +$("ph-force").value, cv = null, f;
+            for (f = f0; f <= 6; f++) { cv = fondre(q, f); if (lit(cv, 640, c) && lit(cv, 300, c)) break; }
+            if (f > 6) { enCours = false; art = null; artData = null; maj(); info(""); return err(F ? "Cette photo est trop sombre ou trop chargée pour que le QR code se lise. Essayez une photo plus claire." : "This photo is too dark or busy for the code to scan. Try a lighter photo."); }
+            if (f !== f0) $("ph-force").value = f;
+            art = cv.toDataURL("image/jpeg", 0.92); artData = c; enCours = false; maj();
+            info(F ? "Vérifié : il se scanne. Testez-le aussi avec votre téléphone avant d'imprimer." : "Checked: it scans. Test it with your phone too before printing.");
+            try { window.qrHit && window.qrHit("etape", "photo:ok"); } catch (e) {}
+            var ap = document.querySelector(".apercu"); if (ap && window.innerWidth < 900) setTimeout(function () { ap.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
+          } catch (e) { enCours = false; err(F ? "Impossible de traiter cette photo." : "Could not process this photo."); }
+        }, 30);
+      }).catch(function () { enCours = false; err(F ? "Connexion impossible, réessayez." : "Connection error, try again."); });
     }
-    function pub() {
-      $("ia-pub").hidden = false; $("ia-bonus").disabled = true; offreIA($("ia-pub").querySelector(".ia-carte") || $("ia-pub")); if (!$("ia-pub").querySelector(".ia-carte")) { var w = document.createElement("div"); w.className = "ia-carte"; while ($("ia-pub").firstChild) w.appendChild($("ia-pub").firstChild); $("ia-pub").appendChild(w); } $("ia-pub").classList.add("ia-plein"); document.documentElement.classList.add("ia-bloque");
-      try { window.qrHit && window.qrHit("etape", "ia:bonus_vu"); } catch (e) {}
-      var a = $("ia-pub").querySelector(".promo a"); if (a && !a._s) { a._s = 1; a.addEventListener("click", function () { try { window.qrHit && window.qrHit("etape", "logo_ia:pub_clic"); } catch (e) {} }); }
-      var n = 10, tour = 2 * Math.PI * 19, ring = $("ia-anneau"); ring.style.strokeDasharray = tour; ring.style.strokeDashoffset = 0; $("ia-compte").textContent = n;
-      var it = setInterval(function () { n--; $("ia-compte").textContent = Math.max(n, 0); ring.style.strokeDashoffset = tour * (1 - n / 10); if (n <= 0) { clearInterval(it); $("ia-compte").textContent = "✓"; $("ia-bonus").disabled = false; setCredit(true); } }, 1000);
-    }
-    $("ia-pub").addEventListener("click", function (e) { if (e.target === this && !$("ia-bonus").disabled) fermerPub(); });
-    function fermerPub() { $("ia-pub").classList.remove("ia-plein"); document.documentElement.classList.remove("ia-bloque"); }
-    // Aperçu de la pub de 10 s sans consommer de design (?voirpub=1)
-    if (/[?&]voirpub=1/.test(location.search)) setTimeout(function () { $("sec-ia").open = true; pub(); }, 600);
-    $("ia-go").addEventListener("click", function () { lancer(false); });
-    $("ia-bonus").addEventListener("click", function () { fermerPub(); $("ia").scrollIntoView({ block: "center" }); lancer(true); });
-    $("ia-desc").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ia-go").click(); } });
+    window.photoRefaire = function () { if (img) { clearTimeout(faire.t); faire.t = setTimeout(faire, 400); } };
+    $("ph-file").addEventListener("change", function () {
+      var fi = this.files && this.files[0]; err("");
+      if (!fi) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(fi.type)) return err(F ? "Choisissez une photo en JPG, PNG ou WebP." : "Choose a JPG, PNG or WebP photo.");
+      var u = URL.createObjectURL(fi), im = new Image();
+      im.onload = function () { img = im; $("ph-reg").hidden = false; faire(); };
+      im.onerror = function () { err(F ? "Cette image ne s'ouvre pas, essayez-en une autre." : "This image can't be opened."); };
+      im.src = u;
+    });
+    $("ph-force").addEventListener("change", faire);
+    $("ph-x").addEventListener("click", function () { img = null; art = null; artData = null; $("ph-file").value = ""; $("ph-reg").hidden = true; info(""); err(""); maj(); });
   })();
   // Case « Lien modifiable + statistiques » : bascule vers le QR code dynamique avec le lien déjà rempli
   (function () {

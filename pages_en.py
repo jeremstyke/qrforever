@@ -111,7 +111,7 @@ faq=[("Is adding a logo free?","Yes, with no account and no watermark."),
 ("Which file formats are accepted?","PNG, JPG, SVG and WebP."),
 ("Is my logo uploaded to your server?","No. It stays in your browser.")]),
 
-dict(slug="ai-qr-code", fr="qr-code-ia", type="url", cap="", nav="AI QR code",
+dict(slug="ai-qr-code", fr="qr-code-sur-photo", type="url", cap="", nav="AI QR code",
 title="Free AI QR code generator: describe your business, AI designs it",
 desc="Create a free QR code with AI: describe your business, it draws the logo and picks the colors, shapes and caption. No sign-up.",
 h1="Free AI QR code: AI designs it for you",

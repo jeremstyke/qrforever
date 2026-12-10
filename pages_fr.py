@@ -121,36 +121,30 @@ faq=[("Le logo est-il payant ?","Non, c'est gratuit, sans filigrane."),
 ("Mon logo est-il enregistré sur votre site ?","Non, il reste dans votre navigateur."),
 ("Quelle taille de logo ?","Nous le dimensionnons automatiquement pour ne pas gêner la lecture du code.")]),
 
-dict(slug="qr-code-ia", type="url", cap="", nav="QR code IA",
-title="QR code IA gratuit : votre QR code fondu dans une image créée par l'IA",
-desc="Créez un QR code IA gratuit : décrivez une image, l'IA y fond votre QR code et on vérifie qu'il se scanne. Gratuit, sans inscription.",
-h1="QR code IA : votre QR code fondu dans une image",
-lead="Entrez votre lien, décrivez une image (une pizza sur une table en bois, un coucher de soleil sur la mer), et l'IA crée une vraie image dans laquelle votre QR code est intégré. Chaque image est vérifiée : on ne vous la donne que si elle se scanne.",
+dict(slug="qr-code-sur-photo", type="url", cap="", nav="QR code sur une photo",
+title="QR code sur une photo : mettez votre QR code dans votre image, gratuit",
+desc="Ajoutez votre propre photo en fond de votre QR code : le code est fondu dans l'image et on vérifie qu'il se scanne. Gratuit, sans inscription, la photo reste sur votre appareil.",
+h1="QR code sur une photo : votre image en fond",
+lead="Entrez votre lien, choisissez une photo (votre vitrine, un plat, votre logo, une photo de mariage) et le QR code se fond dedans. Tout se fait dans votre navigateur : la photo n'est envoyée nulle part.",
 body="""<h2>Comment ça marche</h2>
-<p>Le bloc « QR code avec l'IA » est déjà ouvert sur cette page. Trois étapes :</p>
+<p>Le bloc « QR code sur votre photo » est déjà ouvert sur cette page. Trois étapes :</p>
 <ol><li><b>Votre lien</b> : le site, la page ou le document vers lequel le QR code doit mener.</li>
-<li><b>Votre image</b> : décrivez en quelques mots ce que vous voulez voir.</li>
-<li><b>Créer</b> : en quelques secondes, l'IA dessine l'image et y fond les carrés du QR code.</li></ol>
-<p>Le résultat s'affiche juste en dessous, prêt à télécharger ou à copier. La page remonte aussi toute seule sur l'aperçu du QR code.</p>
-<h2>On vérifie que chaque image se scanne</h2>
-<p>Une belle image qui ne se lit pas ne sert à rien. Avant de vous montrer le résultat, notre serveur essaie de lire le QR code dans l'image, comme le ferait un téléphone. S'il n'y arrive pas, vous ne la recevez pas, et elle ne compte pas : vous pouvez réessayer avec une autre description. Testez quand même avec l'appareil photo de votre téléphone avant d'imprimer, surtout en petit format.</p>
-<h2>Bien décrire son image</h2>
-<ul><li><b>Un sujet simple</b> : « une tasse de café fumante » marche mieux que « un café avec des croissants, une vitrine et un chat ».</li>
-<li><b>Un décor</b> : sur une table en bois, au bord de la mer, dans une forêt.</li>
-<li><b>Une ambiance ou une couleur</b> : coucher de soleil, tons pastel, lumière douce.</li>
-<li><b>Votre activité</b> : pizzeria, fleuriste, salle de sport, mariage champêtre.</li></ul>
-<p>Les images très sombres ou très chargées se scannent moins bien. Si le résultat ne vous plaît pas, changez un ou deux mots et recommencez.</p>
-<h2>Gratuit, avec un compteur commun</h2>
-<p>Les images IA sont <b>gratuites</b>, sans inscription. Chaque personne peut en créer <b>10 par jour</b> : au-delà, on vous demande de revenir le lendemain pour en laisser aux autres, et vous pouvez continuer à créer des QR codes sans IA, sans limite. Une image qui ne se scanne pas ne vous est pas donnée, et vous pouvez simplement réessayer.</p>
-<p>Pourquoi un compteur ? Contrairement à un QR code classique, qui est calculé gratuitement dans votre navigateur, chaque image IA est créée sur des serveurs spécialisés, et chacune nous coûte de l'argent. Le site est financé par la publicité : pour garder l'IA gratuite, nous offrons <b>3 000 images IA par mois à tout le monde</b>. Le bloc IA affiche ce compteur commun en pourcentage, pour que chacun voie en direct combien il en reste. S'il arrive à 100 %, les images IA reviennent le 1er du mois suivant. Merci de ne pas en abuser : ce sont les images de tout le monde.</p>
-<h2>Ce qui reste gratuit, sans limite</h2>
-<p>L'IA est une option. Tout le reste du site est gratuit, sans inscription et sans date de fin : QR codes classiques (lien, Wi-Fi, contact, PDF...), couleurs, formes, logo au centre, téléchargement en HD et en SVG, et les <a href="/qr-code-dynamique/">QR codes dynamiques</a>. Pour un QR code sobre à imprimer en grand nombre, un QR code classique avec votre logo reste souvent le choix le plus sûr.</p>
-<h2>Garder son QR code IA modifiable</h2>
-<p>Si le lien risque de changer un jour, créez d'abord un QR code dynamique gratuit dans « Mes QR codes », puis faites sa version IA : l'image est gardée dans votre compte, et vous pourrez changer le lien plus tard sans réimprimer.</p>""",
-faq=[("Le QR code IA est-il gratuit ?","Oui, sans inscription : 10 images IA par jour et par personne, avec un compteur commun de 3 000 images IA par mois pour tout le monde."),
-("Pourquoi un compteur commun alors que le reste est illimité ?","Un QR code classique est calculé dans votre navigateur et ne nous coûte rien. Chaque image IA est créée sur des serveurs spécialisés et nous coûte de l'argent. Le compteur de 3 000 images par mois permet de garder l'IA gratuite pour tout le monde."),
-("Et si l'image ne me plaît pas ?","Changez un ou deux mots de la description et recommencez."),
-("Le QR code IA se scanne-t-il vraiment ?","Chaque image est vérifiée avant de vous être donnée. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format.")]),
+<li><b>Votre photo</b> : prenez-la depuis votre téléphone ou votre ordinateur, en JPG, PNG ou WebP.</li>
+<li><b>Le résultat</b> : en une seconde, les points du QR code sont fondus dans la photo, prêts à télécharger.</li></ol>
+<h2>On vérifie qu'il se scanne</h2>
+<p>Une belle image qui ne se lit pas ne sert à rien. Avant de vous montrer le résultat, le site lit lui-même le QR code dans l'image, en grand et en petit, comme le ferait un téléphone. S'il n'y arrive pas, il renforce les points jusqu'à ce que le code se lise. Un curseur vous laisse ensuite choisir entre plus de photo ou plus de QR code. Testez quand même avec l'appareil photo de votre téléphone avant d'imprimer.</p>
+<h2>Quelle photo choisir</h2>
+<ul><li><b>Une photo assez lumineuse</b> : les photos très sombres laissent moins de contraste aux points du code.</li>
+<li><b>Un sujet au centre</b> : la photo est recadrée en carré.</li>
+<li><b>Une photo à vous</b> : la vôtre, celle de votre commerce ou une image libre de droits.</li></ul>
+<h2>Votre photo reste chez vous</h2>
+<p>Contrairement à beaucoup de générateurs, rien n'est envoyé sur un serveur : la photo est lue et mélangée au QR code directement dans votre navigateur. Fermez la page, elle disparaît.</p>
+<h2>Garder un QR code modifiable</h2>
+<p>Si le lien risque de changer un jour, créez plutôt un <a href="/qr-code-dynamique/">QR code dynamique gratuit</a> : vous changerez le lien plus tard sans réimprimer.</p>""",
+faq=[("C'est gratuit ?","Oui, sans inscription et sans limite."),
+("Ma photo est-elle envoyée sur internet ?","Non. Elle est traitée dans votre navigateur et n'est enregistrée nulle part."),
+("Le QR code se scanne-t-il vraiment ?","Le site vérifie la lecture avant de vous montrer le résultat. Testez quand même avec votre téléphone avant d'imprimer, surtout en petit format."),
+("Puis-je ajouter mon logo en plus ?","Le logo au centre marche sur les QR codes classiques. Sur une photo, mettez plutôt votre logo dans la photo elle-même.")]),
 
 dict(slug="qr-code-instagram", type="url", cap="Suivez-nous sur Instagram", nav="QR code Instagram",
 title="QR code Instagram gratuit pour votre profil",
