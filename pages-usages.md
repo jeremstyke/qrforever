@@ -10,7 +10,7 @@ Déjà en ligne : wifi, menu restaurant, avis Google, carte de visite, logo, IA,
 - [ ] Créer un QR code sur iPhone (sans application)
 - [ ] Créer un QR code sur Android
 - [ ] QR code vers un site web / un lien (page dédiée « QR code lien »)
-- [ ] QR code texte
+- [x] (10 déc 2026) QR code texte
 - [ ] QR code SVG (vectoriel pour l'impression)
 - [ ] QR code PNG fond transparent
 - [ ] QR code couleur / personnalisé
@@ -20,8 +20,8 @@ Déjà en ligne : wifi, menu restaurant, avis Google, carte de visite, logo, IA,
 - [ ] QR code Google Drive (dossier ou document)
 - [ ] QR code PayPal
 - [ ] QR code Lydia / Wero
-- [ ] QR code Telegram
-- [ ] QR code Discord
+- [x] (10 déc 2026) QR code Telegram
+- [x] (10 déc 2026) QR code Discord
 - [ ] QR code X (Twitter)
 - [ ] QR code Pinterest
 - [ ] QR code Deezer

@@ -26,6 +26,9 @@ COUL = {  # points, coins, fond de la carte, accent
  "scanner-qr-code": ("#12151c", "#0d8a5f", "#eaf7f1", "#0d8a5f"),
  "qr-code-ia": ("#b3261e", "#4a2208", "#fff1e6", "#b3261e"),
  "qr-code-snapchat": ("#12151c", "#12151c", "#fffbd1", "#8a6d00"),
+ "qr-code-texte": ("#1b2330", "#1b2330", "#eef2f7", "#3a4a63"),
+ "qr-code-telegram": ("#0d3b5c", "#0d3b5c", "#e3f2fb", "#1f6fa3"),
+ "qr-code-discord": ("#23255e", "#23255e", "#ecedfb", "#4a4fc4"),
 }
 SOUS = {
  "qr-code-wifi": "Vos invités se connectent en un scan, sans taper le mot de passe.",
@@ -46,6 +49,9 @@ SOUS = {
  "scanner-qr-code": "Avec la caméra ou une image, sans appli, rien n'est envoyé.",
  "qr-code-ia": "Décrivez votre activité, l'IA crée tout le design.",
  "qr-code-snapchat": "Faites-vous ajouter sur Snapchat en un scan.",
+ "qr-code-texte": "Un message qui s'affiche au scan, même sans Internet.",
+ "qr-code-telegram": "Profil, groupe ou chaîne Telegram en un scan.",
+ "qr-code-discord": "Invitez sur votre serveur Discord en un scan.",
 }
 import base64 as _b64
 PANDA = "data:image/webp;base64," + _b64.b64encode(open(os.path.join(ROOT, "img", "panda-tete.webp"), "rb").read()).decode()

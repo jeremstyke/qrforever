@@ -24,7 +24,7 @@ Ordre (volume France / difficulté) :
 - [x] qr-code-google-forms (déjà en ligne le 9 déc) / en google-forms-qr-code (210 / 19) : sondage, inscription
 - [x] qr-code-telephone (déjà en ligne le 9 déc) / en phone-qr-code (170 / 41) : appel en un scan (type Téléphone du générateur)
 - [x] qr-code-tiktok (déjà en ligne le 9 déc) / en tiktok-qr-code (140 / 18)
-- [ ] qr-code-texte / en text-qr-code (140 / 28) : type Texte du générateur
+- [x] (10 déc 2026) qr-code-texte / en text-qr-code (140 / 28) : type Texte du générateur
 Procédure :
 1. Copie la structure d'une page existante proche (pages_fr.py, pages_usages.py ou pages_usages2.py, ex. qr-code-instagram) : slug, type (url, text, tel...), cap (légende), nav, title, desc, h1, lead, body, faq. 600 à 900 mots, faits vérifiés sur les pages d'aide officielles de la plateforme (où trouver le lien du profil, QR code intégré à l'appli s'il existe), plan propre, liens vers 1 ou 2 pages ou guides du site. Aucun logo de marque dessiné ou téléchargé.
 2. tools/og.py : ajoute la couleur (COUL) et le sous-titre (SOUS), puis `python3 tools/og.py`, regarde l'image.
