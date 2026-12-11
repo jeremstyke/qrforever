@@ -101,4 +101,41 @@ faq=[("Pourquoi mon QR code Discord ne marche plus ?","Le plus souvent, l'invita
 ("Faut-il avoir Discord pour scanner le code ?","Non. Sans l'application, l'invitation s'ouvre dans le navigateur, qui propose de rejoindre ou d'installer Discord."),
 ("Le QR code Discord est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
 
+dict(slug="qr-code-google-drive", type="url", cap="Scannez pour ouvrir le document", nav="QR code Google Drive",
+title="QR code Google Drive gratuit : un fichier ou un dossier en un scan",
+desc="Créez un QR code vers un fichier ou un dossier Google Drive. Le bon réglage de partage pour qu'il s'ouvre chez tout le monde. Gratuit, sans inscription.",
+h1="QR code Google Drive : partagez un fichier ou un dossier en un scan",
+lead="Copiez le lien de partage de votre fichier ou de votre dossier Google Drive, puis collez-le dans le générateur. Le point qui compte vraiment se règle dans Drive : le partage doit être ouvert, sinon les gens qui scannent tomberont sur une demande d'accès.",
+body="""<h2>Étape 1 : ouvrir le partage dans Google Drive</h2>
+<p>C'est l'étape que tout le monde oublie. Par défaut, un fichier Drive est privé : un QR code vers ce fichier affichera seulement une page « Vous avez besoin d'une autorisation ». D'après l'aide officielle de Google Drive, voici comment l'ouvrir :</p>
+<ul><li><b>Sur ordinateur</b> : sur drive.google.com, sélectionnez le fichier ou le dossier, cliquez sur <b>Partager</b>, puis dans l'accès général choisissez <b>Tous les utilisateurs disposant du lien</b>. Cliquez ensuite sur <b>Copier le lien</b>.</li>
+<li><b>Sur téléphone</b> : dans l'application Google Drive, touchez les trois points à côté du fichier, puis <b>Partager</b>. Sous « Accès général », touchez <b>Modifier</b> et sélectionnez <b>Tous les utilisateurs disposant du lien</b>.</li></ul>
+<p>Avec ce réglage, Google précise que toute personne qui a le lien peut ouvrir le fichier sans se connecter à un compte Google. C'est exactement ce qu'il faut pour un QR code affiché en public.</p>
+<h2>Étape 2 : choisir le bon rôle</h2>
+<p>Au moment d'ouvrir le partage, Drive vous demande quel rôle donner aux personnes qui ont le lien : <b>Lecteur</b>, <b>Commentateur</b> ou <b>Éditeur</b>.</p>
+<p>Pour un QR code, choisissez presque toujours <b>Lecteur</b>. Le code peut être scanné par n'importe qui, photographié et partagé. En Éditeur, un inconnu pourrait modifier ou effacer le contenu. Gardez ce rôle pour un document de travail partagé avec une équipe que vous connaissez.</p>
+<h2>Étape 3 : créer le QR code</h2>
+<p>Collez le lien copié dans le générateur, en haut de cette page. Le code apparaît tout de suite. Ajoutez une légende comme « Scannez pour ouvrir le document », choisissez vos couleurs, puis téléchargez-le en PNG pour l'écran ou en SVG pour l'impression.</p>
+<h2>Fichier ou dossier : que mettre dans le code ?</h2>
+<p><b>Un fichier</b> (un PDF, une présentation, une feuille de calcul) s'ouvre directement au scan. C'est le plus simple pour un document unique : programme, règlement, fiche technique, menu.</p>
+<p><b>Un dossier</b> est plus souple. Vous mettez son lien dans le QR code une fois, puis vous ajoutez, remplacez ou retirez des fichiers dedans quand vous voulez. Le code reste le même et montre toujours le contenu à jour. L'aide Google rappelle d'ailleurs que l'accès donné à un dossier s'applique aux fichiers qu'il contient.</p>
+<p>Si vous remplacez souvent un fichier unique, préférez le dossier : un nouveau fichier a un nouveau lien, alors que le dossier garde le sien.</p>
+<h2>Les usages qui marchent</h2>
+<ul><li><b>Photos d'un événement</b> : un dossier partagé pour un mariage, une fête ou un tournoi, où chacun retrouve les photos. Voyez aussi notre page <a href="/qr-code-mariage/">QR code mariage</a>.</li>
+<li><b>Documents d'une association ou d'un club</b> : statuts, planning, fiche d'inscription, sur l'affichage de la salle.</li>
+<li><b>En classe</b> : un dossier de ressources ou d'exercices au tableau ou sur une feuille.</li>
+<li><b>Au travail</b> : une notice, un plan ou une fiche de sécurité accessible depuis l'atelier.</li>
+<li><b>Un portfolio</b> : vos réalisations sur un CV ou une carte de visite.</li></ul>
+<h2>Si le code ne s'ouvre pas</h2>
+<ul><li><b>« Vous avez besoin d'une autorisation »</b> : le partage n'est pas réglé sur « Tous les utilisateurs disposant du lien ». Changez-le dans Drive : inutile de refaire le QR code, le lien reste le même.</li>
+<li><b>Compte professionnel ou scolaire</b> : l'aide Google indique que les règles de l'administrateur peuvent empêcher le partage hors de l'organisation. Dans ce cas, utilisez un compte personnel ou demandez à votre administrateur.</li>
+<li><b>Fichier supprimé ou déplacé dans la corbeille</b> : le lien ne mène plus nulle part.</li></ul>
+<p>Testez toujours le code avec un téléphone qui n'est <b>pas connecté à votre compte Google</b>, par exemple celui d'un proche, ou en navigation privée. C'est le seul moyen de voir ce que verront vraiment les autres.</p>
+<h2>Bon à savoir</h2>
+<p>Le QR code créé ici est gratuit, sans inscription, sans limite de scans et sans date d'expiration. Il contient simplement le lien Google Drive : le fichier reste chez Google et vous gardez la main sur le partage. Si vous coupez le partage, le code ne donne plus accès au contenu. Pour pouvoir changer de fichier ou de dossier sans réimprimer, utilisez un <a href="/qr-code-dynamique/">QR code dynamique</a>, gratuit avec un compte. Pour un document unique, notre page <a href="/qr-code-pdf/">QR code PDF</a> donne d'autres solutions.</p>""",
+faq=[("Pourquoi mon QR code Google Drive demande une autorisation ?","Le fichier n'est pas partagé publiquement. Dans Drive, ouvrez Partager et choisissez « Tous les utilisateurs disposant du lien ». Le QR code n'a pas besoin d'être refait."),
+("Faut-il un compte Google pour ouvrir le fichier ?","Non, si le partage est réglé sur « Tous les utilisateurs disposant du lien » : d'après l'aide Google, le fichier s'ouvre alors sans se connecter."),
+("Peut-on changer le fichier sans changer le QR code ?","Oui, en mettant le lien d'un dossier dans le code : vous changez les fichiers du dossier quand vous voulez. Sinon, utilisez un QR code dynamique."),
+("Le QR code Google Drive est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
+
 ]

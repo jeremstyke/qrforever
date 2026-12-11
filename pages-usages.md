@@ -7,8 +7,8 @@ Volumes France à mesurer avec Ubersuggest (quota épuisé le 10 déc au soir) ;
 Déjà en ligne : wifi, menu restaurant, avis Google, carte de visite, logo, IA, Instagram, Facebook, WhatsApp, YouTube, PDF, mariage, Google Maps, arnaque, SMS, e-mail, téléphone, vidéo, photo, sur photo, Spotify, Snapchat, TikTok, LinkedIn, Google Forms, paiement, événement, en masse, dynamique, sans inscription, scanner.
 
 ## À créer (ordre provisoire)
-- [ ] Créer un QR code sur iPhone (sans application)
-- [ ] Créer un QR code sur Android
+- [ ] Créer un QR code sur iPhone (sans application) : 0 recherche par mois en France (Ubersuggest, 11 déc 2026), à écarter
+- [ ] Créer un QR code sur Android : 0 recherche par mois en France (Ubersuggest, 11 déc 2026), à écarter
 - [ ] QR code vers un site web / un lien (page dédiée « QR code lien »)
 - [x] (10 déc 2026) QR code texte
 - [ ] QR code SVG (vectoriel pour l'impression)
@@ -17,7 +17,7 @@ Déjà en ligne : wifi, menu restaurant, avis Google, carte de visite, logo, IA,
 - [ ] QR code plaque funéraire ou souvenir
 - [ ] QR code médaille pour chien ou chat
 - [ ] QR code télécharger une application (App Store et Google Play)
-- [ ] QR code Google Drive (dossier ou document)
+- [x] (11 déc 2026) QR code Google Drive (dossier ou document)
 - [ ] QR code PayPal
 - [ ] QR code Lydia / Wero
 - [x] (10 déc 2026) QR code Telegram

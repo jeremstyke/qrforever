@@ -3,7 +3,7 @@
 - [x] Plus d'avis Google avec un QR code (9 déc 2026)
 # Priorités mots-clés (Ubersuggest, 9 déc 2026 : volume France / difficulté SEO)
 - [x] (10 déc 2026) QR code Canva : est-ce qu'il expire, comment le faire, l'alternative (qr code canva 2 400 / 22 ; créer qr code canva 480 / 22) ; EN : canva free qr code generator (590 / 28)
-- [ ] Alternative à QR Code Monkey (qr code monkey 12 100 / 22)
+- [x] (11 déc 2026) Alternative à QR Code Monkey (qr code monkey 12 100 / 22)
 - [ ] Transformer une photo en QR code (qr code photo 9 900 / 20)
 - [ ] Trouver et partager son QR code Instagram (qr code instagram png 720 / 18, je ne trouve pas mon qr code instagram 70)
 - [ ] QR code Wi-Fi sur iPhone : partager et scanner (qr code wifi iphone 260 / 30)

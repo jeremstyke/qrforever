@@ -29,8 +29,10 @@ COUL = {  # points, coins, fond de la carte, accent
  "qr-code-texte": ("#1b2330", "#1b2330", "#eef2f7", "#3a4a63"),
  "qr-code-telegram": ("#0d3b5c", "#0d3b5c", "#e3f2fb", "#1f6fa3"),
  "qr-code-discord": ("#23255e", "#23255e", "#ecedfb", "#4a4fc4"),
+ "qr-code-google-drive": ("#12151c", "#1a73e8", "#eaf2fe", "#1e8e3e"),
 }
 SOUS = {
+ "qr-code-google-drive": "Un fichier ou un dossier Drive ouvert en un scan.",
  "qr-code-wifi": "Vos invités se connectent en un scan, sans taper le mot de passe.",
  "qr-code-menu-restaurant": "Votre carte sur les tables, à vos couleurs, sans abonnement.",
  "qr-code-avis-google": "Vos clients laissent un avis Google en un scan.",
