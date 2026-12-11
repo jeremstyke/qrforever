@@ -879,6 +879,9 @@ def w(rel, s):
                 s = s[:li] + '<span class="top-d">' + lien + s[li:j] + '</span>' + s[j:]
             else:
                 s = s[:j] + '<span class="top-d">' + lien + '</span>' + s[j:]
+    # Appli iPhone : script qui pousse l'appli aux visiteurs iPhone (inactif tant que APP_ID est vide dans app-ios.js)
+    if rel.endswith(".html") and "<footer>" in s and "app-ios.js" not in s and not rel.startswith("en/"):
+        s = s.replace("</body>", '<script src="/app-ios.js?v=20261211" defer></script></body>', 1)
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
