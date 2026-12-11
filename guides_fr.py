@@ -195,7 +195,7 @@ faq=[("Un QR code Canva expire-t-il ?","Non, pas tout seul. Un code statique mar
 ("Peut-on mettre un QR code fait ailleurs dans Canva ?","Oui. Téléchargez-le en PNG ou en SVG, puis importez-le dans vos éléments Canva comme n'importe quelle image.")]),
 dict(slug="alternative-qr-code-monkey", og="Mêmes codes gratuits, en français, avec un dynamique offert.", date="2026-12-11", nav="Alternative à QR Code Monkey",
 amz=("Pour imprimer et afficher votre QR code", [("Chevalets de table en plexiglas A6", "Pour poser le code sur un comptoir ou une table, la feuille se change en quelques secondes.", "chevalet plexiglas A6"), ("Papier autocollant imprimable A4", "Imprimez le code chez vous et collez-le sur une vitrine, un colis ou une porte.", "papier autocollant imprimable A4")]),
-title="Alternative à QR Code Monkey : gratuite, en français, sans pub",
+title="Alternative à QR Code Monkey : gratuite, en français, modifiable",
 desc="QR Code Monkey est gratuit mais ses codes ne se modifient pas. Ce qu'il fait bien, ses limites, et une alternative française avec QR code dynamique gratuit.",
 h1="Alternative à QR Code Monkey : ce qui change vraiment",
 lead="QR Code Monkey (qrcode-monkey.com) est l'un des générateurs de QR codes les plus utilisés au monde, et il le mérite : ses codes sont gratuits et ne s'arrêtent pas. Voici ce qu'il fait bien, ce qu'il ne fait pas, et dans quels cas une alternative vous rendra plus service.",
