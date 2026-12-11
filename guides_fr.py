@@ -193,4 +193,52 @@ faq=[("Un QR code Canva expire-t-il ?","Non, pas tout seul. Un code statique mar
 ("Comment enlever le logo Canva du QR code ?","Sur les comptes gratuits et Pro, les codes dynamiques ont un logo Canva par défaut. Pour le retirer, il faut une offre Business ou Enterprise, ou bien créer un code statique, ou un code ailleurs à importer dans Canva."),
 ("Peut-on modifier le lien d'un QR code Canva ?","Oui pour un code dynamique, et la modification s'applique partout où il est utilisé. Non pour un code statique, qu'il faut remplacer."),
 ("Peut-on mettre un QR code fait ailleurs dans Canva ?","Oui. Téléchargez-le en PNG ou en SVG, puis importez-le dans vos éléments Canva comme n'importe quelle image.")]),
+dict(slug="alternative-qr-code-monkey", og="Mêmes codes gratuits, en français, avec un dynamique offert.", date="2026-12-11", nav="Alternative à QR Code Monkey",
+amz=("Pour imprimer et afficher votre QR code", [("Chevalets de table en plexiglas A6", "Pour poser le code sur un comptoir ou une table, la feuille se change en quelques secondes.", "chevalet plexiglas A6"), ("Papier autocollant imprimable A4", "Imprimez le code chez vous et collez-le sur une vitrine, un colis ou une porte.", "papier autocollant imprimable A4")]),
+title="Alternative à QR Code Monkey : gratuite, en français, sans pub",
+desc="QR Code Monkey est gratuit mais ses codes ne se modifient pas. Ce qu'il fait bien, ses limites, et une alternative française avec QR code dynamique gratuit.",
+h1="Alternative à QR Code Monkey : ce qui change vraiment",
+lead="QR Code Monkey (qrcode-monkey.com) est l'un des générateurs de QR codes les plus utilisés au monde, et il le mérite : ses codes sont gratuits et ne s'arrêtent pas. Voici ce qu'il fait bien, ce qu'il ne fait pas, et dans quels cas une alternative vous rendra plus service.",
+body="""<h2>Ce que QR Code Monkey fait bien</h2>
+<p>Commençons par être honnêtes : QR Code Monkey n'est pas un piège. D'après sa propre page, les QR codes créés fonctionnent indéfiniment et le nombre de scans n'est pas limité. Vous pouvez les utiliser librement, y compris pour une entreprise, sur un menu, une affiche ou un emballage.</p>
+<p>Il propose aussi de vraies options de personnalisation :</p>
+<ul><li>la forme des points et des trois coins du code ;</li>
+<li>des couleurs, avec un dégradé possible ;</li>
+<li>un logo au centre, à importer en PNG, JPG, GIF ou SVG, jusqu'à 2 Mo ;</li>
+<li>le téléchargement en PNG, SVG, PDF ou EPS, utile pour un imprimeur.</li></ul>
+<p>Si vous cherchez simplement un QR code fixe vers votre site, il fait le travail.</p>
+<h2>Ses limites, d'après sa propre page</h2>
+<p><b>Les codes ne se modifient pas.</b> La page le dit clairement : les QR codes créés sont statiques, on ne peut pas les changer ensuite. Si l'adresse de votre site change, si votre menu passe sur une autre page ou si vous vous trompez d'un caractère, il faut créer un nouveau code et réimprimer.</p>
+<p><b>Pas de statistiques.</b> Un code statique ne passe par aucun serveur : personne ne peut compter les scans, ni vous ni le site qui l'a créé.</p>
+<p><b>Le modifiable est payant, ailleurs.</b> Pour changer la destination ou compter les scans, QR Code Monkey renvoie vers un autre produit, QR Code Generator PRO, qui fonctionne avec un essai puis un abonnement. Nous avons détaillé ce modèle dans notre guide sur <a href="/guides/alternative-qr-code-generator/">l'alternative à QR Code Generator</a>.</p>
+<p><b>De la publicité sur la page.</b> Au moment où nous l'avons consultée, la page affichait des bannières pour d'autres services de QR codes et de liens courts. Rien de grave, mais il faut savoir sur quoi on clique.</p>
+<p><b>Certaines options ne vont pas partout.</b> La page précise que le logo et les personnalisations ne sont disponibles qu'en PNG et en SVG, et que les dégradés ne passent pas en PDF ni en EPS.</p>
+<h2>Attention aux sites qui lui ressemblent</h2>
+<p>Un nom aussi connu attire les copies. Quand vous cherchez « QR Code Monkey » sur Google, vérifiez l'adresse : le site officiel est qrcode-monkey.com, avec un tiret. Un site au nom proche peut très bien créer des codes qui passent par son serveur, comme beaucoup de générateurs à essai gratuit, et qui s'arrêtent si vous ne payez pas. Un bon réflexe : après avoir téléchargé un code, scannez-le et regardez l'adresse qui s'affiche. Si ce n'est pas votre lien mais celui d'un autre site, le code dépend de ce site. Notre guide <a href="/guides/qr-code-ne-marche-plus/">QR code qui ne marche plus</a> explique comment s'en sortir si c'est déjà imprimé.</p>
+<h2>QR Code Gratuit : ce qui change</h2>
+<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>QR Code Monkey</th></tr></thead><tbody>
+<tr><td>Prix du QR code fixe</td><td>Gratuit</td><td>Gratuit</td></tr>
+<tr><td>Durée de vie, scans</td><td>Illimités</td><td>Illimités</td></tr>
+<tr><td>Inscription</td><td>Aucune pour le code fixe</td><td>Aucune</td></tr>
+<tr><td>Langue</td><td>Français</td><td>Plusieurs langues, dont le français</td></tr>
+<tr><td>Couleurs, formes, logo</td><td>Oui, gratuits</td><td>Oui, gratuits</td></tr>
+<tr><td>Légende sous le code</td><td>Oui</td><td>Non précisé</td></tr>
+<tr><td>Formats</td><td>PNG haute définition et SVG</td><td>PNG, SVG, PDF, EPS</td></tr>
+<tr><td>QR code modifiable et statistiques</td><td>Gratuit, avec un compte</td><td>Produit séparé payant</td></tr>
+<tr><td>Raccourcis par usage</td><td>Wi-Fi, Instagram, WhatsApp, avis Google, menu...</td><td>Types de contenu à choisir</td></tr>
+</tbody></table>
+<p>La différence principale est là : sur QR Code Gratuit, le <a href="/qr-code-dynamique/">QR code dynamique</a> est gratuit lui aussi. Vous changez le lien quand vous voulez, sans réimprimer, et vous voyez combien de fois le code a été scanné. Il suffit de créer un compte gratuit avec votre e-mail.</p>
+<p>Autre détail pratique : quand vous collez un lien Instagram, Facebook ou WhatsApp, le générateur reconnaît la plateforme et propose ses couleurs et une légende adaptée. Et votre code est fabriqué directement dans votre navigateur : pour un code fixe, rien ne part sur nos serveurs.</p>
+<p>Soyons justes sur un point : si votre imprimeur exige un fichier PDF ou EPS, QR Code Monkey le fournit directement. Chez nous, le SVG fait le même travail pour la plupart des imprimeurs et des logiciels comme Canva, mais vérifiez avec le vôtre.</p>
+<h2>Lequel choisir ?</h2>
+<ul><li><b>Vous voulez un code fixe vers un lien qui ne bougera jamais</b> : les deux conviennent. Prenez celui dont l'interface vous parle.</li>
+<li><b>Votre lien risque de changer</b> (menu, promotion, page d'événement) : prenez un code modifiable. Sur QR Code Gratuit, il est gratuit.</li>
+<li><b>Vous voulez savoir si votre affiche ou vos flyers fonctionnent</b> : il vous faut des statistiques, donc un code dynamique.</li>
+<li><b>Votre imprimeur demande de l'EPS</b> : QR Code Monkey le propose directement.</li></ul>
+<h2>Créer votre QR code maintenant</h2>
+<p>Collez votre lien dans <a href="/">le générateur de QR Code Gratuit</a> : le code apparaît tout de suite. Choisissez vos couleurs, ajoutez votre logo avec notre page <a href="/qr-code-avec-logo/">QR code avec logo</a> si besoin, puis téléchargez-le. Avant d'imprimer, testez-le toujours avec l'appareil photo de deux téléphones différents.</p>""",
+faq=[("QR Code Monkey est-il vraiment gratuit ?","Oui. Sa page indique que les codes sont gratuits, utilisables aussi pour une entreprise, sans limite de durée ni de scans. Ce sont des codes statiques, qu'on ne peut pas modifier après coup."),
+("Les QR codes de QR Code Monkey expirent-ils ?","Non, d'après le site : les codes fonctionnent indéfiniment. Méfiez-vous en revanche des sites au nom proche, qui peuvent créer des codes qui s'arrêtent après un essai."),
+("Peut-on modifier un QR code créé sur QR Code Monkey ?","Non, il est statique. Pour changer la destination, il faut un code dynamique. QR Code Monkey renvoie vers un produit payant ; sur QR Code Gratuit, le code dynamique est gratuit avec un compte."),
+("Quelle est la meilleure alternative française à QR Code Monkey ?","QR Code Gratuit propose les mêmes codes fixes gratuits et personnalisables, en français, avec en plus un QR code modifiable et des statistiques gratuits.")]),
 ]

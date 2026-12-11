@@ -5,3 +5,4 @@ alternative-qr-code-generator | laptop desk working | 0
 comment-scanner-un-qr-code | smartphone camera hand | 0
 plus-d-avis-google-qr-code | coffee shop | 0
 qr-code-canva | graphic design | 1
+alternative-qr-code-monkey | laptop desk coffee | 2
