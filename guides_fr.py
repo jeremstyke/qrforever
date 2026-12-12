@@ -241,4 +241,50 @@ faq=[("QR Code Monkey est-il vraiment gratuit ?","Oui. Sa page indique que les c
 ("Les QR codes de QR Code Monkey expirent-ils ?","Non, d'après le site : les codes fonctionnent indéfiniment. Méfiez-vous en revanche des sites au nom proche, qui peuvent créer des codes qui s'arrêtent après un essai."),
 ("Peut-on modifier un QR code créé sur QR Code Monkey ?","Non, il est statique. Pour changer la destination, il faut un code dynamique. QR Code Monkey renvoie vers un produit payant ; sur QR Code Gratuit, le code dynamique est gratuit avec un compte."),
 ("Quelle est la meilleure alternative française à QR Code Monkey ?","QR Code Gratuit propose les mêmes codes fixes gratuits et personnalisables, en français, avec en plus un QR code modifiable et des statistiques gratuits.")]),
+dict(slug="taille-qr-code", og="Carte, flyer, affiche : la bonne taille et la bonne marge.", date="2026-12-12", nav="Taille d'un QR code imprimé",
+amz=("Pour imprimer votre QR code", [("Papier autocollant imprimable A4", "Imprimez le code à la taille voulue et collez-le sur une vitrine, une boîte ou une porte.", "papier autocollant imprimable A4"), ("Chevalets de table en plexiglas A6", "Un QR code de 4 à 5 cm y tient avec sa légende, lisible depuis une chaise.", "chevalet plexiglas A6")]),
+title="Quelle taille pour un QR code imprimé ? Carte, flyer, affiche",
+desc="La taille minimale d'un QR code, la règle de la distance de lecture, la marge blanche et la résolution du fichier. Des chiffres simples pour chaque support.",
+h1="Quelle taille pour un QR code imprimé ?",
+lead="Réponse courte : comptez au moins 2 cm de côté pour un code lu de près, et environ un dixième de la distance à laquelle les gens se tiendront. Mais la bonne taille dépend aussi de ce que contient le code, de la marge blanche autour et de la qualité du fichier. Voici comment ne pas vous tromper avant d'imprimer.",
+body="""<h2>La règle simple : un dixième de la distance</h2>
+<p>La règle la plus utilisée par les imprimeurs et les graphistes est facile à retenir : le côté du QR code doit faire environ <b>un dixième de la distance de lecture</b>. Ce n'est pas une norme officielle, c'est une règle pratique, mais elle marche bien pour un lien court.</p>
+<ul><li>Lu en main, à 20 ou 30 cm (carte, étiquette, ticket) : <b>2 à 3 cm</b>.</li>
+<li>Sur une table ou un comptoir, à 40 ou 50 cm : <b>4 à 5 cm</b>.</li>
+<li>Sur une affiche lue à 1 m : <b>10 cm</b>.</li>
+<li>Sur une vitrine ou un panneau lu à 2 m : <b>20 cm</b>.</li>
+<li>Sur une grande bâche lue à 5 m : <b>50 cm</b>.</li></ul>
+<p>Si vous hésitez entre deux tailles, prenez la plus grande. Un code trop gros ne gêne personne, un code trop petit oblige les gens à s'approcher, et beaucoup ne le feront pas.</p>
+<h2>Les tailles conseillées par support</h2>
+<ul><li><b>Carte de visite</b> : 2 à 2,5 cm. C'est le minimum, réservez-le à un lien court ou à une fiche contact simple. Notre page <a href="/qr-code-carte-de-visite/">QR code carte de visite</a> explique quoi mettre dedans.</li>
+<li><b>Flyer A5 ou A6</b> : 3 à 4 cm, dans un coin bien dégagé.</li>
+<li><b>Menu ou chevalet de table</b> : 4 à 5 cm. Le client est assis, le téléphone est à bout de bras. Voyez aussi notre page <a href="/qr-code-menu-restaurant/">QR code menu restaurant</a>.</li>
+<li><b>Affiche A3 ou A2</b> : 10 à 15 cm si elle est lue à un ou deux mètres.</li>
+<li><b>Étiquette de produit ou de colis</b> : 2 cm au moins, sur une surface plate.</li></ul>
+<p>À titre de comparaison, Pinterest conseille dans son aide d'imprimer ses propres codes à au moins 3,5 cm environ, sur une surface plane. La surface compte autant que la taille : un code sur une bouteille ou un gobelet est déformé par la courbe et doit être plus grand.</p>
+<h2>Pourquoi le contenu change la taille</h2>
+<p>Un QR code est une grille de petits carrés appelés <b>modules</b>. D'après les standards de Denso Wave, l'inventeur du QR code, cette grille va de 21 sur 21 modules (version 1) à 177 sur 177 modules (version 40), avec 4 modules de plus par côté à chaque version. Plus vous mettez de texte dans le code, plus la grille est fine.</p>
+<p>Quelques exemples avec le niveau de correction standard :</p>
+<ul><li>un lien court comme une page d'accueil : environ <b>25 modules</b> de côté ;</li>
+<li>un lien plus long ou un code Wi-Fi : environ <b>29 modules</b> ;</li>
+<li>une fiche contact complète (nom, société, téléphone, e-mail, site, adresse) : environ <b>61 modules</b>.</li></ul>
+<p>Sur un code de 2 cm, chaque module fait donc 0,8 mm avec un lien court, mais seulement 0,33 mm avec la fiche contact complète. Le premier se lit sans effort, le second demande un bon appareil, une bonne lumière et une main qui ne tremble pas.</p>
+<p>Si votre code doit rester petit, raccourcissez ce qu'il contient : un lien court plutôt qu'une adresse avec de longs paramètres, une fiche contact réduite à l'essentiel. Un <a href="/qr-code-dynamique/">QR code dynamique</a> aide aussi : il contient seulement une adresse courte, quelle que soit la longueur de la page de destination. Un logo au centre, enfin, fait passer le code en correction d'erreur élevée, ce qui ajoute des modules : gardez un peu de marge sur la taille.</p>
+<h2>La marge blanche autour du code</h2>
+<p>Un téléphone repère le QR code grâce au contraste entre le code et ce qui l'entoure. La norme du QR code demande une <b>zone blanche de 4 modules</b> de chaque côté, qu'on appelle zone de silence. Avec un lien court de 25 modules imprimé à 2 cm, cela fait un peu plus de 3 mm de blanc tout autour.</p>
+<p>Le fichier téléchargé sur notre générateur contient déjà une petite marge. Gardez quand même de l'espace libre en plus quand vous le placez : pas de texte, de bordure, de trait de coupe ou de photo collés au code. C'est l'une des premières causes de codes qui ne se lisent pas, comme nous l'expliquons dans le guide <a href="/guides/qr-code-ne-marche-plus/">QR code qui ne marche plus</a>.</p>
+<h2>La qualité du fichier</h2>
+<p>La taille sur le papier ne sert à rien si l'image est floue. Le PNG de notre générateur fait 1 024 pixels de côté : à 300 points par pouce, la résolution habituelle des imprimeurs, il s'imprime net jusqu'à environ 8,5 cm. Au-delà, téléchargez le <b>SVG</b>. C'est un fichier vectoriel : il reste parfaitement net à n'importe quelle taille, de la carte de visite à la bâche.</p>
+<p>Évitez trois erreurs courantes :</p>
+<ul><li>agrandir une capture d'écran ou un petit PNG, qui donne des bords flous ;</li>
+<li>déformer le code en largeur ou en hauteur, il doit rester parfaitement carré ;</li>
+<li>imprimer avec l'option « Ajuster à la page », qui change la taille prévue. Choisissez l'échelle 100 %.</li></ul>
+<h2>Testez avant d'imprimer en série</h2>
+<p>Imprimez une seule feuille, à la taille réelle, et scannez-la avec deux ou trois téléphones différents, dont un ancien. Faites le test à la vraie distance de lecture, dans la vraie lumière : une vitrine en plein soleil ou un bar un peu sombre ne donnent pas le même résultat qu'un bureau. Si un téléphone hésite, agrandissez le code ou raccourcissez son contenu. Une feuille de test coûte bien moins cher qu'un lot de flyers à refaire.</p>
+<h2>Créer votre QR code à la bonne taille</h2>
+<p>Collez votre lien dans le <a href="/">générateur de QR Code Gratuit</a>, ajoutez une légende si vous voulez, puis téléchargez le PNG pour un petit format ou le SVG pour tout le reste. Le code est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
+faq=[("Quelle est la taille minimale d'un QR code ?","En pratique, 2 cm de côté pour un lien court lu de près, sans compter la marge blanche. En dessous, beaucoup de téléphones peinent, surtout si le code contient beaucoup de texte."),
+("Quelle taille pour un QR code sur une affiche ?","Environ un dixième de la distance de lecture : 10 cm pour une affiche lue à 1 m, 20 cm à 2 m. Prenez plus grand en cas de doute."),
+("PNG ou SVG pour imprimer un QR code ?","Le PNG de 1 024 pixels suffit jusqu'à environ 8,5 cm. Pour plus grand, ou pour un imprimeur, prenez le SVG, qui reste net à toutes les tailles."),
+("Pourquoi mon QR code imprimé ne se scanne pas ?","Le plus souvent : code trop petit pour son contenu, marge blanche trop étroite, image floue ou contraste trop faible. Imprimez une feuille de test et scannez-la à la vraie distance.")]),
 ]

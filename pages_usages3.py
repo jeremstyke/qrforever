@@ -138,4 +138,39 @@ faq=[("Pourquoi mon QR code Google Drive demande une autorisation ?","Le fichier
 ("Peut-on changer le fichier sans changer le QR code ?","Oui, en mettant le lien d'un dossier dans le code : vous changez les fichiers du dossier quand vous voulez. Sinon, utilisez un QR code dynamique."),
 ("Le QR code Google Drive est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
 
+dict(slug="qr-code-pinterest", type="url", cap="Retrouvez-moi sur Pinterest", nav="QR code Pinterest",
+title="QR code Pinterest gratuit : votre profil ou un tableau en un scan",
+desc="Créez un QR code vers votre profil ou un tableau Pinterest, lisible avec l'appareil photo de n'importe quel téléphone. Gratuit, sans inscription.",
+h1="QR code Pinterest : votre profil ou un tableau en un scan",
+lead="Copiez le lien de votre profil ou d'un tableau Pinterest, collez-le dans le générateur, et votre QR code est prêt. Il s'ouvre avec l'appareil photo de n'importe quel téléphone, sans application à installer.",
+body="""<h2>Étape 1 : copier le lien de votre profil</h2>
+<p>D'après l'aide officielle de Pinterest, voici où trouver le lien :</p>
+<ul><li><b>Dans l'application</b> : ouvrez votre profil et touchez l'icône de partage sous votre nom. Touchez ensuite <b>Copier le lien</b>.</li>
+<li><b>Sur ordinateur</b> : ouvrez votre profil sur pinterest.fr et copiez l'adresse affichée dans la barre du navigateur. Elle ressemble à pinterest.fr/votrenom/.</li></ul>
+<p>Choisissez bien votre nom d'utilisateur avant d'imprimer : il fait partie de l'adresse, et si vous le changez plus tard, le lien du code ne mènera plus à votre profil.</p>
+<h2>Étape 2 : ou le lien d'un tableau</h2>
+<p>Un tableau est souvent plus utile qu'un profil entier : il montre directement une sélection précise, comme vos idées de décoration, vos recettes de saison ou votre collection du moment. L'aide Pinterest indique que, dans l'application, il suffit d'ouvrir le tableau, de toucher l'icône de partage au-dessus des Épingles, puis <b>Copier le lien</b>. Sur ordinateur, ouvrez le tableau et copiez l'adresse de la page.</p>
+<p>Le tableau doit être <b>public</b>. Un tableau secret ne s'affichera pas pour les personnes qui scannent le code.</p>
+<h2>Étape 3 : créer le QR code</h2>
+<p>Collez le lien dans le générateur, en haut de cette page. Le code apparaît tout de suite. Ajoutez une légende claire, par exemple « Retrouvez-moi sur Pinterest » ou « Toutes nos idées sur Pinterest », choisissez vos couleurs, puis téléchargez-le en PNG ou en SVG pour l'impression.</p>
+<h2>Et les Pincodes de Pinterest ?</h2>
+<p>Pinterest propose aussi ses propres codes, les Pincodes. Ils renvoient vers un profil ou un tableau, mais d'après l'aide de Pinterest, ils se scannent avec <b>Pinterest Lens</b>, donc dans l'application Pinterest. L'aide précise aussi que les Pincodes de tableaux sont réservés aux comptes professionnels.</p>
+<p>Un QR code classique a un avantage simple : il s'ouvre avec l'appareil photo de n'importe quel téléphone, même chez quelqu'un qui n'a pas l'application. Le lien s'ouvre alors dans le navigateur, ou dans Pinterest si l'appli est installée. Vous pouvez aussi lui donner vos couleurs et ajouter une légende.</p>
+<h2>Où l'afficher</h2>
+<ul><li><b>Boutique ou atelier</b> : sur le comptoir ou en vitrine, vers le tableau de vos réalisations.</li>
+<li><b>Salon, marché de créateurs</b> : sur votre stand, pour que les visiteurs retrouvent vos créations après coup.</li>
+<li><b>Carte de visite</b> : à côté de vos autres réseaux. Voyez notre page <a href="/qr-code-carte-de-visite/">QR code carte de visite</a>.</li>
+<li><b>Emballages et colis</b> : une petite carte glissée dans le paquet, vers vos idées d'utilisation.</li>
+<li><b>Décorateurs, fleuristes, wedding planners</b> : un tableau d'inspiration à montrer à un client, en un scan.</li></ul>
+<h2>Bien le réussir</h2>
+<ul><li><b>Testez le code</b> avec un téléphone qui n'est pas connecté à votre compte Pinterest. C'est le seul moyen de voir ce que verront les autres.</li>
+<li><b>Pas trop petit</b> : 2 cm au minimum sur une carte, plus sur une affiche. Notre guide <a href="/guides/taille-qr-code/">quelle taille pour un QR code imprimé</a> donne les chiffres par support.</li>
+<li><b>Dites ce qu'on va trouver</b> : « Nos idées de bouquets » donne plus envie de scanner qu'un simple logo.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Le QR code créé ici est gratuit, sans inscription, sans limite de scans et sans date d'expiration. Il contient seulement le lien Pinterest : si vous supprimez le tableau ou changez de nom d'utilisateur, le code mène à une page introuvable. Pour pouvoir changer la destination sans réimprimer, utilisez un <a href="/qr-code-dynamique/">QR code dynamique</a>, gratuit avec un compte. Vous avez aussi un compte Instagram ? Voyez notre page <a href="/qr-code-instagram/">QR code Instagram</a>.</p>""",
+faq=[("Comment trouver le lien de mon profil Pinterest ?","Dans l'application, ouvrez votre profil, touchez l'icône de partage sous votre nom, puis Copier le lien. Sur ordinateur, copiez l'adresse de votre profil dans la barre du navigateur."),
+("Quelle différence avec un Pincode ?","Un Pincode se scanne avec Pinterest Lens, dans l'application Pinterest. Un QR code classique s'ouvre avec l'appareil photo de n'importe quel téléphone, même sans l'application."),
+("Peut-on faire un QR code vers un seul tableau ?","Oui. Copiez le lien du tableau depuis son icône de partage ou la barre d'adresse. Le tableau doit être public, pas secret."),
+("Le QR code Pinterest est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
+
 ]

@@ -30,8 +30,10 @@ COUL = {  # points, coins, fond de la carte, accent
  "qr-code-telegram": ("#0d3b5c", "#0d3b5c", "#e3f2fb", "#1f6fa3"),
  "qr-code-discord": ("#23255e", "#23255e", "#ecedfb", "#4a4fc4"),
  "qr-code-google-drive": ("#12151c", "#1a73e8", "#eaf2fe", "#1e8e3e"),
+ "qr-code-pinterest": ("#5c0a12", "#5c0a12", "#fdecee", "#b3121f"),
 }
 SOUS = {
+ "qr-code-pinterest": "Votre profil ou un tableau, lisible sans l'application.",
  "qr-code-google-drive": "Un fichier ou un dossier Drive ouvert en un scan.",
  "qr-code-wifi": "Vos invités se connectent en un scan, sans taper le mot de passe.",
  "qr-code-menu-restaurant": "Votre carte sur les tables, à vos couleurs, sans abonnement.",
