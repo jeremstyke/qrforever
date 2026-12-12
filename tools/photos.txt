@@ -6,4 +6,4 @@ comment-scanner-un-qr-code | smartphone camera hand | 0
 plus-d-avis-google-qr-code | coffee shop | 0
 qr-code-canva | graphic design | 1
 alternative-qr-code-monkey | laptop desk coffee | 2
-taille-qr-code | ruler measuring paper desk | 0
+taille-qr-code | printing press paper | 0
