@@ -394,7 +394,7 @@ def page(lg, cfg=None):
 <section class="demo"><div class="demo-tel"><video muted loop playsinline preload="none" poster="/demo/demo-{lg}.jpg?v=3" data-src="/demo/demo-{lg}.mp4?v=3" aria-label="{'Demo: create a QR code, change its color and download it' if en else 'Démo : créer un QR code, changer sa couleur et le télécharger'}"></video></div><div class="demo-txt"><h2>{'See how it works in 30 seconds' if en else 'Comment ça marche, en 30 secondes'}</h2><ol><li>{'Paste your link: the QR code appears instantly.' if en else 'Collez votre lien : le QR code apparaît tout de suite.'}</li><li>{'Pick your colors, shapes and logo.' if en else 'Choisissez vos couleurs, vos formes et votre logo.'}</li><li>{'Download it in HD, free, forever.' if en else 'Téléchargez-le en HD, gratuit, pour toujours.'}</li><li>{'Instagram, Facebook, WhatsApp link? One tap applies the platform colors and a caption.' if en else 'Un lien Instagram, Facebook, WhatsApp ? Un clic applique les couleurs de la plateforme et une légende.'}</li></ol></div></section>
 {d['body']}
 </main>
-<footer><div class="wrap">{d['foot']}</div></footer>
+<footer><div class="wrap">{d['foot']}<p class="freres" style="margin:14px 0 0;font-size:14px">Nos autres sites : <a href="https://cvlibre.com/?src=qrcodegratuit">CVLibre</a>, le créateur de CV gratuit, <a href="https://qui-offre-a-qui.fr/?src=qrcodegratuit">Qui offre à qui</a>, le tirage au sort de cadeaux et <a href="https://pdfdemarches.fr/?src=qrcodegratuit">PDF Démarches</a>, des modèles de lettres gratuits.</p></div></footer>
 <script src="{p}track.js?v=1796865000" defer></script><script src="{p}qr-code-styling.js"></script><script src="{p}app.js?v=1796865000"></script>
 </body></html>
 """
