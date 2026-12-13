@@ -11,6 +11,34 @@ const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
 const ID = /^[a-z0-9]{6}$/;
 
+// 13 déc 2026 : QR Code Panda Pro. Dans l'appli iPhone, créer un QR code modifiable demande un abonnement Apple actif.
+// L'appli envoie la transaction signée par Apple (JWS StoreKit 2) ; on vérifie la chaîne de certificats jusqu'à la racine Apple,
+// la signature, l'appli, le produit et la date de fin. Les QR codes déjà créés restent modifiables gratuitement.
+import { X509Certificate } from "npm:@peculiar/x509@1";
+const PANDA_BUNDLE = "fr.qrcodegratuit.panda";
+const PANDA_PRO = ["fr.qrcodegratuit.panda.pro.mensuel", "fr.qrcodegratuit.panda.pro.annuel"];
+let RACINE_APPLE: Uint8Array | null = null;
+const b64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const egal = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
+async function proApple(jws: unknown): Promise<boolean> {
+  try {
+    const p = String(jws || "").split(".");
+    if (p.length !== 3) return false;
+    const h = JSON.parse(new TextDecoder().decode(b64u(p[0])));
+    if (h.alg !== "ES256" || !Array.isArray(h.x5c) || h.x5c.length < 3) return false;
+    if (!RACINE_APPLE) { const r = await fetch("https://www.apple.com/certificateauthority/AppleRootCA-G3.cer"); if (!r.ok) return false; RACINE_APPLE = new Uint8Array(await r.arrayBuffer()); }
+    if (!egal(b64(h.x5c[2]), RACINE_APPLE)) return false;
+    const [feuille, inter, racine] = h.x5c.slice(0, 3).map((x: string) => new X509Certificate(x));
+    if (!(await inter.verify({ publicKey: racine.publicKey, signatureOnly: true })) || !(await feuille.verify({ publicKey: inter.publicKey, signatureOnly: true }))) return false;
+    const cle = await crypto.subtle.importKey("spki", feuille.publicKey.rawData, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u(p[2]), new TextEncoder().encode(p[0] + "." + p[1]));
+    if (!ok) return false;
+    const d = JSON.parse(new TextDecoder().decode(b64u(p[1])));
+    return d.bundleId === PANDA_BUNDLE && PANDA_PRO.includes(d.productId) && !d.revocationDate && Number(d.expiresDate || 0) > Date.now();
+  } catch { return false; }
+}
+
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";
   return { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : SITE, "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST,OPTIONS", "Vary": "Origin" };
@@ -538,6 +566,8 @@ Deno.serve(async (req) => {
       if (error || !data?.length) return J({ ok: false, raison: "inconnu" }, 404);
       return J({ ok: true, ...(await mesCodes(em)) });
     }
+    // Appli iPhone (pas d'en-tête Origin du site) : abonnement Pro obligatoire pour créer
+    if (!ORIGINS.includes(req.headers.get("origin") || "") && !(await proApple(b.apple))) return J({ ok: false, raison: "pro" }, 402);
     const jour = new Date(Date.now() - 864e5).toISOString();
     const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em).gte("created_at", jour);
     if ((count || 0) >= PAR_JOUR) return J({ ok: false, raison: "max" }, 400);
