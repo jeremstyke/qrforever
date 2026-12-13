@@ -11,7 +11,7 @@ const SECRET = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "x";
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
 const ID = /^[a-z0-9]{6}$/;
 
-// 13 déc 2026 : QR Code Panda Pro. Dans l'appli iPhone, créer un QR code modifiable demande un abonnement Apple actif.
+// 13 déc 2026 : QR Code Panda Pro (abonnement Apple), abandonné le soir même : la vérification ci-dessous ne sert plus.
 // L'appli envoie la transaction signée par Apple (JWS StoreKit 2) ; on vérifie la chaîne de certificats jusqu'à la racine Apple,
 // la signature, l'appli, le produit et la date de fin. Les QR codes déjà créés restent modifiables gratuitement.
 import { X509Certificate } from "npm:@peculiar/x509@1";
@@ -567,7 +567,7 @@ Deno.serve(async (req) => {
       return J({ ok: true, ...(await mesCodes(em)) });
     }
     // Appli iPhone (pas d'en-tête Origin du site) : abonnement Pro obligatoire pour créer
-    if (!ORIGINS.includes(req.headers.get("origin") || "") && !(await proApple(b.apple))) return J({ ok: false, raison: "pro" }, 402);
+    // 13 déc 2026 (Jeremy) : QR Code Panda passe en tout gratuit avec pub, plus d'abonnement : création libre depuis l'appli aussi.
     const jour = new Date(Date.now() - 864e5).toISOString();
     const { count } = await sb.from("qrd_codes").select("id", { count: "exact", head: true }).eq("email", em).gte("created_at", jour);
     if ((count || 0) >= PAR_JOUR) return J({ ok: false, raison: "max" }, 400);
