@@ -17,24 +17,24 @@ const ID = /^[a-z0-9]{6}$/;
 import { X509Certificate } from "npm:@peculiar/x509@1";
 const PANDA_BUNDLE = "fr.qrcodegratuit.panda";
 const PANDA_PRO = ["fr.qrcodegratuit.panda.pro.mensuel", "fr.qrcodegratuit.panda.pro.annuel"];
-let RACINE_APPLE: Uint8Array | null = null;
-const b64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const egal = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
+let AP_RACINE: Uint8Array | null = null;
+const apB64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const apB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const apEgal = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
 async function proApple(jws: unknown): Promise<boolean> {
   try {
     const p = String(jws || "").split(".");
     if (p.length !== 3) return false;
-    const h = JSON.parse(new TextDecoder().decode(b64u(p[0])));
+    const h = JSON.parse(new TextDecoder().decode(apB64u(p[0])));
     if (h.alg !== "ES256" || !Array.isArray(h.x5c) || h.x5c.length < 3) return false;
-    if (!RACINE_APPLE) { const r = await fetch("https://www.apple.com/certificateauthority/AppleRootCA-G3.cer"); if (!r.ok) return false; RACINE_APPLE = new Uint8Array(await r.arrayBuffer()); }
-    if (!egal(b64(h.x5c[2]), RACINE_APPLE)) return false;
+    if (!AP_RACINE) { const r = await fetch("https://www.apple.com/certificateauthority/AppleRootCA-G3.cer"); if (!r.ok) return false; AP_RACINE = new Uint8Array(await r.arrayBuffer()); }
+    if (!apEgal(apB64(h.x5c[2]), AP_RACINE)) return false;
     const [feuille, inter, racine] = h.x5c.slice(0, 3).map((x: string) => new X509Certificate(x));
     if (!(await inter.verify({ publicKey: racine.publicKey, signatureOnly: true })) || !(await feuille.verify({ publicKey: inter.publicKey, signatureOnly: true }))) return false;
     const cle = await crypto.subtle.importKey("spki", feuille.publicKey.rawData, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, b64u(p[2]), new TextEncoder().encode(p[0] + "." + p[1]));
+    const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, cle, apB64u(p[2]), new TextEncoder().encode(p[0] + "." + p[1]));
     if (!ok) return false;
-    const d = JSON.parse(new TextDecoder().decode(b64u(p[1])));
+    const d = JSON.parse(new TextDecoder().decode(apB64u(p[1])));
     return d.bundleId === PANDA_BUNDLE && PANDA_PRO.includes(d.productId) && !d.revocationDate && Number(d.expiresDate || 0) > Date.now();
   } catch { return false; }
 }
