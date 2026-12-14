@@ -287,4 +287,41 @@ faq=[("Quelle est la taille minimale d'un QR code ?","En pratique, 2 cm de côt�
 ("Quelle taille pour un QR code sur une affiche ?","Environ un dixième de la distance de lecture : 10 cm pour une affiche lue à 1 m, 20 cm à 2 m. Prenez plus grand en cas de doute."),
 ("PNG ou SVG pour imprimer un QR code ?","Le PNG de 1 024 pixels suffit jusqu'à environ 8,5 cm. Pour plus grand, ou pour un imprimeur, prenez le SVG, qui reste net à toutes les tailles."),
 ("Pourquoi mon QR code imprimé ne se scanne pas ?","Le plus souvent : code trop petit pour son contenu, marge blanche trop étroite, image floue ou contraste trop faible. Imprimez une feuille de test et scannez-la à la vraie distance.")]),
+dict(slug="qr-code-cv", date="2026-12-14", nav="QR code sur un CV",
+og="Vers votre LinkedIn ou votre portfolio, au bon endroit.",
+title="Mettre un QR code sur un CV : vers quoi, où et à quelle taille",
+desc="Un QR code sur votre CV vers LinkedIn, un portfolio ou une vidéo : bonne idée ou pas, où le placer, quelle taille et les erreurs qui font perdre un recruteur.",
+h1="Mettre un QR code sur son CV : le guide",
+lead="Un QR code sur un CV permet au recruteur d'ouvrir votre profil LinkedIn, votre portfolio ou une vidéo de présentation en une seconde, depuis la version papier. Mais il ne remplace rien : il complète un CV déjà clair. Voici quand il est utile, vers quoi le faire pointer, où le placer et comment éviter les erreurs.",
+body="""<h2>Est-ce une bonne idée ?</h2>
+<p>Oui, à une condition : que le code mène vers quelque chose qui ajoute une information au CV. Un recruteur qui lit votre CV imprimé, en entretien ou sur un salon, ne peut pas cliquer sur un lien. Le QR code comble ce manque : il scanne, et il voit tout de suite vos réalisations, votre profil complet ou votre travail.</p>
+<p>En revanche, un QR code qui renvoie vers une page vide, un profil pas à jour ou un site lent fait plutôt mauvaise impression. Et il ne doit jamais contenir une information indispensable que le CV n'aurait pas : votre téléphone, votre e-mail et vos expériences principales restent écrits en clair sur la page.</p>
+<h2>Vers quoi le faire pointer</h2>
+<ul><li><b>Votre profil LinkedIn</b> : c'est le choix le plus courant. Il montre vos recommandations, votre parcours détaillé et votre réseau.</li>
+<li><b>Un portfolio</b> : indispensable pour les métiers créatifs (graphisme, photo, architecture, développement web). Le recruteur voit vos réalisations au lieu de les imaginer.</li>
+<li><b>Une vidéo de présentation</b> : une minute où vous vous présentez peut faire la différence pour un poste en contact avec le public. Hébergez-la sur une plateforme fiable et vérifiez qu'elle est bien visible par quelqu'un qui n'est pas connecté.</li>
+<li><b>Un document en ligne</b> : un dossier de réalisations, des attestations ou un mémoire, partagé en lecture seule. Notre page <a href="/qr-code-pdf/">QR code PDF</a> explique comment s'y prendre.</li></ul>
+<p>Un seul code suffit. Deux ou trois codes sur la même page encombrent le CV et le recruteur ne saura pas lequel scanner.</p>
+<h2>Trouver le lien de votre profil LinkedIn</h2>
+<p>D'après l'aide officielle de LinkedIn, votre adresse publique se trouve sur votre profil : cliquez sur <b>Vous</b> en haut de la page d'accueil, puis sur <b>Voir le profil</b>, et ouvrez <b>Modifier le profil public et l'URL</b> dans la colonne de droite. LinkedIn permet aussi de personnaliser cette adresse, du type linkedin.com/in/prenom-nom, dans la limite des noms encore libres. Une adresse propre rassure et se lit facilement si vous l'écrivez aussi en toutes lettres sous le code.</p>
+<p>Vérifiez enfin ce que voit une personne qui n'est pas connectée : ouvrez le lien dans une fenêtre de navigation privée. Si la moitié de votre profil est masquée, réglez la visibilité de votre profil public avant d'imprimer.</p>
+<h2>Où le placer sur le CV</h2>
+<ul><li><b>Dans l'en-tête</b>, à côté de vos coordonnées : c'est là que le recruteur cherche vos liens. C'est l'emplacement le plus naturel.</li>
+<li><b>Dans la colonne latérale</b>, si votre modèle en a une, sous le bloc contact.</li>
+<li><b>En bas de page</b>, seulement si le code renvoie vers un complément (portfolio, vidéo) et que vous l'annoncez dans le texte.</li></ul>
+<p>Ajoutez toujours une petite légende à côté : « Mon profil LinkedIn », « Voir mon portfolio » ou « Ma présentation en vidéo ». Un QR code sans explication laisse le recruteur deviner, et beaucoup ne prendront pas le risque de scanner un code inconnu.</p>
+<h2>Quelle taille ?</h2>
+<p>Sur un CV lu de près, à 20 ou 30 cm, un code d'environ <b>2 à 2,5 cm</b> de côté suffit, à condition que le lien soit court et que la marge blanche autour soit respectée. En dessous de 2 cm, certains téléphones ont du mal. Notre guide <a href="/guides/taille-qr-code/">quelle taille pour un QR code imprimé</a> détaille les règles.</p>
+<p>Gardez un code noir sur fond blanc, ou une couleur foncée sur fond clair. Un code pâle ou posé sur un aplat de couleur risque de ne pas se lire, surtout après une photocopie.</p>
+<h2>Les erreurs à éviter</h2>
+<ul><li><b>Ne pas tester</b> : scannez le code sur le CV imprimé, avec deux téléphones différents, avant de l'envoyer.</li>
+<li><b>Un lien qui change</b> : si vous modifiez l'adresse de votre profil ou de votre portfolio après l'envoi du CV, le code ne mène plus nulle part. Pour pouvoir changer la destination plus tard, utilisez un <a href="/qr-code-dynamique/">QR code dynamique</a>.</li>
+<li><b>Oublier la version écrite</b> : dans un CV envoyé en PDF, le recruteur ne scannera pas son propre écran. Écrivez aussi le lien en toutes lettres, ou rendez-le cliquable.</li>
+<li><b>Un code trop grand</b> : il prend la place de vos expériences. Le code est un complément, pas une décoration.</li></ul>
+<h2>Faire votre CV et votre QR code</h2>
+<p>Pas encore de CV propre ? Le site <a href="https://cvlibre.com/?src=qrcodegratuit">CVLibre</a> permet d'en faire un gratuitement, sans inscription, avec un export PDF sans filigrane. Ensuite, collez le lien de votre profil ou de votre portfolio dans le <a href="/">générateur de QR Code Gratuit</a>, ajoutez une légende, puis téléchargez le code en PNG ou en SVG pour l'insérer dans votre CV. Il est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
+faq=[("Faut-il mettre un QR code sur son CV ?","C'est utile s'il mène vers un complément réel : profil LinkedIn, portfolio ou vidéo de présentation. Il ne remplace pas les coordonnées et les expériences écrites sur le CV."),
+("Où placer le QR code sur un CV ?","Le plus souvent dans l'en-tête, à côté des coordonnées, ou dans la colonne latérale sous le bloc contact. Ajoutez une courte légende qui dit où il mène."),
+("Quelle taille pour un QR code sur un CV ?","Environ 2 à 2,5 cm de côté pour un lien court, avec une marge blanche autour. En dessous de 2 cm, certains téléphones ont du mal à le lire."),
+("Le QR code suffit-il dans un CV envoyé en PDF ?","Non. Le recruteur lit souvent le PDF sur son écran : écrivez aussi le lien en toutes lettres ou rendez-le cliquable.")]),
 ]

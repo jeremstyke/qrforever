@@ -173,4 +173,40 @@ faq=[("Comment trouver le lien de mon profil Pinterest ?","Dans l'application, o
 ("Peut-on faire un QR code vers un seul tableau ?","Oui. Copiez le lien du tableau depuis son icône de partage ou la barre d'adresse. Le tableau doit être public, pas secret."),
 ("Le QR code Pinterest est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
 
+dict(slug="qr-code-x-twitter", type="url", cap="Suivez-moi sur X", nav="QR code X (Twitter)",
+title="QR code X (Twitter) gratuit : votre profil en un scan",
+desc="Créez un QR code vers votre profil X (ex Twitter), lisible avec l'appareil photo de n'importe quel téléphone, même sans l'appli. Gratuit, sans inscription.",
+h1="QR code X (Twitter) : votre profil en un scan",
+lead="Copiez le lien de votre profil X, collez-le dans le générateur, et votre QR code est prêt. Il s'ouvre avec l'appareil photo de n'importe quel téléphone, même chez quelqu'un qui n'a pas l'application X.",
+body="""<h2>Étape 1 : copier le lien de votre profil X</h2>
+<p>Le lien d'un profil X a toujours la même forme : <b>x.com/votrenom</b>, où « votrenom » est votre nom d'utilisateur, sans le @. Pour le récupérer :</p>
+<ul><li><b>Sur ordinateur</b> : ouvrez votre profil sur x.com et copiez l'adresse affichée dans la barre du navigateur.</li>
+<li><b>Dans l'application</b> : ouvrez votre profil, touchez l'icône de partage, puis copiez le lien.</li></ul>
+<p>Les anciens liens en twitter.com fonctionnent encore, car ils redirigent vers x.com. Pour un code imprimé aujourd'hui, prenez quand même l'adresse en x.com, plus courte et plus actuelle.</p>
+<h2>Étape 2 : créer le QR code</h2>
+<p>Collez le lien dans le générateur, en haut de cette page. Le code apparaît tout de suite. Ajoutez une légende claire, comme « Suivez-moi sur X » ou « Nos actus sur X », choisissez vos couleurs, puis téléchargez le code en PNG pour un usage courant ou en SVG pour l'impression.</p>
+<h2>Et le QR code intégré à l'appli X ?</h2>
+<p>L'application X propose aussi son propre QR code. D'après l'aide officielle de X, il se trouve en touchant votre icône de profil dans le menu du haut, puis l'icône QR code en bas à droite de l'écran. On peut l'enregistrer ou le partager depuis l'icône de partage.</p>
+<p>L'aide de X précise deux points utiles avant d'imprimer :</p>
+<ul><li>si vous <b>changez de nom d'utilisateur</b>, le QR code de l'appli change complètement et l'ancien n'est plus valable ;</li>
+<li>si vous changez seulement votre photo de profil, les anciens codes restent valables.</li></ul>
+<p>Un QR code créé ici a un avantage : vous choisissez ses couleurs, sa légende et sa taille, et il s'ouvre avec n'importe quelle appli d'appareil photo. Le lien s'ouvre dans l'application X si elle est installée, sinon dans le navigateur.</p>
+<h2>Où l'afficher</h2>
+<ul><li><b>Carte de visite</b> : à côté de vos autres réseaux. Voyez notre page <a href="/qr-code-carte-de-visite/">QR code carte de visite</a>.</li>
+<li><b>Conférence ou salon</b> : sur votre badge, votre stand ou la dernière diapositive de votre présentation, pour que le public vous suive tout de suite.</li>
+<li><b>Boutique, bar, salle de concert</b> : près de la caisse ou sur l'affiche de l'événement, vers le compte où vous publiez vos actus.</li>
+<li><b>Flyers et affiches</b> : pour suivre l'actualité d'une association, d'un club ou d'un média local.</li>
+<li><b>Signature de mail</b> : une petite image avec le code, pour ceux qui lisent sur ordinateur et veulent vous suivre sur leur téléphone.</li></ul>
+<h2>Bien le réussir</h2>
+<ul><li><b>Testez le code</b> avec un téléphone qui n'est pas connecté à votre compte X, pour voir ce que verront les autres.</li>
+<li><b>Profil public</b> : si vos publications sont protégées, les personnes qui scannent verront votre profil mais pas vos posts tant que vous n'acceptez pas leur demande.</li>
+<li><b>Pas trop petit</b> : 2 cm au minimum sur une carte, bien plus sur une affiche. Notre guide <a href="/guides/taille-qr-code/">quelle taille pour un QR code imprimé</a> donne les chiffres par support.</li>
+<li><b>Dites ce qu'on va trouver</b> : « Les résultats du club en direct » donne plus envie de scanner qu'un simple logo.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Le QR code créé ici est gratuit, sans inscription, sans limite de scans et sans date d'expiration. Il contient seulement le lien vers votre profil : si vous changez de nom d'utilisateur, le code mène à une page introuvable. Pour pouvoir changer la destination sans réimprimer, utilisez un <a href="/qr-code-dynamique/">QR code dynamique</a>, gratuit avec un compte. Vous êtes aussi sur LinkedIn ? Voyez notre page <a href="/qr-code-linkedin/">QR code LinkedIn</a>.</p>""",
+faq=[("Comment trouver le lien de mon profil X ?","Sur ordinateur, ouvrez votre profil sur x.com et copiez l'adresse dans la barre du navigateur. Elle a la forme x.com/votrenom. Dans l'application, touchez l'icône de partage de votre profil."),
+("Le QR code marche-t-il sans l'application X ?","Oui. Il s'ouvre avec l'appareil photo du téléphone et affiche votre profil dans le navigateur si l'application n'est pas installée."),
+("Que se passe-t-il si je change de nom d'utilisateur ?","L'adresse de votre profil change, donc le lien du code ne mène plus à votre profil. D'après l'aide de X, le QR code de l'appli devient aussi invalide. Refaites le code ou utilisez un QR code dynamique."),
+("Le QR code X est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
+
 ]
