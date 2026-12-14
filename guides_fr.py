@@ -1,4 +1,4 @@
-# Guides (articles) de QR Code Gratuit. Faits vérifiés le 8 déc 2026 sur les pages d'aide officielles citées.
+# Guides (articles) de QR Code Panda. Faits vérifiés le 8 déc 2026 sur les pages d'aide officielles citées.
 # Champs : slug, date (AAAA-MM-JJ), nav (titre court), title, desc, h1, lead, body (HTML), faq [(q, r)]
 
 GUIDES = [
@@ -28,7 +28,7 @@ body="""<h2>La cause la plus fréquente : un QR code « dynamique » coupé</h2>
 <p>Astuce si vous voulez quand même pouvoir changer de destination : faites pointer le QR code vers une page de <b>votre</b> site, par exemple votresite.fr/menu, puis changez le contenu de cette page quand vous voulez. Le QR code ne change pas, et il ne dépend que de vous.</p>
 <p>Enfin, testez toujours le code avec deux téléphones différents avant d'imprimer, et gardez le fichier d'origine (SVG ou PNG haute définition) pour pouvoir le réimprimer.</p>
 <h2>Créer un QR code qui n'expire jamais</h2>
-<p>Sur QR Code Gratuit, le générateur crée des QR codes statiques : votre lien est écrit dans le code lui-même. Il n'y a ni essai, ni abonnement, ni compte, et le code est créé dans votre navigateur. Couleurs, logo, légende et téléchargement en haute définition sont gratuits. Même si notre site disparaissait, ces QR codes continueraient de marcher.</p>
+<p>Sur QR Code Panda, le générateur crée des QR codes statiques : votre lien est écrit dans le code lui-même. Il n'y a ni essai, ni abonnement, ni compte, et le code est créé dans votre navigateur. Couleurs, logo, légende et téléchargement en haute définition sont gratuits. Même si notre site disparaissait, ces QR codes continueraient de marcher.</p>
 <p>Et si vous avez vraiment besoin de changer le lien après l'impression, notre <a href="/qr-code-dynamique/">QR code dynamique</a> est gratuit lui aussi : codes et scans illimités, et nous ne coupons jamais un code pour vous faire payer.</p>""",
 faq=[("Un QR code peut-il expirer tout seul ?","Non. Un QR code statique contient directement l'information et marche tant que le lien existe. Seuls les QR codes dynamiques, qui passent par le serveur d'un générateur, peuvent être coupés."),
 ("Je n'ai rien payé, pourquoi mon QR code est-il désactivé ?","Vous avez probablement créé un QR code dynamique pendant un essai gratuit. À la fin de l'essai, le générateur coupe la redirection tant que vous ne prenez pas d'abonnement."),
@@ -57,8 +57,8 @@ body="""<h2>Comment marche QR Code Generator PRO</h2>
 <li>un menu de restaurant hébergé sur votre site ;</li>
 <li>un PDF, une adresse Google Maps, un numéro WhatsApp.</li></ul>
 <p>Dans tous ces cas, la destination ne change pas, ou vous pouvez changer le contenu de la page elle-même sans toucher au QR code.</p>
-<h2>QR Code Gratuit : l'alternative sans abonnement</h2>
-<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>QR Code Generator PRO</th></tr></thead><tbody>
+<h2>QR Code Panda : l'alternative sans abonnement</h2>
+<table class="compare"><thead><tr><th></th><th>QR Code Panda</th><th>QR Code Generator PRO</th></tr></thead><tbody>
 <tr><td>Prix</td><td>Gratuit, sans limite de durée</td><td>Essai de 14 jours, puis abonnement</td></tr>
 <tr><td>Compte</td><td>Aucun pour le statique, gratuit pour le dynamique</td><td>Obligatoire</td></tr>
 <tr><td>Type de QR code</td><td>Statique, et dynamique gratuit</td><td>Dynamique (et statique)</td></tr>
@@ -74,8 +74,8 @@ body="""<h2>Comment marche QR Code Generator PRO</h2>
 <p>D'autres sites proposent des QR codes statiques gratuits, et certains outils comme Canva permettent aussi de créer un code statique. Avant d'en choisir un, vérifiez trois choses : que le code soit bien statique (l'adresse affichée au scan doit être la vôtre), que le téléchargement ne demande pas de compte, et que le logo ou les couleurs ne soient pas réservés à une offre payante.</p>""",
 faq=[("QR Code Generator est-il gratuit ?","Il propose un essai gratuit de 14 jours. À la fin de l'essai, les QR codes dynamiques sont désactivés si vous ne prenez pas d'abonnement ; les QR codes statiques continuent de marcher."),
 ("Mon compte passe-t-il automatiquement en payant ?","Non, d'après l'aide officielle : l'essai s'arrête simplement si vous ne faites rien. En revanche, vos codes dynamiques cessent de marcher."),
-("Existe-t-il un générateur de QR code vraiment gratuit ?","Oui. Un QR code statique ne coûte rien à créer ni à garder. Sur QR Code Gratuit, les QR codes statiques sont gratuits et sans compte, et les QR codes dynamiques sont gratuits aussi, sans limite."),
-("Que perd-on avec un QR code statique ?","La possibilité de changer la destination après l'impression et le comptage des scans. Si vous en avez besoin, le QR code dynamique gratuit de QR Code Gratuit les offre sans abonnement.")]),
+("Existe-t-il un générateur de QR code vraiment gratuit ?","Oui. Un QR code statique ne coûte rien à créer ni à garder. Sur QR Code Panda, les QR codes statiques sont gratuits et sans compte, et les QR codes dynamiques sont gratuits aussi, sans limite."),
+("Que perd-on avec un QR code statique ?","La possibilité de changer la destination après l'impression et le comptage des scans. Si vous en avez besoin, le QR code dynamique gratuit de QR Code Panda les offre sans abonnement.")]),
 
 dict(slug="comment-scanner-un-qr-code", og="Sur iPhone et Android, sans application.", date="2026-12-09", nav="Comment scanner un QR code",
 title="Comment scanner un QR code avec son téléphone (iPhone et Android)",
@@ -109,7 +109,7 @@ body="""<h2>Sur iPhone : l'appareil photo suffit</h2>
 <h2>Avant d'ouvrir : regardez l'adresse</h2>
 <p>Un QR code n'est qu'un lien caché dans une image. Avant de toucher le lien, lisez l'adresse qui s'affiche. Méfiez-vous des codes collés par-dessus un autre (parcmètres, bornes de recharge, affiches), des adresses qui ressemblent à un site connu avec une faute, et des pages qui demandent tout de suite un paiement ou vos identifiants. En cas de doute, notre outil <a href="/qr-code-arnaque/">Vérifier un QR code</a> montre où mène un code avant de l'ouvrir.</p>
 <h2>Créer votre propre QR code</h2>
-<p>Pour que vos clients scannent sans difficulté, gardez des points foncés sur un fond clair, une taille d'au moins 2 à 3 cm, et testez avec deux téléphones différents avant d'imprimer. Sur <a href="/">QR Code Gratuit</a>, vous créez un QR code statique gratuit, sans compte, avec vos couleurs, votre logo et une légende. Il n'expire jamais.</p>""",
+<p>Pour que vos clients scannent sans difficulté, gardez des points foncés sur un fond clair, une taille d'au moins 2 à 3 cm, et testez avec deux téléphones différents avant d'imprimer. Sur <a href="/">QR Code Panda</a>, vous créez un QR code statique gratuit, sans compte, avec vos couleurs, votre logo et une légende. Il n'expire jamais.</p>""",
 faq=[("Faut-il une application pour scanner un QR code ?","Non, sur la plupart des téléphones récents. L'appareil photo de l'iPhone et celui des Android récents lisent les QR codes. Google Lens peut servir de solution de secours sur Android."),
 ("Faut-il prendre une photo du QR code ?","Non. Il suffit de cadrer le code dans le viseur : un lien ou une bulle apparaît, qu'on touche pour l'ouvrir."),
 ("Comment scanner un QR code reçu par e-mail sur le même téléphone ?","Faites une capture d'écran et ouvrez-la dans Google Lens, ou utilisez Entourer pour chercher sur un Android compatible."),
@@ -215,8 +215,8 @@ body="""<h2>Ce que QR Code Monkey fait bien</h2>
 <p><b>Certaines options ne vont pas partout.</b> La page précise que le logo et les personnalisations ne sont disponibles qu'en PNG et en SVG, et que les dégradés ne passent pas en PDF ni en EPS.</p>
 <h2>Attention aux sites qui lui ressemblent</h2>
 <p>Un nom aussi connu attire les copies. Quand vous cherchez « QR Code Monkey » sur Google, vérifiez l'adresse : le site officiel est qrcode-monkey.com, avec un tiret. Un site au nom proche peut très bien créer des codes qui passent par son serveur, comme beaucoup de générateurs à essai gratuit, et qui s'arrêtent si vous ne payez pas. Un bon réflexe : après avoir téléchargé un code, scannez-le et regardez l'adresse qui s'affiche. Si ce n'est pas votre lien mais celui d'un autre site, le code dépend de ce site. Notre guide <a href="/guides/qr-code-ne-marche-plus/">QR code qui ne marche plus</a> explique comment s'en sortir si c'est déjà imprimé.</p>
-<h2>QR Code Gratuit : ce qui change</h2>
-<table class="compare"><thead><tr><th></th><th>QR Code Gratuit</th><th>QR Code Monkey</th></tr></thead><tbody>
+<h2>QR Code Panda : ce qui change</h2>
+<table class="compare"><thead><tr><th></th><th>QR Code Panda</th><th>QR Code Monkey</th></tr></thead><tbody>
 <tr><td>Prix du QR code fixe</td><td>Gratuit</td><td>Gratuit</td></tr>
 <tr><td>Durée de vie, scans</td><td>Illimités</td><td>Illimités</td></tr>
 <tr><td>Inscription</td><td>Aucune pour le code fixe</td><td>Aucune</td></tr>
@@ -227,20 +227,20 @@ body="""<h2>Ce que QR Code Monkey fait bien</h2>
 <tr><td>QR code modifiable et statistiques</td><td>Gratuit, avec un compte</td><td>Produit séparé payant</td></tr>
 <tr><td>Raccourcis par usage</td><td>Wi-Fi, Instagram, WhatsApp, avis Google, menu...</td><td>Types de contenu à choisir</td></tr>
 </tbody></table>
-<p>La différence principale est là : sur QR Code Gratuit, le <a href="/qr-code-dynamique/">QR code dynamique</a> est gratuit lui aussi. Vous changez le lien quand vous voulez, sans réimprimer, et vous voyez combien de fois le code a été scanné. Il suffit de créer un compte gratuit avec votre e-mail.</p>
+<p>La différence principale est là : sur QR Code Panda, le <a href="/qr-code-dynamique/">QR code dynamique</a> est gratuit lui aussi. Vous changez le lien quand vous voulez, sans réimprimer, et vous voyez combien de fois le code a été scanné. Il suffit de créer un compte gratuit avec votre e-mail.</p>
 <p>Autre détail pratique : quand vous collez un lien Instagram, Facebook ou WhatsApp, le générateur reconnaît la plateforme et propose ses couleurs et une légende adaptée. Et votre code est fabriqué directement dans votre navigateur : pour un code fixe, rien ne part sur nos serveurs.</p>
 <p>Soyons justes sur un point : si votre imprimeur exige un fichier PDF ou EPS, QR Code Monkey le fournit directement. Chez nous, le SVG fait le même travail pour la plupart des imprimeurs et des logiciels comme Canva, mais vérifiez avec le vôtre.</p>
 <h2>Lequel choisir ?</h2>
 <ul><li><b>Vous voulez un code fixe vers un lien qui ne bougera jamais</b> : les deux conviennent. Prenez celui dont l'interface vous parle.</li>
-<li><b>Votre lien risque de changer</b> (menu, promotion, page d'événement) : prenez un code modifiable. Sur QR Code Gratuit, il est gratuit.</li>
+<li><b>Votre lien risque de changer</b> (menu, promotion, page d'événement) : prenez un code modifiable. Sur QR Code Panda, il est gratuit.</li>
 <li><b>Vous voulez savoir si votre affiche ou vos flyers fonctionnent</b> : il vous faut des statistiques, donc un code dynamique.</li>
 <li><b>Votre imprimeur demande de l'EPS</b> : QR Code Monkey le propose directement.</li></ul>
 <h2>Créer votre QR code maintenant</h2>
-<p>Collez votre lien dans <a href="/">le générateur de QR Code Gratuit</a> : le code apparaît tout de suite. Choisissez vos couleurs, ajoutez votre logo avec notre page <a href="/qr-code-avec-logo/">QR code avec logo</a> si besoin, puis téléchargez-le. Avant d'imprimer, testez-le toujours avec l'appareil photo de deux téléphones différents.</p>""",
+<p>Collez votre lien dans <a href="/">le générateur de QR Code Panda</a> : le code apparaît tout de suite. Choisissez vos couleurs, ajoutez votre logo avec notre page <a href="/qr-code-avec-logo/">QR code avec logo</a> si besoin, puis téléchargez-le. Avant d'imprimer, testez-le toujours avec l'appareil photo de deux téléphones différents.</p>""",
 faq=[("QR Code Monkey est-il vraiment gratuit ?","Oui. Sa page indique que les codes sont gratuits, utilisables aussi pour une entreprise, sans limite de durée ni de scans. Ce sont des codes statiques, qu'on ne peut pas modifier après coup."),
 ("Les QR codes de QR Code Monkey expirent-ils ?","Non, d'après le site : les codes fonctionnent indéfiniment. Méfiez-vous en revanche des sites au nom proche, qui peuvent créer des codes qui s'arrêtent après un essai."),
-("Peut-on modifier un QR code créé sur QR Code Monkey ?","Non, il est statique. Pour changer la destination, il faut un code dynamique. QR Code Monkey renvoie vers un produit payant ; sur QR Code Gratuit, le code dynamique est gratuit avec un compte."),
-("Quelle est la meilleure alternative française à QR Code Monkey ?","QR Code Gratuit propose les mêmes codes fixes gratuits et personnalisables, en français, avec en plus un QR code modifiable et des statistiques gratuits.")]),
+("Peut-on modifier un QR code créé sur QR Code Monkey ?","Non, il est statique. Pour changer la destination, il faut un code dynamique. QR Code Monkey renvoie vers un produit payant ; sur QR Code Panda, le code dynamique est gratuit avec un compte."),
+("Quelle est la meilleure alternative française à QR Code Monkey ?","QR Code Panda propose les mêmes codes fixes gratuits et personnalisables, en français, avec en plus un QR code modifiable et des statistiques gratuits.")]),
 dict(slug="taille-qr-code", og="Carte, flyer, affiche : la bonne taille et la bonne marge.", date="2026-12-12", nav="Taille d'un QR code imprimé",
 amz=("Pour imprimer votre QR code", [("Papier autocollant imprimable A4", "Imprimez le code à la taille voulue et collez-le sur une vitrine, une boîte ou une porte.", "papier autocollant imprimable A4"), ("Chevalets de table en plexiglas A6", "Un QR code de 4 à 5 cm y tient avec sa légende, lisible depuis une chaise.", "chevalet plexiglas A6")]),
 title="Quelle taille pour un QR code imprimé ? Carte, flyer, affiche",
@@ -282,7 +282,7 @@ body="""<h2>La règle simple : un dixième de la distance</h2>
 <h2>Testez avant d'imprimer en série</h2>
 <p>Imprimez une seule feuille, à la taille réelle, et scannez-la avec deux ou trois téléphones différents, dont un ancien. Faites le test à la vraie distance de lecture, dans la vraie lumière : une vitrine en plein soleil ou un bar un peu sombre ne donnent pas le même résultat qu'un bureau. Si un téléphone hésite, agrandissez le code ou raccourcissez son contenu. Une feuille de test coûte bien moins cher qu'un lot de flyers à refaire.</p>
 <h2>Créer votre QR code à la bonne taille</h2>
-<p>Collez votre lien dans le <a href="/">générateur de QR Code Gratuit</a>, ajoutez une légende si vous voulez, puis téléchargez le PNG pour un petit format ou le SVG pour tout le reste. Le code est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
+<p>Collez votre lien dans le <a href="/">générateur de QR Code Panda</a>, ajoutez une légende si vous voulez, puis téléchargez le PNG pour un petit format ou le SVG pour tout le reste. Le code est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
 faq=[("Quelle est la taille minimale d'un QR code ?","En pratique, 2 cm de côté pour un lien court lu de près, sans compter la marge blanche. En dessous, beaucoup de téléphones peinent, surtout si le code contient beaucoup de texte."),
 ("Quelle taille pour un QR code sur une affiche ?","Environ un dixième de la distance de lecture : 10 cm pour une affiche lue à 1 m, 20 cm à 2 m. Prenez plus grand en cas de doute."),
 ("PNG ou SVG pour imprimer un QR code ?","Le PNG de 1 024 pixels suffit jusqu'à environ 8,5 cm. Pour plus grand, ou pour un imprimeur, prenez le SVG, qui reste net à toutes les tailles."),
@@ -319,7 +319,7 @@ body="""<h2>Est-ce une bonne idée ?</h2>
 <li><b>Oublier la version écrite</b> : dans un CV envoyé en PDF, le recruteur ne scannera pas son propre écran. Écrivez aussi le lien en toutes lettres, ou rendez-le cliquable.</li>
 <li><b>Un code trop grand</b> : il prend la place de vos expériences. Le code est un complément, pas une décoration.</li></ul>
 <h2>Faire votre CV et votre QR code</h2>
-<p>Pas encore de CV propre ? Le site <a href="https://cvlibre.com/?src=qrcodegratuit">CVLibre</a> permet d'en faire un gratuitement, sans inscription, avec un export PDF sans filigrane. Ensuite, collez le lien de votre profil ou de votre portfolio dans le <a href="/">générateur de QR Code Gratuit</a>, ajoutez une légende, puis téléchargez le code en PNG ou en SVG pour l'insérer dans votre CV. Il est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
+<p>Pas encore de CV propre ? Le site <a href="https://cvlibre.com/?src=qrcodegratuit">CVLibre</a> permet d'en faire un gratuitement, sans inscription, avec un export PDF sans filigrane. Ensuite, collez le lien de votre profil ou de votre portfolio dans le <a href="/">générateur de QR Code Panda</a>, ajoutez une légende, puis téléchargez le code en PNG ou en SVG pour l'insérer dans votre CV. Il est gratuit, sans inscription, sans limite de scans et sans date d'expiration.</p>""",
 faq=[("Faut-il mettre un QR code sur son CV ?","C'est utile s'il mène vers un complément réel : profil LinkedIn, portfolio ou vidéo de présentation. Il ne remplace pas les coordonnées et les expériences écrites sur le CV."),
 ("Où placer le QR code sur un CV ?","Le plus souvent dans l'en-tête, à côté des coordonnées, ou dans la colonne latérale sous le bloc contact. Ajoutez une courte légende qui dit où il mène."),
 ("Quelle taille pour un QR code sur un CV ?","Environ 2 à 2,5 cm de côté pour un lien court, avec une marge blanche autour. En dessous de 2 cm, certains téléphones ont du mal à le lire."),

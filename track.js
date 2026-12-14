@@ -1,4 +1,4 @@
-// Mesure d'audience anonyme de QR Code Gratuit (pages vues, temps passé, QR codes téléchargés), sans cookie ni donnée personnelle.
+// Mesure d'audience anonyme de QR Code Panda (pages vues, temps passé, QR codes téléchargés), sans cookie ni donnée personnelle.
 (function(){
   var SITE = 'qrcode';
   var SB = 'https://txvrlvcxfnylnrpdrxtt.supabase.co/rest/v1/vcs_hits';

@@ -1,6 +1,6 @@
-# Guides de QR Code Gratuit (qrcodegratuit.org)
+# Guides de QR Code Panda (qrcodegratuit.org)
 
-Rythme (décision de Jeremy du 9 déc 2026, mis à jour le 10 déc) : du lundi au samedi, 1 guide par jour, publié par la tâche « Publication QR Code Gratuit » du matin. SITE EN FRANÇAIS SEULEMENT depuis le 9 déc 2026 (les pages /en/ ne sont que des redirections) : n'écris plus rien dans guides_en.py ni pages_en.py. Pendant environ 6 semaines (jusqu'à fin janvier 2027), puis on fait le point. Rien le dimanche.
+Rythme (décision de Jeremy du 9 déc 2026, mis à jour le 10 déc) : du lundi au samedi, 1 guide par jour, publié par la tâche « Publication QR Code Panda » du matin. SITE EN FRANÇAIS SEULEMENT depuis le 9 déc 2026 (les pages /en/ ne sont que des redirections) : n'écris plus rien dans guides_en.py ni pages_en.py. Pendant environ 6 semaines (jusqu'à fin janvier 2027), puis on fait le point. Rien le dimanche.
 
 ## Procédure
 1. Prends le premier « - [ ] » de sujets-guides.md. Si un guide existe déjà sur ce sujet (guides_fr.py) ou si une page outil existe déjà (pages_fr.py : wifi, menu restaurant, avis Google, carte de visite, logo, IA, Instagram, Facebook, WhatsApp, YouTube, PDF, mariage, Google Maps, arnaque, SMS), prends le suivant : on ne fait pas deux pages sur la même recherche.

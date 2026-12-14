@@ -1,4 +1,4 @@
-# Pages par usage à créer sur QR Code Gratuit (10 déc 2026)
+# Pages par usage à créer sur QR Code Panda (10 déc 2026)
 
 Objectif de Jeremy : 100 000 visites par mois à terme, étape à 1 000 visites par jour d'ici l'été 2027.
 Ce sont des pages OUTIL (générateur réglé pour l'usage + explication), différentes des guides de sujets-guides.md.
