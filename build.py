@@ -3,7 +3,7 @@ import json
 import os, json, re
 
 DOMAIN = "https://qrcodegratuit.org"
-LANGS = ["fr"]  # 8 déc 2026 : site en français seulement ; la version anglaise est gardée ici pour plus tard
+LANGS = ["fr", "en"]  # 14 déc 2026 : version anglaise remise en ligne (Jeremy), pour l'appli QR Code Panda en anglais
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 EN_HOME_BODY = """
@@ -53,7 +53,7 @@ L = {
   test="Always test your code with your phone camera before printing.",
   alert="", empty="Type something to create your QR code.",
   body=EN_HOME_BODY,
-  foot='Free QR code generator. Made in France. <a href="/en/guides/">Guides</a> · <a href="/en/legal/">Legal notice</a>',
+  foot='Free QR code generator. Made in France. <a href="/en/guides/">Guides</a> · <a href="/en/legal/">Legal notice</a> · <a href="/en/privacy/">Privacy policy</a> · <a href="mailto:contact@qrcodegratuit.org">Contact</a>',
  ),
  "fr": dict(
   pre="", other="", other_label="", file="index.html",
@@ -115,7 +115,7 @@ from pages_en import PAGES_EN
 from guides_en import GUIDES_EN
 
 # 9 déc 2026 : Jeremy supprime la version anglaise pour tout miser sur le français. Les adresses /en/ redirigent vers la page FR équivalente.
-ANGLAIS = False
+ANGLAIS = True  # 14 déc 2026 : remis à True (Jeremy)
 # Correspondance des adresses FR <-> EN (balises hreflang et sélecteur de langue)
 FR2EN = {"/": "/en/", "/guides/": "/en/guides/", "/qr-code-dynamique/": "/en/dynamic-qr-code/", "/qr-code-dynamique/stats/": "/en/dynamic-qr-code/stats/", "/mentions-legales/": "/en/legal/"}
 for _p in PAGES_EN: FR2EN[f"/{_p['fr']}/"] = f"/en/{_p['slug']}/"
@@ -131,8 +131,8 @@ def lien_langue(lg, chemin):
     if lg == "fr":
         en = FR2EN.get(chemin); return f'<a class="lang" href="{en}" hreflang="en" lang="en" aria-label="English"><span class="lg-l">English</span><span class="lg-s">EN</span></a>' if en else ""
     fr = EN2FR.get(chemin); return f'<a class="lang" href="{fr}" hreflang="fr" lang="fr" aria-label="Français"><span class="lg-l">Français</span><span class="lg-s">FR</span></a>' if fr else ""
-MARQUE = {"fr": "QR Code Gratuit", "en": "QR Code Gratuit"}
-SOUS_MARQUE = {"fr": "qrcodegratuit.org", "en": "qrcodegratuit.org"}
+MARQUE = {"fr": "QR Code Gratuit", "en": "QR Code Panda"}
+SOUS_MARQUE = {"fr": "qrcodegratuit.org", "en": "Free QR codes"}
 
 # Usages proposés comme onglets (type lien avec aide adaptée) : clé, nom, page guide, texte du champ, exemple
 USAGES = [
@@ -757,11 +757,22 @@ LEGAL = {
 <h2>QR codes classiques : aucune donnée envoyée</h2><p>Les QR codes classiques, y compris ceux créés en masse depuis une liste ou un fichier Excel, sont dessinés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, fichiers et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p>
 <h2>Compte et QR codes dynamiques</h2><p>Si vous créez un compte, nous enregistrons votre adresse e-mail, le nom et la destination de vos QR codes dynamiques, et les statistiques de scans (date, type de téléphone, navigateur, langue, fuseau horaire, heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée : ni adresse IP, ni identifiant. Base légale : l'exécution du service que vous demandez. Durée : jusqu'à la suppression de votre compte, que vous pouvez faire vous-même à tout moment depuis votre espace « Mes QR codes ».</p>
 
+<h2>Appli iPhone QR Code Panda</h2><p>L'appli QR Code Panda ne collecte aucune donnée : les QR codes que vous créez, leur historique et les codes scannés restent sur votre téléphone. Rien ne nous est envoyé. La caméra sert seulement à scanner, et l'accès aux photos seulement à choisir un logo ou à enregistrer vos QR codes.</p>
 <h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé, la provenance de la visite et le nombre de QR codes créés (avec leur type, jamais leur contenu). Aucun cookie n'est utilisé pour cette mesure : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite. Ces données sont conservées 13 mois au plus.</p>
 <h2>Publicité</h2><p>Le site est financé par la publicité Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour afficher des annonces, selon vos choix. Vous pouvez gérer vos préférences dans la fenêtre de consentement affichée par Google, ou sur la page <a href="https://adssettings.google.com" rel="noopener">Paramètres des annonces</a> de Google. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">comment Google utilise les données des sites partenaires</a>.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires signalés comme tels (Amazon notamment). Si vous cliquez, le site partenaire peut déposer ses propres cookies, selon sa politique de confidentialité.</p>
 <h2>Sous-traitants</h2><p>Supabase (base de données, hébergée dans l'Union européenne), Resend (envoi des e-mails de connexion et des récapitulatifs), GitHub Pages (hébergement des pages du site), Google (publicité).</p>
 <h2>Vos droits</h2><p>Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement ou demander leur portabilité en écrivant à <a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>""", ""),
+ "en/privacy/index.html": ("en", "Privacy policy | QR Code Panda", "../../", """<h1>Privacy policy</h1>
+<p>Last updated: December 14, 2026. This page explains what data QR Code Panda (the iPhone app and qrcodegratuit.org) handles, why, for how long, and how to exercise your rights.</p>
+<h2>Who we are</h2><p>An individual, publishing on a non-professional basis. Contact: <a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a>.</p>
+<h2>QR Code Panda iPhone app</h2><p>The app collects no data. The QR codes you create, their history and the codes you scan stay on your phone. Nothing is sent to us. The camera is only used to scan, and photo access is only used to pick a logo or save your QR codes.</p>
+<h2>Website: standard QR codes</h2><p>Standard QR codes are drawn entirely in your browser. The links, text, Wi-Fi passwords, files and logos you enter are never sent to us and are not stored anywhere.</p>
+<h2>Website: account and dynamic QR codes</h2><p>If you create an account, we store your email address, the name and destination of your dynamic QR codes, and scan statistics (date, phone type, browser, language, time zone, hour). No personal data about the people who scan is stored: no IP address, no identifier. You can delete your account at any time from your "My QR codes" space.</p>
+<h2>Analytics</h2><p>On the website we count page views, time spent, where visits come from and the number of QR codes created (their type, never their content), anonymously and without cookies. This data is kept for 13 months at most.</p>
+<h2>Advertising and partner links</h2><p>The website is funded by Google AdSense ads, and some pages contain partner links marked as such. Google and partners may use cookies according to your choices.</p>
+<h2>Processors</h2><p>Supabase (database, hosted in the European Union), Resend (sign-in emails), GitHub Pages (website hosting), Google (ads).</p>
+<h2>Your rights</h2><p>You can access, correct or delete your data, object to its processing or ask for portability by writing to <a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a>.</p>""", ""),
  "contact/index.html": ("fr", "Contact | QR Code Gratuit", "../", """<h1>Contact</h1>
 <p>Une question, un QR code qui ne marche pas, une idée de fonction ou une demande sur vos données ? Écrivez-nous :</p>
 <p style="font-size:20px"><a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a></p>
@@ -858,6 +869,8 @@ def outil_masse(h):
 PUB_MINI = False  # 10 déc 2026 : petite bannière prête, à activer quand AdSense aura validé le site (décision de Jeremy) ; sur l'accueil, au-dessus du compteur de QR codes créés
 
 def w(rel, s):
+    # 14 déc 2026 : la version anglaise porte le nom de l'appli, QR Code Panda
+    if rel.startswith("en/"): s = s.replace("QR Code Gratuit", "QR Code Panda")
     # Encart Amazon sous les boutons de téléchargement : seulement si la page n'a pas déjà son propre encart Amazon
     if "[[AMZ:accueil]]" in s:
         m = re.search(r'<aside class="promo promo-amz".*?</aside>', s, re.S)
@@ -955,7 +968,7 @@ if not ANGLAIS:
     import shutil; shutil.rmtree("en", ignore_errors=True)
     for _en, _fr in EN2FR.items(): redir_en(_en.lstrip("/") + "index.html", _fr)
     redir_en("en/ai-qr-code-logo/index.html", "/")
-if ANGLAIS: w("en/index.html", page("en"))
+if ANGLAIS: w("en/index.html", page("en")); redir_en("en/ai-qr-code-logo/index.html", "/en/")
 if ANGLAIS:
   for c in PAGES_EN: w(f"en/{c['slug']}/index.html", outil_verif(page("en", c), "en", c) if c.get("outil") == "verif" else page("en", c))
 if ANGLAIS:
