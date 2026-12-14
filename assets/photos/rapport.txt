@@ -1,1 +1,1 @@
-ok taille-qr-code None (cc0) 1024x683
+ECHEC qr-code-cv aucune photo utilisable pour « resume paper desk »
