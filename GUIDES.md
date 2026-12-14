@@ -27,7 +27,7 @@ Ordre (volume France / difficulté) :
 - [x] (10 déc 2026) qr-code-texte / en text-qr-code (140 / 28) : type Texte du générateur
 - [x] (11 déc 2026) qr-code-google-drive : fichier ou dossier partagé
 - [x] (12 déc 2026) qr-code-pinterest : profil ou tableau
-- [ ] qr-code-x-twitter : profil X
+- [x] (14 déc 2026) qr-code-x-twitter : profil X
 - [ ] qr-code-deezer : morceau, album, playlist
 - [ ] qr-code-paypal : lien PayPal.me (vérifier qu'il ne double pas qr-code-paiement)
 - [ ] qr-code-livret-accueil : location saisonnière (Wi-Fi, consignes)

@@ -9,10 +9,10 @@
 - [x] (écarté le 12 déc 2026 : page qr-code-wifi existe) QR code Wi-Fi sur iPhone : partager et scanner (qr code wifi iphone 260 / 30)
 - [x] (écarté le 12 déc 2026 : doublon de qr-code-gratuit-sans-inscription) QR code gratuit illimité : ce que ça veut vraiment dire (qr code gratuit illimité 3 600 / 35) ; EN : free qr code generator no expiration (3 600 / 10)
 - [x] (12 déc 2026) Quelle taille pour un QR code imprimé (distance de lecture, flyer, affiche, carte)
-- [ ] QR code statique ou dynamique : la différence et lequel choisir
+- [x] (déjà couvert par la page qr-code-dynamique) QR code statique ou dynamique : la différence et lequel choisir
 - [ ] Imprimer un QR code : PNG ou SVG, résolution, marge blanche
 - [ ] Couleurs d'un QR code : contraste, fond foncé, ce qui marche
-- [ ] Mettre un QR code sur un CV
+- [x] (14 déc 2026) Mettre un QR code sur un CV
 - [ ] QR code sur un flyer ou une affiche : où le placer, quoi écrire à côté
 - [ ] Suivre les scans d'un QR code avec Google Analytics (UTM)
 - [ ] QR code ou code-barres : quelles différences
