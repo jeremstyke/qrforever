@@ -209,4 +209,39 @@ faq=[("Comment trouver le lien de mon profil X ?","Sur ordinateur, ouvrez votre 
 ("Que se passe-t-il si je change de nom d'utilisateur ?","L'adresse de votre profil change, donc le lien du code ne mène plus à votre profil. D'après l'aide de X, le QR code de l'appli devient aussi invalide. Refaites le code ou utilisez un QR code dynamique."),
 ("Le QR code X est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
 
+dict(slug="qr-code-deezer", type="url", cap="Écoutez sur Deezer", nav="QR code Deezer",
+title="QR code Deezer gratuit : un morceau, un album ou une playlist",
+desc="Créez un QR code vers un morceau, un album ou une playlist Deezer, lisible avec l'appareil photo de n'importe quel téléphone. Gratuit, sans inscription.",
+h1="QR code Deezer : votre musique en un scan",
+lead="Copiez le lien d'un morceau, d'un album ou d'une playlist dans Deezer, collez-le dans le générateur, et votre QR code est prêt. Il s'ouvre avec l'appareil photo de n'importe quel téléphone.",
+body="""<h2>Étape 1 : copier le lien dans Deezer</h2>
+<p>D'après l'aide officielle de Deezer, on peut partager un morceau, un album, un artiste, une playlist, un podcast ou un épisode. Pour récupérer le lien :</p>
+<ul><li><b>Dans l'application (iPhone ou Android)</b> : ouvrez le morceau, l'album ou la playlist, touchez l'icône de partage dans le lecteur, ou les trois points puis Partager. Choisissez ensuite <b>Copier dans le presse-papiers</b>.</li>
+<li><b>Sur ordinateur</b> : cliquez sur les trois points à côté du contenu, puis sur Partager, puis sur <b>Copier</b>.</li></ul>
+<p>Vérifiez que vous copiez bien ce que vous voulez montrer : le lien d'une playlist n'est pas celui d'un des morceaux qu'elle contient.</p>
+<h2>Étape 2 : créer le QR code</h2>
+<p>Collez le lien dans le générateur, en haut de cette page. Le code apparaît tout de suite. Ajoutez une légende claire, comme « Écoutez notre playlist » ou « Notre nouveau single », choisissez vos couleurs, puis téléchargez le code en PNG pour un usage courant ou en SVG pour l'impression.</p>
+<h2>Et si la personne n'a pas Deezer ?</h2>
+<p>Le QR code s'ouvre avec n'importe quel téléphone. Ce qui se passe ensuite dépend du lien que vous avez copié.</p>
+<p>Deezer propose un <b>partage universel</b> pour les morceaux. D'après son aide officielle, la personne qui ouvre le lien choisit son propre service (Spotify, YouTube Music ou Apple Music) et le morceau s'ouvre dans cette appli, en entier. Elle n'a pas besoin de créer un compte Deezer. Si un morceau n'est pas disponible sur son service, un message lui propose d'autres choix. Les podcasts ne sont pas concernés.</p>
+<p>En octobre 2025, Deezer a annoncé que les playlists partagées pouvaient elles aussi s'ouvrir sur Spotify, Apple Music et YouTube Music, grâce à une reconnaissance automatique des titres. Pratique pour une playlist de mariage ou de soirée, quand vos invités n'utilisent pas tous le même service.</p>
+<p>L'aide de Deezer précise aussi que la personne voit seulement le morceau partagé, pas votre profil ni vos informations personnelles.</p>
+<h2>Idées d'utilisation</h2>
+<ul><li><b>Artistes et groupes</b> : sur une affiche de concert, un flyer, la pochette d'un CD ou le stand de merchandising, vers votre dernier single ou votre album.</li>
+<li><b>Mariage et fêtes</b> : sur les tables ou le faire-part, vers la playlist de la soirée. Voyez aussi notre page <a href="/qr-code-mariage/">QR code mariage</a>.</li>
+<li><b>Commerces, bars, salons</b> : à la caisse, vers la playlist qui passe en boutique, pour les clients qui demandent toujours « c'est quoi cette musique ? ».</li>
+<li><b>Cadeau</b> : dans une carte d'anniversaire, vers une chanson ou une playlist préparée pour la personne.</li>
+<li><b>Podcasteurs</b> : sur vos supports, vers votre émission ou un épisode précis.</li></ul>
+<h2>Bien le réussir</h2>
+<ul><li><b>Playlist publique</b> : avant d'imprimer, ouvrez le lien sur un téléphone qui n'est pas connecté à votre compte, pour voir ce que verront les autres.</li>
+<li><b>Ne supprimez pas la playlist</b> : le QR code contient seulement le lien. Si la playlist disparaît, le code mène vers une page vide. Vous pouvez en revanche ajouter ou retirer des morceaux, le lien reste le même.</li>
+<li><b>Pas trop petit</b> : 2 cm au minimum sur une carte, bien plus sur une affiche. Notre guide <a href="/guides/taille-qr-code/">quelle taille pour un QR code imprimé</a> donne les chiffres par support.</li>
+<li><b>Dites ce qu'on va écouter</b> : « La playlist de notre mariage » donne plus envie de scanner qu'un simple code.</li></ul>
+<h2>Bon à savoir</h2>
+<p>Le QR code créé ici est gratuit, sans inscription, sans limite de scans et sans date d'expiration. Il contient seulement le lien Deezer. Pour pouvoir changer la destination sans réimprimer, utilisez un <a href="/qr-code-dynamique/">QR code dynamique</a>, gratuit avec un compte. Vous êtes aussi sur Spotify ? Voyez notre page <a href="/qr-code-spotify/">QR code Spotify</a>.</p>""",
+faq=[("Comment copier le lien d'une playlist Deezer ?","Dans l'application, ouvrez la playlist, touchez les trois points puis Partager, et choisissez Copier dans le presse-papiers. Sur ordinateur : trois points, Partager, puis Copier."),
+("Le QR code marche-t-il sans l'application Deezer ?","Oui, il s'ouvre avec l'appareil photo du téléphone. Pour un morceau partagé, Deezer propose aussi de l'ouvrir sur Spotify, YouTube Music ou Apple Music, sans créer de compte Deezer."),
+("Si j'ajoute des morceaux à la playlist, faut-il refaire le QR code ?","Non. Le lien de la playlist ne change pas quand vous ajoutez ou retirez des morceaux. Il faut seulement ne pas supprimer la playlist."),
+("Le QR code Deezer est-il gratuit ?","Oui, sans inscription et sans date d'expiration de notre côté.")]),
+
 ]

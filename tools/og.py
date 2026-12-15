@@ -32,8 +32,10 @@ COUL = {  # points, coins, fond de la carte, accent
  "qr-code-google-drive": ("#12151c", "#1a73e8", "#eaf2fe", "#1e8e3e"),
  "qr-code-pinterest": ("#5c0a12", "#5c0a12", "#fdecee", "#b3121f"),
  "qr-code-x-twitter": ("#0f1419", "#0f1419", "#eceff1", "#0f1419"),
+ "qr-code-deezer": ("#2a1446", "#2a1446", "#f3ecfd", "#7b3fe4"),
 }
 SOUS = {
+ "qr-code-deezer": "Un morceau, un album ou une playlist en un scan.",
  "qr-code-pinterest": "Votre profil ou un tableau, lisible sans l'application.",
  "qr-code-x-twitter": "Votre profil X en un scan, même sans l'application.",
  "qr-code-google-drive": "Un fichier ou un dossier Drive ouvert en un scan.",

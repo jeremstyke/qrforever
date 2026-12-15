@@ -324,4 +324,42 @@ faq=[("Faut-il mettre un QR code sur son CV ?","C'est utile s'il mène vers un c
 ("Où placer le QR code sur un CV ?","Le plus souvent dans l'en-tête, à côté des coordonnées, ou dans la colonne latérale sous le bloc contact. Ajoutez une courte légende qui dit où il mène."),
 ("Quelle taille pour un QR code sur un CV ?","Environ 2 à 2,5 cm de côté pour un lien court, avec une marge blanche autour. En dessous de 2 cm, certains téléphones ont du mal à le lire."),
 ("Le QR code suffit-il dans un CV envoyé en PDF ?","Non. Le recruteur lit souvent le PDF sur son écran : écrivez aussi le lien en toutes lettres ou rendez-le cliquable.")]),
+dict(slug="couleurs-qr-code", date="2026-12-15", nav="Couleurs d'un QR code",
+og="Contraste, fond foncé, couleurs à éviter.",
+title="Couleurs d'un QR code : le contraste qui marche, celles à éviter",
+desc="Un QR code peut être en couleur, mais pas n'importe comment. Contraste, points foncés sur fond clair, rouge et orange, fond foncé : ce qui marche vraiment.",
+h1="Couleurs d'un QR code : ce qui marche, ce qu'il faut éviter",
+lead="Un QR code n'est pas obligé d'être noir et blanc. Vous pouvez le mettre aux couleurs de votre commerce ou de votre événement. Mais une mauvaise association de couleurs suffit pour qu'une partie des téléphones ne le lise plus. Voici les règles simples à suivre.",
+body="""<h2>Ce que le téléphone cherche vraiment</h2>
+<p>Un lecteur de QR code ne voit pas vraiment les couleurs. Il cherche une différence nette entre des carrés <b>foncés</b> et des carrés <b>clairs</b>. Plus cette différence est forte, plus le code se lit vite, de loin, sous une mauvaise lumière ou sur un écran qui brille.</p>
+<p>C'est pour ça que le noir sur blanc reste la référence : c'est le contraste le plus fort possible. GS1, l'organisme qui gère les codes-barres des produits, le rappelle dans ses conseils sur les QR codes : des couleurs foncées sur un fond clair, et un contraste élevé avant tout.</p>
+<p>Bonne nouvelle : la couleur elle-même compte beaucoup moins que le contraste. Un bleu marine, un vert sapin ou un bordeaux sur un fond blanc se lisent presque aussi bien qu'un noir.</p>
+<h2>La règle d'or : points foncés sur fond clair</h2>
+<ul><li><b>Les points</b> (les petits carrés et les trois grands coins) doivent être <b>foncés</b>.</li>
+<li><b>Le fond</b> doit être <b>clair</b> : blanc, crème, gris très clair, pastel très léger.</li>
+<li><b>La marge</b> autour du code doit avoir la même couleur claire que le fond. Si vous posez le code sur une photo ou un fond chargé, gardez un cadre clair autour.</li></ul>
+<p>Pour vérifier d'un coup d'œil : plissez les yeux devant votre code. S'il ressemble encore à un damier bien net de foncé et de clair, c'est bon signe. S'il devient une tache uniforme, le contraste est trop faible.</p>
+<h2>Les couleurs à éviter pour les points</h2>
+<ul><li><b>Le rouge et l'orange</b> : GS1 déconseille ces couleurs pour les éléments foncés, car beaucoup de lecteurs professionnels éclairent le code avec une lumière rouge. Sous cette lumière, un rouge ressemble au blanc et les points disparaissent.</li>
+<li><b>Les couleurs claires</b> : jaune, rose pâle, bleu ciel, gris clair. Sur un fond blanc, elles n'offrent presque aucun contraste.</li>
+<li><b>Deux couleurs vives de même force</b> : un vert sur un rouge, un bleu sur un violet. Elles se distinguent à l'œil, mais une fois converties en gris par l'appareil photo, elles se ressemblent trop.</li>
+<li><b>Les dégradés trop forts</b> : si un coin du code devient clair, cette partie ne se lit plus. Un léger dégradé entre deux couleurs foncées passe très bien.</li></ul>
+<h2>Et un QR code clair sur fond foncé ?</h2>
+<p>C'est ce qu'on appelle un code <b>inversé</b> : des points blancs sur un fond noir ou bleu nuit. C'est tentant sur une affiche sombre ou une carte de visite noire. Le souci, c'est qu'il ne se lit pas partout. GS1 le déconseille, en expliquant que les lecteurs traditionnels, comme ceux des caisses de magasin, ne savent souvent pas lire un code inversé.</p>
+<p>Certaines applis récentes de téléphone y arrivent, mais pas toutes, et vous ne savez pas quel téléphone aura votre public. Notre conseil : sur un support foncé, posez plutôt le code normal (foncé sur clair) dans un carré blanc ou clair. C'est plus sûr, et un carré blanc bien placé fait aussi un joli effet.</p>
+<h2>Couleurs de marque : comment les utiliser sans risque</h2>
+<ul><li><b>Prenez la version la plus foncée</b> de votre couleur de marque pour les points. Gardez la version claire pour le fond ou le cadre autour du code.</li>
+<li><b>Colorez les trois coins</b> d'une autre teinte foncée si vous voulez un effet plus original : c'est souvent là que la couleur se remarque le plus.</li>
+<li><b>Ajoutez votre logo</b> au centre plutôt que de pousser les couleurs trop loin. Voyez notre page <a href="/qr-code-avec-logo/">QR code avec logo</a>.</li>
+<li><b>Pensez à l'impression</b> : une couleur un peu foncée à l'écran peut sortir plus claire sur du papier recyclé ou une imprimante de bureau. Imprimez une épreuve avant de lancer tout un tirage.</li></ul>
+<h2>Testez avant d'imprimer</h2>
+<p>Un code coloré se teste toujours, comme le conseille GS1. Scannez-le avec au moins deux téléphones différents, dont un ancien si possible, à la distance où les gens le verront. Testez aussi sous la lumière du lieu : une vitrine en plein soleil ou une salle éclairée en jaune ne donnent pas le même résultat.</p>
+<p>Si un téléphone hésite, foncez les points ou éclaircissez le fond avant de changer quoi que ce soit d'autre. La taille compte aussi beaucoup : notre guide <a href="/guides/taille-qr-code/">quelle taille pour un QR code imprimé</a> donne les chiffres par support.</p>
+<h2>Créer un QR code en couleur sur QR Code Panda</h2>
+<p>Dans le <a href="/">générateur</a>, ouvrez la partie Couleurs. Vous pouvez choisir une couleur pour les points, une autre pour les trois coins, et une pour le fond, ou partir d'une des couleurs rapides proposées. Le générateur vous prévient tout seul si le contraste devient trop faible ou si les points sont plus clairs que le fond. Le code est gratuit, sans inscription, et il ne s'arrête jamais.</p>""",
+faq=[("Un QR code peut-il être en couleur ?","Oui. La couleur compte moins que le contraste : des points foncés sur un fond clair se lisent très bien, qu'ils soient noirs, bleu marine ou vert foncé."),
+("Pourquoi éviter le rouge pour un QR code ?","Beaucoup de lecteurs professionnels utilisent une lumière rouge. Sous cette lumière, des points rouges ou orange ressemblent au fond et le code ne se lit plus."),
+("Peut-on faire un QR code blanc sur fond noir ?","C'est possible, mais déconseillé : tous les lecteurs ne savent pas lire un code inversé. Sur un fond foncé, posez plutôt un code foncé dans un carré clair."),
+("Comment savoir si mon QR code a assez de contraste ?","Scannez-le avec deux téléphones différents, à la bonne distance et sous la lumière du lieu. Sur QR Code Panda, le générateur vous prévient aussi quand le contraste est trop faible.")]),
+
 ]
