@@ -11,7 +11,7 @@
 - [x] (12 déc 2026) Quelle taille pour un QR code imprimé (distance de lecture, flyer, affiche, carte)
 - [x] (déjà couvert par la page qr-code-dynamique) QR code statique ou dynamique : la différence et lequel choisir
 - [ ] Imprimer un QR code : PNG ou SVG, résolution, marge blanche
-- [ ] Couleurs d'un QR code : contraste, fond foncé, ce qui marche
+- [x] (15 déc 2026) Couleurs d'un QR code : contraste, fond foncé, ce qui marche
 - [x] (14 déc 2026) Mettre un QR code sur un CV
 - [ ] QR code sur un flyer ou une affiche : où le placer, quoi écrire à côté
 - [ ] Suivre les scans d'un QR code avec Google Analytics (UTM)

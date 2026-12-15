@@ -28,7 +28,7 @@ Ordre (volume France / difficulté) :
 - [x] (11 déc 2026) qr-code-google-drive : fichier ou dossier partagé
 - [x] (12 déc 2026) qr-code-pinterest : profil ou tableau
 - [x] (14 déc 2026) qr-code-x-twitter : profil X
-- [ ] qr-code-deezer : morceau, album, playlist
+- [x] (15 déc 2026) qr-code-deezer : morceau, album, playlist
 - [ ] qr-code-paypal : lien PayPal.me (vérifier qu'il ne double pas qr-code-paiement)
 - [ ] qr-code-livret-accueil : location saisonnière (Wi-Fi, consignes)
 - [ ] qr-code-plaque-funeraire : souvenir, page hommage
