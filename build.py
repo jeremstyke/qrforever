@@ -3,7 +3,7 @@ import json
 import os, json, re
 
 DOMAIN = "https://qrcodegratuit.org"
-LANGS = ["fr", "en"]  # 14 déc 2026 : version anglaise remise en ligne (Jeremy), pour l'appli QR Code Panda en anglais
+LANGS = ["fr"]  # 15 déc 2026 (Jeremy) : site et appli QR Code Panda en français seulement ; avant, 14 déc : version anglaise remise en ligne
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 EN_HOME_BODY = """
@@ -115,7 +115,7 @@ from pages_en import PAGES_EN
 from guides_en import GUIDES_EN
 
 # 9 déc 2026 : Jeremy supprime la version anglaise pour tout miser sur le français. Les adresses /en/ redirigent vers la page FR équivalente.
-ANGLAIS = True  # 14 déc 2026 : remis à True (Jeremy)
+ANGLAIS = False  # 15 déc 2026 (Jeremy) : plus d'anglais, les adresses /en/ redirigent vers le français
 # Correspondance des adresses FR <-> EN (balises hreflang et sélecteur de langue)
 FR2EN = {"/": "/en/", "/guides/": "/en/guides/", "/qr-code-dynamique/": "/en/dynamic-qr-code/", "/qr-code-dynamique/stats/": "/en/dynamic-qr-code/stats/", "/mentions-legales/": "/en/legal/"}
 for _p in PAGES_EN: FR2EN[f"/{_p['fr']}/"] = f"/en/{_p['slug']}/"
@@ -968,6 +968,7 @@ if not ANGLAIS:
     import shutil; shutil.rmtree("en", ignore_errors=True)
     for _en, _fr in EN2FR.items(): redir_en(_en.lstrip("/") + "index.html", _fr)
     redir_en("en/ai-qr-code-logo/index.html", "/")
+    _p = "en/privacy/index.html"; _x = LEGAL[_p]; w(_p, legal(_p, *_x))  # page de confidentialité anglaise gardée (lien déjà donné à Apple)
 if ANGLAIS: w("en/index.html", page("en")); redir_en("en/ai-qr-code-logo/index.html", "/en/")
 if ANGLAIS:
   for c in PAGES_EN: w(f"en/{c['slug']}/index.html", outil_verif(page("en", c), "en", c) if c.get("outil") == "verif" else page("en", c))
