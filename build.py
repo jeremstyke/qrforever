@@ -757,7 +757,6 @@ LEGAL = {
 <h2>QR codes classiques : aucune donnée envoyée</h2><p>Les QR codes classiques, y compris ceux créés en masse depuis une liste ou un fichier Excel, sont dessinés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, fichiers et logos que vous saisissez ne nous sont pas envoyés et ne sont enregistrés nulle part.</p>
 <h2>Compte et QR codes dynamiques</h2><p>Si vous créez un compte, nous enregistrons votre adresse e-mail, le nom et la destination de vos QR codes dynamiques, et les statistiques de scans (date, type de téléphone, navigateur, langue, fuseau horaire, heure). Aucune donnée personnelle sur les personnes qui scannent n'est enregistrée : ni adresse IP, ni identifiant. Base légale : l'exécution du service que vous demandez. Durée : jusqu'à la suppression de votre compte, que vous pouvez faire vous-même à tout moment depuis votre espace « Mes QR codes ».</p>
 
-<h2>Appli iPhone QR Code Panda</h2><p>L'appli QR Code Panda ne collecte aucune donnée : les QR codes que vous créez, leur historique et les codes scannés restent sur votre téléphone. Rien ne nous est envoyé. La caméra sert seulement à scanner, et l'accès aux photos seulement à choisir un logo ou à enregistrer vos QR codes.</p>
 <h2>Mesure d'audience</h2><p>Nous comptons de façon anonyme les pages vues, le temps passé, la provenance de la visite et le nombre de QR codes créés (avec leur type, jamais leur contenu). Aucun cookie n'est utilisé pour cette mesure : un identifiant aléatoire est gardé sur votre appareil pour ne pas compter deux fois la même visite. Ces données sont conservées 13 mois au plus.</p>
 <h2>Publicité</h2><p>Le site est financé par la publicité Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour afficher des annonces, selon vos choix. Vous pouvez gérer vos préférences dans la fenêtre de consentement affichée par Google, ou sur la page <a href="https://adssettings.google.com" rel="noopener">Paramètres des annonces</a> de Google. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">comment Google utilise les données des sites partenaires</a>.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires signalés comme tels (Amazon notamment). Si vous cliquez, le site partenaire peut déposer ses propres cookies, selon sa politique de confidentialité.</p>
@@ -893,8 +892,8 @@ def w(rel, s):
             else:
                 s = s[:j] + '<span class="top-d">' + lien + '</span>' + s[j:]
     # Appli iPhone : script qui pousse l'appli aux visiteurs iPhone (inactif tant que APP_ID est vide dans app-ios.js)
-    if rel.endswith(".html") and "<footer>" in s and "app-ios.js" not in s and not rel.startswith("en/"):
-        s = s.replace("</body>", '<script src="/app-ios.js?v=20261211" defer></script></body>', 1)
+    if False:  # 16 déc 2026 : appli iPhone QR Code Panda supprimée par Jeremy
+        pass
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
