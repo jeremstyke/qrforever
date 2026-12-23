@@ -761,6 +761,10 @@ LEGAL = {
 <h2>Publicité</h2><p>Le site est financé par la publicité Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour afficher des annonces, selon vos choix. Vous pouvez gérer vos préférences dans la fenêtre de consentement affichée par Google, ou sur la page <a href="https://adssettings.google.com" rel="noopener">Paramètres des annonces</a> de Google. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">comment Google utilise les données des sites partenaires</a>.</p>
 <h2>Liens partenaires</h2><p>Certaines pages contiennent des liens partenaires signalés comme tels (Amazon notamment). Si vous cliquez, le site partenaire peut déposer ses propres cookies, selon sa politique de confidentialité.</p>
 <h2>Sous-traitants</h2><p>Supabase (base de données, hébergée dans l'Union européenne), Resend (envoi des e-mails de connexion et des récapitulatifs), GitHub Pages (hébergement des pages du site), Google (publicité).</p>
+<h2 id="appli">Appli iPhone et iPad QR Code Panda</h2><p>Cette partie concerne l'appli iPhone et iPad QR Code Panda (mise à jour le 22 décembre 2026). <a href="/en/privacy/">English version</a>.</p>
+<h3>Aucune donnée collectée</h3><p>QR Code Panda ne collecte aucune donnée personnelle. Il n'y a ni compte, ni publicité, ni outil de mesure d'audience dans l'appli.</p>
+<h3>Vos QR codes restent sur votre téléphone</h3><p>Les QR codes que vous créez (liens, textes, Wi-Fi, contacts, logos et photos ajoutés) sont dessinés et enregistrés uniquement sur votre appareil. Ils ne nous sont pas envoyés. Si vous supprimez l'appli, ils sont supprimés.</p>
+<h3>Caméra et photos</h3><p>La caméra sert uniquement à scanner des QR codes, sur votre téléphone. L'accès aux photos sert à enregistrer vos QR codes dans Photos ou à ajouter une image au centre d'un QR code. Rien n'est envoyé.</p>
 <h2>Vos droits</h2><p>Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement ou demander leur portabilité en écrivant à <a href="mailto:contact@qrcodegratuit.org">contact@qrcodegratuit.org</a>. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>""", ""),
  "en/privacy/index.html": ("en", "Privacy policy | QR Code Panda", "../../", """<h1>Privacy policy</h1>
 <p>Last updated: December 14, 2026. This page explains what data QR Code Panda (the iPhone app and qrcodegratuit.org) handles, why, for how long, and how to exercise your rights.</p>
@@ -892,8 +896,9 @@ def w(rel, s):
             else:
                 s = s[:j] + '<span class="top-d">' + lien + '</span>' + s[j:]
     # Appli iPhone : script qui pousse l'appli aux visiteurs iPhone (inactif tant que APP_ID est vide dans app-ios.js)
-    if False:  # 16 déc 2026 : appli iPhone QR Code Panda supprimée par Jeremy
-        pass
+    # 23 déc 2026 : appli QR Code Panda en ligne sur l'App Store, script remis
+    if rel.endswith(".html") and "<footer>" in s and "app-ios.js" not in s and not rel.startswith("en/"):
+        s = s.replace("</body>", '<script src="/app-ios.js?v=20261223" defer></script></body>', 1)
     # Barre « Partager » en bas de chaque page (menu de partage du téléphone, sinon WhatsApp, Facebook, X, e-mail et copie du lien)
     if rel.endswith(".html") and "<footer>" in s and 'class="partage"' not in s:
         en = rel.startswith("en/")
