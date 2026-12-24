@@ -61,5 +61,4 @@
 
 ## Du même éditeur
 - [CVLibre](https://cvlibre.com/): créateur de CV gratuit.
-- [PDF Démarches](https://pdfdemarches.fr/): modèles de lettres gratuits.
 - [Qui offre à qui](https://qui-offre-a-qui.fr/): tirage au sort de cadeaux gratuit.

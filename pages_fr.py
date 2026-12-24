@@ -204,7 +204,7 @@ body="""<h2>Mettre votre PDF en ligne</h2>
 <h2>Garder le même QR code quand le PDF change</h2>
 <p>Le code contient le lien, pas le fichier. Pour mettre à jour votre document sans réimprimer, remplacez le fichier en gardant le même lien : sur Google Drive, utilisez « Gérer les versions » pour importer une nouvelle version au lieu d'un nouveau fichier.</p>
 <h2>Votre PDF est trop lourd ?</h2>
-<p>Un PDF léger s'ouvre plus vite sur téléphone. Vous pouvez le compresser gratuitement sur <a href="https://pdfdemarches.fr/compresser-pdf/">PDF Démarches</a>, sans inscription.</p>""",
+<p>Un PDF léger s'ouvre plus vite sur téléphone.</p>""",
 faq=[("Le QR code peut-il contenir le PDF directement ?","Non, un QR code ne peut contenir que peu de données. Il contient le lien vers le fichier."),
 ("Le code expire-t-il ?","Non. Il marche tant que le lien de votre fichier reste valable."),
 ("Pourquoi le PDF ne s'ouvre pas ?","Le plus souvent, le partage n'est pas ouvert à « tous les utilisateurs disposant du lien ».")]),
