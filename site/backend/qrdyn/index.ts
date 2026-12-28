@@ -2,7 +2,7 @@
 // La redirection passe par la fonction SQL qrd_go (appelée depuis 404.html du site).
 import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const ORIGINS = ["https://qrcodegratuit.org", "https://www.qrcodegratuit.org", "https://jeremstyke.github.io", "http://localhost:8765"];
+const ORIGINS = ["https://jdjweb.app", "https://qrcodegratuit.org", "https://www.qrcodegratuit.org", "https://jeremstyke.github.io", "http://localhost:8765"];
 const SITE = "https://qrcodegratuit.org";
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789";
 const PAR_JOUR = 50; // codes illimités ; seul garde-fou anti-spam : 50 créations par jour et par compte
