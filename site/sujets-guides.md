@@ -1,0 +1,43 @@
+# Sujets des guides (FR et EN), dans l'ordre
+- [x] Comment scanner un QR code (9 déc 2026)
+- [x] Plus d'avis Google avec un QR code (9 déc 2026)
+# Priorités mots-clés (Ubersuggest, 9 déc 2026 : volume France / difficulté SEO)
+- [x] (10 déc 2026) QR code Canva : est-ce qu'il expire, comment le faire, l'alternative (qr code canva 2 400 / 22 ; créer qr code canva 480 / 22) ; EN : canva free qr code generator (590 / 28)
+- [x] (11 déc 2026) Alternative à QR Code Monkey (qr code monkey 12 100 / 22)
+- [x] (écarté le 12 déc 2026 : page qr-code-photo existe) Transformer une photo en QR code (qr code photo 9 900 / 20)
+- [x] (écarté le 12 déc 2026 : page qr-code-instagram existe) Trouver et partager son QR code Instagram (qr code instagram png 720 / 18, je ne trouve pas mon qr code instagram 70)
+- [x] (écarté le 12 déc 2026 : page qr-code-wifi existe) QR code Wi-Fi sur iPhone : partager et scanner (qr code wifi iphone 260 / 30)
+- [x] (écarté le 12 déc 2026 : doublon de qr-code-gratuit-sans-inscription) QR code gratuit illimité : ce que ça veut vraiment dire (qr code gratuit illimité 3 600 / 35) ; EN : free qr code generator no expiration (3 600 / 10)
+- [x] (12 déc 2026) Quelle taille pour un QR code imprimé (distance de lecture, flyer, affiche, carte)
+- [x] (déjà couvert par la page qr-code-dynamique) QR code statique ou dynamique : la différence et lequel choisir
+- [ ] Imprimer un QR code : PNG ou SVG, résolution, marge blanche
+- [x] (15 déc 2026) Couleurs d'un QR code : contraste, fond foncé, ce qui marche
+- [x] (14 déc 2026) Mettre un QR code sur un CV
+- [ ] QR code sur un flyer ou une affiche : où le placer, quoi écrire à côté
+- [ ] Suivre les scans d'un QR code avec Google Analytics (UTM)
+- [ ] QR code ou code-barres : quelles différences
+- [ ] Combien d'informations peut contenir un QR code (capacité, Denso Wave)
+- [ ] Le niveau de correction d'erreur (L, M, Q, H) expliqué simplement
+- [ ] Histoire du QR code : qui l'a inventé et pourquoi
+- [ ] QR code pour une location saisonnière (livret d'accueil, Wi-Fi, règles)
+- [ ] QR code pour un commerce : vitrine, horaires, site, avis
+- [ ] QR code pour une association : dons, adhésion, réseaux
+- [ ] QR code dans une présentation PowerPoint ou Google Slides
+- [ ] QR code dans une signature e-mail
+- [ ] QR code sur des étiquettes autocollantes : impression et collage
+- [ ] QR code pour un formulaire Google Forms ou un sondage
+- [ ] QR code pour une playlist Spotify ou Deezer
+- [ ] QR code TikTok : renvoyer vers son profil
+- [ ] QR code LinkedIn : profil ou page entreprise
+- [ ] QR code pour une offre d'emploi ou un recrutement
+- [ ] QR code en classe : idées pour les enseignants
+- [ ] QR code sur un emballage ou une étiquette de produit
+- [ ] QR code pour une agence immobilière (annonces en vitrine)
+- [ ] QR code pour une étiquette de bagage ou d'objet perdu
+- [ ] QR code sur un t-shirt ou un textile : ce qu'il faut savoir
+- [ ] Créer un QR code avec Canva ou avec un générateur : comparatif honnête
+- [ ] QR code pour un événement : programme, inscription, plan
+- [ ] Tester un QR code avant de l'imprimer : la check-list
+- [ ] QR code pour un restaurant au-delà du menu : avis, Wi-Fi, réservation
+- [ ] QR code pour un artisan : devis, avis, contact
+- [ ] Partager un fichier ou une vidéo avec un QR code
