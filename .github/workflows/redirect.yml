@@ -24,7 +24,7 @@ jobs:
           cp -r site/. /tmp/out/
           rm -rf /tmp/out/__pycache__ /tmp/out/backend /tmp/out/tools
           cp CNAME /tmp/out/
-          python3 /tmp/j/.work/jdjweb/qr.py redirect /tmp/out
+          JDJ_HOST=https://jdjweb.app JDJ_PREFIX= python3 /tmp/j/.work/jdjweb/qr.py redirect /tmp/out
       - name: Publier les renvois à la racine (servie sur qrcodegratuit.org)
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name site -exec rm -rf {} +
